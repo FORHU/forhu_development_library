@@ -6,7 +6,9 @@ updated: YYYY-MM-DD
 
 # <Task title>
 
-Saved as `workspace_knowledge/<group>/<project>/tasks/<task>.md`.
+Saved as `workspace_knowledge/<group>/<project>/tasks/<task>.md` when the task spans two or
+more repositories, or `workspace_knowledge/<group>/<project>/<repo-name>/tasks/<task>.md`
+when it involves one repository only.
 
 ## Status and resume point
 
