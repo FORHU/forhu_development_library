@@ -10,6 +10,7 @@ Keywords I use with agents. Agents add to this list whenever a new shortcut is c
 | **commit project** | Commit only this project's code repositories: one commit per changed repository, each on its own task branch following that repository's rules (for example, a branch from `staging`). No push. **commit project api** (or another repository) limits it to one. |
 | **... and open a PR** | Add to either commit shortcut to also push the branch and open its pull request (library → `staging`; a code repository → its own target, such as `staging`). |
 | **deliver to main** | Only when I decide: open a pull request from `staging` to `main` (library or a named code repository). I merge it myself on GitHub. |
+| **create issue** | Draft a GitHub issue (feature, bug, chore) in one of this project's repositories, show it to me, and after I confirm create it and add it to the project's board with a status. If the board isn't recorded yet, the agent checks which board the repositories use, or asks me. |
 | **commit this** / **open a PR** | Allowed anytime when I say it explicitly, for the repositories I name. |
 
 Agents never merge. I review and merge every pull request myself on GitHub.
@@ -27,6 +28,7 @@ branch.
 | `/checkpoint` | Same as **checkpoint**. |
 | `/resume` | Same as **continue**. |
 | `/start-task <type>/<name>` | Start a code task (also **start task**): confirms which repositories it touches, checks each one, creates the same task branch in each from `staging`, and creates the task record. Nothing is committed. |
+| `/create-issue <title>` | Same as **create issue**. `/start-task` also offers to link or create the task's issue, and a checkpoint moves linked issues on the board to match their task's state. |
 | `/add-project <name>` | Onboard a project: asks me for its group and repository URLs, inspects and registers each repository, clones with my OK, writes its README, and validates. Nothing is committed until a checkpoint. |
 
 ## Using the terminal

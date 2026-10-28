@@ -1,6 +1,6 @@
 ---
 name: checkpoint
-description: Saves the session so work can resume later in this development library - updates task resume points, reviews the library diff, commits the library branch, pushes it, and opens or updates its pull request to staging. Use when the user says "checkpoint" or "turning point", or runs /checkpoint, usually when stopping for now.
+description: Saves the session so work can resume later in this development library - updates task resume points and the board status of their linked issues, reviews the library diff, commits the library branch, pushes it, and opens or updates its pull request to staging. Use when the user says "checkpoint" or "turning point", or runs /checkpoint, usually when stopping for now.
 ---
 
 # Checkpoint
@@ -13,6 +13,9 @@ The user saying "checkpoint" or "turning point", or running `/checkpoint`, autho
   to `staging`. Delivering `staging` to `main` is the developer's, done by hand.
 - **Code repositories:** nothing, unless the user names them in the request ("checkpoint, and
   commit the API"). If unclear, ask.
+- **Project board:** moving the board status of issues linked in the task records worked on
+  this session to the option mapped to the task's state (step 1). Nothing else on GitHub:
+  no new issues, comments, or closing.
 - **Merging:** never, not even if the user asks in the same request. Open or update the pull
   request and report its link; the user merges it manually on GitHub. (A PC-wide hook also
   blocks `gh pr merge`.)
@@ -29,6 +32,13 @@ no AI attribution: no `Co-Authored-By`, no "Generated with" lines.
    request, each code repository's branch and working-tree status), blockers and open
    questions, last verified date. Create a task record from `templates/task-template.md` for
    ongoing work that has none.
+
+   For each linked issue (the **Issues** line), sync its board status with the task's state
+   using the project README's **Status mapping** (`planned`, `in progress`, `done`; leave a
+   `blocked` task's issue where it is) and the commands in
+   [create-issue](../create-issue/SKILL.md) step 6. Never move an issue backwards from a
+   status people set, such as a QA state, and never close it. Record the new status on the
+   Issues line.
 2. **Report summaries**, from `templates/report-summary-template.md`, with five sections:
    **What we've done today**, **Current tasks**, **Next tasks**, **Completed**, and
    **Blockers**:
@@ -70,5 +80,5 @@ no AI attribution: no `Co-Authored-By`, no "Generated with" lines.
      `gh pr create --base staging --head <branch> --title "<summary>" --body "<what changed and why>"`.
    - Record the pull request link in each task's resume point. If that changed a file, commit
      and push again.
-9. **Report:** what was saved (including the report summaries), the library pull request link, each check run as passed,
+9. **Report:** what was saved (including the report summaries), board status changes, the library pull request link, each check run as passed,
    failed, skipped (with the reason), or blocked, and where each task resumes.
