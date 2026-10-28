@@ -410,7 +410,8 @@ shares is the **template repository**, `development_library_template`:
 - **Changing shared files:** in a clone of the template, on a `docs/` branch, through a pull
   request to the template's `main`. Changing them only in one library makes it drift from the
   template and from other libraries.
-- **Getting updates:** in a library, on a `docs/` branch, `git fetch template` and
+- **Getting updates:** in a library, on its library branch (`docs/<project>-workspace` in a
+  project copy, a `docs/` branch in a full copy), `git fetch template` and
   `git merge template/main`, then a pull request to the library's own `main` as usual. A library
   that started before the template existed shares no history with it, so its first merge
   needs `--allow-unrelated-histories`; after that, merges are normal.
@@ -676,8 +677,14 @@ From the root, agents work in a clone through its path, for example
 
 - The default branch is `main`. Nothing is committed or pushed to it directly.
 - **Branch and pull request:** every library change (a new project, a repository
-  registration, or documentation updates) is made on a descriptive branch created from the
-  latest `main`, such as `docs/add-<project>`, and reaches `main` only through a pull request.
+  registration, or documentation updates) is made on a library branch and reaches `main` only
+  through a pull request.
+- **One project, one branch:** a project copy (section 6.5) does all its library work on one
+  long-lived branch, `docs/<project>-workspace`, created once from the latest `main` (by
+  `/add-project`, or on first need) and never left for per-task branches. Each checkpoint merges
+  the latest `main` into it and opens a new pull request from it when none is open; after the
+  user merges one, work continues on the same branch. A full copy has no fixed project, so it
+  uses a descriptive branch per change, such as `docs/<short-description>`.
   Creating a local branch needs no authorization; committing, pushing, and opening a pull
   request each need the user's explicit request (section 15), and agents never merge: the user
   merges every pull request manually on GitHub. Branch protection, reviews, and checks are
@@ -809,9 +816,10 @@ When the user asks to continue or resume:
 1. Pull the library's `main` from the remote, so project READMEs and resume points include
    checkpoints merged from other copies or machines. If the working tree has uncommitted
    changes, report them before pulling.
-   Resume points from a checkpoint whose pull request isn't merged yet exist only on that
-   branch, so list open library pull requests (`gh pr list`) and switch to this work's branch
-   before reading them.
+   Switch to the project's `docs/<project>-workspace` branch, pull it, and merge `main` into
+   it: resume points from a checkpoint whose pull request isn't merged yet exist only there.
+   In a full copy, list open library pull requests (`gh pr list`) and switch to this work's
+   branch instead.
 2. Find task records whose state is `in progress` or `blocked` in
    `workspace_knowledge/<group>/<project>/tasks/`. In a per-project working copy (section
    6.5), only that project's tasks.
