@@ -91,6 +91,6 @@ Replace the Expo / React Native codebase in `cheapest-go-mobile` with a producti
 
 ## Permanent documentation updated
 
-- [CheapestGo Project README](../../README.md)
+- [CheapestGo Project README](../../../README.md)
 - [cheapest-go-mobile Repository README](../README.md)
 

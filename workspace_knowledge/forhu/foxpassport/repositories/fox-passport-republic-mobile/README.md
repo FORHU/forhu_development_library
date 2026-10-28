@@ -7,7 +7,7 @@ updated: 2026-10-28
 # fox-passport-republic-mobile
 
 The FoxPassport mobile app. Work spanning the mobile app and the API or web app is
-documented at the [project level](../README.md); this page holds only what is specific to
+documented at the [project level](../../README.md); this page holds only what is specific to
 mobile.
 
 ## Role
@@ -54,7 +54,7 @@ deliver. CI runs on `main` and `staging`; there is no deploy workflow.
 
 ## Where its own docs live
 
-See the project README's [Where the docs live](../README.md#where-the-docs-live) table.
+See the project README's [Where the docs live](../../README.md#where-the-docs-live) table.
 Scope and progress: `docs/CITIZEN_CORE_PORT_PLAN.md` (the bottom bar is to become Home ·
 Search · Bookings · Messages · Passport, milestone 11).
 
@@ -66,4 +66,4 @@ Search · Bookings · Messages · Passport, milestone 11).
 
 ## Tasks
 
-- None of its own yet. Cross-repository work: [open items](../tasks/open-items.md).
+- None of its own yet. Cross-repository work: [open items](../../tasks/open-items.md).
