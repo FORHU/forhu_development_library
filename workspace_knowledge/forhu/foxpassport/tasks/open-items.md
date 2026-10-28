@@ -145,4 +145,4 @@ Pending.
   each repository's own docs; the team's docs stay in the repositories). 28 Oct: main
   features, goals and constraints, full stack, architecture summary, the outdated auth
   docs in the repositories, and the corrected deploy trigger (dev deploys on pushes to
-  `main`).
+  `main`). Added daily report summaries for 28 Oct ([project](../report_summary/2026-10-28.md) and [app](../fox-passport-republic-app/report_summary/2026-10-28.md)).
