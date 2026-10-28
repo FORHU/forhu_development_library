@@ -63,6 +63,16 @@ architecture documentation when needed.
 Lasting project rules: authentication, permissions, API conventions, database requirements,
 deployment, testing. Link to detailed specifications instead of duplicating them.
 
+## Team
+
+Everyone who works on this project, added by their agent the first time they start a session
+here (`AGENTS.md` step 10). The GitHub login is what `created_by`, `updated_by`, and `owner`
+use; the name and role come from the developer, never guessed from the login.
+
+| GitHub login | Name | Role | Since |
+|---|---|---|---|
+| | | | |
+
 ## Related references
 
 Include only relevant links; omit empty entries.

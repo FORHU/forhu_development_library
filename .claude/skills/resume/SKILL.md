@@ -16,6 +16,9 @@ Never discard, reset, stash, or commit existing work while resuming.
    are resumed. In a project copy, `git sparse-checkout list` should limit
    `workspace_knowledge/` to that project's folder; if it doesn't, offer to set it up as in
    step 4 of the add-project skill.
+   - **Developer:** `gh api user --jq .login` is the current developer. If it isn't in the
+     project README's **Team** table, they are new: run the new-developer checks in
+     `AGENTS.md` step 10 and add them before resuming anything.
 2. **Working tree.** Run `git status` and note the current branch. If there are uncommitted
    changes, report them before pulling anything.
 3. **Sync the library.**
