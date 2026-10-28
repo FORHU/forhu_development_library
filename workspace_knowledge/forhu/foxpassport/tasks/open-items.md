@@ -76,8 +76,7 @@ snapshots of work since merged. Nothing else in it is needed.
   `staging`, pushed, clean, pull request #197); API and mobile clones on `main`. Library:
   `docs/foxpassport-workspace`, this copy's one long-lived library branch (earlier branches
   `docs/foxpassport-resume-point` and `docs/foxpassport-open-items-28-oct` are merged);
-  library pull requests now target `staging`: open pull request
-  FORHU/forhu_development_library#12 (28 Oct checkpoint; #10 and #11 merged into `main`
+  library pull requests now target `staging`: open pull request FORHU/forhu_development_library#14 (28 Oct daily report summaries; #12 and #13 merged into `staging`; #10 and #11 merged into `main`
   before `staging` existed). A branch created with `git switch -c <name> origin/staging` tracks
   `origin/staging`, so a bare `git push` would target `staging`; create task branches with
   `git switch --no-track -c <name> origin/staging` (or run `git branch --unset-upstream`)
@@ -145,4 +144,4 @@ Pending.
   each repository's own docs; the team's docs stay in the repositories). 28 Oct: main
   features, goals and constraints, full stack, architecture summary, the outdated auth
   docs in the repositories, and the corrected deploy trigger (dev deploys on pushes to
-  `main`).
+  `main`). Added daily report summaries for 28 Oct ([project](../report_summary/2026-10-28.md) and [app](../fox-passport-republic-app/report_summary/2026-10-28.md)).

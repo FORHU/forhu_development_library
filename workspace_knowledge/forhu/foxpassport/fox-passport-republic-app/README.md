@@ -74,3 +74,4 @@ the auth section of `docs/ARCHITECTURE.md` (describes the `fox_token` cookies re
 
 - None of its own yet. The app fix and cross-repository work are in
   [open items](../tasks/open-items.md).
+- Daily reports: [2026-10-28](report_summary/2026-10-28.md).
