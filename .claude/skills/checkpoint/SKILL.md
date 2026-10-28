@@ -1,6 +1,6 @@
 ---
 name: checkpoint
-description: Saves the session so work can resume later in this development library - updates task resume points, reviews the library diff, commits the library branch, pushes it, and opens or updates its pull request to main. Use when the user says "checkpoint" or "turning point", or runs /checkpoint, usually when stopping for now.
+description: Saves the session so work can resume later in this development library - updates task resume points, reviews the library diff, commits the library branch, pushes it, and opens or updates its pull request to staging. Use when the user says "checkpoint" or "turning point", or runs /checkpoint, usually when stopping for now.
 ---
 
 # Checkpoint
@@ -10,14 +10,14 @@ description: Saves the session so work can resume later in this development libr
 The user saying "checkpoint" or "turning point", or running `/checkpoint`, authorizes exactly:
 
 - **Library:** commit on the library branch, push that branch, open or update its pull request
-  to `main`.
+  to `staging`. Delivering `staging` to `main` is the developer's, done by hand.
 - **Code repositories:** nothing, unless the user names them in the request ("checkpoint, and
   commit the API"). If unclear, ask.
 - **Merging:** never, not even if the user asks in the same request. Open or update the pull
   request and report its link; the user merges it manually on GitHub. (A PC-wide hook also
   blocks `gh pr merge`.)
 
-Never commit to or push `main` (a PC-wide hook also blocks it). Commits and pull requests carry
+Never commit to or push a protected branch, `staging` or `main` (a hook also blocks it). Commits and pull requests carry
 no AI attribution: no `Co-Authored-By`, no "Generated with" lines.
 
 ## Steps
@@ -29,33 +29,46 @@ no AI attribution: no `Co-Authored-By`, no "Generated with" lines.
    request, each code repository's branch and working-tree status), blockers and open
    questions, last verified date. Create a task record from `templates/task-template.md` for
    ongoing work that has none.
-2. **Project status.** If the project's state changed, update its README's Current status.
-3. **Code clones.** For each clone in `active_workspace/` with changes, report its branch and
+2. **Report summaries**, from `templates/report-summary-template.md`, with five sections:
+   **What we've done today**, **Current tasks**, **Next tasks**, **Completed**, and
+   **Blockers**:
+   - **By project:** `workspace_knowledge/<group>/<project>/report_summary/YYYY-MM-DD.md`,
+     the whole day across every repository and the library.
+   - **By repository:** `workspace_knowledge/<group>/<project>/<repo-name>/report_summary/YYYY-MM-DD.md`
+     for each repository worked on today, covering only that repository. A repository not
+     touched today gets none.
+
+   One file per day per place: if today's already exists from an earlier checkpoint, update
+   it in place. Link to task records and pull requests instead of copying them; the project
+   report links to the repository reports.
+3. **Project status.** If the project's state changed, update its README's Current status.
+4. **Code clones.** For each clone in `active_workspace/` with changes, report its branch and
    uncommitted work. Commit, push, or open a pull request there only if the user named that
    repository, following its own rules (branch from and target the branch its `AGENTS.md`
    says, such as `staging`). Record the branch either way.
-4. **Review the library diff** (`git status`, `git diff`, including untracked files) for
+5. **Review the library diff** (`git status`, `git diff`, including untracked files) for
    secrets, credentials, and sensitive data. If any are found, stop and report.
-5. **Check staging.** `git add -A --dry-run` must list nothing inside an `active_workspace/`
+6. **Check staging.** `git add -A --dry-run` must list nothing inside an `active_workspace/`
    subdirectory, and no clone may be added as an embedded repository.
-6. **Check quality.** Links resolve, no template placeholders remain in finished documents,
+7. **Check quality.** Links resolve, no template placeholders remain in finished documents,
    `git diff --check` is clean. If structure or conventions changed, `architecture.md` is
    updated. If a user shortcut changed, `developer_note.md` is updated.
-7. **Commit, sync, push, pull request:**
-   - If on `main`, first move the work to the library branch: in a project copy,
-     `docs/<project>-workspace` (`git switch -c docs/<project>-workspace` keeps the changes; if
-     that branch already exists, stop and ask); in a full copy,
-     `git switch -c docs/<short-description>`.
+8. **Commit, sync, push, pull request:**
+   - If on a protected branch, first move the work to the library branch: in a project copy,
+     `docs/<project>-workspace` (`git switch --no-track -c docs/<project>-workspace` keeps the
+     changes; if that branch already exists locally or on `origin`, stop and ask); in a full
+     copy, `git switch --no-track -c docs/<short-description>`.
    - Confirm the author with `git config user.name` and `git config user.email`. Stop and ask
      if it isn't the user.
    - `git add -A`, then commit with a message that summarizes the session.
-   - Merge the latest `main`: `git pull origin main` (merge, not rebase, so a pushed branch
-     never needs a force push). On conflicts, stop and report.
+   - Merge the latest `staging`: `git pull origin staging` (merge, not rebase, so a pushed
+     branch never needs a force push). On conflicts, stop and report.
    - `git push -u origin <branch>`.
-   - `gh pr view --json url,state` shows whether the branch has a pull request; a long-lived
-     project branch keeps its merged ones, so only an open one counts. If none is open:
-     `gh pr create --base main --title "<summary>" --body "<what changed and why>"`.
+   - `gh pr list --head <branch> --state open --json number,url` shows whether the branch has
+     an open pull request (a long-lived project branch keeps its merged ones, which don't
+     count). If none is open:
+     `gh pr create --base staging --head <branch> --title "<summary>" --body "<what changed and why>"`.
    - Record the pull request link in each task's resume point. If that changed a file, commit
      and push again.
-8. **Report:** what was saved, the library pull request link, checks run and their results,
-   anything skipped or failed, and where each task resumes.
+9. **Report:** what was saved (including the report summaries), the library pull request link, each check run as passed,
+   failed, skipped (with the reason), or blocked, and where each task resumes.

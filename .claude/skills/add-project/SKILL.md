@@ -20,11 +20,16 @@ pull request on GitHub.
      user to create the copy first, then start Claude Code in it:
      `git clone <this library's URL> <folder>/<name>-library`, where the URL is this copy's
      `git remote get-url origin` (each developer's own library, never someone else's).
-   - Update `main` and create the project's branch: `git switch main`, `git pull`,
-     `git switch -c docs/<name>-workspace` (or switch to it if it already exists). This copy
-     keeps all of its library work on this one branch from now on.
+   - `git fetch origin`, then get onto the project's branch. If `docs/<name>-workspace`
+     exists locally or on `origin` (`git ls-remote --heads origin docs/<name>-workspace`),
+     switch to it and pull it. Otherwise create it from the latest staging without tracking
+     it: `git switch --no-track -c docs/<name>-workspace origin/staging`. This copy keeps all
+     of its library work on this one branch from now on.
 2. **Check whether it already exists.** List every project as `<group>/<project>`, including
-   ones hidden by sparse checkout: `git ls-tree -r -d --name-only HEAD:workspace_knowledge`.
+   ones hidden by sparse checkout, in the current trees of `HEAD` and `origin/staging`: for
+   each group from `git ls-tree -d --name-only <ref>:workspace_knowledge`, list
+   `git ls-tree -d --name-only <ref>:workspace_knowledge/<group>`. Only these two levels are
+   projects; deeper folders are repository folders and document folders inside a project.
    - **Not found:** a new project; continue.
    - **Found as an empty placeholder** (its README's Repositories section lists no
      repositories, only `Pending`): use its existing group and folder, skip step 3, and fill
@@ -52,9 +57,13 @@ pull request on GitHub.
    with `/` when they are given as arguments.
 5. **Ask for the repository URLs.** For each repository:
    - If its URL is already registered in any project, stop for that one and report it:
-     `git fetch origin`, then `git grep -n <url> origin/main HEAD -- workspace_knowledge`.
-     Searching commits rather than the folder covers projects hidden by sparse checkout, and
-     `origin/main` catches registrations merged from other copies since the last pull.
+     `git fetch origin`, then
+     `git grep -n <url> HEAD origin/staging origin/main -- workspace_knowledge`. This searches
+     the current file trees of those three commits, not every historical commit: searching
+     trees rather than the folder covers projects hidden by sparse checkout, `origin/staging`
+     catches registrations merged from other copies since the last pull, and `origin/main`
+     catches anything delivered there. A URL removed from a project in the past isn't found,
+     which is intended.
    - Inspect it, on GitHub (`gh repo view <owner>/<repo>`) or from its clone: instructions
      (`AGENTS.md`, `CLAUDE.md`, `.github/copilot-instructions.md`), package metadata
      (`package.json`, `pubspec.yaml`, and similar), remote URL, top-level structure, and the
