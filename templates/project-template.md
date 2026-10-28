@@ -47,6 +47,9 @@ project has no board.
   `<option>`; done → `<option>`. Other options (such as QA states) are set by people, not
   agents.
 - **Default repository for new issues:** `<repo-name>`, or the repository the work belongs to
+- **Per-repository boards** (only if a repository also keeps its own open board): `<repo-name>`
+  → `<owner>` project `<number>`. A board can link many repositories, and a repository can be
+  on many boards; closed boards are not listed.
 
 ## Architecture summary
 
