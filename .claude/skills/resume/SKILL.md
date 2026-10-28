@@ -40,7 +40,7 @@ Never discard, reset, stash, or commit existing work while resuming.
    - Merge the latest staging into the project branch (`git merge origin/staging`) so it
      includes what was merged from other copies. On conflicts, stop and report.
 4. **Find open tasks** in `workspace_knowledge/<group>/<project>/tasks/` and in each
-   repository folder's `<project>/<repo-name>/tasks/`: files whose State is
+   repository folder's `<project>/repositories/<repo-name>/tasks/`: files whose State is
    `in progress` or `blocked`. The developer is `gh api user --jq .login`; resume only tasks
    whose `owner` is them (or that have no owner yet), and read only each one's top
    **Status and resume point** section. List teammates' open tasks by title and owner
