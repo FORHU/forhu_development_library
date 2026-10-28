@@ -83,7 +83,7 @@ development_library/
 ├── .claude/settings.json   # shared Claude Code settings (commit attribution off)
 ├── .vscode/settings.json   # VS Code: show the code clones in Source Control
 ├── .claude/hooks/          # source of the PC-wide push-to-main safeguard (section 14)
-├── .claude/skills/         # checkpoint, resume, add-project, start-task procedures (section 12)
+├── .claude/skills/         # checkpoint, resume, add-project, start-task, create-issue procedures (section 12)
 ├── .agents/skills.json     # points Antigravity at .claude/skills/ (section 12)
 ├── developer_note.md       # the user's shortcut keywords (agents update it, never read it for context)
 ├── complete_cloning_guide.md # how to clone libraries, project copies, and code repositories
@@ -141,9 +141,9 @@ document exists only once it has real content.
 | `complete_cloning_guide.md` | The user's step-by-step cloning reference | Which repository is which, prerequisites, folder layout, cloning a full copy, a new or existing project copy, and code repositories, keeping copies updated, troubleshooting | The cloning, naming, branch, or sparse checkout conventions change |
 | `LICENSE` | Legal terms | Proprietary, all rights reserved; third-party content stays with its owner | Licensing changes |
 | `.gitignore` | Keeps code clones out of Git | `/active_workspace/*/`: ignores every subdirectory of `active_workspace/`, so files directly in it stay tracked; also ignores `.claude/settings.local.json` | Tracked/ignored rules change |
-| `.claude/settings.json` | Shared Claude Code settings for sessions started at a library copy, on any developer's PC | Empty commit and pull request attribution; the push, merge, and branch-deletion hook (section 14); and sandbox settings that run `git` and `gh` outside the sandbox (the sandbox write-protects `.git/` and blocks the network, so they would otherwise fail and be retried) and let sandboxed commands reach GitHub. Excluded commands still go through permissions and the hook | Claude Code behavior needs enforcing by settings |
+| `.claude/settings.json` | Shared Claude Code settings for sessions started at a library copy, on any developer's PC | Empty commit and pull request attribution; a shared `permissions.allow` list of read-only `git` and `gh` commands (status, log, diff, fetch, viewing pull requests, issues, and boards), so every PC skips those prompts while commits, pushes, pull requests, and issue or board changes still ask; per-PC approvals stay in the ignored `.claude/settings.local.json`; the push, merge, and branch-deletion hook (section 14); and sandbox settings that run `git` and `gh` outside the sandbox (the sandbox write-protects `.git/` and blocks the network, so they would otherwise fail and be retried) and let sandboxed commands reach GitHub. Excluded commands still go through permissions and the hook | Claude Code behavior needs enforcing by settings |
 | `.vscode/settings.json` | Shared VS Code settings for a library copy opened as a folder | `git.repositoryScanMaxDepth: 2`, so Source Control lists each clone in `active_workspace/<repo-name>/` (two levels down; VS Code's default scans one) next to the library, `git.scanRepositories: ["active_workspace"]` to scan that folder directly, and `scm.alwaysShowRepositories`. VS Code reads them when the window opens, so reload the window after they change | Editor behavior every copy needs changes |
-| `.claude/skills/` | The long, occasional procedures, loaded only when used | `checkpoint`, `resume`, `add-project`, and `start-task` skills; `AGENTS.md` links to each | A procedure changes |
+| `.claude/skills/` | The long, occasional procedures, loaded only when used | `checkpoint`, `resume`, `add-project`, `start-task`, and `create-issue` skills; `AGENTS.md` links to each | A procedure changes |
 | `.agents/skills.json` | Lets Antigravity load the same skills | One entry, `.claude/skills`, so Antigravity and Claude Code share one copy of each skill | Antigravity's skill discovery changes |
 | `.claude/hooks/` | Versioned source of the PC-wide push-to-main safeguard | `block_push_to_main.py`, installed into `~/.claude/hooks/` (section 14) | The safeguard changes |
 
@@ -184,6 +184,7 @@ overview of the project and contains these sections:
 | Overview | Purpose, main features, intended users, goals and constraints |
 | Technology stack | Frontend, backend, database, infrastructure, authentication, AI services; implemented technologies kept apart from planned or evaluated ones |
 | Repositories | Verified repository names and URLs, each repository's responsibility, and dependencies between them |
+| Issue tracking | The project's GitHub Project board (owner, number, URL), which board status option matches each task state, and the default repository for new issues; `Pending` until confirmed with the developer, `None` if there is no board (section 11.5) |
 | Architecture summary | Main components, their responsibilities, and how they interact; links to detailed architecture documents |
 | Constraints and conventions | Lasting rules: authentication, permissions, API conventions, database requirements, deployment, testing; links to detailed specifications |
 | Related references | Links to shared knowledge, other projects, specifications, decisions, tasks, issues, pull requests |
@@ -611,7 +612,7 @@ repository's own instructions while working in it.
 | `developer_note.md` | Never as task context; only to update it when a user shortcut is added or changed |
 | Clones in `active_workspace/` | Only the repositories the task involves |
 | A code repository's instruction files | Always, before working in that repository (section 12) |
-| Skills in `.claude/skills/` | Only when invoked: at a checkpoint, resume, when adding a project, or when starting a code task |
+| Skills in `.claude/skills/` | Only when invoked: at a checkpoint, resume, when adding a project, when starting a code task, or when creating an issue |
 
 The library is never loaded in full by default.
 
@@ -634,6 +635,39 @@ the whole session. These habits keep it low:
 - **Paste only what should be applied.** Long pasted text is re-sent with every later message.
 - **Compact long sessions** (`/compact`) when one task genuinely runs long.
 
+### 11.5 Issues and project boards
+
+A project can track its work on a GitHub Project board (an organization's or a developer's).
+The library records which one in the project README's **Issue tracking** section (section
+4.2) and links each task record to its issues, so agents never guess a board or re-discover it.
+
+- **Finding the board:** when the section says `Pending`, agents check which boards the
+  project's registered repositories are linked to, then confirm with the developer; if none
+  is found, they ask. A project with no board records `None`.
+- **Status mapping:** boards name their statuses differently (for example `To-Do`,
+  `In progress`, `Dev - Done`), so the README maps the task states `planned`, `in progress`,
+  and `done` to the board's own options. Other options, such as QA states, are set by people.
+- **Board layout:** every board is a kanban board with the same columns and fields, so all
+  projects work alike: Status columns `Backlog`, `Ready`, `In progress`, `In review`, `Done`;
+  fields Priority (`P0` to `P2`), Size (`XS` to `XL`), Estimate, start and target dates, and
+  the project's Areas; and one view per repository. Issue titles start with the repository's
+  short name (`[api] ...`), and large work is a parent issue with sub-issues. Agents create a
+  board only when the developer agrees; the create-issue skill has the steps, including the
+  parts (Status options and views) the developer sets on GitHub. Existing boards keep their
+  own columns, mapped in the README.
+- **Creating issues:** the [create-issue skill](.claude/skills/create-issue/SKILL.md)
+  (`/create-issue`) drafts the issue, shows it, and only after the user confirms creates it
+  in a registered repository, adds it to the board, and sets its status.
+- **Linking tasks:** `/start-task` asks for the task's issue, links an existing one or
+  creates one on a yes, and records it on the task record's **Issues** line.
+- **Syncing status:** a checkpoint moves each linked issue to the option mapped to its task's
+  state (section 15.1), never backwards from a status people set, and never closes it.
+- **Closing:** a code pull request for a linked issue says `Closes #<number>`. GitHub closes
+  the issue only when the pull request merges into the repository's default branch, so with
+  pull requests to `staging` the issue stays open until delivery or until the user closes it.
+- **Authorization:** issues and boards are visible to the whole team, so agents change them
+  only as above, at the user's request, and never close, delete, or transfer issues.
+
 ## 12. AI tool instructions
 
 | Tool | File it loads automatically | How this library supports it |
@@ -647,7 +681,7 @@ the whole session. These habits keep it low:
 Rules:
 
 - `AGENTS.md` is the single source of agent rules. Long procedures used only occasionally
-  (checkpoint, resume, adding a project, starting a code task) live in
+  (checkpoint, resume, adding a project, starting a code task, creating an issue) live in
   `.claude/skills/<name>/SKILL.md`, and `AGENTS.md` links to each, so they load only when
   needed. Claude Code runs them as slash commands; Antigravity loads the same files through
   `.agents/skills.json`; other agents read the linked file. A skill is never copied per tool.
@@ -837,7 +871,8 @@ The canonical procedure is the [checkpoint skill](.claude/skills/checkpoint/SKIL
 1. **Save task state.** For every task worked on in the session, update its task record
    (section 4.4): its Status and resume point section: state, what is done so far, the
    next steps starting with the very next action, the working branch in each repository, and
-   blockers and open questions. Ongoing work without a task record gets one now.
+   blockers and open questions. Ongoing work without a task record gets one now. Issues
+   linked to those tasks have their board status synced with the task's state (section 11.5).
 2. **Write the report summaries.** From the report summary template, with five sections
    (what we've done today, current tasks, next tasks, completed, blockers): one for the
    project, `report_summary/YYYY-MM-DD.md`, and one in each repository folder worked on that
