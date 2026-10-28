@@ -43,15 +43,14 @@ no AI attribution: no `Co-Authored-By`, no "Generated with" lines.
    (`<github-username>` is `gh api user --jq .login`), with five sections:
    **What we've done today**, **Current tasks**, **Next tasks**, **Completed**, and
    **Blockers**:
-   - **By project:** `workspace_knowledge/<group>/<project>/report_summary/YYYY-MM-DD-<github-username>.md`,
-     the developer's whole day across every repository and the library.
-   - **By repository:** `workspace_knowledge/<group>/<project>/<repo-name>/report_summary/YYYY-MM-DD-<github-username>.md`
-     for each repository worked on today, covering only that repository. A repository not
-     touched today gets none.
+   `workspace_knowledge/<group>/<project>/report_summary/YYYY-MM-DD-<github-username>.md`,
+   the developer's whole day across every repository and the library, with a section per
+   repository worked on. Reports live only at the project level, never in repository
+   folders.
 
-   One file per developer per day per place: if the developer's file for today already
-   exists from an earlier checkpoint, update it in place. Never edit a teammate's report. Link to task records and pull requests instead of copying them; the project
-   report links to the repository reports.
+   One file per developer per day: if the developer's file for today already exists from an
+   earlier checkpoint, update it in place. Never edit a teammate's report. Link to task
+   records and pull requests instead of copying them.
 3. **Project status.** If the project's state changed, update its README's Current status.
 4. **Code clones.** For each clone in `active_workspace/` with changes, report its branch and
    uncommitted work. Commit, push, or open a pull request there only if the user named that
