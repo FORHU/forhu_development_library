@@ -76,8 +76,9 @@ snapshots of work since merged. Nothing else in it is needed.
   `staging`, no upstream set, uncommitted); API and mobile clones on `main`. Library:
   `docs/foxpassport-workspace`, this copy's one long-lived library branch (earlier branches
   `docs/foxpassport-resume-point` and `docs/foxpassport-open-items-28-oct` are merged);
-  library pull requests now target `staging` (#10 and #11 merged into `main` before
-  `staging` existed). A branch created with `git switch -c <name> origin/staging` tracks
+  library pull requests now target `staging`: open pull request
+  FORHU/forhu_development_library#12 (28 Oct checkpoint; #10 and #11 merged into `main`
+  before `staging` existed). A branch created with `git switch -c <name> origin/staging` tracks
   `origin/staging`, so a bare `git push` would target `staging`; create task branches with
   `git switch --no-track -c <name> origin/staging` (or run `git branch --unset-upstream`)
   and push with `git push -u origin <name>`.
