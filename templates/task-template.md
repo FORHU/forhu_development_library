@@ -2,6 +2,9 @@
 title: <Task title>
 status: active     # active until State is done, then archived
 updated: YYYY-MM-DD
+created_by: <github-username>   # who created this task record
+updated_by: []                  # everyone who changed it after it was created; add yourself, never remove anyone
+owner: <github-username>        # who is working on it now; change it when someone takes over
 ---
 
 # <Task title>
@@ -16,7 +19,7 @@ Kept first so resuming only needs this section. Update when pausing work or reac
 meaningful checkpoint, not after every minor action.
 
 - **State:** planned | in progress | blocked | done
-- **Done so far:**
+- **Done so far:** each item ends with who did it and when: `(<github-username>, YYYY-MM-DD)`
 - **Next steps:** ordered actions, starting with the very next action
 - **Working branches:** library: `<branch>` (pull request: <link or none>); `<repo-name>`:
   `<branch>`; working tree clean or uncommitted changes

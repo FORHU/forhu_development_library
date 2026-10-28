@@ -207,7 +207,7 @@ Rules:
 | Substantial, multi-step, or ongoing tasks: requirements, implementation notes, QA outcomes, known limitations (outcomes also go into the permanent documents above) | `tasks/<task>.md` (section 4.4) |
 | Engineering and architecture decisions | `decisions/NNNN-<short-title>.md` (section 5) |
 | Long lists of links and external references | `references.md` |
-| A daily summary for people, written at every checkpoint: what we've done today, current tasks, next tasks, completed, blockers | `report_summary/YYYY-MM-DD.md`, from [templates/report-summary-template.md](templates/report-summary-template.md), at the project level and in each repository folder worked on that day (section 15.1) |
+| A daily summary for people, written at every checkpoint: what we've done today, current tasks, next tasks, completed, blockers | `report_summary/YYYY-MM-DD-<github-username>.md`, from [templates/report-summary-template.md](templates/report-summary-template.md), one per developer, at the project level and in each repository folder worked on that day (section 15.1) |
 
 Existing canonical documents are updated whenever possible. A separate document is created
 only when content becomes too large for its current home.
@@ -262,10 +262,10 @@ workspace_knowledge/<group>/<project>/
 ├── requirements/           shared by two or more repositories
 ├── tasks/                  work spanning two or more repositories
 ├── decisions/
-├── report_summary/         YYYY-MM-DD.md: the whole day, written at each checkpoint
+├── report_summary/         YYYY-MM-DD-<github-username>.md: a developer's day, written at each checkpoint
 └── <repo-name>/            one per registered repository
     ├── README.md           role, setup, commands, branch rules, quirks, links to its docs
-    ├── report_summary/     YYYY-MM-DD.md: that repository's day, when it was worked on
+    ├── report_summary/     YYYY-MM-DD-<github-username>.md: that repository's day, when it was worked on
     ├── requirements/
     ├── tasks/              work in this repository only
     └── decisions/
@@ -495,7 +495,7 @@ never created in advance.
 | [repository-template.md](templates/repository-template.md) | `workspace_knowledge/<group>/<project>/<repo-name>/README.md` | Role, setup and commands, branch and pull request rules, quirks, where its own docs live, current state |
 | [decision-template.md](templates/decision-template.md) | `workspace_knowledge/<group>/<project>/decisions/NNNN-<short-title>.md` | Context and problem, options, decision, rationale, consequences, related documents |
 | [requirement-template.md](templates/requirement-template.md) | `workspace_knowledge/<group>/<project>/requirements/<area>.md` | Summary, users and permissions, behavior and business rules, edge cases, acceptance criteria, affected repositories, related documents |
-| [report-summary-template.md](templates/report-summary-template.md) | `workspace_knowledge/<group>/<project>/report_summary/YYYY-MM-DD.md` and `<project>/<repo-name>/report_summary/YYYY-MM-DD.md` | What we've done today, current tasks, next tasks, completed, blockers |
+| [report-summary-template.md](templates/report-summary-template.md) | `workspace_knowledge/<group>/<project>/report_summary/YYYY-MM-DD-<github-username>.md` and `<project>/<repo-name>/report_summary/YYYY-MM-DD-<github-username>.md` | What we've done today, current tasks, next tasks, completed, blockers |
 | [task-template.md](templates/task-template.md) | `workspace_knowledge/<group>/<project>/tasks/<task>.md` | Status and resume point (first, so resuming reads only it), objective, affected repositories, requirements with scope, acceptance criteria, testing requirements, dependencies and open questions, implementation notes, QA outcomes, known limitations, permanent documentation updated |
 
 Rules:
@@ -536,6 +536,8 @@ decisions, knowledge documents, this file) start with:
 title: <Human-readable title>
 status: <status>
 updated: YYYY-MM-DD
+created_by: <github-username>
+updated_by: [<github-username>, ...]
 ---
 ```
 
@@ -553,7 +555,21 @@ updated: YYYY-MM-DD
 - A project's lifecycle (`active`, `paused`, `blocked`, `completed`) is tracked in its README's
   Current status section. The front matter `status` describes the document itself.
 - Index files (`README.md` of a folder) don't need front matter.
-- IDs, tags, or owner fields are added only when they provide real benefit.
+- `created_by` and `updated_by` are GitHub logins (`gh api user --jq .login`), so a library
+  shared by a team shows who wrote each document and everyone who worked on it.
+  `created_by` is one name and never changes. `updated_by` is a list, empty for a new
+  document: each developer who later makes a meaningful change is added once, the creator
+  included, in the order they first changed it, and nobody is removed. Line-by-line
+  history stays in Git (`git log` and `git blame`). Task records also have
+  `owner`, the developer working on the task, which `/resume` uses to pick up only that
+  developer's tasks. Entries in a task's Done so far, QA outcomes, and decisions end with
+  `(<github-username>, YYYY-MM-DD)`. Usernames are written plain, never as `@username`.
+  Documents written before these fields existed get them on their next meaningful change.
+  Anyone may edit a document, but only its creator removes it: agents never delete, move, or
+  rename another developer's document (they mark it `deprecated` or ask), and a checkpoint
+  stops on such a change (section 15.1). GitHub can't enforce this on a private repository
+  without a paid plan; with one, a `CODEOWNERS` file and branch protection can.
+- IDs and tags are added only when they provide real benefit.
 
 ### 10.2 Naming
 
@@ -881,24 +897,30 @@ The canonical procedure is the [checkpoint skill](.claude/skills/checkpoint/SKIL
    blockers and open questions. Ongoing work without a task record gets one now. Issues
    linked to those tasks have their board status synced with the task's state (section 11.5).
 2. **Write the report summaries.** From the report summary template, with five sections
-   (what we've done today, current tasks, next tasks, completed, blockers): one for the
-   project, `report_summary/YYYY-MM-DD.md`, and one in each repository folder worked on that
-   day, `<repo-name>/report_summary/YYYY-MM-DD.md`. A later checkpoint the same day updates
-   them in place.
+   (what we've done today, current tasks, next tasks, completed, blockers), one set per
+   developer: one for the project, `report_summary/YYYY-MM-DD-<github-username>.md`, and one
+   in each repository folder worked on that day,
+   `<repo-name>/report_summary/YYYY-MM-DD-<github-username>.md`. The same developer's later
+   checkpoint that day updates them in place; teammates never edit each other's.
 3. **Update project status.** If the project's current status changed, update its README.
 4. **Handle code clones.** For each clone with changes, report its branch and uncommitted work.
    Commit or push in a clone only if the user's request covers that repository, following
    its own workflow, and never commit to or push a protected branch. Record the
    branch and whether work is committed in the task's resume point either way.
 5. **Review the library diff** since the last checkpoint, and check it for secrets, credentials,
-   and sensitive data. Stop and report if any are found.
+   and sensitive data. Stop and report if any are found. Also stop and ask when the diff
+   deletes, moves, or renames a document another developer created (its `created_by`, or
+   for an older document its first commit's author), even if it was done by hand: agents
+   never remove another developer's documents; they mark them `deprecated` or ask.
 6. **Check what's staged.** Nothing inside an `active_workspace/` subdirectory is staged (only
    files directly in it), and no clone has been added as an embedded repository.
 7. **Check quality.** Links resolve and no template placeholders remain in finished documents. If the
    structure or conventions changed, update this document.
-8. **Commit, sync, push, and open the pull request.** Confirm the Git author identity, then
-   commit on the library branch, never on a protected branch, with a message summarizing the
-   session. Merge the latest `staging` into the branch (`git pull origin staging`), since another copy or
+8. **Commit, sync, push, and open the pull request.** Confirm the Git author identity and
+   the GitHub login, add the developer to `updated_by` on every changed document, then commit on the library
+   branch, never on a protected branch, with a message summarizing the session. Merge
+   teammates' checkpoints from the same branch on `origin` (several developers share a
+   project's `docs/<project>-workspace`), then merge the latest `staging` into the branch (`git pull origin staging`), since another copy or
    machine may have merged changes since. A merge rather than a rebase keeps an already
    pushed branch from ever needing a force push, and committing first matters because Git
    refuses to merge over conflicting uncommitted changes. If there are conflicts, stop and
@@ -924,7 +946,8 @@ When the user asks to continue or resume:
    branch instead.
 2. Find task records whose state is `in progress` or `blocked` in
    `workspace_knowledge/<group>/<project>/tasks/` and each `<project>/<repo-name>/tasks/`.
-   In a per-project working copy (section
+   Resume only the current developer's (`owner` is their GitHub login, or no owner yet);
+   list teammates' by title and owner without loading them. In a per-project working copy (section
    6.5), only that project's tasks.
 3. Read only each one's Status and resume point section at the top.
 4. Check each listed clone's branch and status against what the resume point recorded, and
