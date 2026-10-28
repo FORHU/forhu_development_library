@@ -50,11 +50,11 @@ updated: 2026-10-28
 
 ## Current state
 
-- **Checked-out branch:** `staging` (clean working tree)
+- **Checked-out branch:** `feat/flutter-faos` (branched from `staging`; Flutter 3-Tier FAOS migration scaffolded and verified)
 - **Open pull requests:** None
-- **Current focus:** Migrating `cheapest-go-mobile` to Flutter using the 3-Tier FAOS architecture (`lib/app/`, `lib/features/`, `lib/shared/`).
+- **Current focus:** Flutter 3-Tier FAOS architecture (`lib/app/`, `lib/features/`, `lib/shared/`) with all `staging` features ported (`auth`, `hotels`, `flights`, `trips`, `saved`, `explore`, `profile`).
 
 ## Tasks
 
-- [Flutter FAOS Migration](tasks/flutter-faos-migration.md) (`planned`)
+- [Flutter FAOS Migration](tasks/flutter-faos-migration.md) (`in progress`)
 

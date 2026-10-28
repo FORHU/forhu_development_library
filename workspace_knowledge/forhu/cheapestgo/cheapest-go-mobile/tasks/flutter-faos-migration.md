@@ -8,20 +8,22 @@ updated: 2026-10-28
 
 ## Status and resume point
 
-- **State:** planned
+- **State:** in progress
 - **Done so far:**
   - Inspected `cheapest-go-mobile` branches (`main`, `staging`, `feat/hotel-changes`, `feat/profile-fixes`) and domain glossary (`CONTEXT.md`).
-  - Inspected `next-template-v1` FAOS 3-Tier specification (`src/app`, `src/features`, `src/shared`, and `tools/validate-architecture.mjs`) to map its architecture to Flutter.
-  - Created repository documentation and this task record in the library.
+  - Inspected `next-template-v1` FAOS 3-Tier specification (`src/app`, `src/features`, `src/shared`, and `tools/validate-architecture.mjs`).
+  - Created branch `feat/flutter-faos` from `staging` in `active_workspace/cheapest-go-mobile`.
+  - Scaffolded Flutter 3.44.2 / Dart 3.12.2 project (`cheapest_go_mobile`) with the 3-Tier FAOS directory layout (`lib/app/`, `lib/features/`, `lib/shared/`).
+  - Implemented `tools/validate_architecture.dart` enforcing FAOS boundary rules (`✅ Architectural boundaries cleanly intact. Feature isolation guaranteed.`).
+  - Ported shared infrastructure (`api_error.dart`, `error_router.dart`, `retry_policy.dart`, `env.dart`, `token.dart`, `http.dart`, `roles.dart`, `permissions.dart`, `rbac.dart`, `flags.dart`, `pagination.dart`, `skeleton.dart`, `ui_store.dart`, `currency.dart`).
+  - Ported domain features from `staging` (`auth`, `hotels`, `flights`, `trips`, `saved`, `explore`, `profile`) and wired the 6-tab `StatefulShellRoute.indexedStack` in `lib/app/router/app_router.dart`.
+  - Verified `flutter analyze` passes with 0 issues.
 - **Next steps:**
-  1. Confirm with user whether to start a new branch `feat/flutter-faos` from `staging` (or `main`) in `active_workspace/cheapest-go-mobile`.
-  2. Verify local Flutter SDK (`flutter --version`) and scaffold the Flutter project in `active_workspace/cheapest-go-mobile`.
-  3. Create the 3-Tier FAOS directory structure (`lib/app/`, `lib/features/`, `lib/shared/`) and port `tools/validate_architecture.dart` to enforce import boundaries.
-  4. Implement `lib/shared/` core infrastructure (`env.dart`, `http_client.dart`, `token_storage.dart`, `api_error.dart`, `error_router.dart`, `rbac.dart`, base UI components).
-  5. Port features slice by slice (`auth`, `hotels`, `flights`, `trips`, `saved`, `profile`).
-- **Working branches:** library: `docs/cheapestgo-workspace` (pull request: none open; #7 merged); `cheapest-go-mobile`: `staging`; working tree clean
-- **Blockers and open questions:**
-  - Confirm whether the Flutter app should replace the Expo tree on a `feat/*` branch off `staging`, and whether it should target `cheapestgo-api-v2` (`/api/v2`) endpoints from day one.
+  1. Run and verify the Flutter app on the connected Android device (`flutter run -d 0151312S28102753` in `active_workspace/cheapest-go-mobile`).
+  2. Upgrade the Flutter feature screens and connect live `cheapestgo-api-v2` / staging backend endpoints, native Stripe payment sheet (`flutter_stripe`), and Mapbox (`mapbox_maps_flutter`).
+  3. Commit `feat/flutter-faos` in `cheapest-go-mobile` and open a pull request to `staging` when requested.
+- **Working branches:** library: `docs/cheapestgo-workspace` (pull request: pending checkpoint PR to `staging`); `cheapest-go-mobile`: `feat/flutter-faos` (uncommitted Flutter FAOS migration files); `cheapestgo-api-v2`: `main` (clean); `cheapestgo-app-v2`: `main` (clean)
+- **Blockers and open questions:** None.
 - **Last verified:** 2026-10-28
 
 ## Objective
@@ -79,7 +81,9 @@ Replace the Expo / React Native codebase in `cheapest-go-mobile` with a producti
 
 ## QA outcomes
 
-- Pending implementation.
+- `dart run active_workspace/cheapest-go-mobile/tools/validate_architecture.dart`: **Passed** (`✅ Architectural boundaries cleanly intact. Feature isolation guaranteed.`)
+- `flutter analyze active_workspace/cheapest-go-mobile`: **Passed** (`No issues found!`)
+- `flutter test` (in `active_workspace/cheapest-go-mobile`): **Passed** (`5/5 tests passed` — retry policy, error router, RBAC engine, currency conversion, and `CheapestGoApp` shell widget test)
 
 ## Known limitations
 
