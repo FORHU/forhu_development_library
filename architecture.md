@@ -84,6 +84,7 @@ development_library/
 ├── .claude/hooks/          # source of the PC-wide push-to-main safeguard (section 14)
 ├── .claude/skills/         # checkpoint, resume, add-project procedures (section 12)
 ├── developer_note.md       # the user's shortcut keywords (agents update it, never read it for context)
+├── complete_cloning_guide.md # how to clone libraries, project copies, and code repositories
 ├── active_workspace/
 │   ├── README.md           # short workspace overview (tracked)
 │   ├── <doc>.md            # optional shared workspace guidance (tracked)
@@ -118,7 +119,7 @@ document exists only once it has real content.
 
 | Folder | What goes in | What never goes in | Who writes | When agents read it | Details |
 |---|---|---|---|---|---|
-| Root | `README.md`, `AGENTS.md`, `CLAUDE.md`, `architecture.md`, `developer_note.md`, `LICENSE`, `.gitignore` | Project content, notes, code | User; agents only when changing conventions | `AGENTS.md` every session; the rest on demand | Section 3 |
+| Root | `README.md`, `AGENTS.md`, `CLAUDE.md`, `architecture.md`, `developer_note.md`, `complete_cloning_guide.md`, `LICENSE`, `.gitignore` | Project content, notes, code | User; agents only when changing conventions | `AGENTS.md` every session; the rest on demand | Section 3 |
 | `active_workspace/` | Code clones as subfolders; `README.md` and other Markdown as files directly in the folder | Documentation in subfolders, project knowledge, task records, absolute paths, secrets | Agents (clones with authorization) | Clones only for the repositories a task involves | Section 6 |
 | `workspace_knowledge/` | One folder per project under its group: README, architecture, requirements, tasks, decisions, references | Code, cross-project lessons, unverified claims | Agents and user | The target project's README, then only the documents the task touches | Sections 4–5 |
 | `knowledge/` | Explanations and lessons that genuinely apply to several projects | Project-specific facts, confidential details, content created just to fill the folder | Agents and user, only for genuinely reusable knowledge | Only the documents relevant to a task | Section 7 |
@@ -133,6 +134,7 @@ document exists only once it has real content.
 | `CLAUDE.md` | Adapter for Claude Code, which loads `CLAUDE.md` rather than `AGENTS.md` | `@AGENTS.md`, which imports `AGENTS.md` automatically; Claude-only differences, if any | Claude-specific behavior is needed |
 | `architecture.md` | This specification | Every rule and convention, in detail | Any convention or structure changes |
 | `developer_note.md` | The user's quick reference | The shortcut keywords and slash commands the user can say to agents, and what each does | A keyword or shortcut is added or changed; agents update it then, but never read it as task context |
+| `complete_cloning_guide.md` | The user's step-by-step cloning reference | Which repository is which, prerequisites, folder layout, cloning a full copy, a new or existing project copy, and code repositories, keeping copies updated, troubleshooting | The cloning, naming, branch, or sparse checkout conventions change |
 | `LICENSE` | Legal terms | Proprietary, all rights reserved; third-party content stays with its owner | Licensing changes |
 | `.gitignore` | Keeps code clones out of Git | `/active_workspace/*/`: ignores every subdirectory of `active_workspace/`, so files directly in it stay tracked; also ignores `.claude/settings.local.json` | Tracked/ignored rules change |
 | `.claude/settings.json` | Shared Claude Code settings for sessions started at a library copy, on any developer's PC | Empty commit and pull request attribution, and the push, merge, and branch-deletion hook (section 14) | Claude Code behavior needs enforcing by settings |
@@ -399,7 +401,7 @@ shares is the **template repository**, `development_library_template`:
 
 | Repository | Holds | Who |
 |---|---|---|
-| `development_library_template` | Shared files only: `AGENTS.md`, `CLAUDE.md`, `architecture.md`, `README.md`, `developer_note.md`, skills, templates, the hook, `.claude/settings.json`, the empty indexes. No project data, ever | Maintained by its owner; developers get read access |
+| `development_library_template` | Shared files only: `AGENTS.md`, `CLAUDE.md`, `architecture.md`, `README.md`, `developer_note.md`, `complete_cloning_guide.md`, skills, templates, the hook, `.claude/settings.json`, the empty indexes. No project data, ever | Maintained by its owner; developers get read access |
 | `<developer>/<library>` | The template's files plus that developer's own projects | One developer |
 | `<organization>/<library>` | The template's files plus that team's projects | The team's developers |
 | `<project>-library` folders | Local clones of a library, one per project (section 6.5) | Whoever works on that project |
