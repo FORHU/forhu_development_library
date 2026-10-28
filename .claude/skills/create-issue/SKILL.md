@@ -131,8 +131,9 @@ Steps:
 - Create issues and add or move board items only for this project's board and registered
   repositories, and only when the user asks (here, in `/start-task`, or at a checkpoint for
   issues linked to its tasks).
-- Never close, reopen, delete, transfer, or lock issues, and never edit or remove board items
-  the user didn't ask about. The user closes issues, or a merged pull request does
-  (`Closes #N`, see `AGENTS.md` step 5).
+- Close an issue only when its linked pull request has been merged into `staging`
+  (delivered to `staging` means closed; see `AGENTS.md` step 5 and the checkpoint skill's
+  step 1). Never close one for any other reason, never reopen, delete, transfer, or lock
+  issues, and never edit or remove board items the user didn't ask about.
 - `gh` needs the `project` scope for boards: if `gh auth status` doesn't list it, ask the
   user to run `gh auth refresh -s project`.
