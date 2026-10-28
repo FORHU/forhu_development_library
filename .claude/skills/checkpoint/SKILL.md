@@ -27,7 +27,7 @@ no AI attribution: no `Co-Authored-By`, no "Generated with" lines.
 
 1. **Save task state.** For every task worked on, update the **Status and resume point**
    section of its task record (`workspace_knowledge/<group>/<project>/tasks/<task>.md`, or
-   `<project>/<repo-name>/tasks/<task>.md` for a one-repository task): state, done so far,
+   `<project>/repositories/<repo-name>/tasks/<task>.md` for a one-repository task): state, done so far,
    next steps (starting with the very next action), working branches (library branch and pull
    request, each code repository's branch and working-tree status), blockers and open
    questions, last verified date. Create a task record from `templates/task-template.md` for
@@ -40,9 +40,11 @@ no AI attribution: no `Co-Authored-By`, no "Generated with" lines.
    status people set, such as a QA state, and never close it. Record the new status on the
    Issues line.
 2. **Report summaries**, from `templates/report-summary-template.md`, one per developer
-   (`<github-username>` is `gh api user --jq .login`), with five sections:
-   **What we've done today**, **Current tasks**, **Next tasks**, **Completed**, and
-   **Blockers**. It is saved as
+   (`<github-username>` is `gh api user --jq .login`), in two parts: a **Summary** in plain
+   language for anyone, including non-technical readers (three to five short sentences: what
+   got done and why it matters, what's next, what's blocked; no branches, commands, paths, or
+   pull request numbers), then the **Details** for the team: **What we've done today**,
+   **Current tasks**, **Next tasks**, **Completed**, and **Blockers**. It is saved as
    `workspace_knowledge/<group>/<project>/report_summary/YYYY-MM-DD-<github-username>.md`:
    the developer's whole day across every repository and the library, with a section per
    repository worked on. Reports live only at the project level, never in repository

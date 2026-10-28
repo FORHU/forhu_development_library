@@ -14,7 +14,7 @@ nothing changes on GitHub unless the user says yes in step 2.
 1. **Scope.** This copy's project comes from its folder name (`<project>-library`). From the
    project README's **Repositories** table, confirm with the user which repositories the task
    touches; register an unknown one first (`AGENTS.md` step 1). For each, read its library
-   `<project>/<repo-name>/README.md` and its own instruction files (`AGENTS.md`, `CLAUDE.md`,
+   `<project>/repositories/<repo-name>/README.md` and its own instruction files (`AGENTS.md`, `CLAUDE.md`,
    `.github/copilot-instructions.md`). The developer is `gh api user --jq .login`; if they
    aren't in the project README's **Team** table yet, add them first (`AGENTS.md` step 10).
 2. **Issue.** If the project README's **Issue tracking** section names a board (if it says
@@ -46,7 +46,7 @@ nothing changes on GitHub unless the user says yes in step 2.
 6. **Task record** (for substantial, multi-step, or ongoing work; `AGENTS.md` step 8): from
    `templates/task-template.md`, at the project level (`<project>/tasks/<task>.md`) when it
    touches two or more repositories, or in the repository's folder
-   (`<project>/<repo-name>/tasks/<task>.md`) when it touches one. Set `created_by` and
+   (`<project>/repositories/<repo-name>/tasks/<task>.md`) when it touches one. Set `created_by` and
    `owner` to the developer's GitHub login (`gh api user --jq .login`), with `updated_by: []`.
    Fill the objective, the affected repositories, and the **Status and resume point**:
    state `in progress`, the next step, each repository's branch, and the linked issue. The

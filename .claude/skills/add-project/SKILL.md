@@ -29,7 +29,8 @@ pull request on GitHub.
    ones hidden by sparse checkout, in the current trees of `HEAD` and `origin/staging`: for
    each group from `git ls-tree -d --name-only <ref>:workspace_knowledge`, list
    `git ls-tree -d --name-only <ref>:workspace_knowledge/<group>`. Only these two levels are
-   projects; deeper folders are repository folders and document folders inside a project.
+   projects; deeper folders are document folders and the `repositories/` folder inside a
+   project.
    - **Not found:** a new project; continue.
    - **Found as an empty placeholder** (its README's Repositories section lists no
      repositories, only `Pending`): use its existing group and folder, skip step 3, and fill
@@ -86,7 +87,7 @@ pull request on GitHub.
      linked to, then confirm with the developer, or ask). Record the board and its status
      mapping; `None` if the developer says it has none (offer to create one in the standard
      layout only if they want one); `Pending` if the developer doesn't know yet.
-   - For each registered repository, `workspace_knowledge/<group>/<name>/<repo-name>/README.md`
+   - For each registered repository, `workspace_knowledge/<group>/<name>/repositories/<repo-name>/README.md`
      from `templates/repository-template.md`, filled from what step 5 inspected (role, the
      commands and branch rules its own instructions define, where its docs live), everything
      else `Pending`.
