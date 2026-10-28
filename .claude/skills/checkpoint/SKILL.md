@@ -33,9 +33,9 @@ no AI attribution: no `Co-Authored-By`, no "Generated with" lines.
    questions, last verified date. Create a task record from `templates/task-template.md` for
    ongoing work that has none.
 
-   For each linked issue (the **Issues** line), sync its board status with the task's state
-   using the project README's **Status mapping** (`planned`, `in progress`, `done`; leave a
-   `blocked` task's issue where it is) and the commands in
+   For each linked issue (the **Issues** line), sync its status on each board it is on with
+   the task's state, using the project README's **Status mapping** (`planned`,
+   `in progress`, `done`; leave a `blocked` task's issue where it is) and the commands in
    [create-issue](../create-issue/SKILL.md) step 6. Never move an issue backwards from a
    status people set, such as a QA state, and never close it. Record the new status on the
    Issues line.
