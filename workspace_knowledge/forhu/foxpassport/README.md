@@ -69,6 +69,16 @@ The web app still contains Supabase client helpers (`src/shared/lib/supabase.ts`
 Each repository's folder holds its setup, commands, branch rules, quirks, and its own tasks;
 work spanning several repositories stays in this folder's `tasks/`.
 
+## Issue tracking
+
+The GitHub Project board where this project's issues are tracked, used by `/create-issue`,
+`/start-task`, and checkpoints.
+
+- **Board:** `FORHU` project `29` ("FoxPassport"), https://github.com/orgs/FORHU/projects/29. Linked to all three repositories.
+- **Status mapping** (the board's own option names): planned → `To-Do`; in progress → `In progress`; done → `Dev - Done`. `Backlog`, `To QA`, `Rejected`, and `QA Verified` are set by people, not agents.
+- **Default repository for new issues:** the repository the work belongs to (`fox-passport-republic-api`, `-app`, or `-mobile`)
+- **Per-repository boards:** none open. Each repository also has an older per-repository board (`Foxpassport-api` #19, `Foxpassport-app` #18, `Foxpassport-Mobile` #28), all closed and not used.
+
 ## Architecture summary
 
 - **The API is the only authority.** It owns the data, sign-in sessions, permissions,

@@ -4,15 +4,19 @@ Keywords I use with agents. Agents add to this list whenever a new shortcut is c
 
 | Keyword | Use |
 |---|---|
-| **checkpoint** / **turning point** | Stop for now: save where each task is (next step, branches), commit the library branch, push it, and open a pull request to `main`. Code repositories are committed only if I name them. I merge the pull request myself on GitHub. |
-| **continue** / **resume** | Pick up from the last checkpoint's next step, on the project's `docs/<project>-workspace` branch. |
-| **commit library** | Commit only the library's changes, on the project's `docs/<project>-workspace` branch (never `main`). No push. |
+| **checkpoint** / **turning point** | Stop for now: save where each task is (next step, branches), write my report summary for today in the project's `report_summary/` folder, with a section per repository worked on (`YYYY-MM-DD-<my-github-username>.md`: what we've done today, current tasks, next tasks, completed, blockers), commit the library branch, push it, and open a pull request to `staging`. Code repositories are committed only if I name them. I merge the pull request myself on GitHub. |
+| **continue** / **resume** | Pick up from the last checkpoint's next step, on the project's `docs/<project>-workspace` branch. Only my own open tasks; teammates' are listed by owner. |
+| **commit library** | Commit only the library's changes, on the project's `docs/<project>-workspace` branch (never `staging` or `main`). No push. |
 | **commit project** | Commit only this project's code repositories: one commit per changed repository, each on its own task branch following that repository's rules (for example, a branch from `staging`). No push. **commit project api** (or another repository) limits it to one. |
-| **... and open a PR** | Add to either commit shortcut to also push the branch and open its pull request (library → `main`; a code repository → its own target, such as `staging`). |
+| **... and open a PR** | Add to either commit shortcut to also push the branch and open its pull request (library → `staging`; a code repository → its own target, such as `staging`). |
+| **deliver to main** | Only when I decide: open a pull request from `staging` to `main` (library or a named code repository). I merge it myself on GitHub. |
+| **create issue** | Draft a GitHub issue (feature, bug, chore) in one of this project's repositories, show it to me, and after I confirm create it and add it to the project's board with a status. If the board isn't recorded yet, the agent checks which board the repositories use, or asks me. |
 | **commit this** / **open a PR** | Allowed anytime when I say it explicitly, for the repositories I name. |
 
 Agents never merge. I review and merge every pull request myself on GitHub.
 Agents never delete branches, even after a merge; I delete one myself if I ever want to.
+Everything goes to `staging` first, in the library, the template, and the code repositories;
+I deliver `staging` to `main` by hand when I decide. Agents never commit to or push either one.
 One project, one branch: each project copy keeps all its library work on `docs/<project>-workspace`
 and stays on it; after I merge its pull request, the next checkpoint opens a new one from the same
 branch.
@@ -23,7 +27,9 @@ branch.
 |---|---|
 | `/checkpoint` | Same as **checkpoint**. |
 | `/resume` | Same as **continue**. |
-| `/add-project <name>` | Onboard a project: asks me for its group and repository URLs, inspects and registers each repository, clones with my OK, writes its README, and validates. Nothing is committed until a checkpoint. |
+| `/start-task <type>/<name>` | Start a code task (also **start task**): confirms which repositories it touches, links or (if I say yes) creates the task's issue on the project's board, checks each one, creates the same task branch in each from `staging`, and creates the task record. Nothing is committed. |
+| `/create-issue <title>` | Same as **create issue**. `/start-task` also offers to link or create the task's issue, and a checkpoint moves linked issues on the board to match their task's state. |
+| `/add-project <name>` | Onboard a project: asks me for its group and repository URLs, inspects and registers each repository, clones with my OK, records its GitHub Project board (checking which board the repositories use, or asking me), writes its README, and validates. Nothing is committed until a checkpoint. |
 
 ## Using the terminal
 
@@ -123,8 +129,9 @@ clean on `main`.
    claude
    ```
 
-   The new copy starts from GitHub's `main`, so it has everything `/add-project` needs, but not
-   changes still waiting in an unmerged pull request.
+   The new copy starts from GitHub's default branch; `/add-project` creates the project's
+   branch from the latest `staging`, so it has everything merged so far, but not changes still
+   waiting in an unmerged pull request.
 
 4. In Claude Code, start the onboarding:
 
@@ -138,7 +145,7 @@ clean on `main`.
    - **Cloning:** say yes to clone each repository into `active_workspace/`.
 
    Meanwhile it creates the `docs/storefront-workspace` branch (this copy's only library branch), hides other projects' docs in this copy,
-   inspects each repository, writes the project's README (its Repositories table is the
+   inspects each repository, records the project's GitHub Project board, writes the project's README (its Repositories table is the
    registry), and validates everything. Nothing is committed yet.
 
 6. Open the pull request:
@@ -180,7 +187,7 @@ Each developer has their own private library on their own GitHub account, create
 shared template. A team can also have a library on its organization's account for the team's
 projects; its full copy is named `<owner>_development_library`, and its project copies are
 `<project>-library` as usual. Run these myself in a terminal (the safety hook stops Claude Code from pushing
-to `main`, and a new repository's first push has to go there):
+to `main` and `staging`, and a new repository's first pushes have to go there):
 
 1. Get read access to the template repository from its owner.
 2. Create an empty private repository on my GitHub account, for example
@@ -193,6 +200,7 @@ to `main`, and a new repository's first push has to go there):
    git remote rename origin template
    git remote add origin https://github.com/<my-user>/development_library.git
    git push -u origin main
+   git push origin main:staging     # creates staging, where every pull request goes
    ```
 
 4. Check my Git identity, which every commit uses:
@@ -205,21 +213,25 @@ to `main`, and a new repository's first push has to go there):
 5. Start Claude Code in `development_library` and trust the project's hook when asked. Then
    create project copies as in "Add a new project" above.
 
+Joining a project someone else already works on: clone its library as `<project>-library` and
+say **continue**. The agent detects me from my `gh` login, checks my `gh` and Git setup, asks my
+name and role, and adds me to the project README's **Team** table. Nobody has to add me first.
+
 ## Getting rule updates from the template
 
-When the template's rules, skills, or templates change, in `development_library`:
+When the template's rules, skills, or templates change (once delivered to the template's
+`main`), in `development_library`:
 
 ```bash
-git switch main
-git pull
-git switch -c docs/template-update
+git fetch origin
+git switch --no-track -c docs/template-update origin/staging
 git fetch template
 git merge template/main
 ```
 
 The first time, if my library existed before the template, add `--allow-unrelated-histories` to
-the merge. Then say **open a PR** in Claude Code (or push the branch and open it myself) and
-merge it on GitHub. Each project copy gets the update on its next **continue**.
+the merge. Then say **open a PR** in Claude Code (or push the branch and open it to `staging`
+myself) and merge it on GitHub. Each project copy gets the update on its next **continue**.
 
 To change a shared rule myself, make the change in a clone of the template on a `docs/` branch
-and open a pull request there, not only in my library.
+and open a pull request to the template's `staging` there, not only in my library.

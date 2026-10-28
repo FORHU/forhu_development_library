@@ -1,0 +1,56 @@
+---
+name: start-task
+description: Starts a code task in this development library's project repositories - confirms which registered repositories it touches, links or (on request) creates its GitHub issue on the project's board, reads their rules, runs the pre-edit checks, creates one task branch with the same name in each from the base branch its rules name (usually staging), and creates the task record. Use when the user starts a new feature, fix, refactor, or other code change, says "start task", or runs /start-task, before any code is edited.
+---
+
+# Start a task
+
+Usage: `/start-task <type>/<short-description>` (for example `/start-task feat/booking-calendar`),
+or a description of the work. Nothing is committed, pushed, stashed, or reset here, and
+nothing changes on GitHub unless the user says yes in step 2.
+
+## Steps
+
+1. **Scope.** This copy's project comes from its folder name (`<project>-library`). From the
+   project README's **Repositories** table, confirm with the user which repositories the task
+   touches; register an unknown one first (`AGENTS.md` step 1). For each, read its library
+   `<project>/<repo-name>/README.md` and its own instruction files (`AGENTS.md`, `CLAUDE.md`,
+   `.github/copilot-instructions.md`). The developer is `gh api user --jq .login`; if they
+   aren't in the project README's **Team** table yet, add them first (`AGENTS.md` step 10).
+2. **Issue.** If the project README's **Issue tracking** section names a board (if it says
+   `Pending` or is missing, find or ask for it as in [create-issue](../create-issue/SKILL.md)
+   step 1; if `None`, skip this step), ask whether the task has an issue:
+   - **Existing:** check it with `gh issue view <number> --repo <owner>/<repo>`.
+   - **New:** create it with the create-issue skill, only if the user says yes.
+   - **None:** continue without one.
+
+   For a linked issue, offer to move it on the board to the option mapped to `in progress`
+   (create-issue step 6), and do it only on a yes.
+3. **Branch name.** One name for every repository the task touches, so the work lines up
+   across them: `<type>/<short-description>` in lowercase kebab-case, with the type its rules
+   allow (`feat`, `fix`, `perf`, `refactor`, `docs`, `test`, `chore`, ...). Ask if unclear.
+4. **Pre-edit checks**, in each repository (`git -C active_workspace/<repo-name> ...`):
+   - `status -sb`: note the branch and any uncommitted changes. Changes that don't belong to
+     this task stay where they are: never stash, reset, discard, or carry them onto the new
+     branch. If they would be carried along, or their owner is unclear, stop and ask.
+   - `fetch origin`. The base branch is the one its rules name for task branches (usually
+     `staging`); if they name none, ask.
+   - The branch may already exist: `branch --list <branch>` and
+     `ls-remote --heads origin <branch>`. If it does, inspect its history and ask whether to
+     continue it; never reset or overwrite it.
+5. **Create the branch** in each repository from the latest base, without tracking it, so a
+   bare `git push` can never target a protected branch:
+   `git -C active_workspace/<repo-name> switch --no-track -c <branch> origin/<base>`.
+   It gets its own upstream on its first push (`git push -u origin <branch>`), which happens
+   only when the user asks.
+6. **Task record** (for substantial, multi-step, or ongoing work; `AGENTS.md` step 8): from
+   `templates/task-template.md`, at the project level (`<project>/tasks/<task>.md`) when it
+   touches two or more repositories, or in the repository's folder
+   (`<project>/<repo-name>/tasks/<task>.md`) when it touches one. Set `created_by` and
+   `owner` to the developer's GitHub login (`gh api user --jq .login`), with `updated_by: []`.
+   Fill the objective, the affected repositories, and the **Status and resume point**:
+   state `in progress`, the next step, each repository's branch, and the linked issue. The
+   library side stays on `docs/<project>-workspace`.
+7. **Report** each repository's base, branch, and starting state, the linked issue and its
+   board status, and where the task record is. Then begin the work, following each
+   repository's own rules and checks.

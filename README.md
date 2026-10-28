@@ -23,6 +23,8 @@ local workspace where project code repositories are cloned. Their code is never 
 - **A project's documentation:** `workspace_knowledge/<group>/<project>/README.md`, with its
   tasks, requirements, and decisions beside it.
 - **A project's repositories:** the Repositories table in its README.
+- **A project's GitHub Project board:** the Issue tracking section in its README. Say
+  **create issue** (`/create-issue`) to add an issue to it.
 - **A repository's code:** `active_workspace/<repo-name>/`, once cloned.
 - **Shared technical knowledge:** [knowledge/](knowledge/README.md).
 
@@ -30,8 +32,9 @@ local workspace where project code repositories are cloned. Their code is never 
 
 - **"Checkpoint"** (or "turning point"): when you stop for now. The agent records where each
   task stands, including the next steps and working branches, then commits the library
-  branch, pushes it, and opens a pull request to `main`. Nothing is committed without your
-  explicit request, and agents never merge: you merge each pull request yourself on GitHub.
+  branch, pushes it, and opens a pull request to `staging`. Nothing is committed without your
+  explicit request, and agents never merge: you merge each pull request yourself on GitHub,
+  and deliver `staging` to `main` by hand when you decide.
 - **"Continue"**: the next session. The agent reads the saved resume points and picks up from
   the next step.
 
@@ -63,8 +66,8 @@ template and pulled into each library. Setup steps: [developer_note.md](develope
 3. It adds the project to its group's README and registers its repositories in
    the README's Repositories table after inspecting each one,
    then clones them into `active_workspace/` with your authorization.
-4. At a checkpoint it opens a pull request to `main`. Once you merge it, every copy sees the
-   project when it next resumes.
+4. At a checkpoint it opens a pull request to `staging`. Once you merge it, every copy sees
+   the project when it next resumes; deliver `staging` to `main` by hand when you decide.
 
 Details: [architecture.md](architecture.md#46-adding-a-project).
 
