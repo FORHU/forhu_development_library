@@ -288,6 +288,8 @@ The canonical procedure is the
    `workspace_knowledge/README.md` if new).
 5. Register its repositories in the README's Repositories table once they are known, and
    create each one's `<repo-name>/README.md` from the repository template.
+6. Record its GitHub Project board in the README's Issue tracking section (section 11.5),
+   found from the boards its repositories are linked to and confirmed with the developer.
 
 ### 4.7 Requirements
 
@@ -643,7 +645,10 @@ The library records which one in the project README's **Issue tracking** section
 
 - **Finding the board:** when the section says `Pending`, agents check which boards the
   project's registered repositories are linked to, then confirm with the developer; if none
-  is found, they ask. A project with no board records `None`.
+  is found, they ask. A project with no board records `None`. A board can link many
+  repositories and a repository can be on many boards: the README records the project's
+  main board, plus any open board a single repository also keeps, and closed boards are
+  ignored.
 - **Status mapping:** boards name their statuses differently (for example `To-Do`,
   `In progress`, `Dev - Done`), so the README maps the task states `planned`, `in progress`,
   and `done` to the board's own options. Other options, such as QA states, are set by people.

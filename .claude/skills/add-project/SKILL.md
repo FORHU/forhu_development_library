@@ -1,6 +1,6 @@
 ---
 name: add-project
-description: Onboards a project into this development library - asks the developer whether it joins an existing group or a new one, creates its docs branch and workspace_knowledge/<group>/<project>/ folder, limits this copy to that project's documents, inspects, registers, and clones its repositories with authorization, and validates the setup without committing. Use when the user runs /add-project <name>, or asks to add a new project or register its repositories.
+description: Onboards a project into this development library - asks the developer whether it joins an existing group or a new one, creates its docs branch and workspace_knowledge/<group>/<project>/ folder, limits this copy to that project's documents, inspects, registers, and clones its repositories with authorization, records its GitHub Project board, and validates the setup without committing. Use when the user runs /add-project <name>, or asks to add a new project or register its repositories.
 ---
 
 # Add a project
@@ -78,6 +78,11 @@ pull request on GitHub.
      the branch workflow), everything else `Pending`. Its **Repositories** table is the
      project's repository registry: one row per repository with its name, URL, role, and
      dependencies.
+   - Its **Issue tracking** section: find the project's GitHub Project board as in the
+     [create-issue skill](../create-issue/SKILL.md) step 1 (the boards its repositories are
+     linked to, then confirm with the developer, or ask). Record the board and its status
+     mapping; `None` if the developer says it has none (offer to create one in the standard
+     layout only if they want one); `Pending` if the developer doesn't know yet.
    - For each registered repository, `workspace_knowledge/<group>/<name>/<repo-name>/README.md`
      from `templates/repository-template.md`, filled from what step 5 inspected (role, the
      commands and branch rules its own instructions define, where its docs live), everything
@@ -91,6 +96,6 @@ pull request on GitHub.
    - `git check-ignore active_workspace/<repo>/` matches for every clone, and
      `git add -A --dry-run` lists no file inside a clone.
    - Links resolve, no template placeholders remain, `git diff --check` is clean.
-8. **Report** the group, each repository's role and starting branch, what was cloned, the
-   files changed on `docs/<name>-workspace`, and validation results. The next step is a checkpoint
-   to open the pull request, which the user merges on GitHub.
+8. **Report** the group, each repository's role and starting branch, the project's board,
+   what was cloned, the files changed on `docs/<name>-workspace`, and validation results. The
+   next step is a checkpoint to open the pull request, which the user merges on GitHub.
