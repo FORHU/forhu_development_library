@@ -69,6 +69,28 @@ architecture (for example the mobile repository's `SYSTEM_ARCHITECTURE.md` and
 - Tasks: [open items](tasks/open-items.md)
 - Open work list: the app repository's `docs/NEXT.md`
 
+## Where the docs live
+
+The team's documentation stays in the code repositories, where every developer maintains it;
+this library links to it and never copies it. Paths are relative to each repository's root
+in `active_workspace/`. Each repository's `AGENTS.md` (and `CLAUDE.md`) holds its coding,
+testing, and branch rules.
+
+| Topic | API (`fox-passport-republic-api`) | Web (`fox-passport-republic-app`) | Mobile (`fox-passport-republic-mobile`) |
+|---|---|---|---|
+| Open work | `docs/NEXT.md` | `docs/NEXT.md` (the main list: §2 verification, §3 decisions) | |
+| Domain language | `CONTEXT.md` (source of truth) | `CONTEXT.md` (copy) | |
+| Architecture | `docs/adr/0003`–`0004` (schema and source tree by domain) | `docs/ARCHITECTURE.md`, `docs/app-architecture.md` | `SYSTEM_ARCHITECTURE.md` |
+| Decisions (ADRs) | `docs/adr/` (0001–0006; two files are numbered 0003) | `docs/adr/0001-dynamic-events-architecture.md` | |
+| Roles and permissions | ADR 0005 (organizer role) | `docs/RBAC.md`, `docs/RBAC-PLAN.md`, `docs/ROLE_FLOWS.md`, `docs/roles-and-spaces.md` | |
+| Auth | `docs/BETTER-AUTH-CONSOLIDATION.md`, `docs/IDENTITY-MODULAR-REFACTOR-PLAN.md` | `docs/AUTH_HARDENING.md` | |
+| Payments and pricing | `docs/PAYMENTS.md`, `docs/PRICING-ADMINISTRATION-PRODUCT.md`, ADR 0002 (Stripe Connect) | | |
+| Dynamic Events | ADR 0001 (markup and event total) | `docs/DYNAMIC-EVENTS-PLAN.md`, `-PRODUCT-MASTER.md`, `-PROJECT-MASTER.md` | |
+| Product and strategy | | `PRODUCT.md`, `docs/findings/` (business strategy, feature audit, UX reviews) | `docs/findings/` (some of the same files) |
+| Design and UX | | `DESIGN.md`, `docs/responsive-plan.md`, `docs/SPATIAL-PLAN.md` | `docs/mobile-design.md`, `THEMING.md`, `DESIGN_SYSTEM_AND_INTEGRATION.md`, `docs/mockups/` |
+| Integration with the API | | `docs/api-audit.md` | `docs/BACKEND_INTEGRATION.md`, `docs/CITIZEN_CORE_PORT_PLAN.md` |
+| Setup and verification | `README.md`, `DOCKER_SETUP.md`, `docs/GOTCHAS.md`, `docs/REDIS-PLAN.md` | `README.md`, `docs/VERIFY.md` (browser runbook) | `README.md`, `docs/Framework-Guide/` |
+
 ## Current status
 
 - **Status:** active. Live on dev; the foxpassport.com launch is still open.

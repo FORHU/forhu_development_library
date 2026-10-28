@@ -26,7 +26,12 @@ Saved as `workspace_knowledge/forhu/foxpassport/tasks/open-items.md`. Carries fo
     `"/host"` entry from `proxy.ts`'s `PROTECTED_ROUTES` (`next.config.mjs` redirects
     `/host` and its old pages before the proxy runs) and deleted the unused `NAV_MENU`
     (`shared/lib/constants.ts`, `shared/config/navMenuData.ts`); `docs/NEXT.md` updated.
+    All five app checks passed on 28 Oct (validate, lint, type-check, 475 tests, build);
+    not yet committed.
 - **Next steps:**
+  0. Commit the app branch `fix/remove-stale-nav-and-routes`, push it with its own upstream,
+     and open a PR into `staging` (checks already passed; waiting for the user to say
+     "commit project app and open a PR"). The team lead decides whether it merges.
   1. Before running the API's full test suite, apply the new migration to the local test
      database (`foxpassportrepublic_test`); `fox-passport-republic-api/tests/setup.ts`
      explains why tests use it. In PowerShell, from `fox-passport-republic-api`:
@@ -50,7 +55,9 @@ Saved as `workspace_knowledge/forhu/foxpassport/tasks/open-items.md`. Carries fo
 - **Working branches** (28 Oct 2026): app `fix/remove-stale-nav-and-routes` (from
   `staging`, no upstream set, uncommitted); API and mobile clones on `main`. Library:
   `docs/foxpassport-workspace`, this copy's one long-lived library branch (earlier branches
-  `docs/foxpassport-resume-point` and `docs/foxpassport-open-items-28-oct` are merged). A branch created with `git switch -c <name> origin/staging` tracks
+  `docs/foxpassport-resume-point` and `docs/foxpassport-open-items-28-oct` are merged), open
+  pull request FORHU/forhu_development_library#10 (the 28 Oct checkpoint). A branch created with
+  `git switch -c <name> origin/staging` tracks
   `origin/staging`, so a bare `git push` would target `staging`; run
   `git branch --unset-upstream` and push with `git push -u origin <name>`.
 - **Repository state on 28 Oct 2026:** `staging` ahead of `main` by 3 commits in the API
@@ -112,4 +119,5 @@ Pending.
 ## Permanent documentation updated
 
 - [FoxPassport README](../README.md): authentication and payments in the stack, commit and
-  cross-repository branch conventions, current status.
+  cross-repository branch conventions, current status, and "Where the docs live" (links to
+  each repository's own docs; the team's docs stay in the repositories).
