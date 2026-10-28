@@ -22,6 +22,10 @@ Saved as `workspace_knowledge/forhu/foxpassport/tasks/open-items.md`. Carries fo
     **Needs review** tab. Attended pays out as check-in does; No-show cancels with no refund
     (API #205, app #184, ADR 0006).
   - Architecture check back to 0 violations and running in app CI (app #187, #191).
+  - 28 Oct, app branch `fix/remove-stale-nav-and-routes` (uncommitted): removed the stale
+    `"/host"` entry from `proxy.ts`'s `PROTECTED_ROUTES` (`next.config.mjs` redirects
+    `/host` and its old pages before the proxy runs) and deleted the unused `NAV_MENU`
+    (`shared/lib/constants.ts`, `shared/config/navMenuData.ts`); `docs/NEXT.md` updated.
 - **Next steps:**
   1. Before running the API's full test suite, apply the new migration to the local test
      database (`foxpassportrepublic_test`); `fox-passport-republic-api/tests/setup.ts`
@@ -43,19 +47,19 @@ Saved as `workspace_knowledge/forhu/foxpassport/tasks/open-items.md`. Carries fo
        static images to S3/CloudFront; Facebook sign-in (parked); the foxpassport.com launch.
   3. Optional: release the app's staging commits to `main`; review the mobile repository's
      open pull requests and its release.
-- **Working branches** (as of 27 Oct 2026, all pushed, working trees clean):
-  `fox-passport-republic-api`: `docs/unattended-events-and-navbar-audit`;
-  `fox-passport-republic-app`: `docs/record-open-items`;
-  `fox-passport-republic-mobile`: `staging`. Library: `docs/foxpassport-resume-point`
-  (pull request: none yet). The clones in this copy's `active_workspace/` are on `main`;
-  check out the branch a task needs from `staging`.
-- **Repository state on 27 Oct 2026:** API `staging` and `main` identical; app `staging`
-  5 commits ahead of `main` (tests, CI check, docs; nothing user-facing); mobile `staging`
-  65 commits ahead with 12 open pull requests (#226–#248) and no release yet. Pending
-  re-check: these numbers will have moved.
+- **Working branches** (28 Oct 2026): app `fix/remove-stale-nav-and-routes` (from
+  `staging`, no upstream set, uncommitted); API and mobile clones on `main`. Library:
+  `docs/foxpassport-open-items-28-oct` (the earlier `docs/foxpassport-resume-point` merged
+  as PR #6). A branch created with `git switch -c <name> origin/staging` tracks
+  `origin/staging`, so a bare `git push` would target `staging`; run
+  `git branch --unset-upstream` and push with `git push -u origin <name>`.
+- **Repository state on 28 Oct 2026:** `staging` ahead of `main` by 3 commits in the API
+  (incl. #208 auth fix), 13 in the app (incl. #195 auth fix, tests, CI, docs), and 121 in
+  mobile (mobile `main` also has 2 commits not in `staging`). Open pull requests: app
+  #196, API #209, mobile #256, #260, #261, #262. No mobile release yet.
 - **Blockers and open questions:** the §3 decisions above need the developer or team lead.
-- **Last verified:** 2026-10-28 (branches pushed and clean); repository state from the
-  27 Oct 2026 turning point.
+- **Last verified:** 2026-10-28 (repository state and open pull requests re-checked with
+  `git fetch` and `gh pr list`).
 
 `done` means the acceptance criteria are met and the required verification was performed. If
 implementation is finished but checks remain, the task stays `in progress` or `blocked`.
