@@ -1,6 +1,6 @@
 ---
 name: resume
-description: Resumes work in this development library from the last checkpoint - syncs the library, finds an unmerged checkpoint branch, reads only the open tasks' resume points, checks each code clone's branch, and continues from the next step. Use when the user says "continue" or "resume", or runs /resume, at the start of a session.
+description: Resumes work in this development library from the last checkpoint - syncs the library, switches to the project's docs/<project>-workspace branch and merges the latest staging into it, reads only the open tasks' resume points, checks each code clone's branch, and continues from the next step. Use when the user says "continue" or "resume", or runs /resume, at the start of a session.
 ---
 
 # Resume
@@ -19,23 +19,23 @@ Never discard, reset, stash, or commit existing work while resuming.
 2. **Working tree.** Run `git status` and note the current branch. If there are uncommitted
    changes, report them before pulling anything.
 3. **Sync the library.**
-   - `git fetch origin`.
-   - Bring `main` up to date:
-     - On `main` with a clean tree: `git pull`.
-     - On `main` with uncommitted changes: don't pull. Report the changes and ask whether to
-       move them to the library branch first (`git switch -c docs/<project>-workspace` keeps
-       them in a project copy; `docs/<short-description>` in a full copy).
-     - On another branch: `git fetch origin main:main` (fast-forward only; it refuses rather
-       than overwrite anything).
+   - `git fetch origin`. Everything below uses the remote-tracking `origin/staging`, the
+     integration branch every library pull request targets; never pull into or commit on a
+     protected branch (`staging`, `main`).
+   - On a protected branch with uncommitted changes: don't switch or pull. Report the changes
+     and ask whether to move them to the library branch first
+     (`git switch --no-track -c docs/<project>-workspace` keeps them in a project copy;
+     `docs/<short-description>` in a full copy).
    - **Switch to the project branch.** A project copy works on one long-lived branch,
-     `docs/<project>-workspace`. If it exists locally or on `origin`, `git switch` to it and
+     `docs/<project>-workspace`. If it exists locally or on `origin`
+     (`git ls-remote --heads origin docs/<project>-workspace`), `git switch` to it and
      `git pull` (ask first if the working tree isn't clean); resume points from an unmerged
-     checkpoint exist only there. If it doesn't exist yet, create it from `main` when library
-     changes are first needed. In a full copy, check
-     `gh pr list --state open --json number,title,headRefName,url` for this work's unmerged
-     checkpoint branch, switch to it, and if several match, ask which.
-   - Merge the latest `main` into the project branch (`git merge main`) so it includes what was
-     merged from other copies. On conflicts, stop and report.
+     checkpoint exist only there. If it doesn't exist anywhere yet, create it when library
+     changes are first needed: `git switch --no-track -c docs/<project>-workspace origin/staging`.
+     In a full copy, check `gh pr list --state open --json number,title,headRefName,url` for
+     this work's unmerged checkpoint branch, switch to it, and if several match, ask which.
+   - Merge the latest staging into the project branch (`git merge origin/staging`) so it
+     includes what was merged from other copies. On conflicts, stop and report.
 4. **Find open tasks** in `workspace_knowledge/<group>/<project>/tasks/` and in each
    repository folder's `<project>/<repo-name>/tasks/`: files whose State is
    `in progress` or `blocked`. Read only each one's top **Status and resume point** section.
