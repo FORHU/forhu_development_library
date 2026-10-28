@@ -1,0 +1,82 @@
+---
+name: add-project
+description: Onboards a project into this development library - asks the developer whether it joins an existing group or a new one, creates its docs branch and workspace_knowledge/<group>/<project>/ folder, limits this copy to that project's documents, inspects, registers, and clones its repositories with authorization, and validates the setup without committing. Use when the user runs /add-project <name>, or asks to add a new project or register its repositories.
+---
+
+# Add a project
+
+Usage: `/add-project <name>`, where `<name>` is the project folder name in lowercase
+kebab-case (for example `storefront`). Run it in a library copy whose folder is named
+`<name>-library` (for example `storefront-library`).
+Nothing is committed or pushed here; that happens at a checkpoint, and the user merges the
+pull request on GitHub.
+
+## Steps
+
+1. **Preflight.**
+   - `git status`: if there are uncommitted changes that aren't for this project, stop and ask.
+     Never discard or move existing work.
+   - The library root's folder name must be `<name>-library`. If it isn't, stop and tell the
+     user to create the copy first, then start Claude Code in it:
+     `git clone <this library's URL> <folder>/<name>-library`, where the URL is this copy's
+     `git remote get-url origin` (each developer's own library, never someone else's).
+   - Update `main` and create the branch: `git switch main`, `git pull`,
+     `git switch -c docs/add-<name>` (or switch to it if it already exists).
+2. **Check whether it already exists.** List every project as `<group>/<project>`, including
+   ones hidden by sparse checkout: `git ls-tree -r -d --name-only HEAD:workspace_knowledge`.
+   - **Not found:** a new project; continue.
+   - **Found as an empty placeholder** (its README's Repositories section lists no
+     repositories, only `Pending`): use its existing group and folder, skip step 3, and fill
+     in its README in step 6 instead of creating one. Tell the user it was a placeholder.
+   - **Found with registered repositories:** stop. Report what's there and ask whether to add
+     repositories to it instead. Never recreate or overwrite a project.
+3. **Ask for the group.** List the existing groups
+   (`git ls-tree -d --name-only HEAD:workspace_knowledge`) and ask whether the project joins
+   one of them or a new one. For a new group, ask its name (lowercase kebab-case). Never guess
+   the group from the GitHub owner, folder location, or name.
+4. **Limit this copy to the project's documents** (sparse checkout; other projects and groups
+   disappear from the folder but stay in Git):
+
+   ```bash
+   git sparse-checkout set --no-cone --stdin <<'EOF'
+   /*
+   !/workspace_knowledge/*/
+   /workspace_knowledge/<group>/
+   !/workspace_knowledge/<group>/*/
+   /workspace_knowledge/<group>/<name>/
+   EOF
+   ```
+
+   Pass the patterns on standard input as shown: Git Bash on Windows rewrites paths that start
+   with `/` when they are given as arguments.
+5. **Ask for the repository URLs.** For each repository:
+   - If its URL is already registered in any project, stop for that one and report it:
+     `git fetch origin`, then `git grep -n <url> origin/main HEAD -- workspace_knowledge`.
+     Searching commits rather than the folder covers projects hidden by sparse checkout, and
+     `origin/main` catches registrations merged from other copies since the last pull.
+   - Inspect it, on GitHub (`gh repo view <owner>/<repo>`) or from its clone: instructions
+     (`AGENTS.md`, `CLAUDE.md`, `.github/copilot-instructions.md`), package metadata
+     (`package.json`, `pubspec.yaml`, and similar), remote URL, top-level structure, and the
+     branch its rules say work starts from.
+   - Determine its role (API, web, mobile, ...) from that evidence; ask if unclear.
+   - Ask authorization to clone. If `active_workspace/<repo-name>/` exists, inspect it instead
+     and never overwrite it. Clone with `git clone <url> active_workspace/<repo-name>`.
+6. **Write the documentation.**
+   - `workspace_knowledge/<group>/<name>/README.md` from `templates/project-template.md` (for
+     a placeholder, fill in its existing README and keep its group):
+     verified facts only (purpose, stack from package metadata, shared conventions such as
+     the branch workflow), everything else `Pending`. Its **Repositories** table is the
+     project's repository registry: one row per repository with its name, URL, role, and
+     dependencies.
+   - A row in `workspace_knowledge/<group>/README.md`. For a new group, create that README
+     and add the group to `workspace_knowledge/README.md`.
+7. **Validate.**
+   - `git sparse-checkout list` shows the patterns above; only this project's folder is
+     visible under `workspace_knowledge/<group>/`.
+   - Each registered URL matches `git -C active_workspace/<repo> remote get-url origin`.
+   - `git check-ignore active_workspace/<repo>/` matches for every clone, and
+     `git add -A --dry-run` lists no file inside a clone.
+   - Links resolve, no template placeholders remain, `git diff --check` is clean.
+8. **Report** the group, each repository's role and starting branch, what was cloned, the
+   files changed on `docs/add-<name>`, and validation results. The next step is a checkpoint
+   to open the pull request, which the user merges on GitHub.

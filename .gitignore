@@ -1,0 +1,6 @@
+# Code repositories are cloned into active_workspace/<repo-name>/ and keep their own Git
+# histories. Every directory there is a clone and is never committed. Files directly in
+# active_workspace/ (README.md, other Markdown) are tracked.
+/active_workspace/*/
+# Machine-specific Claude Code settings. The shared .claude/settings.json is tracked.
+/.claude/settings.local.json

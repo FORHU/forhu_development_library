@@ -1,0 +1,74 @@
+---
+title: <Task title>
+status: active     # active until State is done, then archived
+updated: YYYY-MM-DD
+---
+
+# <Task title>
+
+Saved as `workspace_knowledge/<group>/<project>/tasks/<task>.md`.
+
+## Status and resume point
+
+Kept first so resuming only needs this section. Update when pausing work or reaching a
+meaningful checkpoint, not after every minor action.
+
+- **State:** planned | in progress | blocked | done
+- **Done so far:**
+- **Next steps:** ordered actions, starting with the very next action
+- **Working branches:** library: `<branch>` (pull request: <link or none>); `<repo-name>`:
+  `<branch>`; working tree clean or uncommitted changes
+- **Blockers and open questions:**
+- **Last verified:** YYYY-MM-DD
+
+`done` means the acceptance criteria are met and the required verification was performed. If
+implementation is finished but checks remain, the task stays `in progress` or `blocked`.
+
+## Objective
+
+What needs to be achieved and why.
+
+## Affected repositories
+
+Only repositories involved in this task, registered in the project README's Repositories table.
+
+- `<repo-name>`: responsibility in this task
+
+## Requirements
+
+Task-specific functional and technical requirements. Link to the project's requirement
+documents instead of copying them.
+
+- **In scope:**
+- **Out of scope:**
+
+## Acceptance criteria
+
+Observable conditions that define completion.
+
+## Testing requirements
+
+Required tests, builds, and checks.
+
+## Dependencies and open questions
+
+External dependencies, unresolved decisions, and questions that could affect implementation.
+
+## Implementation notes
+
+Important task-specific implementation details across repositories. Link to existing
+documentation in the repositories rather than duplicating it.
+
+## QA outcomes
+
+Only tests, builds, and checks actually run, with observed results: passed, failed, skipped, or
+pending.
+
+## Known limitations
+
+Confirmed limitations or unresolved issues resulting from the work.
+
+## Permanent documentation updated
+
+Links to the project README, architecture, requirement, or decision documents updated by this
+task. A task record is never the only record of a lasting decision or rule.

@@ -1,0 +1,23 @@
+{
+  "attribution": {
+    "commit": "",
+    "pr": "",
+    "sessionUrl": false
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -I \"$CLAUDE_PROJECT_DIR/.claude/hooks/block_push_to_main.py\"",
+            "shell": "bash",
+            "timeout": 15,
+            "statusMessage": "Checking Git safety rules"
+          }
+        ]
+      }
+    ]
+  }
+}

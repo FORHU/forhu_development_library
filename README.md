@@ -1,2 +1,72 @@
-# development_library_template
-Template for per-developer development libraries: shared agent rules, skills, templates, and safeguards. No project data.
+# development_library
+
+A private, Markdown-based library for my development projects: project documentation,
+reusable technical knowledge, AI coding instructions, decisions, and history. It is also the
+local workspace where project code repositories are cloned. Their code is never committed here.
+
+- **AI agents:** read [AGENTS.md](AGENTS.md).
+- **How the library works:** [architecture.md](architecture.md).
+
+## Map
+
+| Directory | Contains |
+|---|---|
+| [active_workspace/](active_workspace/README.md) | Local clones of code repositories (never committed) |
+| [workspace_knowledge/](workspace_knowledge/README.md) | Permanent project documentation: `workspace_knowledge/<group>/<project>/` |
+| [knowledge/](knowledge/README.md) | Optional technical knowledge reusable across projects |
+| [templates/](templates/) | Document formats: project, decision, requirement, task |
+| [developer_note.md](developer_note.md) | My note: the keywords I use with agents |
+
+## Finding things
+
+- **A project's documentation:** `workspace_knowledge/<group>/<project>/README.md`, with its
+  tasks, requirements, and decisions beside it.
+- **A project's repositories:** the Repositories table in its README.
+- **A repository's code:** `active_workspace/<repo-name>/`, once cloned.
+- **Shared technical knowledge:** [knowledge/](knowledge/README.md).
+
+## Stopping and resuming work
+
+- **"Checkpoint"** (or "turning point"): when you stop for now. The agent records where each
+  task stands, including the next steps and working branches, then commits the library
+  branch, pushes it, and opens a pull request to `main`. Nothing is committed without your
+  explicit request, and agents never merge: you merge each pull request yourself on GitHub.
+- **"Continue"**: the next session. The agent reads the saved resume points and picks up from
+  the next step.
+
+In Claude Code these are also `/checkpoint` and `/resume`. To commit without stopping, say
+**"commit library"** or **"commit project"**. Every shortcut is listed in
+[developer_note.md](developer_note.md).
+
+Details: [architecture.md](architecture.md#15-checkpoints).
+
+## One library per developer
+
+This library is my own private repository. Other developers each create their own from the
+shared template repository, `development_library_template`, which holds only the rules,
+skills, templates, and safeguards, and no project data. Rule changes are made in the
+template and pulled into each library. Setup steps: [developer_note.md](developer_note.md).
+
+## Adding a project
+
+1. Clone this library into a folder named `<project>-library` (for example `storefront-library`),
+   anywhere on the PC, and open that folder. Its name tells agents which project the copy
+   serves; the folder around it doesn't matter. Terminal steps:
+   [developer_note.md](developer_note.md).
+2. Run `/add-project <project>`. It asks whether the project joins an existing group or a new
+   one, hides other projects' documents in this copy (sparse checkout), creates a
+   `docs/add-<project>` branch, and creates
+   `workspace_knowledge/<group>/<project>/README.md` from
+   [templates/project-template.md](templates/project-template.md), with verified facts only
+   and everything else marked Pending.
+3. It adds the project to its group's README and registers its repositories in
+   the README's Repositories table after inspecting each one,
+   then clones them into `active_workspace/` with your authorization.
+4. At a checkpoint it opens a pull request to `main`. Once you merge it, every copy sees the
+   project when it next resumes.
+
+Details: [architecture.md](architecture.md#46-adding-a-project).
+
+## License
+
+Proprietary, all rights reserved. See [LICENSE](LICENSE).
