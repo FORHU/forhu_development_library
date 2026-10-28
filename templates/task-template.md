@@ -3,7 +3,7 @@ title: <Task title>
 status: active     # active until State is done, then archived
 updated: YYYY-MM-DD
 created_by: <github-username>   # who created this task record
-updated_by: <github-username>   # who made the last meaningful change
+updated_by: []                  # everyone who changed it after it was created; add yourself, never remove anyone
 owner: <github-username>        # who is working on it now; change it when someone takes over
 ---
 

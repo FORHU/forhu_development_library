@@ -537,7 +537,7 @@ title: <Human-readable title>
 status: <status>
 updated: YYYY-MM-DD
 created_by: <github-username>
-updated_by: <github-username>
+updated_by: [<github-username>, ...]
 ---
 ```
 
@@ -556,11 +556,19 @@ updated_by: <github-username>
   Current status section. The front matter `status` describes the document itself.
 - Index files (`README.md` of a folder) don't need front matter.
 - `created_by` and `updated_by` are GitHub logins (`gh api user --jq .login`), so a library
-  shared by a team shows who wrote and last changed each document. Task records also have
+  shared by a team shows who wrote each document and everyone who worked on it.
+  `created_by` is one name and never changes. `updated_by` is a list, empty for a new
+  document: each developer who later makes a meaningful change is added once, the creator
+  included, in the order they first changed it, and nobody is removed. Line-by-line
+  history stays in Git (`git log` and `git blame`). Task records also have
   `owner`, the developer working on the task, which `/resume` uses to pick up only that
   developer's tasks. Entries in a task's Done so far, QA outcomes, and decisions end with
   `(<github-username>, YYYY-MM-DD)`. Usernames are written plain, never as `@username`.
   Documents written before these fields existed get them on their next meaningful change.
+  Anyone may edit a document, but only its creator removes it: agents never delete, move, or
+  rename another developer's document (they mark it `deprecated` or ask), and a checkpoint
+  stops on such a change (section 15.1). GitHub can't enforce this on a private repository
+  without a paid plan; with one, a `CODEOWNERS` file and branch protection can.
 - IDs and tags are added only when they provide real benefit.
 
 ### 10.2 Naming
@@ -900,13 +908,16 @@ The canonical procedure is the [checkpoint skill](.claude/skills/checkpoint/SKIL
    its own workflow, and never commit to or push a protected branch. Record the
    branch and whether work is committed in the task's resume point either way.
 5. **Review the library diff** since the last checkpoint, and check it for secrets, credentials,
-   and sensitive data. Stop and report if any are found.
+   and sensitive data. Stop and report if any are found. Also stop and ask when the diff
+   deletes, moves, or renames a document another developer created (its `created_by`, or
+   for an older document its first commit's author), even if it was done by hand: agents
+   never remove another developer's documents; they mark them `deprecated` or ask.
 6. **Check what's staged.** Nothing inside an `active_workspace/` subdirectory is staged (only
    files directly in it), and no clone has been added as an embedded repository.
 7. **Check quality.** Links resolve and no template placeholders remain in finished documents. If the
    structure or conventions changed, update this document.
 8. **Commit, sync, push, and open the pull request.** Confirm the Git author identity and
-   the GitHub login, set `updated_by` on every changed document, then commit on the library
+   the GitHub login, add the developer to `updated_by` on every changed document, then commit on the library
    branch, never on a protected branch, with a message summarizing the session. Merge
    teammates' checkpoints from the same branch on `origin` (several developers share a
    project's `docs/<project>-workspace`), then merge the latest `staging` into the branch (`git pull origin staging`), since another copy or
