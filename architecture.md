@@ -81,6 +81,7 @@ development_library/
 ├── LICENSE                 # proprietary, all rights reserved
 ├── .gitignore              # keeps code clones out of Git
 ├── .claude/settings.json   # shared Claude Code settings (commit attribution off)
+├── .vscode/settings.json   # VS Code: show the code clones in Source Control
 ├── .claude/hooks/          # source of the PC-wide push-to-main safeguard (section 14)
 ├── .claude/skills/         # checkpoint, resume, add-project procedures (section 12)
 ├── developer_note.md       # the user's shortcut keywords (agents update it, never read it for context)
@@ -138,6 +139,7 @@ document exists only once it has real content.
 | `LICENSE` | Legal terms | Proprietary, all rights reserved; third-party content stays with its owner | Licensing changes |
 | `.gitignore` | Keeps code clones out of Git | `/active_workspace/*/`: ignores every subdirectory of `active_workspace/`, so files directly in it stay tracked; also ignores `.claude/settings.local.json` | Tracked/ignored rules change |
 | `.claude/settings.json` | Shared Claude Code settings for sessions started at a library copy, on any developer's PC | Empty commit and pull request attribution, and the push, merge, and branch-deletion hook (section 14) | Claude Code behavior needs enforcing by settings |
+| `.vscode/settings.json` | Shared VS Code settings for a library copy opened as a folder | `git.repositoryScanMaxDepth: 2`, so Source Control lists each clone in `active_workspace/<repo-name>/` (two levels down; VS Code's default scans one) next to the library, and `scm.alwaysShowRepositories` | Editor behavior every copy needs changes |
 | `.claude/skills/` | The long, occasional procedures, loaded only when used | `checkpoint`, `resume`, and `add-project` skills; `AGENTS.md` links to each | A procedure changes |
 | `.claude/hooks/` | Versioned source of the PC-wide push-to-main safeguard | `block_push_to_main.py`, installed into `~/.claude/hooks/` (section 14) | The safeguard changes |
 
