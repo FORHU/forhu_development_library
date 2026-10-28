@@ -4,6 +4,12 @@
     "pr": "",
     "sessionUrl": false
   },
+  "sandbox": {
+    "excludedCommands": ["git *", "gh *"],
+    "network": {
+      "allowedDomains": ["github.com", "api.github.com", "*.githubusercontent.com"]
+    }
+  },
   "hooks": {
     "PreToolUse": [
       {
