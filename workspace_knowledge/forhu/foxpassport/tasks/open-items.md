@@ -56,7 +56,7 @@ Saved as `workspace_knowledge/forhu/foxpassport/tasks/open-items.md`. Carries fo
   `staging`, no upstream set, uncommitted); API and mobile clones on `main`. Library:
   `docs/foxpassport-workspace`, this copy's one long-lived library branch (earlier branches
   `docs/foxpassport-resume-point` and `docs/foxpassport-open-items-28-oct` are merged), open
-  pull request FORHU/forhu_development_library#9. A branch created with
+  pull request FORHU/forhu_development_library#10 (the 28 Oct checkpoint). A branch created with
   `git switch -c <name> origin/staging` tracks
   `origin/staging`, so a bare `git push` would target `staging`; run
   `git branch --unset-upstream` and push with `git push -u origin <name>`.
