@@ -7,7 +7,7 @@ updated: 2026-10-28
 # fox-passport-republic-api
 
 The FoxPassport backend. Work spanning the API and the web or mobile app is documented at
-the [project level](../README.md); this page holds only what is specific to the API.
+the [project level](../../README.md); this page holds only what is specific to the API.
 
 ## Role
 
@@ -42,7 +42,7 @@ deliver, and a push to `main` deploys dev (`.github/workflows/deploy-dev.yml`). 
 
 - **Tests use a database.** Before the full suite, apply new migrations to the local test
   database `foxpassportrepublic_test` (`tests/setup.ts` explains why). The command is in
-  [open items](../tasks/open-items.md), next step 1. The repository's `README.md` still
+  [open items](../../tasks/open-items.md), next step 1. The repository's `README.md` still
   says tests need no database, which is outdated.
 - **Migrations fail quietly.** Read `docs/GOTCHAS.md` before touching migrations, the
   schema, or moving files: Prisma can generate a migration that drops tables, and
@@ -54,7 +54,7 @@ deliver, and a push to `main` deploys dev (`.github/workflows/deploy-dev.yml`). 
 
 ## Where its own docs live
 
-See the project README's [Where the docs live](../README.md#where-the-docs-live) table.
+See the project README's [Where the docs live](../../README.md#where-the-docs-live) table.
 Outdated: `README.md`'s Auth model and its `ACCESS_TOKEN_SECRET` / `REFRESH_TOKEN_SECRET`
 config (JWT removed 21 Oct 2026); current: `docs/BETTER-AUTH-CONSOLIDATION.md`. Open work
 list: `docs/NEXT.md`.
@@ -66,4 +66,4 @@ list: `docs/NEXT.md`.
 
 ## Tasks
 
-- None of its own yet. Cross-repository work: [open items](../tasks/open-items.md).
+- None of its own yet. Cross-repository work: [open items](../../tasks/open-items.md).

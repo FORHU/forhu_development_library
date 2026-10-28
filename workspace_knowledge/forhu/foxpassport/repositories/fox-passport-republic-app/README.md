@@ -7,7 +7,7 @@ updated: 2026-10-28
 # fox-passport-republic-app
 
 The FoxPassport web app. Work spanning the web app and the API or mobile app is documented
-at the [project level](../README.md); this page holds only what is specific to the web app.
+at the [project level](../../README.md); this page holds only what is specific to the web app.
 
 ## Role
 
@@ -58,7 +58,7 @@ through the product's GitHub Project board.
 
 ## Where its own docs live
 
-See the project README's [Where the docs live](../README.md#where-the-docs-live) table.
+See the project README's [Where the docs live](../../README.md#where-the-docs-live) table.
 The team's main open-work list is `docs/NEXT.md` (§2 verification, §3 decisions). Outdated:
 the auth section of `docs/ARCHITECTURE.md` (describes the `fox_token` cookies removed
 21 Oct 2026).
@@ -73,5 +73,5 @@ the auth section of `docs/ARCHITECTURE.md` (describes the `fox_token` cookies re
 ## Tasks
 
 - None of its own yet. The app fix and cross-repository work are in
-  [open items](../tasks/open-items.md).
-- Daily reports: in the project's [report_summary/](../report_summary/2026-10-28.md) (reports are kept at the project level).
+  [open items](../../tasks/open-items.md).
+- Daily reports: in the project's [report_summary/](../../report_summary/2026-10-28.md) (reports are kept at the project level).

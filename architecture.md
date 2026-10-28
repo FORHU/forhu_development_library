@@ -97,7 +97,8 @@ development_library/
 │       ├── README.md       # index of the group's projects
 │       └── <project>/
 │           ├── README.md   # the project's canonical overview
-│           └── <repo-name>/README.md  # one per registered repository (section 4.3)
+│           └── repositories/
+│               └── <repo-name>/README.md  # one per registered repository (section 4.3)
 ├── knowledge/
 │   └── README.md           # optional reusable knowledge; documents added only when needed
 └── templates/
@@ -208,26 +209,28 @@ Rules:
 | Substantial, multi-step, or ongoing tasks: requirements, implementation notes, QA outcomes, known limitations (outcomes also go into the permanent documents above) | `tasks/<task>.md` (section 4.4) |
 | Engineering and architecture decisions | `decisions/NNNN-<short-title>.md` (section 5) |
 | Long lists of links and external references | `references.md` |
-| A daily summary for people, written at every checkpoint: what we've done today, current tasks, next tasks, completed, blockers | `report_summary/YYYY-MM-DD-<github-username>.md`, from [templates/report-summary-template.md](templates/report-summary-template.md), one per developer per day, at the project level only, with a section per repository worked on (section 15.1) |
+| A daily summary for people, written at every checkpoint: a plain-language summary anyone can read, then details for the team (what we've done today, current tasks, next tasks, completed, blockers) | `report_summary/YYYY-MM-DD-<github-username>.md`, from [templates/report-summary-template.md](templates/report-summary-template.md), one per developer per day, at the project level only, with a section per repository worked on (section 15.1) |
 
 Existing canonical documents are updated whenever possible. A separate document is created
 only when content becomes too large for its current home.
 
-**Project level or repository level.** Each registered repository has its own folder,
-`<project>/<repo-name>/` (the repository's exact name, as in `active_workspace/`). A
-document goes where its scope is:
+**Project level or repository level.** Each registered repository has its own folder inside
+the project's `repositories/` folder, `<project>/repositories/<repo-name>/` (the repository's
+exact name, as in `active_workspace/`), so project-level documents and repository folders
+never mix. A document goes where its scope is:
 
-- **One repository only** → `<project>/<repo-name>/`: its `README.md` (role, setup,
+- **One repository only** → `<project>/repositories/<repo-name>/`: its `README.md` (role, setup,
   commands, branch and pull request rules, quirks, links to the repository's own docs, from
   [templates/repository-template.md](templates/repository-template.md)), and its own
-  `tasks/`, `requirements/`, and `decisions/`.
+  `tasks/`, `requirements/`, `decisions/`, and any folder the team adds for that repository
+  (such as `engineering/`).
 - **Two or more repositories** (a feature built in the API, web, and mobile together) →
-  the project level, `<project>/tasks/`, `requirements/`, `decisions/`, so the repositories
+  the project level, `<project>/architecture.md`, `tasks/`, `requirements/`, `decisions/`, so the repositories
   build the same thing from one document. A repository folder links to it instead of
   copying it.
 
-In the paths below, `<project>/` means the project folder or a repository folder inside it,
-whichever fits the scope.
+In the paths below, `<project>/` means the project folder or a repository folder in its
+`repositories/`, whichever fits the scope.
 
 ### 4.4 Tasks
 
@@ -260,17 +263,18 @@ its requirements and implementation history are not lost when the work ends.
 ```text
 workspace_knowledge/<group>/<project>/
 ├── README.md               project overview and the Repositories table (the registry)
-├── architecture.md
+├── architecture.md         how the repositories fit together
 ├── references.md
 ├── requirements/           shared by two or more repositories
 ├── tasks/                  work spanning two or more repositories
 ├── decisions/
 ├── report_summary/         YYYY-MM-DD-<github-username>.md: a developer's day, written at each checkpoint
-└── <repo-name>/            one per registered repository
-    ├── README.md           role, setup, commands, branch rules, quirks, links to its docs
-    ├── requirements/
-    ├── tasks/              work in this repository only
-    └── decisions/
+└── repositories/           one folder per registered repository, nothing else
+    └── <repo-name>/
+        ├── README.md       role, setup, commands, branch rules, quirks, links to its docs
+        ├── requirements/
+        ├── tasks/          work in this repository only
+        └── decisions/
 ```
 
 Only the project `README.md` and each registered repository's `README.md` exist from the
@@ -289,7 +293,7 @@ The canonical procedure is the
 4. Add the project to `workspace_knowledge/<group>/README.md` (and the group to
    `workspace_knowledge/README.md` if new).
 5. Register its repositories in the README's Repositories table once they are known, and
-   create each one's `<repo-name>/README.md` from the repository template.
+   create each one's `repositories/<repo-name>/README.md` from the repository template.
 6. Record its GitHub Project board in the README's Issue tracking section (section 11.5),
    found from the boards its repositories are linked to and confirmed with the developer.
 
@@ -494,10 +498,10 @@ never created in advance.
 | Template | Creates | Sections |
 |---|---|---|
 | [project-template.md](templates/project-template.md) | `workspace_knowledge/<group>/<project>/README.md` | Overview, technology stack (implemented vs. planned), repositories, architecture summary, constraints and conventions, related references, current status |
-| [repository-template.md](templates/repository-template.md) | `workspace_knowledge/<group>/<project>/<repo-name>/README.md` | Role, setup and commands, branch and pull request rules, quirks, where its own docs live, current state |
+| [repository-template.md](templates/repository-template.md) | `workspace_knowledge/<group>/<project>/repositories/<repo-name>/README.md` | Role, setup and commands, branch and pull request rules, quirks, where its own docs live, current state |
 | [decision-template.md](templates/decision-template.md) | `workspace_knowledge/<group>/<project>/decisions/NNNN-<short-title>.md` | Context and problem, options, decision, rationale, consequences, related documents |
 | [requirement-template.md](templates/requirement-template.md) | `workspace_knowledge/<group>/<project>/requirements/<area>.md` | Summary, users and permissions, behavior and business rules, edge cases, acceptance criteria, affected repositories, related documents |
-| [report-summary-template.md](templates/report-summary-template.md) | `workspace_knowledge/<group>/<project>/report_summary/YYYY-MM-DD-<github-username>.md` | What we've done today, current tasks, next tasks, completed, blockers |
+| [report-summary-template.md](templates/report-summary-template.md) | `workspace_knowledge/<group>/<project>/report_summary/YYYY-MM-DD-<github-username>.md` | A plain-language summary for anyone, then details: what we've done today, current tasks, next tasks, completed, blockers |
 | [task-template.md](templates/task-template.md) | `workspace_knowledge/<group>/<project>/tasks/<task>.md` | Status and resume point (first, so resuming reads only it), objective, affected repositories, requirements with scope, acceptance criteria, testing requirements, dependencies and open questions, implementation notes, QA outcomes, known limitations, permanent documentation updated |
 
 Rules:
@@ -690,12 +694,16 @@ The library records which one in the project README's **Issue tracking** section
 - **Linking tasks:** `/start-task` asks for the task's issue, links an existing one or
   creates one on a yes, and records it on the task record's **Issues** line.
 - **Syncing status:** a checkpoint moves each linked issue to the option mapped to its task's
-  state (section 15.1), never backwards from a status people set, and never closes it.
-- **Closing:** a code pull request for a linked issue says `Closes #<number>`. GitHub closes
-  the issue only when the pull request merges into the repository's default branch, so with
-  pull requests to `staging` the issue stays open until delivery or until the user closes it.
+  state (section 15.1), never backwards from a status people set.
+- **Closing: delivered to `staging` means closed.** A code pull request for a linked issue
+  says `Closes #<number>`, but GitHub acts on that only when the pull request merges into the
+  repository's default branch, usually `main`. So once a linked pull request is merged into
+  `staging`, the agent confirms the merge, closes the issue
+  (`gh issue close <number> --reason completed`), and moves it to the board option mapped to
+  `done`, at the next checkpoint or `/resume`, or right away when the user says it merged.
 - **Authorization:** issues and boards are visible to the whole team, so agents change them
-  only as above, at the user's request, and never close, delete, or transfer issues.
+  only as above, at the user's request. They close an issue only when its pull request is
+  merged into `staging`, and never reopen, delete, transfer, or lock issues.
 
 ## 12. AI tool instructions
 
@@ -869,7 +877,10 @@ From the root, agents work in a clone through its path, for example
   tools, and manual `git push` are not blocked.
 - Git history is the record of every change, so commit messages summarize what changed and why.
 - **Authorship:** commits and pull requests show only the user as author, in the library and in
-  every code repository. AI agents are never added as co-authors or collaborators: no
+  every code repository. AI agents are never added as co-authors or collaborators: agents
+  never invite an AI, bot, or agent account as a repository collaborator, team or
+  organization member, reviewer, or issue assignee, and never change repository or
+  organization access (that is the user's); and there are no
   `Co-Authored-By` trailers naming an AI, no "Generated with" lines, and no AI attribution in
   commit messages or pull request descriptions. For Claude Code this is also enforced by
   setting `attribution` to `{"commit": "", "pr": "", "sessionUrl": false}`: in the user's
@@ -904,8 +915,9 @@ The canonical procedure is the [checkpoint skill](.claude/skills/checkpoint/SKIL
    next steps starting with the very next action, the working branch in each repository, and
    blockers and open questions. Ongoing work without a task record gets one now. Issues
    linked to those tasks have their board status synced with the task's state (section 11.5).
-2. **Write the report summaries.** From the report summary template, with five sections
-   (what we've done today, current tasks, next tasks, completed, blockers), one per developer
+2. **Write the report summaries.** From the report summary template: a short plain-language
+   summary for anyone (non-technical readers included), then the details (what we've done
+   today, current tasks, next tasks, completed, blockers), one per developer
    per day, at the project level only: `report_summary/YYYY-MM-DD-<github-username>.md`, with
    a section per repository worked on. Repository folders get no reports. The same
    developer's later checkpoint that day updates it in place; teammates never edit each
@@ -953,7 +965,7 @@ When the user asks to continue or resume:
    In a full copy, list open library pull requests (`gh pr list`) and switch to this work's
    branch instead.
 2. Find task records whose state is `in progress` or `blocked` in
-   `workspace_knowledge/<group>/<project>/tasks/` and each `<project>/<repo-name>/tasks/`.
+   `workspace_knowledge/<group>/<project>/tasks/` and each `<project>/repositories/<repo-name>/tasks/`.
    Resume only the current developer's (`owner` is their GitHub login, or no owner yet);
    list teammates' by title and owner without loading them. In a per-project working copy (section
    6.5), only that project's tasks.

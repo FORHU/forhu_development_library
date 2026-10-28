@@ -4,7 +4,7 @@ Keywords I use with agents. Agents add to this list whenever a new shortcut is c
 
 | Keyword | Use |
 |---|---|
-| **checkpoint** / **turning point** | Stop for now: save where each task is (next step, branches), write my report summary for today in the project's `report_summary/` folder, with a section per repository worked on (`YYYY-MM-DD-<my-github-username>.md`: what we've done today, current tasks, next tasks, completed, blockers), commit the library branch, push it, and open a pull request to `staging`. Code repositories are committed only if I name them. I merge the pull request myself on GitHub. |
+| **checkpoint** / **turning point** | Stop for now: save where each task is (next step, branches), write my report summary for today in the project's `report_summary/` folder, with a section per repository worked on (`YYYY-MM-DD-<my-github-username>.md`: a short plain-language summary anyone can read, then the details: what we've done today, current tasks, next tasks, completed, blockers), commit the library branch, push it, and open a pull request to `staging`. Code repositories are committed only if I name them. I merge the pull request myself on GitHub. |
 | **continue** / **resume** | Pick up from the last checkpoint's next step, on the project's `docs/<project>-workspace` branch. Only my own open tasks; teammates' are listed by owner. |
 | **commit library** | Commit only the library's changes, on the project's `docs/<project>-workspace` branch (never `staging` or `main`). No push. |
 | **commit project** | Commit only this project's code repositories: one commit per changed repository, each on its own task branch following that repository's rules (for example, a branch from `staging`). No push. **commit project api** (or another repository) limits it to one. |
@@ -28,7 +28,7 @@ branch.
 | `/checkpoint` | Same as **checkpoint**. |
 | `/resume` | Same as **continue**. |
 | `/start-task <type>/<name>` | Start a code task (also **start task**): confirms which repositories it touches, links or (if I say yes) creates the task's issue on the project's board, checks each one, creates the same task branch in each from `staging`, and creates the task record. Nothing is committed. |
-| `/create-issue <title>` | Same as **create issue**. `/start-task` also offers to link or create the task's issue, and a checkpoint moves linked issues on the board to match their task's state. |
+| `/create-issue <title>` | Same as **create issue**. `/start-task` also offers to link or create the task's issue, and a checkpoint moves linked issues on the board to match their task's state. Once an issue's pull request is merged into `staging`, the agent closes the issue (delivered to `staging` = closed). |
 | `/add-project <name>` | Onboard a project: asks me for its group and repository URLs, inspects and registers each repository, clones with my OK, records its GitHub Project board (checking which board the repositories use, or asking me), writes its README, and validates. Nothing is committed until a checkpoint. |
 
 ## Using the terminal

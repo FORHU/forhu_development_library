@@ -68,7 +68,7 @@ snapshots of work since merged. Nothing else in it is needed.
        static images to S3/CloudFront; Facebook sign-in (parked); the foxpassport.com launch.
   3. Ask the team whether to rebuild the app's `chore/responsive-phase-0` (7 unmerged commits
      from 26 Aug, pushed as a backup on 28 Oct) as a pull request into `staging`; see the
-     [app notes](../fox-passport-republic-app/README.md#quirks-and-gotchas).
+     [app notes](../repositories/fox-passport-republic-app/README.md#quirks-and-gotchas).
   4. Optional: release the app's staging commits to `main` (a push to `main` deploys dev
      through `deploy-dev.yml`, so the team decides when); review the mobile repository's
      open pull requests and its release.
@@ -143,4 +143,4 @@ Pending.
   each repository's own docs; the team's docs stay in the repositories). 28 Oct: main
   features, goals and constraints, full stack, architecture summary, the outdated auth
   docs in the repositories, and the corrected deploy trigger (dev deploys on pushes to
-  `main`). Added daily report summaries for 28 Oct ([project](../report_summary/2026-10-28.md) and [app](../fox-passport-republic-app/report_summary/2026-10-28.md)).
+  `main`). Added the daily report summary for 28 Oct ([project](../report_summary/2026-10-28.md); the app's report was folded into it).
