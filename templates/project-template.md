@@ -36,6 +36,18 @@ verified names and URLs. Clones live in `active_workspace/<repository>/`.
 |---|---|---|---|
 | | | | |
 
+## Issue tracking
+
+The GitHub Project board where this project's issues are tracked, used by `/create-issue`,
+`/start-task`, and checkpoints. `Pending` until confirmed with the developer; `None` if the
+project has no board.
+
+- **Board:** `<owner>` project `<number>`, <board URL>
+- **Status mapping** (the board's own option names): planned → `<option>`; in progress →
+  `<option>`; done → `<option>`. Other options (such as QA states) are set by people, not
+  agents.
+- **Default repository for new issues:** `<repo-name>`, or the repository the work belongs to
+
 ## Architecture summary
 
 The main components, their responsibilities, and how they interact. Link to detailed
