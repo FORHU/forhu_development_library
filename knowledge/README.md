@@ -20,3 +20,9 @@ Project-specific implementation details belong in `workspace_knowledge/`; genera
 of how a technology works belong here when useful across projects.
 
 Full rules: [architecture.md](../architecture.md#7-shared-knowledge).
+
+## Topics
+
+| Topic | What it covers |
+|---|---|
+| [antigravity/](antigravity/README.md) | Antigravity's customization system: rules, skills, plugins, hooks, MCP servers, and JSON configs, and how this library's rules and skills reach it |
