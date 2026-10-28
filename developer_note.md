@@ -26,6 +26,7 @@ branch.
 |---|---|
 | `/checkpoint` | Same as **checkpoint**. |
 | `/resume` | Same as **continue**. |
+| `/start-task <type>/<name>` | Start a code task (also **start task**): confirms which repositories it touches, checks each one, creates the same task branch in each from `staging`, and creates the task record. Nothing is committed. |
 | `/add-project <name>` | Onboard a project: asks me for its group and repository URLs, inspects and registers each repository, clones with my OK, writes its README, and validates. Nothing is committed until a checkpoint. |
 
 ## Using the terminal

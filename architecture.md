@@ -83,7 +83,8 @@ development_library/
 ├── .claude/settings.json   # shared Claude Code settings (commit attribution off)
 ├── .vscode/settings.json   # VS Code: show the code clones in Source Control
 ├── .claude/hooks/          # source of the PC-wide push-to-main safeguard (section 14)
-├── .claude/skills/         # checkpoint, resume, add-project procedures (section 12)
+├── .claude/skills/         # checkpoint, resume, add-project, start-task procedures (section 12)
+├── .agents/skills.json     # points Antigravity at .claude/skills/ (section 12)
 ├── developer_note.md       # the user's shortcut keywords (agents update it, never read it for context)
 ├── complete_cloning_guide.md # how to clone libraries, project copies, and code repositories
 ├── active_workspace/
@@ -142,7 +143,8 @@ document exists only once it has real content.
 | `.gitignore` | Keeps code clones out of Git | `/active_workspace/*/`: ignores every subdirectory of `active_workspace/`, so files directly in it stay tracked; also ignores `.claude/settings.local.json` | Tracked/ignored rules change |
 | `.claude/settings.json` | Shared Claude Code settings for sessions started at a library copy, on any developer's PC | Empty commit and pull request attribution; the push, merge, and branch-deletion hook (section 14); and sandbox settings that run `git` and `gh` outside the sandbox (the sandbox write-protects `.git/` and blocks the network, so they would otherwise fail and be retried) and let sandboxed commands reach GitHub. Excluded commands still go through permissions and the hook | Claude Code behavior needs enforcing by settings |
 | `.vscode/settings.json` | Shared VS Code settings for a library copy opened as a folder | `git.repositoryScanMaxDepth: 2`, so Source Control lists each clone in `active_workspace/<repo-name>/` (two levels down; VS Code's default scans one) next to the library, `git.scanRepositories: ["active_workspace"]` to scan that folder directly, and `scm.alwaysShowRepositories`. VS Code reads them when the window opens, so reload the window after they change | Editor behavior every copy needs changes |
-| `.claude/skills/` | The long, occasional procedures, loaded only when used | `checkpoint`, `resume`, and `add-project` skills; `AGENTS.md` links to each | A procedure changes |
+| `.claude/skills/` | The long, occasional procedures, loaded only when used | `checkpoint`, `resume`, `add-project`, and `start-task` skills; `AGENTS.md` links to each | A procedure changes |
+| `.agents/skills.json` | Lets Antigravity load the same skills | One entry, `.claude/skills`, so Antigravity and Claude Code share one copy of each skill | Antigravity's skill discovery changes |
 | `.claude/hooks/` | Versioned source of the PC-wide push-to-main safeguard | `block_push_to_main.py`, installed into `~/.claude/hooks/` (section 14) | The safeguard changes |
 
 Rules for root files:
@@ -602,7 +604,7 @@ repository's own instructions while working in it.
 | `developer_note.md` | Never as task context; only to update it when a user shortcut is added or changed |
 | Clones in `active_workspace/` | Only the repositories the task involves |
 | A code repository's instruction files | Always, before working in that repository (section 12) |
-| Skills in `.claude/skills/` | Only when invoked: at a checkpoint, resume, or when adding a project |
+| Skills in `.claude/skills/` | Only when invoked: at a checkpoint, resume, when adding a project, or when starting a code task |
 
 The library is never loaded in full by default.
 
@@ -632,14 +634,16 @@ the whole session. These habits keep it low:
 | Agents supporting the `AGENTS.md` convention | `AGENTS.md` | Root `AGENTS.md` |
 | Claude Code | `CLAUDE.md` | Root `CLAUDE.md` adapter containing `@AGENTS.md`, which imports it automatically |
 | GitHub Copilot | `.github/copilot-instructions.md` | Add an adapter only if needed |
+| Antigravity | `AGENTS.md` (walking up to the repository root); skills from `.agents/` | Root `AGENTS.md`; `.agents/skills.json` points it at `.claude/skills/`, so both tools share one copy of each skill ([knowledge/antigravity/](knowledge/antigravity/README.md)) |
 | Chat assistants without file loading | Nothing | Paste `AGENTS.md` into custom instructions |
 
 Rules:
 
 - `AGENTS.md` is the single source of agent rules. Long procedures used only occasionally
-  (checkpoint, resume, adding a project) live in `.claude/skills/<name>/SKILL.md`, and
-  `AGENTS.md` links to each, so they load only when needed. Claude Code runs them as slash
-  commands; other agents read the linked file.
+  (checkpoint, resume, adding a project, starting a code task) live in
+  `.claude/skills/<name>/SKILL.md`, and `AGENTS.md` links to each, so they load only when
+  needed. Claude Code runs them as slash commands; Antigravity loads the same files through
+  `.agents/skills.json`; other agents read the linked file. A skill is never copied per tool.
 - An adapter is added only when a tool in real use ignores `AGENTS.md`, and it contains only a
   pointer or import plus tool-specific differences.
 - A code repository's own instruction files apply alongside this library's when an agent works
