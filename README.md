@@ -23,6 +23,8 @@ local workspace where project code repositories are cloned. Their code is never 
 - **A project's documentation:** `workspace_knowledge/<group>/<project>/README.md`, with its
   tasks, requirements, and decisions beside it.
 - **A project's repositories:** the Repositories table in its README.
+- **A project's GitHub Project board:** the Issue tracking section in its README. Say
+  **create issue** (`/create-issue`) to add an issue to it.
 - **A repository's code:** `active_workspace/<repo-name>/`, once cloned.
 - **Shared technical knowledge:** [knowledge/](knowledge/README.md).
 

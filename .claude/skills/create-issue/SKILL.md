@@ -16,8 +16,10 @@ confirms the draft. No AI attribution in titles, bodies, or comments.
    find the board before asking:
    - Check which boards the registered repositories are linked to:
      `gh api graphql -f query='{repository(owner:"<owner>",name:"<repo>"){projectsV2(first:10){nodes{number title url closed}}}}'`.
-     A board shared by all of the project's repositories is the likely one; ignore closed
-     boards.
+     A board can link many repositories, and a repository can be on many boards. A board
+     shared by all of the project's repositories is the likely one; ignore closed boards.
+     If a repository is also on its own open board, record it under **Per-repository
+     boards** and add its issues to both, unless the developer says otherwise.
    - If none is found, or more than one open board fits, ask the developer which board (if
      any) the project uses; `gh project list --owner <owner>` lists the candidates. Never pick
      one on a guess.
@@ -54,13 +56,14 @@ confirms the draft. No AI attribution in titles, bodies, or comments.
    - **Parent issue,** if it's part of a larger one.
 
    Create it only after the user confirms or edits the draft.
-5. **Create and add to the board.**
+5. **Create and add to the board** (and to the repository's own board, if the README lists
+   one under **Per-repository boards**; steps 5 and 6 then run for each board).
    - `gh issue create --repo <owner>/<repo> --title "<title>" --body "<body>" [--label <label>]`
      prints the issue URL.
    - `gh project item-add <number> --owner <board-owner> --url <issue-url> --format json`
      adds it and returns the item's `id` (adding an issue already on the board returns its
      existing item).
-6. **Set the board status.**
+6. **Set the board fields.**
    - `gh project view <number> --owner <board-owner> --format json` gives the board's `id`.
    - `gh project field-list <number> --owner <board-owner> --format json` gives the status
      field's `id` and its options' `id`s.
@@ -110,6 +113,6 @@ Steps:
   issues linked to its tasks).
 - Never close, reopen, delete, transfer, or lock issues, and never edit or remove board items
   the user didn't ask about. The user closes issues, or a merged pull request does
-  (`Closes #N`, see `AGENTS.md` step 11).
+  (`Closes #N`, see `AGENTS.md` step 5).
 - `gh` needs the `project` scope for boards: if `gh auth status` doesn't list it, ask the
   user to run `gh auth refresh -s project`.

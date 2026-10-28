@@ -27,9 +27,9 @@ branch.
 |---|---|
 | `/checkpoint` | Same as **checkpoint**. |
 | `/resume` | Same as **continue**. |
-| `/start-task <type>/<name>` | Start a code task (also **start task**): confirms which repositories it touches, checks each one, creates the same task branch in each from `staging`, and creates the task record. Nothing is committed. |
+| `/start-task <type>/<name>` | Start a code task (also **start task**): confirms which repositories it touches, links or (if I say yes) creates the task's issue on the project's board, checks each one, creates the same task branch in each from `staging`, and creates the task record. Nothing is committed. |
 | `/create-issue <title>` | Same as **create issue**. `/start-task` also offers to link or create the task's issue, and a checkpoint moves linked issues on the board to match their task's state. |
-| `/add-project <name>` | Onboard a project: asks me for its group and repository URLs, inspects and registers each repository, clones with my OK, writes its README, and validates. Nothing is committed until a checkpoint. |
+| `/add-project <name>` | Onboard a project: asks me for its group and repository URLs, inspects and registers each repository, clones with my OK, records its GitHub Project board (checking which board the repositories use, or asking me), writes its README, and validates. Nothing is committed until a checkpoint. |
 
 ## Using the terminal
 
@@ -145,7 +145,7 @@ clean on `main`.
    - **Cloning:** say yes to clone each repository into `active_workspace/`.
 
    Meanwhile it creates the `docs/storefront-workspace` branch (this copy's only library branch), hides other projects' docs in this copy,
-   inspects each repository, writes the project's README (its Repositories table is the
+   inspects each repository, records the project's GitHub Project board, writes the project's README (its Repositories table is the
    registry), and validates everything. Nothing is committed yet.
 
 6. Open the pull request:
