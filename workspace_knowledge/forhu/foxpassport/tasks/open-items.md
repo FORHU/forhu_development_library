@@ -50,7 +50,8 @@ Saved as `workspace_knowledge/forhu/foxpassport/tasks/open-items.md`. Carries fo
        and capacity, option (a) or (b); names for the 5 old event category groups (ADR 0001).
      - §3 Needs access: the duplicate package venues query on the dev and prod databases;
        static images to S3/CloudFront; Facebook sign-in (parked); the foxpassport.com launch.
-  3. Optional: release the app's staging commits to `main`; review the mobile repository's
+  3. Optional: release the app's staging commits to `main` (a push to `main` deploys dev
+     through `deploy-dev.yml`, so the team decides when); review the mobile repository's
      open pull requests and its release.
 - **Working branches** (28 Oct 2026): app `fix/remove-stale-nav-and-routes` (from
   `staging`, no upstream set, uncommitted); API and mobile clones on `main`. Library:
@@ -120,4 +121,7 @@ Pending.
 
 - [FoxPassport README](../README.md): authentication and payments in the stack, commit and
   cross-repository branch conventions, current status, and "Where the docs live" (links to
-  each repository's own docs; the team's docs stay in the repositories).
+  each repository's own docs; the team's docs stay in the repositories). 28 Oct: main
+  features, goals and constraints, full stack, architecture summary, the outdated auth
+  docs in the repositories, and the corrected deploy trigger (dev deploys on pushes to
+  `main`).
