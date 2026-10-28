@@ -14,7 +14,7 @@ local workspace where project code repositories are cloned. Their code is never 
 | [active_workspace/](active_workspace/README.md) | Local clones of code repositories (never committed) |
 | [workspace_knowledge/](workspace_knowledge/README.md) | Permanent project documentation: `workspace_knowledge/<group>/<project>/` |
 | [knowledge/](knowledge/README.md) | Optional technical knowledge reusable across projects |
-| [templates/](templates/) | Document formats: project, decision, requirement, task |
+| [templates/](templates/) | Document formats: project, repository, decision, requirement, task |
 | [developer_note.md](developer_note.md) | My note: the keywords I use with agents |
 | [complete_cloning_guide.md](complete_cloning_guide.md) | Step-by-step cloning: libraries, project copies, code repositories |
 

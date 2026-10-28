@@ -95,11 +95,13 @@ development_library/
 │   └── <group>/
 │       ├── README.md       # index of the group's projects
 │       └── <project>/
-│           └── README.md   # the project's canonical overview
+│           ├── README.md   # the project's canonical overview
+│           └── <repo-name>/README.md  # one per registered repository (section 4.3)
 ├── knowledge/
 │   └── README.md           # optional reusable knowledge; documents added only when needed
 └── templates/
     ├── project-template.md
+    ├── repository-template.md
     ├── decision-template.md
     ├── requirement-template.md
     └── task-template.md
@@ -206,6 +208,22 @@ Rules:
 Existing canonical documents are updated whenever possible. A separate document is created
 only when content becomes too large for its current home.
 
+**Project level or repository level.** Each registered repository has its own folder,
+`<project>/<repo-name>/` (the repository's exact name, as in `active_workspace/`). A
+document goes where its scope is:
+
+- **One repository only** → `<project>/<repo-name>/`: its `README.md` (role, setup,
+  commands, branch and pull request rules, quirks, links to the repository's own docs, from
+  [templates/repository-template.md](templates/repository-template.md)), and its own
+  `tasks/`, `requirements/`, and `decisions/`.
+- **Two or more repositories** (a feature built in the API, web, and mobile together) →
+  the project level, `<project>/tasks/`, `requirements/`, `decisions/`, so the repositories
+  build the same thing from one document. A repository folder links to it instead of
+  copying it.
+
+In the paths below, `<project>/` means the project folder or a repository folder inside it,
+whichever fits the scope.
+
 ### 4.4 Tasks
 
 A task document records one piece of work (a feature, fix, or change) from start to finish, so
@@ -234,15 +252,21 @@ its requirements and implementation history are not lost when the work ends.
 
 ```text
 workspace_knowledge/<group>/<project>/
-├── README.md
+├── README.md               project overview and the Repositories table (the registry)
 ├── architecture.md
 ├── references.md
-├── requirements/
-├── tasks/
-└── decisions/
+├── requirements/           shared by two or more repositories
+├── tasks/                  work spanning two or more repositories
+├── decisions/
+└── <repo-name>/            one per registered repository
+    ├── README.md           role, setup, commands, branch rules, quirks, links to its docs
+    ├── requirements/
+    ├── tasks/              work in this repository only
+    └── decisions/
 ```
 
-None of these exist by default. Each is created only when there is content for it.
+Only the project `README.md` and each registered repository's `README.md` exist from the
+start. Everything else is created only when there is content for it.
 
 ### 4.6 Adding a project
 
@@ -256,7 +280,8 @@ The canonical procedure is the
 3. Fill in verified facts; mark everything else Pending.
 4. Add the project to `workspace_knowledge/<group>/README.md` (and the group to
    `workspace_knowledge/README.md` if new).
-5. Register its repositories in the README's Repositories table once they are known.
+5. Register its repositories in the README's Repositories table once they are known, and
+   create each one's `<repo-name>/README.md` from the repository template.
 
 ### 4.7 Requirements
 
@@ -456,6 +481,7 @@ never created in advance.
 | Template | Creates | Sections |
 |---|---|---|
 | [project-template.md](templates/project-template.md) | `workspace_knowledge/<group>/<project>/README.md` | Overview, technology stack (implemented vs. planned), repositories, architecture summary, constraints and conventions, related references, current status |
+| [repository-template.md](templates/repository-template.md) | `workspace_knowledge/<group>/<project>/<repo-name>/README.md` | Role, setup and commands, branch and pull request rules, quirks, where its own docs live, current state |
 | [decision-template.md](templates/decision-template.md) | `workspace_knowledge/<group>/<project>/decisions/NNNN-<short-title>.md` | Context and problem, options, decision, rationale, consequences, related documents |
 | [requirement-template.md](templates/requirement-template.md) | `workspace_knowledge/<group>/<project>/requirements/<area>.md` | Summary, users and permissions, behavior and business rules, edge cases, acceptance criteria, affected repositories, related documents |
 | [task-template.md](templates/task-template.md) | `workspace_knowledge/<group>/<project>/tasks/<task>.md` | Status and resume point (first, so resuming reads only it), objective, affected repositories, requirements with scope, acceptance criteria, testing requirements, dependencies and open questions, implementation notes, QA outcomes, known limitations, permanent documentation updated |
@@ -825,7 +851,8 @@ When the user asks to continue or resume:
    In a full copy, list open library pull requests (`gh pr list`) and switch to this work's
    branch instead.
 2. Find task records whose state is `in progress` or `blocked` in
-   `workspace_knowledge/<group>/<project>/tasks/`. In a per-project working copy (section
+   `workspace_knowledge/<group>/<project>/tasks/` and each `<project>/<repo-name>/tasks/`.
+   In a per-project working copy (section
    6.5), only that project's tasks.
 3. Read only each one's Status and resume point section at the top.
 4. Check each listed clone's branch and status against what the resume point recorded, and

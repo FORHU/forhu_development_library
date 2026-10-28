@@ -6,8 +6,10 @@ updated: YYYY-MM-DD
 
 # <Requirement area>
 
-Saved as `workspace_knowledge/<group>/<project>/requirements/<area>.md`. The canonical
-specification for this behavior across every repository that implements it.
+Saved as `workspace_knowledge/<group>/<project>/requirements/<area>.md` when two or more
+repositories implement it, or `<project>/<repo-name>/requirements/<area>.md` when only one
+does. The canonical specification for this behavior across every repository that implements
+it.
 
 ## Summary
 
