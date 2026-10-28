@@ -102,9 +102,26 @@ Steps:
    `gh project field-create <number> --owner <owner> --name Priority --data-type SINGLE_SELECT --single-select-options "P0,P1,P2"`
    (and likewise Size and Area; `--data-type NUMBER` for Estimate, `DATE` for the dates).
 3. Link each registered repository: `gh project link <number> --owner <owner> --repo <owner>/<repo>`.
-4. The Status options and the views can't be set through `gh`: ask the developer to rename
-   the Status options and to create the board views on GitHub, listing exactly which ones as
-   above. Then check them with `gh project field-list` and record the board in the README.
+4. Set the Status options and the views through the GraphQL API (`gh api graphql`). The
+   board's node `id` comes from `gh project view <number> --owner <owner> --format json`, and
+   the Status field's `id` and its options' `id`s from `gh project field-list`.
+   - **Status options:**
+     `mutation{updateProjectV2Field(input:{fieldId:"<status field id>",singleSelectOptions:[{name:"Backlog",color:GRAY,description:"Not started"},{name:"Ready",color:BLUE,description:"Ready to be picked up"},{name:"In progress",color:YELLOW,description:"Being worked on"},{name:"In review",color:PURPLE,description:"In pull request review"},{name:"Done",color:GREEN,description:"Completed"}]}){projectV2Field{... on ProjectV2SingleSelectField{options{id name}}}}}`.
+     The list replaces every option. An option sent without its existing `id` is a new
+     option, and items in an option left out lose their status, so on a board that already
+     has items, pass each kept option's `id` (`{id:"<option id>",name:...}`) and confirm with
+     the developer first.
+   - **Views:** rename the default view to `All` and create one per registered repository:
+     `mutation{createProjectV2View(input:{projectId:"<board id>",name:"<short-repo-name>",layout:BOARD_LAYOUT}){projectV2View{id}}}`,
+     then set its filter:
+     `mutation{updateProjectV2View(input:{viewId:"<view id>",filter:"repo:<owner>/<repo>"}){projectV2View{name filter}}}`.
+     `updateProjectV2View` also takes `name` and `layout`, so it renames the default view and
+     fixes a view's filter. A board view's columns follow Status by default; if one doesn't,
+     ask the developer to set **Column by: Status** on GitHub, the one setting the API
+     doesn't cover.
+   - Check the result with `gh project field-list` and
+     `gh api graphql -f query='{<user or organization>(login:"<owner>"){projectV2(number:<number>){views(first:20){nodes{name layout filter}}}}}'`,
+     then record the board in the README.
 
 ## Limits
 
