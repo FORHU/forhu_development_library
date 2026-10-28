@@ -54,8 +54,9 @@ Implemented technologies are taken from each repository's dependencies.
 | Payments | Stripe, with Stripe Connect payouts (API, web; `flutter_stripe` on mobile) | |
 | AI services | None in use. The API configures the OpenAI SDK (`src/config/openai.config.ts`), but nothing calls it as of 28 Oct 2026 | |
 
-The web app also contains Supabase client helpers (`src/shared/lib/supabase.ts` and
-`server/supabase.ts`); what they are used for is Pending.
+The web app still contains Supabase client helpers (`src/shared/lib/supabase.ts` and
+`server/supabase.ts`), but they are dead code (see the
+[web app's notes](fox-passport-republic-app/README.md#quirks-and-gotchas)).
 
 ## Repositories
 
@@ -116,6 +117,7 @@ on 20 Oct), native social sign-in on a device (the mobile app ID is still
 ## Related references
 
 - Tasks: [open items](tasks/open-items.md)
+- Daily reports: [2026-10-28](report_summary/2026-10-28.md)
 - Open work list: the app repository's `docs/NEXT.md`
 
 ## Where the docs live

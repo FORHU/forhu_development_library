@@ -47,8 +47,14 @@ through the product's GitHub Project board.
 - **Caching rules** (from `AGENTS.md`): public catalog data may be cached with tags
   (`revalidate` 60 or 300 s); booking, checkout, payments, profile, notifications, and
   dashboards stay dynamic.
-- **Supabase** client helpers exist (`src/shared/lib/supabase.ts`, `server/supabase.ts`);
-  what they're for is Pending.
+- **Supabase** client helpers exist (`src/shared/lib/supabase.ts`, `server/supabase.ts`) but
+  are dead code: a 26 Aug commit, "chore: remove dead Supabase integration", removes them,
+  and it is on the branch below, not on `staging`.
+- **Unmerged responsive work:** `chore/responsive-phase-0` (7 commits from 26 Aug: navbar
+  dead zone at 640–767 px, touch-reachable hover controls, pointer-type guards, `/host/stripe-*`
+  redirect shims, dead Supabase removal, Phase 0 notes) existed only in a local clone and was
+  pushed to GitHub as a backup on 28 Oct 2026. It is 2 months behind `staging`; whether to
+  rebuild it as a pull request is the team's call.
 
 ## Where its own docs live
 
@@ -61,10 +67,11 @@ the auth section of `docs/ARCHITECTURE.md` (describes the `fox_token` cookies re
 
 - **28 Oct 2026:** `staging` is 13 commits ahead of `main` (including #195, an auth fix);
   open pull request #196.
-- **Local clone:** on `fix/remove-stale-nav-and-routes` (from `staging`, uncommitted, all
-  five checks passed), waiting for commit and a pull request into `staging`.
+- **Local clone:** on `fix/remove-stale-nav-and-routes` (from `staging`, pushed, clean);
+  pull request #197 into `staging` waits for the team lead.
 
 ## Tasks
 
 - None of its own yet. The app fix and cross-repository work are in
   [open items](../tasks/open-items.md).
+- Daily reports: [2026-10-28](report_summary/2026-10-28.md).
