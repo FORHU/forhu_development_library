@@ -19,9 +19,9 @@ updated: 2026-10-28
   - Ported domain features from `staging` (`auth`, `hotels`, `flights`, `trips`, `saved`, `explore`, `profile`) and wired the 6-tab `StatefulShellRoute.indexedStack` in `lib/app/router/app_router.dart`.
   - Verified `flutter analyze` passes with 0 issues.
 - **Next steps:**
-  1. Run and verify the Flutter app on the connected Android device (`flutter run -d 0151312S28102753` in `active_workspace/cheapest-go-mobile`).
-  2. Upgrade the Flutter feature screens and connect live `cheapestgo-api-v2` / staging backend endpoints, native Stripe payment sheet (`flutter_stripe`), and Mapbox (`mapbox_maps_flutter`).
-  3. Commit `feat/flutter-faos` in `cheapest-go-mobile` and open a pull request to `staging` when requested.
+  1. Port the exact visual design, colors, typography, cards, and modals from the Expo codebase on `origin/staging` (`app/(tabs)/*`, `app/(auth)/*`, `components/*`) into the Flutter FAOS `views/` and `widgets/`.
+  2. Run and verify the updated UI on the physical Android device (`RMX3231` / `0151312S28102753`).
+  3. Wire native Stripe payment sheet (`flutter_stripe`) and Mapbox (`mapbox_maps_flutter`), then commit `feat/flutter-faos` and open a PR to `staging`.
 - **Working branches:** library: `docs/cheapestgo-workspace` (pull request: https://github.com/FORHU/forhu_development_library/pull/17); `cheapest-go-mobile`: `feat/flutter-faos` (uncommitted Flutter FAOS migration files); `cheapestgo-api-v2`: `main` (clean); `cheapestgo-app-v2`: `main` (clean)
 - **Blockers and open questions:** None.
 - **Last verified:** 2026-10-28
