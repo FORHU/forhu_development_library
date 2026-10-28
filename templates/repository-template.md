@@ -2,6 +2,8 @@
 title: <repo-name>
 status: active     # active | archived
 updated: YYYY-MM-DD
+created_by: <github-username>   # who created this document
+updated_by: <github-username>   # who made the last meaningful change
 ---
 
 # <repo-name>
