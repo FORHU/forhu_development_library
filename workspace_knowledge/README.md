@@ -20,4 +20,4 @@ See [architecture.md](../architecture.md#4-workspace-knowledge) for the full rul
 
 | Group | Projects |
 |---|---|
-| [forhu/](forhu/README.md) | [FoxPassport](forhu/foxpassport/README.md), [MapAnytime](forhu/mapanytime/README.md), [Gate Closes](forhu/gate-closes/README.md), [I Love Lawyer](forhu/i-love-lawyer/README.md), [All-in-One](forhu/all-in-one/README.md) |
+| [forhu/](forhu/README.md) | [FoxPassport](forhu/foxpassport/README.md), [CheapestGo](forhu/cheapestgo/README.md), [MapAnytime](forhu/mapanytime/README.md), [Gate Closes](forhu/gate-closes/README.md), [I Love Lawyer](forhu/i-love-lawyer/README.md), [All-in-One](forhu/all-in-one/README.md) |
