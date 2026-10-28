@@ -117,6 +117,7 @@ on 20 Oct), native social sign-in on a device (the mobile app ID is still
 ## Related references
 
 - Tasks: [open items](tasks/open-items.md)
+- Daily reports: [2026-10-28](report_summary/2026-10-28.md)
 - Open work list: the app repository's `docs/NEXT.md`
 
 ## Where the docs live
