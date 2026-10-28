@@ -15,7 +15,8 @@ nothing changes on GitHub unless the user says yes in step 2.
    project README's **Repositories** table, confirm with the user which repositories the task
    touches; register an unknown one first (`AGENTS.md` step 1). For each, read its library
    `<project>/<repo-name>/README.md` and its own instruction files (`AGENTS.md`, `CLAUDE.md`,
-   `.github/copilot-instructions.md`).
+   `.github/copilot-instructions.md`). The developer is `gh api user --jq .login`; if they
+   aren't in the project README's **Team** table yet, add them first (`AGENTS.md` step 10).
 2. **Issue.** If the project README's **Issue tracking** section names a board (if it says
    `Pending`, find or ask for it as in [create-issue](../create-issue/SKILL.md) step 1; if
    `None`, skip this step), ask whether the task has an issue:
