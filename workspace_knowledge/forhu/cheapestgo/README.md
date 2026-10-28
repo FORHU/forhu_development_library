@@ -24,7 +24,7 @@ existing functionality.
 | Layer | Implemented | Planned or evaluated |
 |---|---|---|
 | Frontend (Web) | Next.js 15, React 18, Tailwind, next-intl (`cheapestgo-app-v2`) | |
-| Frontend (Mobile) | Expo SDK 56, React Native 0.85, Expo Router, NativeWind v4, Stripe React Native, Mapbox (`cheapest-go-mobile`, on `staging`) | |
+| Frontend (Mobile) | Expo SDK 56, React Native 0.85, Expo Router, NativeWind v4, Stripe React Native, Mapbox (`cheapest-go-mobile`, on `staging`) | Flutter with 3-Tier FAOS architecture (`lib/app`, `lib/features`, `lib/shared`) |
 | Backend | Express + TypeScript (`cheapestgo-api-v2`) | |
 | Database | PostgreSQL via Prisma | |
 | Infrastructure | Docker, EC2 (`cheapestgo-api-v2`); EAS Build (`cheapest-go-mobile`) | |
@@ -40,7 +40,7 @@ verified names and URLs. Clones live in `active_workspace/<repository>/`.
 |---|---|---|---|
 | cheapestgo-api-v2 | https://github.com/FORHU/cheapestgo-api-v2.git | API — Express/TypeScript/Prisma backend owning all V2 domain logic (auth, bookings, flights, hotels) | PostgreSQL |
 | cheapestgo-app-v2 | https://github.com/FORHU/cheapestgo-app-v2.git | Web — Next.js 15 frontend, feature-based structure, owns its own design | cheapestgo-api-v2 |
-| cheapest-go-mobile | https://github.com/FORHU/cheapest-go-mobile.git | Mobile — Expo SDK 56 / React Native app (flights + hotels search, prebook, checkout, saved deals, trips; full codebase lives on `staging`, not yet merged to `main`) | Web API (`EXPO_PUBLIC_WEB_API_URL`) |
+| [cheapest-go-mobile](cheapest-go-mobile/README.md) | https://github.com/FORHU/cheapest-go-mobile.git | Mobile — Expo SDK 56 / React Native app on `staging`; planned migration to Flutter (3-Tier FAOS) | Web API (`cheapestgo-api-v2`) |
 
 All three repositories branch feature work from `staging` (confirmed via each repo's CI
 workflow, which gates every push and pull request toward `staging`) and merge to `main`.
@@ -68,9 +68,10 @@ repo's own `CONTEXT.md` for specifics — not duplicated here).
 - Requirements:
 - Decisions:
 - Tasks:
+  - [cheapest-go-mobile: Flutter FAOS Migration](cheapest-go-mobile/tasks/flutter-faos-migration.md)
 
 ## Current status
 
 - **Status:** active
 - **Blockers:** None known.
-- **Current priorities:** Pending.
+- **Current priorities:** Migrate `cheapest-go-mobile` to Flutter using the 3-Tier FAOS architecture (`lib/app`, `lib/features`, `lib/shared`).
