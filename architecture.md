@@ -694,12 +694,16 @@ The library records which one in the project README's **Issue tracking** section
 - **Linking tasks:** `/start-task` asks for the task's issue, links an existing one or
   creates one on a yes, and records it on the task record's **Issues** line.
 - **Syncing status:** a checkpoint moves each linked issue to the option mapped to its task's
-  state (section 15.1), never backwards from a status people set, and never closes it.
-- **Closing:** a code pull request for a linked issue says `Closes #<number>`. GitHub closes
-  the issue only when the pull request merges into the repository's default branch, so with
-  pull requests to `staging` the issue stays open until delivery or until the user closes it.
+  state (section 15.1), never backwards from a status people set.
+- **Closing: delivered to `staging` means closed.** A code pull request for a linked issue
+  says `Closes #<number>`, but GitHub acts on that only when the pull request merges into the
+  repository's default branch, usually `main`. So once a linked pull request is merged into
+  `staging`, the agent confirms the merge, closes the issue
+  (`gh issue close <number> --reason completed`), and moves it to the board option mapped to
+  `done`, at the next checkpoint or `/resume`, or right away when the user says it merged.
 - **Authorization:** issues and boards are visible to the whole team, so agents change them
-  only as above, at the user's request, and never close, delete, or transfer issues.
+  only as above, at the user's request. They close an issue only when its pull request is
+  merged into `staging`, and never reopen, delete, transfer, or lock issues.
 
 ## 12. AI tool instructions
 
