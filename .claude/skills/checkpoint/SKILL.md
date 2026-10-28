@@ -59,6 +59,13 @@ no AI attribution: no `Co-Authored-By`, no "Generated with" lines.
    says, such as `staging`). Record the branch either way.
 5. **Review the library diff** (`git status`, `git diff`, including untracked files) for
    secrets, credentials, and sensitive data. If any are found, stop and report.
+   - **Deleted, moved, or renamed documents:** `git diff -M --name-status --diff-filter=DR HEAD`
+     lists them. For each, read its `created_by` from the last committed version
+     (`git show HEAD:<path>`); for an older document without it, use its first commit's
+     author (`git log --diff-filter=A --format=%an -- <path>`). If it was created by anyone
+     other than the developer, stop: name the file and its creator, and ask whether to
+     restore it (`git restore --staged --worktree --source=HEAD -- <path>`) or keep the
+     change because its creator agreed. Never commit it without that answer.
 6. **Check staging.** `git add -A --dry-run` must list nothing inside an `active_workspace/`
    subdirectory, and no clone may be added as an embedded repository.
 7. **Check quality.** Links resolve, no template placeholders remain in finished documents,

@@ -565,6 +565,10 @@ updated_by: [<github-username>, ...]
   developer's tasks. Entries in a task's Done so far, QA outcomes, and decisions end with
   `(<github-username>, YYYY-MM-DD)`. Usernames are written plain, never as `@username`.
   Documents written before these fields existed get them on their next meaningful change.
+  Anyone may edit a document, but only its creator removes it: agents never delete, move, or
+  rename another developer's document (they mark it `deprecated` or ask), and a checkpoint
+  stops on such a change (section 15.1). GitHub can't enforce this on a private repository
+  without a paid plan; with one, a `CODEOWNERS` file and branch protection can.
 - IDs and tags are added only when they provide real benefit.
 
 ### 10.2 Naming
@@ -904,7 +908,10 @@ The canonical procedure is the [checkpoint skill](.claude/skills/checkpoint/SKIL
    its own workflow, and never commit to or push a protected branch. Record the
    branch and whether work is committed in the task's resume point either way.
 5. **Review the library diff** since the last checkpoint, and check it for secrets, credentials,
-   and sensitive data. Stop and report if any are found.
+   and sensitive data. Stop and report if any are found. Also stop and ask when the diff
+   deletes, moves, or renames a document another developer created (its `created_by`, or
+   for an older document its first commit's author), even if it was done by hand: agents
+   never remove another developer's documents; they mark them `deprecated` or ask.
 6. **Check what's staged.** Nothing inside an `active_workspace/` subdirectory is staged (only
    files directly in it), and no clone has been added as an embedded repository.
 7. **Check quality.** Links resolve and no template placeholders remain in finished documents. If the
