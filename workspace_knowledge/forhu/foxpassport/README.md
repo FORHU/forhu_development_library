@@ -56,15 +56,15 @@ Implemented technologies are taken from each repository's dependencies.
 
 The web app still contains Supabase client helpers (`src/shared/lib/supabase.ts` and
 `server/supabase.ts`), but they are dead code (see the
-[web app's notes](fox-passport-republic-app/README.md#quirks-and-gotchas)).
+[web app's notes](repositories/fox-passport-republic-app/README.md#quirks-and-gotchas)).
 
 ## Repositories
 
 | Repository | URL | Responsibility | Depends on |
 |---|---|---|---|
-| [`fox-passport-republic-api`](fox-passport-republic-api/README.md) | https://github.com/FORHU/fox-passport-republic-api | Backend API and database schema | |
-| [`fox-passport-republic-app`](fox-passport-republic-app/README.md) | https://github.com/FORHU/fox-passport-republic-app | Web application | API |
-| [`fox-passport-republic-mobile`](fox-passport-republic-mobile/README.md) | https://github.com/FORHU/fox-passport-republic-mobile | Mobile application (Flutter) | API |
+| [`fox-passport-republic-api`](repositories/fox-passport-republic-api/README.md) | https://github.com/FORHU/fox-passport-republic-api | Backend API and database schema | |
+| [`fox-passport-republic-app`](repositories/fox-passport-republic-app/README.md) | https://github.com/FORHU/fox-passport-republic-app | Web application | API |
+| [`fox-passport-republic-mobile`](repositories/fox-passport-republic-mobile/README.md) | https://github.com/FORHU/fox-passport-republic-mobile | Mobile application (Flutter) | API |
 
 Each repository's folder holds its setup, commands, branch rules, quirks, and its own tasks;
 work spanning several repositories stays in this folder's `tasks/`.
