@@ -31,7 +31,7 @@ no AI attribution: no `Co-Authored-By`, no "Generated with" lines.
    next steps (starting with the very next action), working branches (library branch and pull
    request, each code repository's branch and working-tree status), blockers and open
    questions, last verified date. Create a task record from `templates/task-template.md` for
-   ongoing work that has none.
+   ongoing work that has none, with `created_by` and `owner` set to the developer.
 
    For each linked issue (the **Issues** line), sync its status on each board it is on with
    the task's state, using the project README's **Status mapping** (`planned`,
@@ -42,8 +42,8 @@ no AI attribution: no `Co-Authored-By`, no "Generated with" lines.
 2. **Report summaries**, from `templates/report-summary-template.md`, one per developer
    (`<github-username>` is `gh api user --jq .login`), with five sections:
    **What we've done today**, **Current tasks**, **Next tasks**, **Completed**, and
-   **Blockers**:
-   `workspace_knowledge/<group>/<project>/report_summary/YYYY-MM-DD-<github-username>.md`,
+   **Blockers**. It is saved as
+   `workspace_knowledge/<group>/<project>/report_summary/YYYY-MM-DD-<github-username>.md`:
    the developer's whole day across every repository and the library, with a section per
    repository worked on. Reports live only at the project level, never in repository
    folders.
@@ -76,7 +76,8 @@ no AI attribution: no `Co-Authored-By`, no "Generated with" lines.
      changes; if that branch already exists locally or on `origin`, stop and ask); in a full
      copy, `git switch --no-track -c docs/<short-description>`.
    - Confirm the author with `git config user.name` and `git config user.email`, and the
-     GitHub login with `gh api user --jq .login`. Stop and ask if either isn't the user.
+     GitHub login with `gh api user --jq .login`. Stop and ask if either isn't the user. If
+     the login isn't in the project README's **Team** table yet, add it (`AGENTS.md` step 10).
    - Every document created this session has `created_by` set to that login and
      `updated_by: []`; every existing document changed this session has that login in its
      `updated_by` list (added once, at the end, never removing anyone) and `updated` set to
@@ -95,5 +96,6 @@ no AI attribution: no `Co-Authored-By`, no "Generated with" lines.
      `gh pr create --base staging --head <branch> --title "<summary>" --body "<what changed and why>"`.
    - Record the pull request link in each task's resume point. If that changed a file, commit
      and push again.
-9. **Report:** what was saved (including the report summaries), board status changes, the library pull request link, each check run as passed,
-   failed, skipped (with the reason), or blocked, and where each task resumes.
+9. **Report:** what was saved (including the report summary), board status changes, the
+   library pull request link, each check run as passed, failed, skipped (with the reason), or
+   blocked, and where each task resumes.

@@ -12,8 +12,9 @@ confirms the draft. No AI attribution in titles, bodies, or comments.
 ## Steps
 
 1. **Board.** Read the project README's **Issue tracking** section: the board's owner and
-   number, its status mapping, and the default repository for issues. If it says `Pending`,
-   find the board before asking:
+   number, its status mapping, and the default repository for issues. If it says `Pending`, or
+   the README has no such section yet (older projects; add it from
+   `templates/project-template.md`), find the board before asking:
    - Check which boards the registered repositories are linked to:
      `gh api graphql -f query='{repository(owner:"<owner>",name:"<repo>"){projectsV2(first:10){nodes{number title url closed}}}}'`.
      A board can link many repositories, and a repository can be on many boards. A board
