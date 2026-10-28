@@ -8,7 +8,7 @@ updated_by: []                  # everyone who changed it after it was created; 
 
 # <repo-name>
 
-Saved as `workspace_knowledge/<group>/<project>/<repo-name>/README.md`. What an agent needs
+Saved as `workspace_knowledge/<group>/<project>/repositories/<repo-name>/README.md`. What an agent needs
 before working in this repository, beyond its own instruction files. Verified facts only;
 everything else is Pending. Work spanning several repositories is documented at the project
 level, not here.
