@@ -45,6 +45,8 @@ Never discard, reset, stash, or commit existing work while resuming.
    whose `owner` is them (or that have no owner yet), and read only each one's top
    **Status and resume point** section. List teammates' open tasks by title and owner
    without loading them; take one over only if the developer asks, then set its `owner`.
+   For the developer's tasks, close any linked issue whose pull request has been merged into
+   `staging` since the last checkpoint, as in the checkpoint skill's step 1.
 5. **Check the code clones** listed in each resume point against what it recorded: branch and
    working-tree status (`git -C active_workspace/<repo> status -sb`). Report any difference.
    - Repository not cloned on this machine: offer to clone it (URL from the project

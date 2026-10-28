@@ -28,7 +28,7 @@ branch.
 | `/checkpoint` | Same as **checkpoint**. |
 | `/resume` | Same as **continue**. |
 | `/start-task <type>/<name>` | Start a code task (also **start task**): confirms which repositories it touches, links or (if I say yes) creates the task's issue on the project's board, checks each one, creates the same task branch in each from `staging`, and creates the task record. Nothing is committed. |
-| `/create-issue <title>` | Same as **create issue**. `/start-task` also offers to link or create the task's issue, and a checkpoint moves linked issues on the board to match their task's state. |
+| `/create-issue <title>` | Same as **create issue**. `/start-task` also offers to link or create the task's issue, and a checkpoint moves linked issues on the board to match their task's state. Once an issue's pull request is merged into `staging`, the agent closes the issue (delivered to `staging` = closed). |
 | `/add-project <name>` | Onboard a project: asks me for its group and repository URLs, inspects and registers each repository, clones with my OK, records its GitHub Project board (checking which board the repositories use, or asking me), writes its README, and validates. Nothing is committed until a checkpoint. |
 
 ## Using the terminal

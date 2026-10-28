@@ -13,9 +13,10 @@ The user saying "checkpoint" or "turning point", or running `/checkpoint`, autho
   to `staging`. Delivering `staging` to `main` is the developer's, done by hand.
 - **Code repositories:** nothing, unless the user names them in the request ("checkpoint, and
   commit the API"). If unclear, ask.
-- **Project board:** moving the board status of issues linked in the task records worked on
-  this session to the option mapped to the task's state (step 1). Nothing else on GitHub:
-  no new issues, comments, or closing.
+- **Project board and issues:** moving the board status of issues linked in the task records
+  worked on this session to the option mapped to the task's state, and closing a linked
+  issue whose pull request has been merged into `staging` (step 1). Nothing else on GitHub:
+  no new issues, no comments, and no other closing.
 - **Merging:** never, not even if the user asks in the same request. Open or update the pull
   request and report its link; the user merges it manually on GitHub. (A PC-wide hook also
   blocks `gh pr merge`.)
@@ -37,8 +38,13 @@ no AI attribution: no `Co-Authored-By`, no "Generated with" lines.
    the task's state, using the project README's **Status mapping** (`planned`,
    `in progress`, `done`; leave a `blocked` task's issue where it is) and the commands in
    [create-issue](../create-issue/SKILL.md) step 6. Never move an issue backwards from a
-   status people set, such as a QA state, and never close it. Record the new status on the
-   Issues line.
+   status people set, such as a QA state. Record the new status on the Issues line.
+
+   **Delivered to `staging` means closed:** for each linked issue whose pull request is
+   merged into `staging` (`gh pr view <number> --repo <owner>/<repo> --json state,baseRefName` shows `MERGED` into `staging`),
+   close it with `gh issue close <number> --repo <owner>/<repo> --reason completed`,
+   move it to the option mapped to `done`, and record `closed (merged to staging)` on the
+   Issues line. Close nothing whose pull request isn't merged into `staging`.
 2. **Report summaries**, from `templates/report-summary-template.md`, one per developer
    (`<github-username>` is `gh api user --jq .login`), in two parts: a **Summary** in plain
    language for anyone, including non-technical readers (three to five short sentences: what
