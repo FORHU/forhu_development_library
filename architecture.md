@@ -185,6 +185,7 @@ overview of the project and contains these sections:
 | Technology stack | Frontend, backend, database, infrastructure, authentication, AI services; implemented technologies kept apart from planned or evaluated ones |
 | Repositories | Verified repository names and URLs, each repository's responsibility, and dependencies between them |
 | Issue tracking | The project's GitHub Project board (owner, number, URL), which board status option matches each task state, and the default repository for new issues; `Pending` until confirmed with the developer, `None` if there is no board (section 11.5) |
+| Team | Everyone who works on the project: GitHub login, name, role, and since when; each developer's agent adds them on their first session (section 10.1) |
 | Architecture summary | Main components, their responsibilities, and how they interact; links to detailed architecture documents |
 | Constraints and conventions | Lasting rules: authentication, permissions, API conventions, database requirements, deployment, testing; links to detailed specifications |
 | Related references | Links to shared knowledge, other projects, specifications, decisions, tasks, issues, pull requests |
@@ -207,7 +208,7 @@ Rules:
 | Substantial, multi-step, or ongoing tasks: requirements, implementation notes, QA outcomes, known limitations (outcomes also go into the permanent documents above) | `tasks/<task>.md` (section 4.4) |
 | Engineering and architecture decisions | `decisions/NNNN-<short-title>.md` (section 5) |
 | Long lists of links and external references | `references.md` |
-| A daily summary for people, written at every checkpoint: what we've done today, current tasks, next tasks, completed, blockers | `report_summary/YYYY-MM-DD-<github-username>.md`, from [templates/report-summary-template.md](templates/report-summary-template.md), one per developer, at the project level and in each repository folder worked on that day (section 15.1) |
+| A daily summary for people, written at every checkpoint: what we've done today, current tasks, next tasks, completed, blockers | `report_summary/YYYY-MM-DD-<github-username>.md`, from [templates/report-summary-template.md](templates/report-summary-template.md), one per developer per day, at the project level only, with a section per repository worked on (section 15.1) |
 
 Existing canonical documents are updated whenever possible. A separate document is created
 only when content becomes too large for its current home.
@@ -265,7 +266,6 @@ workspace_knowledge/<group>/<project>/
 ├── report_summary/         YYYY-MM-DD-<github-username>.md: a developer's day, written at each checkpoint
 └── <repo-name>/            one per registered repository
     ├── README.md           role, setup, commands, branch rules, quirks, links to its docs
-    ├── report_summary/     YYYY-MM-DD-<github-username>.md: that repository's day, when it was worked on
     ├── requirements/
     ├── tasks/              work in this repository only
     └── decisions/
@@ -495,7 +495,7 @@ never created in advance.
 | [repository-template.md](templates/repository-template.md) | `workspace_knowledge/<group>/<project>/<repo-name>/README.md` | Role, setup and commands, branch and pull request rules, quirks, where its own docs live, current state |
 | [decision-template.md](templates/decision-template.md) | `workspace_knowledge/<group>/<project>/decisions/NNNN-<short-title>.md` | Context and problem, options, decision, rationale, consequences, related documents |
 | [requirement-template.md](templates/requirement-template.md) | `workspace_knowledge/<group>/<project>/requirements/<area>.md` | Summary, users and permissions, behavior and business rules, edge cases, acceptance criteria, affected repositories, related documents |
-| [report-summary-template.md](templates/report-summary-template.md) | `workspace_knowledge/<group>/<project>/report_summary/YYYY-MM-DD-<github-username>.md` and `<project>/<repo-name>/report_summary/YYYY-MM-DD-<github-username>.md` | What we've done today, current tasks, next tasks, completed, blockers |
+| [report-summary-template.md](templates/report-summary-template.md) | `workspace_knowledge/<group>/<project>/report_summary/YYYY-MM-DD-<github-username>.md` | What we've done today, current tasks, next tasks, completed, blockers |
 | [task-template.md](templates/task-template.md) | `workspace_knowledge/<group>/<project>/tasks/<task>.md` | Status and resume point (first, so resuming reads only it), objective, affected repositories, requirements with scope, acceptance criteria, testing requirements, dependencies and open questions, implementation notes, QA outcomes, known limitations, permanent documentation updated |
 
 Rules:
@@ -518,7 +518,7 @@ most of what they hold is already recorded elsewhere:
 | Work on a project, its state, and where to resume | The project's task records (section 4.4) |
 | Why a project made a choice | The project's decisions (section 5) |
 | A project's current state | The project README's Current status |
-| What happened each working day, for people | The daily report summaries in `report_summary/`, by project and by repository (section 15.1) |
+| What happened each working day, for people | The daily report summaries in the project's `report_summary/`, one per developer (section 15.1) |
 
 The report summaries are the one chronological record, added because a short daily summary
 for people proved worth having. They summarize and link; the task records' resume points
@@ -565,6 +565,9 @@ updated_by: [<github-username>, ...]
   developer's tasks. Entries in a task's Done so far, QA outcomes, and decisions end with
   `(<github-username>, YYYY-MM-DD)`. Usernames are written plain, never as `@username`.
   Documents written before these fields existed get them on their next meaningful change.
+  Logins are never configured in advance: each agent detects its developer from `gh`, and a
+  login missing from the project README's **Team** table is a new developer, whom the agent
+  checks (`gh` scopes, Git identity), asks for a name and role, and adds to the table.
   Anyone may edit a document, but only its creator removes it: agents never delete, move, or
   rename another developer's document (they mark it `deprecated` or ask), and a checkpoint
   stops on such a change (section 15.1). GitHub can't enforce this on a private repository
@@ -897,11 +900,11 @@ The canonical procedure is the [checkpoint skill](.claude/skills/checkpoint/SKIL
    blockers and open questions. Ongoing work without a task record gets one now. Issues
    linked to those tasks have their board status synced with the task's state (section 11.5).
 2. **Write the report summaries.** From the report summary template, with five sections
-   (what we've done today, current tasks, next tasks, completed, blockers), one set per
-   developer: one for the project, `report_summary/YYYY-MM-DD-<github-username>.md`, and one
-   in each repository folder worked on that day,
-   `<repo-name>/report_summary/YYYY-MM-DD-<github-username>.md`. The same developer's later
-   checkpoint that day updates them in place; teammates never edit each other's.
+   (what we've done today, current tasks, next tasks, completed, blockers), one per developer
+   per day, at the project level only: `report_summary/YYYY-MM-DD-<github-username>.md`, with
+   a section per repository worked on. Repository folders get no reports. The same
+   developer's later checkpoint that day updates it in place; teammates never edit each
+   other's.
 3. **Update project status.** If the project's current status changed, update its README.
 4. **Handle code clones.** For each clone with changes, report its branch and uncommitted work.
    Commit or push in a clone only if the user's request covers that repository, following

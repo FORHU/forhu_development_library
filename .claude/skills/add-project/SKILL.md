@@ -72,7 +72,8 @@ pull request on GitHub.
    - Ask authorization to clone. If `active_workspace/<repo-name>/` exists, inspect it instead
      and never overwrite it. Clone with `git clone <url> active_workspace/<repo-name>`.
 6. **Write the documentation.** Every new document's `created_by` is the developer's
-   GitHub login (`gh api user --jq .login`), with `updated_by: []`; a placeholder README
+   GitHub login (`gh api user --jq .login`), with `updated_by: []`, and the developer is the
+   first row of the README's **Team** table (ask their name and role); a placeholder README
    that already exists keeps its `created_by` and gets the developer added to `updated_by`.
    - `workspace_knowledge/<group>/<name>/README.md` from `templates/project-template.md` (for
      a placeholder, fill in its existing README and keep its group):
