@@ -67,8 +67,8 @@ the auth section of `docs/ARCHITECTURE.md` (describes the `fox_token` cookies re
 
 - **28 Oct 2026:** `staging` is 13 commits ahead of `main` (including #195, an auth fix);
   open pull request #196.
-- **Local clone:** on `fix/remove-stale-nav-and-routes` (from `staging`, uncommitted, all
-  five checks passed), waiting for commit and a pull request into `staging`.
+- **Local clone:** on `fix/remove-stale-nav-and-routes` (from `staging`, pushed, clean);
+  pull request #197 into `staging` waits for the team lead.
 
 ## Tasks
 

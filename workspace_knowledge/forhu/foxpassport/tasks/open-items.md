@@ -26,12 +26,12 @@ snapshots of work since merged. Nothing else in it is needed.
     **Needs review** tab. Attended pays out as check-in does; No-show cancels with no refund
     (API #205, app #184, ADR 0006).
   - Architecture check back to 0 violations and running in app CI (app #187, #191).
-  - 28 Oct, app branch `fix/remove-stale-nav-and-routes` (uncommitted): removed the stale
+  - 28 Oct, app branch `fix/remove-stale-nav-and-routes` (pull request #197): removed the stale
     `"/host"` entry from `proxy.ts`'s `PROTECTED_ROUTES` (`next.config.mjs` redirects
     `/host` and its old pages before the proxy runs) and deleted the unused `NAV_MENU`
     (`shared/lib/constants.ts`, `shared/config/navMenuData.ts`); `docs/NEXT.md` updated.
     All five app checks passed on 28 Oct (validate, lint, type-check, 475 tests, build);
-    not yet committed.
+    committed and pushed, pull request into `staging` open.
 - **Next steps:**
   - **Library rules (shared, not FoxPassport code):** template PR
     rmValdez/development_library_template#9 (staging-first flow, consistency fixes,
@@ -45,9 +45,9 @@ snapshots of work since merged. Nothing else in it is needed.
     and `main` is available for the FORHU organization (the safety hook covers only Claude
     Code). The pre-library FoxPassport workspace folder on the developer's PC can be archived or
     deleted.
-  0. Commit the app branch `fix/remove-stale-nav-and-routes`, push it with its own upstream,
-     and open a PR into `staging` (checks already passed; waiting for the user to say
-     "commit project app and open a PR"). The team lead decides whether it merges.
+  0. App pull request FORHU/fox-passport-republic-app#197
+     (`fix/remove-stale-nav-and-routes` → `staging`, commit `ea44c466`, all five checks
+     passed) is waiting for the team lead's review; they decide whether it merges.
   1. Before running the API's full test suite, apply the new migration to the local test
      database (`foxpassportrepublic_test`); `fox-passport-republic-api/tests/setup.ts`
      explains why tests use it. In PowerShell, from `fox-passport-republic-api`:
@@ -73,7 +73,7 @@ snapshots of work since merged. Nothing else in it is needed.
      through `deploy-dev.yml`, so the team decides when); review the mobile repository's
      open pull requests and its release.
 - **Working branches** (28 Oct 2026): app `fix/remove-stale-nav-and-routes` (from
-  `staging`, no upstream set, uncommitted); API and mobile clones on `main`. Library:
+  `staging`, pushed, clean, pull request #197); API and mobile clones on `main`. Library:
   `docs/foxpassport-workspace`, this copy's one long-lived library branch (earlier branches
   `docs/foxpassport-resume-point` and `docs/foxpassport-open-items-28-oct` are merged);
   library pull requests now target `staging`: open pull request
