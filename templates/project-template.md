@@ -3,7 +3,7 @@ title: Project name
 status: draft
 updated: YYYY-MM-DD
 created_by: <github-username>   # who created this document
-updated_by: <github-username>   # who made the last meaningful change
+updated_by: []                  # everyone who changed it after it was created; add yourself, never remove anyone
 ---
 
 # Project name

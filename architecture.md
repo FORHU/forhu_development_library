@@ -537,7 +537,7 @@ title: <Human-readable title>
 status: <status>
 updated: YYYY-MM-DD
 created_by: <github-username>
-updated_by: <github-username>
+updated_by: [<github-username>, ...]
 ---
 ```
 
@@ -556,7 +556,11 @@ updated_by: <github-username>
   Current status section. The front matter `status` describes the document itself.
 - Index files (`README.md` of a folder) don't need front matter.
 - `created_by` and `updated_by` are GitHub logins (`gh api user --jq .login`), so a library
-  shared by a team shows who wrote and last changed each document. Task records also have
+  shared by a team shows who wrote each document and everyone who worked on it.
+  `created_by` is one name and never changes. `updated_by` is a list, empty for a new
+  document: each developer who later makes a meaningful change is added once, the creator
+  included, in the order they first changed it, and nobody is removed. Line-by-line
+  history stays in Git (`git log` and `git blame`). Task records also have
   `owner`, the developer working on the task, which `/resume` uses to pick up only that
   developer's tasks. Entries in a task's Done so far, QA outcomes, and decisions end with
   `(<github-username>, YYYY-MM-DD)`. Usernames are written plain, never as `@username`.
@@ -906,7 +910,7 @@ The canonical procedure is the [checkpoint skill](.claude/skills/checkpoint/SKIL
 7. **Check quality.** Links resolve and no template placeholders remain in finished documents. If the
    structure or conventions changed, update this document.
 8. **Commit, sync, push, and open the pull request.** Confirm the Git author identity and
-   the GitHub login, set `updated_by` on every changed document, then commit on the library
+   the GitHub login, add the developer to `updated_by` on every changed document, then commit on the library
    branch, never on a protected branch, with a message summarizing the session. Merge
    teammates' checkpoints from the same branch on `origin` (several developers share a
    project's `docs/<project>-workspace`), then merge the latest `staging` into the branch (`git pull origin staging`), since another copy or

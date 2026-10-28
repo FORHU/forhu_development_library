@@ -3,7 +3,6 @@ title: <Project> report summary, YYYY-MM-DD, <github-username>
 status: active
 updated: YYYY-MM-DD
 created_by: <github-username>   # the developer whose day this is
-updated_by: <github-username>
 ---
 
 # <Project> report summary, YYYY-MM-DD, <github-username>

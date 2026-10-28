@@ -71,14 +71,17 @@ no AI attribution: no `Co-Authored-By`, no "Generated with" lines.
      copy, `git switch --no-track -c docs/<short-description>`.
    - Confirm the author with `git config user.name` and `git config user.email`, and the
      GitHub login with `gh api user --jq .login`. Stop and ask if either isn't the user.
-   - Every document created or changed this session has `updated_by` (and `created_by` if
-     new) set to that login, and `updated` to today.
+   - Every document created this session has `created_by` set to that login and
+     `updated_by: []`; every existing document changed this session has that login in its
+     `updated_by` list (added once, at the end, never removing anyone) and `updated` set to
+     today.
    - `git add -A`, then commit with a message that summarizes the session.
    - Merge teammates' checkpoints: if the branch exists on `origin`, `git pull origin <branch>`
      (several developers share a project's `docs/<project>-workspace` branch).
    - Merge the latest `staging`: `git pull origin staging` (merge, not rebase, so a pushed
-     branch never needs a force push). On conflicts in either merge, stop and report; never
-     force-push.
+     branch never needs a force push). A conflict only in an `updated_by` list is resolved by
+     keeping every name from both sides, in order; on any other conflict in either merge,
+     stop and report. Never force-push.
    - `git push -u origin <branch>`.
    - `gh pr list --head <branch> --state open --json number,url` shows whether the branch has
      an open pull request (a long-lived project branch keeps its merged ones, which don't
