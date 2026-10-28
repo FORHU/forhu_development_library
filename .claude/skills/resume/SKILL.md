@@ -10,8 +10,9 @@ Never discard, reset, stash, or commit existing work while resuming.
 ## Steps
 
 1. **Scope.** The library root's folder name, minus `-library`, is this copy's project (for
-   example `storefront-library` serves `workspace_knowledge/acme/storefront/`). The copy
-   named `development_library` has no fixed project: ask which one. Only that project's tasks
+   example `storefront-library` serves `workspace_knowledge/acme/storefront/`). A full copy
+   (`development_library` or `<owner>_development_library`) has no fixed project: ask which
+   one. Only that project's tasks
    are resumed. In a project copy, `git sparse-checkout list` should limit
    `workspace_knowledge/` to that project's folder; if it doesn't, offer to set it up as in
    step 4 of the add-project skill.

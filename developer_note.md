@@ -49,7 +49,8 @@ it can be anything, or nothing:
 
 | Library copy location (examples) | Works? |
 |---|---|
-| `GitHub/acme/development_library` | Yes: the full copy, for changing shared rules (no fixed project) |
+| `GitHub/acme/development_library` | Yes: the full copy of my own library (no fixed project) |
+| `GitHub/acme/acme_development_library` | Yes: the full copy of a team library (no fixed project) |
 | `GitHub/acme/storefront-library` | Yes: next to `development_library` |
 | `GitHub/storefront-library` (no group folder at all) | Yes |
 | `GitHub/acme/development_library/storefront-library` (inside it) | No: it would be a Git repository nested inside the library, which Git would show as untracked |
@@ -170,7 +171,9 @@ folder and say **continue**.
 ## New developer setup
 
 Each developer has their own private library on their own GitHub account, created once from the
-shared template. Run these myself in a terminal (the safety hook stops Claude Code from pushing
+shared template. A team can also have a library on its organization's account for the team's
+projects; its full copy is named `<owner>_development_library`, and its project copies are
+`<project>-library` as usual. Run these myself in a terminal (the safety hook stops Claude Code from pushing
 to `main`, and a new repository's first push has to go there):
 
 1. Get read access to the template repository from its owner.

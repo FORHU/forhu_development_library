@@ -42,8 +42,8 @@ Details: [architecture.md](architecture.md#15-checkpoints).
 
 ## One library per developer
 
-This library is my own private repository. Other developers each create their own from the
-shared template repository, `development_library_template`, which holds only the rules,
+Each library is a private repository owned by one developer or one team (on an
+organization's account). Libraries are created from the shared template repository, `development_library_template`, which holds only the rules,
 skills, templates, and safeguards, and no project data. Rule changes are made in the
 template and pulled into each library. Setup steps: [developer_note.md](developer_note.md).
 
