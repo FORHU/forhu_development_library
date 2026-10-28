@@ -11,11 +11,31 @@ updated: 2026-10-28
 - **Purpose:** An event-booking marketplace (Fox Passport Republic). Citizens book Events,
   and the Assets and Services attached to them, which EventFoxers assemble from inventory
   supplied by VenueFoxers, GearFoxers, ServiceFoxers, and PerformerFoxers.
-- **Main features:** Pending.
+- **Main features** (from the app's `PRODUCT.md` and the API's modules):
+  - Public browsing without an account: packages, events, venues on a map, Foxer search,
+    and role pages (`/earn/<role>`). An account is asked for only at booking.
+  - Booking an assembled package (an Event Template: venue, gear, crew) and paying with
+    Stripe.
+  - QR check-in at the door; each attended event adds a stamp to the Citizen's digital
+    FoxPassport (stamps, badges, levels).
+  - Supply side: Foxers apply (ID-checked and reviewed by the team), list venues, gear,
+    talent, or performances once, and Event Foxers assemble them into packages. Providers
+    are paid out through Stripe Connect.
+  - Reviews, favorites and wishlists, messages, and realtime notifications.
+  - Admin review, including the **Needs review** tab for events nobody checked in to.
+  - A community layer ("Foxer Republic", beta) for signed-in users.
 - **Intended users:** Citizens and the Foxer roles above. The canonical role vocabulary is
   the API's `CONTEXT.md`, which mirrors the `RoleType` / `SystemRole` enums in
-  `prisma/schema.prisma`; the schema wins when they disagree.
-- **Goals and constraints:** Pending.
+  `prisma/schema/`; the schema wins when they disagree.
+- **Goals and constraints** (from the app's `PRODUCT.md`):
+  - Success: a Citizen goes from "I'm planning something" to a booked package without
+    stitching suppliers together, and a Foxer gets booked without selling.
+  - Principles: show the assembled night, not a catalogue of parts; booking and
+    supplying get equal weight; browse first, account later; honest by default.
+  - Never fabricate testimonials, customer names, press, partner logos, or booking and
+    revenue numbers. A placeholder is allowed only when visibly labelled as an example
+    and not bookable.
+  - Light and dark themes; respect `prefers-reduced-motion`.
 
 ## Technology stack
 
@@ -23,28 +43,55 @@ Implemented technologies are taken from each repository's dependencies.
 
 | Layer | Implemented | Planned or evaluated |
 |---|---|---|
-| Frontend (web) | Next.js 16, React 19, Tailwind CSS 4, TypeScript | |
+| Frontend (web) | Next.js 16, React 19, Tailwind CSS 4, TypeScript; TanStack Query, Zustand; Mapbox and Cesium maps | |
 | Frontend (mobile) | Flutter, Riverpod, go_router, fpdart, Dio | |
-| Backend | Node.js, Express 4, TypeScript | |
-| Database | PostgreSQL via Prisma 7 | |
-| Infrastructure | Docker (API and web); otherwise Pending | |
-| Authentication | Better Auth (API, web, mobile) | |
-| Payments | Stripe (API, web; `flutter_stripe` on mobile) | |
-| AI services | Pending | |
+| Backend | Node.js, Express 4, TypeScript; Socket.io (realtime) | |
+| Database | PostgreSQL via Prisma 7 (schema split by domain in `prisma/schema/`) | |
+| Cache and queues | Redis; AWS SQS (`src/infrastructure/queue/`) | |
+| Storage and mail | AWS S3 presigned uploads, optionally behind CloudFront; Resend and Nodemailer | Static images to S3/CloudFront (open item) |
+| Infrastructure | Docker images in Amazon ECR, deployed through AWS SSM to one shared dev EC2 instance (ap-southeast-1), on pushes to `main` (API and web `deploy-dev.yml`). CI on every repository; an API health-check workflow | Production deployment: Pending |
+| Authentication | Better Auth (API, web, mobile); the custom JWT system was removed on 21 Oct 2026 | Native Google/Facebook sign-in on a device |
+| Payments | Stripe, with Stripe Connect payouts (API, web; `flutter_stripe` on mobile) | |
+| AI services | None in use. The API configures the OpenAI SDK (`src/config/openai.config.ts`), but nothing calls it as of 28 Oct 2026 | |
+
+The web app also contains Supabase client helpers (`src/shared/lib/supabase.ts` and
+`server/supabase.ts`); what they are used for is Pending.
 
 ## Repositories
 
 | Repository | URL | Responsibility | Depends on |
 |---|---|---|---|
-| `fox-passport-republic-api` | https://github.com/FORHU/fox-passport-republic-api | Backend API and database schema | |
-| `fox-passport-republic-app` | https://github.com/FORHU/fox-passport-republic-app | Web application | API |
-| `fox-passport-republic-mobile` | https://github.com/FORHU/fox-passport-republic-mobile | Mobile application (Flutter) | API |
+| [`fox-passport-republic-api`](fox-passport-republic-api/README.md) | https://github.com/FORHU/fox-passport-republic-api | Backend API and database schema | |
+| [`fox-passport-republic-app`](fox-passport-republic-app/README.md) | https://github.com/FORHU/fox-passport-republic-app | Web application | API |
+| [`fox-passport-republic-mobile`](fox-passport-republic-mobile/README.md) | https://github.com/FORHU/fox-passport-republic-mobile | Mobile application (Flutter) | API |
+
+Each repository's folder holds its setup, commands, branch rules, quirks, and its own tasks;
+work spanning several repositories stays in this folder's `tasks/`.
 
 ## Architecture summary
 
-Pending. The web and mobile apps call the API; each repository documents its own
-architecture (for example the mobile repository's `SYSTEM_ARCHITECTURE.md` and
-`docs/BACKEND_INTEGRATION.md`).
+- **The API is the only authority.** It owns the data, sign-in sessions, permissions,
+  money (Stripe and Connect payouts), mail, and file uploads, all under `/api/v1` (port
+  6002). Inside it, requests go routes → controller → service → repository → Prisma,
+  with one folder per domain in `src/modules/` (ADR 0004).
+- **Web** (port 6001): server components call the API directly; the browser calls the
+  web app's own `/api/proxy/*` route, which forwards the Better Auth session cookie to
+  the API, so the browser never talks to the API for authenticated work.
+- **Mobile:** calls the API directly (`BASE_URL`, `/api/v1`) with the Better Auth
+  session token as a bearer token; it doesn't use the web proxy.
+- **Realtime:** Socket.io pushes events (one private room per user); clients refetch
+  through their normal API path, so the socket carries no data of its own. Without
+  Redis no socket ticket can be issued and the web app falls back to polling.
+- **Background work:** scheduled jobs (for example the daily 01:00 unattended-event
+  check, ADR 0006) and an SQS queue.
+
+**Outdated sources:** the web app's `docs/ARCHITECTURE.md` (auth section) and the API's
+`README.md` (Auth model, `ACCESS_TOKEN_SECRET` / `REFRESH_TOKEN_SECRET`) still describe the
+JWT cookies (`fox_token`) removed on 21 Oct 2026. The API's
+`docs/BETTER-AUTH-CONSOLIDATION.md` is current: phases 1, 2, and 4 are done; still open
+are the sign-in pass on dev with real Google and Facebook accounts (Facebook failed live
+on 20 Oct), native social sign-in on a device (the mobile app ID is still
+`com.example.flutter_template`), and the mobile release.
 
 ## Constraints and conventions
 
@@ -53,8 +100,10 @@ architecture (for example the mobile repository's `SYSTEM_ARCHITECTURE.md` and
   target `staging`. `staging` is merged into `main` only when the team decides to deliver.
   The repository owner or team lead approves completed tasks. Details are in each
   repository's `AGENTS.md`.
-- **Deployments:** some repositories deploy on pushes to `staging` (see each repository's
-  `.github/workflows/`), so merging into `staging` is a deployment decision.
+- **Deployments:** the API and web `deploy-dev.yml` workflows deploy the dev environment
+  on pushes to `main` (checked 28 Oct 2026), so delivering `staging` into `main` is a
+  deployment decision. Each repository's `AGENTS.md` also warns that merges can deploy;
+  check `.github/workflows/` before merging.
 - **Domain language:** the API's `CONTEXT.md` is the source of truth; the web app keeps a
   copy.
 - **Cross-repository work:** a feature or fix spanning several repositories uses the same
