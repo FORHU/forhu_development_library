@@ -18,8 +18,8 @@ nothing changes on GitHub unless the user says yes in step 2.
    `.github/copilot-instructions.md`). The developer is `gh api user --jq .login`; if they
    aren't in the project README's **Team** table yet, add them first (`AGENTS.md` step 10).
 2. **Issue.** If the project README's **Issue tracking** section names a board (if it says
-   `Pending`, find or ask for it as in [create-issue](../create-issue/SKILL.md) step 1; if
-   `None`, skip this step), ask whether the task has an issue:
+   `Pending` or is missing, find or ask for it as in [create-issue](../create-issue/SKILL.md)
+   step 1; if `None`, skip this step), ask whether the task has an issue:
    - **Existing:** check it with `gh issue view <number> --repo <owner>/<repo>`.
    - **New:** create it with the create-issue skill, only if the user says yes.
    - **None:** continue without one.
