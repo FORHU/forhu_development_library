@@ -4,7 +4,7 @@ Keywords I use with agents. Agents add to this list whenever a new shortcut is c
 
 | Keyword | Use |
 |---|---|
-| **checkpoint** / **turning point** | Stop for now: save where each task is (next step, branches), commit the library branch, push it, and open a pull request to `staging`. Code repositories are committed only if I name them. I merge the pull request myself on GitHub. |
+| **checkpoint** / **turning point** | Stop for now: save where each task is (next step, branches), write today's report summary by project and by each repository worked on (`report_summary/YYYY-MM-DD.md`: what we've done today, current tasks, next tasks, completed, blockers), commit the library branch, push it, and open a pull request to `staging`. Code repositories are committed only if I name them. I merge the pull request myself on GitHub. |
 | **continue** / **resume** | Pick up from the last checkpoint's next step, on the project's `docs/<project>-workspace` branch. |
 | **commit library** | Commit only the library's changes, on the project's `docs/<project>-workspace` branch (never `staging` or `main`). No push. |
 | **commit project** | Commit only this project's code repositories: one commit per changed repository, each on its own task branch following that repository's rules (for example, a branch from `staging`). No push. **commit project api** (or another repository) limits it to one. |

@@ -29,19 +29,31 @@ no AI attribution: no `Co-Authored-By`, no "Generated with" lines.
    request, each code repository's branch and working-tree status), blockers and open
    questions, last verified date. Create a task record from `templates/task-template.md` for
    ongoing work that has none.
-2. **Project status.** If the project's state changed, update its README's Current status.
-3. **Code clones.** For each clone in `active_workspace/` with changes, report its branch and
+2. **Report summaries**, from `templates/report-summary-template.md`, with five sections:
+   **What we've done today**, **Current tasks**, **Next tasks**, **Completed**, and
+   **Blockers**:
+   - **By project:** `workspace_knowledge/<group>/<project>/report_summary/YYYY-MM-DD.md`,
+     the whole day across every repository and the library.
+   - **By repository:** `workspace_knowledge/<group>/<project>/<repo-name>/report_summary/YYYY-MM-DD.md`
+     for each repository worked on today, covering only that repository. A repository not
+     touched today gets none.
+
+   One file per day per place: if today's already exists from an earlier checkpoint, update
+   it in place. Link to task records and pull requests instead of copying them; the project
+   report links to the repository reports.
+3. **Project status.** If the project's state changed, update its README's Current status.
+4. **Code clones.** For each clone in `active_workspace/` with changes, report its branch and
    uncommitted work. Commit, push, or open a pull request there only if the user named that
    repository, following its own rules (branch from and target the branch its `AGENTS.md`
    says, such as `staging`). Record the branch either way.
-4. **Review the library diff** (`git status`, `git diff`, including untracked files) for
+5. **Review the library diff** (`git status`, `git diff`, including untracked files) for
    secrets, credentials, and sensitive data. If any are found, stop and report.
-5. **Check staging.** `git add -A --dry-run` must list nothing inside an `active_workspace/`
+6. **Check staging.** `git add -A --dry-run` must list nothing inside an `active_workspace/`
    subdirectory, and no clone may be added as an embedded repository.
-6. **Check quality.** Links resolve, no template placeholders remain in finished documents,
+7. **Check quality.** Links resolve, no template placeholders remain in finished documents,
    `git diff --check` is clean. If structure or conventions changed, `architecture.md` is
    updated. If a user shortcut changed, `developer_note.md` is updated.
-7. **Commit, sync, push, pull request:**
+8. **Commit, sync, push, pull request:**
    - If on a protected branch, first move the work to the library branch: in a project copy,
      `docs/<project>-workspace` (`git switch --no-track -c docs/<project>-workspace` keeps the
      changes; if that branch already exists locally or on `origin`, stop and ask); in a full
@@ -58,5 +70,5 @@ no AI attribution: no `Co-Authored-By`, no "Generated with" lines.
      `gh pr create --base staging --head <branch> --title "<summary>" --body "<what changed and why>"`.
    - Record the pull request link in each task's resume point. If that changed a file, commit
      and push again.
-8. **Report:** what was saved, the library pull request link, each check run as passed,
+9. **Report:** what was saved (including the report summaries), the library pull request link, each check run as passed,
    failed, skipped (with the reason), or blocked, and where each task resumes.
