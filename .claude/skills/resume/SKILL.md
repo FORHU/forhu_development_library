@@ -12,13 +12,13 @@ Never discard, reset, stash, or commit existing work while resuming.
 1. **Scope.** The library root's folder name, minus `-library`, is this copy's project (for
    example `storefront-library` serves `workspace_knowledge/acme/storefront/`). A full copy
    (`development_library` or `<owner>_development_library`) has no fixed project: ask which
-   one. Only that project's tasks
-   are resumed. In a project copy, `git sparse-checkout list` should limit
+   one. Only that project's tasks are resumed. In a project copy, `git sparse-checkout list` should limit
    `workspace_knowledge/` to that project's folder; if it doesn't, offer to set it up as in
    step 4 of the add-project skill.
    - **Developer:** `gh api user --jq .login` is the current developer. If it isn't in the
      project README's **Team** table, they are new: run the new-developer checks in
-     `AGENTS.md` step 10 and add them before resuming anything.
+     `AGENTS.md` step 10 and add them before resuming anything, after step 3's sync, so the
+     row is written on the project branch, never on `staging`.
 2. **Working tree.** Run `git status` and note the current branch. If there are uncommitted
    changes, report them before pulling anything.
 3. **Sync the library.**
@@ -47,9 +47,9 @@ Never discard, reset, stash, or commit existing work while resuming.
    without loading them; take one over only if the developer asks, then set its `owner`.
 5. **Check the code clones** listed in each resume point against what it recorded: branch and
    working-tree status (`git -C active_workspace/<repo> status -sb`). Report any difference.
-   - Repository not cloned on this machine: offer to clone it (URL from
-     the project README's **Repositories** table) and check out the recorded branch, only with the user's
-     authorization.
+   - Repository not cloned on this machine: offer to clone it (URL from the project
+     README's **Repositories** table) and check out the recorded branch, only with the
+     user's authorization.
    - Work that was uncommitted at the checkpoint stayed on the other machine; say so.
 6. **Report and continue.** Summarize each task's state and the very next step, then continue
    from it. Don't repeat discovery or registration.
