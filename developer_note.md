@@ -29,6 +29,9 @@ branch.
 
 Always start Claude Code at the root of a library copy, never inside a code repository.
 
+Every cloning case, step by step (new PC, new project, an existing project on another PC, code
+repositories, renamed repositories): [complete_cloning_guide.md](complete_cloning_guide.md).
+
 **Copy names:** each project copy's folder is `<project>-library`, where `<project>` matches
 the project's folder in `workspace_knowledge/<group>/`. Example:
 

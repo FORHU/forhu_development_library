@@ -79,5 +79,5 @@ pull request on GitHub.
      `git add -A --dry-run` lists no file inside a clone.
    - Links resolve, no template placeholders remain, `git diff --check` is clean.
 8. **Report** the group, each repository's role and starting branch, what was cloned, the
-   files changed on `docs/add-<name>`, and validation results. The next step is a checkpoint
+   files changed on `docs/<name>-workspace`, and validation results. The next step is a checkpoint
    to open the pull request, which the user merges on GitHub.
