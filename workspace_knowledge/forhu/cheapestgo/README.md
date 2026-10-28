@@ -23,12 +23,13 @@ existing functionality.
 
 | Layer | Implemented | Planned or evaluated |
 |---|---|---|
-| Frontend | Next.js 15, React 18, Tailwind, next-intl (web); TypeScript/Node toolchain (mobile, framework not yet confirmed) | |
+| Frontend (Web) | Next.js 15, React 18, Tailwind, next-intl (`cheapestgo-app-v2`) | |
+| Frontend (Mobile) | Expo SDK 56, React Native 0.85, Expo Router, NativeWind v4, Stripe React Native, Mapbox (`cheapest-go-mobile`, on `staging`) | |
 | Backend | Express + TypeScript (`cheapestgo-api-v2`) | |
 | Database | PostgreSQL via Prisma | |
-| Infrastructure | Docker; EC2 (per `cheapestgo-api-v2` CONTEXT.md) | |
-| Authentication | Pending | |
-| AI services | AI personalization mentioned in repo descriptions | Pending detail |
+| Infrastructure | Docker, EC2 (`cheapestgo-api-v2`); EAS Build (`cheapest-go-mobile`) | |
+| Authentication | Lucia v3 session auth | |
+| AI services | ChatWonder AI (`forhu.ai` WebSocket + REST) planned for Phase 2 | Phase 2 / 3 |
 
 ## Repositories
 
@@ -39,7 +40,7 @@ verified names and URLs. Clones live in `active_workspace/<repository>/`.
 |---|---|---|---|
 | cheapestgo-api-v2 | https://github.com/FORHU/cheapestgo-api-v2.git | API — Express/TypeScript/Prisma backend owning all V2 domain logic (auth, bookings, flights, hotels) | PostgreSQL |
 | cheapestgo-app-v2 | https://github.com/FORHU/cheapestgo-app-v2.git | Web — Next.js 15 frontend, feature-based structure, owns its own design | cheapestgo-api-v2 |
-| cheapest-go-mobile | https://github.com/FORHU/cheapest-go-mobile.git | Mobile — TypeScript/Node toolchain; no application code yet, only CI/CD scaffolding | cheapestgo-api-v2 (assumed, unverified) |
+| cheapest-go-mobile | https://github.com/FORHU/cheapest-go-mobile.git | Mobile — Expo SDK 56 / React Native app (flights + hotels search, prebook, checkout, saved deals, trips; full codebase lives on `staging`, not yet merged to `main`) | Web API (`EXPO_PUBLIC_WEB_API_URL`) |
 
 All three repositories branch feature work from `staging` (confirmed via each repo's CI
 workflow, which gates every push and pull request toward `staging`) and merge to `main`.
