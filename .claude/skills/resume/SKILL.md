@@ -23,13 +23,19 @@ Never discard, reset, stash, or commit existing work while resuming.
    - Bring `main` up to date:
      - On `main` with a clean tree: `git pull`.
      - On `main` with uncommitted changes: don't pull. Report the changes and ask whether to
-       move them to a branch first (`git switch -c docs/<short-description>` keeps them).
+       move them to the library branch first (`git switch -c docs/<project>-workspace` keeps
+       them in a project copy; `docs/<short-description>` in a full copy).
      - On another branch: `git fetch origin main:main` (fast-forward only; it refuses rather
        than overwrite anything).
-   - Check for unmerged checkpoints: `gh pr list --state open --json number,title,headRefName,url`.
-     A checkpoint whose pull request isn't merged has its resume points only on its branch.
-     If one belongs to this project, `git switch <branch>` and `git pull` (ask first if the
-     working tree isn't clean). If several do, ask which.
+   - **Switch to the project branch.** A project copy works on one long-lived branch,
+     `docs/<project>-workspace`. If it exists locally or on `origin`, `git switch` to it and
+     `git pull` (ask first if the working tree isn't clean); resume points from an unmerged
+     checkpoint exist only there. If it doesn't exist yet, create it from `main` when library
+     changes are first needed. In a full copy, check
+     `gh pr list --state open --json number,title,headRefName,url` for this work's unmerged
+     checkpoint branch, switch to it, and if several match, ask which.
+   - Merge the latest `main` into the project branch (`git merge main`) so it includes what was
+     merged from other copies. On conflicts, stop and report.
 4. **Find open tasks** in `workspace_knowledge/<group>/<project>/tasks/`: files whose State is
    `in progress` or `blocked`. Read only each one's top **Status and resume point** section.
 5. **Check the code clones** listed in each resume point against what it recorded: branch and

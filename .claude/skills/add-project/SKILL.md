@@ -20,8 +20,9 @@ pull request on GitHub.
      user to create the copy first, then start Claude Code in it:
      `git clone <this library's URL> <folder>/<name>-library`, where the URL is this copy's
      `git remote get-url origin` (each developer's own library, never someone else's).
-   - Update `main` and create the branch: `git switch main`, `git pull`,
-     `git switch -c docs/add-<name>` (or switch to it if it already exists).
+   - Update `main` and create the project's branch: `git switch main`, `git pull`,
+     `git switch -c docs/<name>-workspace` (or switch to it if it already exists). This copy
+     keeps all of its library work on this one branch from now on.
 2. **Check whether it already exists.** List every project as `<group>/<project>`, including
    ones hidden by sparse checkout: `git ls-tree -r -d --name-only HEAD:workspace_knowledge`.
    - **Not found:** a new project; continue.
