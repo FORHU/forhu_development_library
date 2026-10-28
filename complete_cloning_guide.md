@@ -174,4 +174,5 @@ branch rules (for example, task branches from `staging`).
 | Another project's documents show up | The sparse checkout is missing; run section 6, step 2 |
 | `active_workspace/<repo-name>/` already exists | Inspect it before anything else; never overwrite or delete it |
 | The hook fails with "python not found" | Install Python or put it on the `PATH`, then restart Claude Code |
+| VS Code's Source Control doesn't list the code clones | Open the copy's root folder itself (its `.vscode/settings.json` scans two levels down), then run **Developer: Reload Window**. Still missing: **Git: Open Repository** and pick `active_workspace/<repo-name>` |
 | Pushing to `main` or merging is blocked | Intended: work goes through `docs/<project>-workspace` and a pull request I merge on GitHub |
