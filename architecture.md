@@ -657,9 +657,11 @@ The library records which one in the project README's **Issue tracking** section
   fields Priority (`P0` to `P2`), Size (`XS` to `XL`), Estimate, start and target dates, and
   the project's Areas; and one view per repository. Issue titles start with the repository's
   short name (`[api] ...`), and large work is a parent issue with sub-issues. Agents create a
-  board only when the developer agrees; the create-issue skill has the steps, including the
-  parts (Status options and views) the developer sets on GitHub. Existing boards keep their
-  own columns, mapped in the README.
+  board only when the developer agrees; the create-issue skill has the steps, which set up
+  the fields, Status options, and views through `gh` and the GraphQL API. Existing boards keep
+  their own columns, mapped in the README; renaming or replacing an existing board's Status
+  options needs the developer's confirmation, since items in a removed option lose their
+  status.
 - **Creating issues:** the [create-issue skill](.claude/skills/create-issue/SKILL.md)
   (`/create-issue`) drafts the issue, shows it, and only after the user confirms creates it
   in a registered repository, adds it to the board, and sets its status.
