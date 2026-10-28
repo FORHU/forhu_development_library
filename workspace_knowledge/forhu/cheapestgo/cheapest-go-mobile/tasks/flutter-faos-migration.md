@@ -22,7 +22,7 @@ updated: 2026-10-28
   1. Run and verify the Flutter app on the connected Android device (`flutter run -d 0151312S28102753` in `active_workspace/cheapest-go-mobile`).
   2. Upgrade the Flutter feature screens and connect live `cheapestgo-api-v2` / staging backend endpoints, native Stripe payment sheet (`flutter_stripe`), and Mapbox (`mapbox_maps_flutter`).
   3. Commit `feat/flutter-faos` in `cheapest-go-mobile` and open a pull request to `staging` when requested.
-- **Working branches:** library: `docs/cheapestgo-workspace` (pull request: pending checkpoint PR to `staging`); `cheapest-go-mobile`: `feat/flutter-faos` (uncommitted Flutter FAOS migration files); `cheapestgo-api-v2`: `main` (clean); `cheapestgo-app-v2`: `main` (clean)
+- **Working branches:** library: `docs/cheapestgo-workspace` (pull request: https://github.com/FORHU/forhu_development_library/pull/17); `cheapest-go-mobile`: `feat/flutter-faos` (uncommitted Flutter FAOS migration files); `cheapestgo-api-v2`: `main` (clean); `cheapestgo-app-v2`: `main` (clean)
 - **Blockers and open questions:** None.
 - **Last verified:** 2026-10-28
 
