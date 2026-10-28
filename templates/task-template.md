@@ -20,6 +20,7 @@ meaningful checkpoint, not after every minor action.
 - **Next steps:** ordered actions, starting with the very next action
 - **Working branches:** library: `<branch>` (pull request: <link or none>); `<repo-name>`:
   `<branch>`; working tree clean or uncommitted changes
+- **Issues:** `<repo-name>#<number>` (<issue URL>), board status `<option>`; or none
 - **Blockers and open questions:**
 - **Last verified:** YYYY-MM-DD
 
