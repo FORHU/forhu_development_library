@@ -2,6 +2,8 @@
 title: <Requirement area>
 status: draft      # draft | active | deprecated | archived
 updated: YYYY-MM-DD
+created_by: <github-username>   # who created this document
+updated_by: <github-username>   # who made the last meaningful change
 ---
 
 # <Requirement area>

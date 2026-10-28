@@ -54,11 +54,13 @@ confirms the draft. No AI attribution in titles, bodies, or comments.
      (`XS` to `XL`), and Area, using the board's own options. Ask if unsure; leave a field
      empty rather than guess.
    - **Parent issue,** if it's part of a larger one.
+   - **Assignee:** the developer (`@me`), unless they name someone else or want it
+     unassigned.
 
    Create it only after the user confirms or edits the draft.
 5. **Create and add to the board** (and to the repository's own board, if the README lists
    one under **Per-repository boards**; steps 5 and 6 then run for each board).
-   - `gh issue create --repo <owner>/<repo> --title "<title>" --body "<body>" [--label <label>]`
+   - `gh issue create --repo <owner>/<repo> --title "<title>" --body "<body>" [--label <label>] [--assignee @me]`
      prints the issue URL.
    - `gh project item-add <number> --owner <board-owner> --url <issue-url> --format json`
      adds it and returns the item's `id` (adding an issue already on the board returns its

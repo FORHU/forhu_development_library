@@ -71,7 +71,8 @@ pull request on GitHub.
    - Determine its role (API, web, mobile, ...) from that evidence; ask if unclear.
    - Ask authorization to clone. If `active_workspace/<repo-name>/` exists, inspect it instead
      and never overwrite it. Clone with `git clone <url> active_workspace/<repo-name>`.
-6. **Write the documentation.**
+6. **Write the documentation.** Every new document's `created_by` and `updated_by` are the
+   developer's GitHub login (`gh api user --jq .login`).
    - `workspace_knowledge/<group>/<name>/README.md` from `templates/project-template.md` (for
      a placeholder, fill in its existing README and keep its group):
      verified facts only (purpose, stack from package metadata, shared conventions such as

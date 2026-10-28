@@ -45,10 +45,11 @@ nothing changes on GitHub unless the user says yes in step 2.
 6. **Task record** (for substantial, multi-step, or ongoing work; `AGENTS.md` step 8): from
    `templates/task-template.md`, at the project level (`<project>/tasks/<task>.md`) when it
    touches two or more repositories, or in the repository's folder
-   (`<project>/<repo-name>/tasks/<task>.md`) when it touches one. Fill the objective, the
-   affected repositories, and the **Status and resume point**: state `in progress`, the next
-   step, each repository's branch, and the linked issue. The library side stays on
-   `docs/<project>-workspace`.
+   (`<project>/<repo-name>/tasks/<task>.md`) when it touches one. Set `created_by`,
+   `updated_by`, and `owner` to the developer's GitHub login (`gh api user --jq .login`).
+   Fill the objective, the affected repositories, and the **Status and resume point**:
+   state `in progress`, the next step, each repository's branch, and the linked issue. The
+   library side stays on `docs/<project>-workspace`.
 7. **Report** each repository's base, branch, and starting state, the linked issue and its
    board status, and where the task record is. Then begin the work, following each
    repository's own rules and checks.

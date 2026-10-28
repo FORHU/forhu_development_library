@@ -39,17 +39,18 @@ no AI attribution: no `Co-Authored-By`, no "Generated with" lines.
    [create-issue](../create-issue/SKILL.md) step 6. Never move an issue backwards from a
    status people set, such as a QA state, and never close it. Record the new status on the
    Issues line.
-2. **Report summaries**, from `templates/report-summary-template.md`, with five sections:
+2. **Report summaries**, from `templates/report-summary-template.md`, one per developer
+   (`<github-username>` is `gh api user --jq .login`), with five sections:
    **What we've done today**, **Current tasks**, **Next tasks**, **Completed**, and
    **Blockers**:
-   - **By project:** `workspace_knowledge/<group>/<project>/report_summary/YYYY-MM-DD.md`,
-     the whole day across every repository and the library.
-   - **By repository:** `workspace_knowledge/<group>/<project>/<repo-name>/report_summary/YYYY-MM-DD.md`
+   - **By project:** `workspace_knowledge/<group>/<project>/report_summary/YYYY-MM-DD-<github-username>.md`,
+     the developer's whole day across every repository and the library.
+   - **By repository:** `workspace_knowledge/<group>/<project>/<repo-name>/report_summary/YYYY-MM-DD-<github-username>.md`
      for each repository worked on today, covering only that repository. A repository not
      touched today gets none.
 
-   One file per day per place: if today's already exists from an earlier checkpoint, update
-   it in place. Link to task records and pull requests instead of copying them; the project
+   One file per developer per day per place: if the developer's file for today already
+   exists from an earlier checkpoint, update it in place. Never edit a teammate's report. Link to task records and pull requests instead of copying them; the project
    report links to the repository reports.
 3. **Project status.** If the project's state changed, update its README's Current status.
 4. **Code clones.** For each clone in `active_workspace/` with changes, report its branch and
@@ -68,11 +69,16 @@ no AI attribution: no `Co-Authored-By`, no "Generated with" lines.
      `docs/<project>-workspace` (`git switch --no-track -c docs/<project>-workspace` keeps the
      changes; if that branch already exists locally or on `origin`, stop and ask); in a full
      copy, `git switch --no-track -c docs/<short-description>`.
-   - Confirm the author with `git config user.name` and `git config user.email`. Stop and ask
-     if it isn't the user.
+   - Confirm the author with `git config user.name` and `git config user.email`, and the
+     GitHub login with `gh api user --jq .login`. Stop and ask if either isn't the user.
+   - Every document created or changed this session has `updated_by` (and `created_by` if
+     new) set to that login, and `updated` to today.
    - `git add -A`, then commit with a message that summarizes the session.
+   - Merge teammates' checkpoints: if the branch exists on `origin`, `git pull origin <branch>`
+     (several developers share a project's `docs/<project>-workspace` branch).
    - Merge the latest `staging`: `git pull origin staging` (merge, not rebase, so a pushed
-     branch never needs a force push). On conflicts, stop and report.
+     branch never needs a force push). On conflicts in either merge, stop and report; never
+     force-push.
    - `git push -u origin <branch>`.
    - `gh pr list --head <branch> --state open --json number,url` shows whether the branch has
      an open pull request (a long-lived project branch keeps its merged ones, which don't
