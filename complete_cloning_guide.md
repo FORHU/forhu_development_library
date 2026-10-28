@@ -139,7 +139,8 @@ The project is already registered, so `/add-project` would stop. Instead:
    git switch docs/storefront-workspace
    ```
 
-   If it doesn't exist yet, stay on `main`; the agent creates it when library changes are needed.
+   If it doesn't exist yet, stay where you are; the agent creates it from the latest `staging`
+   when library changes are needed.
 
 4. Start Claude Code and say **continue**. It reads the open tasks and offers to clone each
    repository in the project README's **Repositories** table that isn't in `active_workspace/`
@@ -161,8 +162,9 @@ branch rules (for example, task branches from `staging`).
 
 | What | How |
 |---|---|
-| Library changes merged from other copies | Say **continue** in the copy; it pulls `main` and merges it into `docs/<project>-workspace` |
-| Rule updates from the template | In the full copy: `git switch main`, `git pull`, `git switch -c docs/template-update`, `git fetch template`, `git merge template/main`, then **open a PR** and merge it on GitHub. Project copies get it on their next **continue** |
+| Library changes merged from other copies | Say **continue** in the copy; it fetches and merges `origin/staging` into `docs/<project>-workspace` |
+| Rule updates from the template | In the full copy, once delivered to the template's `main`: `git fetch origin`, `git switch --no-track -c docs/template-update origin/staging`, `git fetch template`, `git merge template/main`, then **open a PR** to `staging` and merge it on GitHub. Project copies get it on their next **continue** |
+| Delivering to `main` | When I decide: a pull request from `staging` to `main` (say **deliver to main**), merged by me on GitHub |
 | Changing a shared rule | Clone the template, change it on a `docs/` branch, and open a pull request there, not only in one library |
 
 ## 9. When something changes or breaks
@@ -175,4 +177,4 @@ branch rules (for example, task branches from `staging`).
 | `active_workspace/<repo-name>/` already exists | Inspect it before anything else; never overwrite or delete it |
 | The hook fails with "python not found" | Install Python or put it on the `PATH`, then restart Claude Code |
 | VS Code's Source Control doesn't list the code clones | Open the copy's root folder itself (its `.vscode/settings.json` scans `active_workspace/`), then run **Developer: Reload Window**. Still missing: **Git: Open Repository** and pick `active_workspace/<repo-name>` |
-| Pushing to `main` or merging is blocked | Intended: work goes through `docs/<project>-workspace` and a pull request I merge on GitHub |
+| Pushing to `staging` or `main`, or merging, is blocked | Intended: work goes through `docs/<project>-workspace` and a pull request to `staging` I merge on GitHub |
