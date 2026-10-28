@@ -7,7 +7,11 @@ updated: 2026-10-28
 # FoxPassport open items
 
 Saved as `workspace_knowledge/forhu/foxpassport/tasks/open-items.md`. Carries forward the
-27 Oct 2026 turning point from the pre-library FoxPassport workspace.
+27 Oct 2026 turning point from the pre-library FoxPassport workspace. That workspace was
+reviewed on 28 Oct: its turning point and rules are superseded by this library, its
+Antigravity reference moved to the library's `knowledge/antigravity/`, its only unsaved work
+(`chore/responsive-phase-0`) is backed up on GitHub, and its `.checkpoints/` patches are
+snapshots of work since merged. Nothing else in it is needed.
 
 ## Status and resume point
 
@@ -29,6 +33,18 @@ Saved as `workspace_knowledge/forhu/foxpassport/tasks/open-items.md`. Carries fo
     All five app checks passed on 28 Oct (validate, lint, type-check, 475 tests, build);
     not yet committed.
 - **Next steps:**
+  - **Library rules (shared, not FoxPassport code):** template PR
+    rmValdez/development_library_template#9 (staging-first flow, consistency fixes,
+    `/start-task`, `.agents/skills.json`, `knowledge/antigravity/`) is merged into the
+    template's `staging`, waiting for the user to deliver it to the template's `main`
+    ("deliver to main"). Then merge `template/main` into this library branch and into
+    rmValdez/development_library, each with a pull request to its `staging`. Proposed next
+    (not started): a small template PR adding `.gemini/settings.json` (Gemini CLI reads
+    `AGENTS.md`) and a tool table for Cursor, Copilot, Codex, Gemini CLI, and Windsurf in
+    `architecture.md` section 12, plus checking whether GitHub branch protection on `staging`
+    and `main` is available for the FORHU organization (the safety hook covers only Claude
+    Code). The pre-library FoxPassport workspace folder on the developer's PC can be archived or
+    deleted.
   0. Commit the app branch `fix/remove-stale-nav-and-routes`, push it with its own upstream,
      and open a PR into `staging` (checks already passed; waiting for the user to say
      "commit project app and open a PR"). The team lead decides whether it merges.
@@ -50,18 +66,22 @@ Saved as `workspace_knowledge/forhu/foxpassport/tasks/open-items.md`. Carries fo
        and capacity, option (a) or (b); names for the 5 old event category groups (ADR 0001).
      - §3 Needs access: the duplicate package venues query on the dev and prod databases;
        static images to S3/CloudFront; Facebook sign-in (parked); the foxpassport.com launch.
-  3. Optional: release the app's staging commits to `main` (a push to `main` deploys dev
+  3. Ask the team whether to rebuild the app's `chore/responsive-phase-0` (7 unmerged commits
+     from 26 Aug, pushed as a backup on 28 Oct) as a pull request into `staging`; see the
+     [app notes](../fox-passport-republic-app/README.md#quirks-and-gotchas).
+  4. Optional: release the app's staging commits to `main` (a push to `main` deploys dev
      through `deploy-dev.yml`, so the team decides when); review the mobile repository's
      open pull requests and its release.
 - **Working branches** (28 Oct 2026): app `fix/remove-stale-nav-and-routes` (from
   `staging`, no upstream set, uncommitted); API and mobile clones on `main`. Library:
   `docs/foxpassport-workspace`, this copy's one long-lived library branch (earlier branches
-  `docs/foxpassport-resume-point` and `docs/foxpassport-open-items-28-oct` are merged), open
-  pull request FORHU/forhu_development_library#11 (per-repository folders and README;
-  #10 merged). A branch created with
-  `git switch -c <name> origin/staging` tracks
-  `origin/staging`, so a bare `git push` would target `staging`; run
-  `git branch --unset-upstream` and push with `git push -u origin <name>`.
+  `docs/foxpassport-resume-point` and `docs/foxpassport-open-items-28-oct` are merged);
+  library pull requests now target `staging`: open pull request
+  FORHU/forhu_development_library#12 (28 Oct checkpoint; #10 and #11 merged into `main`
+  before `staging` existed). A branch created with `git switch -c <name> origin/staging` tracks
+  `origin/staging`, so a bare `git push` would target `staging`; create task branches with
+  `git switch --no-track -c <name> origin/staging` (or run `git branch --unset-upstream`)
+  and push with `git push -u origin <name>`.
 - **Repository state on 28 Oct 2026:** `staging` ahead of `main` by 3 commits in the API
   (incl. #208 auth fix), 13 in the app (incl. #195 auth fix, tests, CI, docs), and 121 in
   mobile (mobile `main` also has 2 commits not in `staging`). Open pull requests: app

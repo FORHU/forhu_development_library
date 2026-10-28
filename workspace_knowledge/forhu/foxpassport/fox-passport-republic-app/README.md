@@ -47,8 +47,14 @@ through the product's GitHub Project board.
 - **Caching rules** (from `AGENTS.md`): public catalog data may be cached with tags
   (`revalidate` 60 or 300 s); booking, checkout, payments, profile, notifications, and
   dashboards stay dynamic.
-- **Supabase** client helpers exist (`src/shared/lib/supabase.ts`, `server/supabase.ts`);
-  what they're for is Pending.
+- **Supabase** client helpers exist (`src/shared/lib/supabase.ts`, `server/supabase.ts`) but
+  are dead code: a 26 Aug commit, "chore: remove dead Supabase integration", removes them,
+  and it is on the branch below, not on `staging`.
+- **Unmerged responsive work:** `chore/responsive-phase-0` (7 commits from 26 Aug: navbar
+  dead zone at 640–767 px, touch-reachable hover controls, pointer-type guards, `/host/stripe-*`
+  redirect shims, dead Supabase removal, Phase 0 notes) existed only in a local clone and was
+  pushed to GitHub as a backup on 28 Oct 2026. It is 2 months behind `staging`; whether to
+  rebuild it as a pull request is the team's call.
 
 ## Where its own docs live
 
