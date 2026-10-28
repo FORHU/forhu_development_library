@@ -19,5 +19,7 @@ active_workspace/
 - Clone only after verifying the URL, with the user's authorization. If the destination exists,
   inspect it; never overwrite or delete it without explicit authorization.
 - Project documentation and task records belong in `workspace_knowledge/`, not here.
+- Clones need no agent skills: the library's skills apply. Agents never add skills or other
+  agent files to a clone; a clone's own `AGENTS.md` or `CLAUDE.md` stays and is read first.
 - Discover a repository once, register it in its project README's Repositories table
   (`workspace_knowledge/<group>/<project>/README.md`), then load selectively.
