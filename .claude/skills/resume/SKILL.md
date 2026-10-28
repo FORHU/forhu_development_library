@@ -1,6 +1,6 @@
 ---
 name: resume
-description: Resumes work in this development library from the last checkpoint - syncs the library, switches to the project's docs/<project>-workspace branch and merges the latest staging into it, reads only the open tasks' resume points, checks each code clone's branch, and continues from the next step. Use when the user says "continue" or "resume", or runs /resume, at the start of a session.
+description: Resumes work in this development library from the last checkpoint - syncs the library, switches to the project's docs/<project>-workspace branch and merges the latest staging into it, reads only the current developer's open tasks' resume points, checks each code clone's branch, and continues from the next step. Use when the user says "continue" or "resume", or runs /resume, at the start of a session.
 ---
 
 # Resume
@@ -38,7 +38,10 @@ Never discard, reset, stash, or commit existing work while resuming.
      includes what was merged from other copies. On conflicts, stop and report.
 4. **Find open tasks** in `workspace_knowledge/<group>/<project>/tasks/` and in each
    repository folder's `<project>/<repo-name>/tasks/`: files whose State is
-   `in progress` or `blocked`. Read only each one's top **Status and resume point** section.
+   `in progress` or `blocked`. The developer is `gh api user --jq .login`; resume only tasks
+   whose `owner` is them (or that have no owner yet), and read only each one's top
+   **Status and resume point** section. List teammates' open tasks by title and owner
+   without loading them; take one over only if the developer asks, then set its `owner`.
 5. **Check the code clones** listed in each resume point against what it recorded: branch and
    working-tree status (`git -C active_workspace/<repo> status -sb`). Report any difference.
    - Repository not cloned on this machine: offer to clone it (URL from

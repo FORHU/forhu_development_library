@@ -2,6 +2,8 @@
 title: NNNN — Decision title
 status: draft      # draft | active | deprecated (superseded by NNNN)
 updated: YYYY-MM-DD
+created_by: <github-username>   # who created this document
+updated_by: []                  # everyone who changed it after it was created; add yourself, never remove anyone
 ---
 
 # NNNN — Decision title
