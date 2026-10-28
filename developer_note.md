@@ -5,14 +5,17 @@ Keywords I use with agents. Agents add to this list whenever a new shortcut is c
 | Keyword | Use |
 |---|---|
 | **checkpoint** / **turning point** | Stop for now: save where each task is (next step, branches), commit the library branch, push it, and open a pull request to `main`. Code repositories are committed only if I name them. I merge the pull request myself on GitHub. |
-| **continue** / **resume** | Pick up from the last checkpoint's next step, including the open library branch if its pull request isn't merged yet. |
-| **commit library** | Commit only the library's changes, on its docs branch (never `main`). No push. |
+| **continue** / **resume** | Pick up from the last checkpoint's next step, on the project's `docs/<project>-workspace` branch. |
+| **commit library** | Commit only the library's changes, on the project's `docs/<project>-workspace` branch (never `main`). No push. |
 | **commit project** | Commit only this project's code repositories: one commit per changed repository, each on its own task branch following that repository's rules (for example, a branch from `staging`). No push. **commit project api** (or another repository) limits it to one. |
 | **... and open a PR** | Add to either commit shortcut to also push the branch and open its pull request (library → `main`; a code repository → its own target, such as `staging`). |
 | **commit this** / **open a PR** | Allowed anytime when I say it explicitly, for the repositories I name. |
 
 Agents never merge. I review and merge every pull request myself on GitHub.
 Agents never delete branches, even after a merge; I delete one myself if I ever want to.
+One project, one branch: each project copy keeps all its library work on `docs/<project>-workspace`
+and stays on it; after I merge its pull request, the next checkpoint opens a new one from the same
+branch.
 
 ## Slash commands (Claude Code)
 
@@ -131,7 +134,7 @@ clean on `main`.
    - **Repositories:** paste each repository URL.
    - **Cloning:** say yes to clone each repository into `active_workspace/`.
 
-   Meanwhile it creates the `docs/add-storefront` branch, hides other projects' docs in this copy,
+   Meanwhile it creates the `docs/storefront-workspace` branch (this copy's only library branch), hides other projects' docs in this copy,
    inspects each repository, writes the project's README (its Repositories table is the
    registry), and validates everything. Nothing is committed yet.
 
@@ -163,7 +166,7 @@ claude
 ```
 
 Then say **add repository `<URL>` to this project**. The agent inspects it, registers it, and
-clones it with my OK, on a `docs/` branch. Say **checkpoint** to open its pull request.
+clones it with my OK, on the project's `docs/<project>-workspace` branch. Say **checkpoint** to open its pull request.
 
 **Stop for the day:** say **checkpoint**, then close Claude Code. Next time, start it in the same
 folder and say **continue**.

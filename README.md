@@ -54,8 +54,8 @@ template and pulled into each library. Setup steps: [developer_note.md](develope
    serves; the folder around it doesn't matter. Terminal steps:
    [developer_note.md](developer_note.md).
 2. Run `/add-project <project>`. It asks whether the project joins an existing group or a new
-   one, hides other projects' documents in this copy (sparse checkout), creates a
-   `docs/add-<project>` branch, and creates
+   one, hides other projects' documents in this copy (sparse checkout), creates the
+   `docs/<project>-workspace` branch (the copy's one long-lived library branch), and creates
    `workspace_knowledge/<group>/<project>/README.md` from
    [templates/project-template.md](templates/project-template.md), with verified facts only
    and everything else marked Pending.

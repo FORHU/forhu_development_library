@@ -41,15 +41,19 @@ no AI attribution: no `Co-Authored-By`, no "Generated with" lines.
    `git diff --check` is clean. If structure or conventions changed, `architecture.md` is
    updated. If a user shortcut changed, `developer_note.md` is updated.
 7. **Commit, sync, push, pull request:**
-   - If on `main`, first move the work to a branch: `git switch -c docs/<short-description>`.
+   - If on `main`, first move the work to the library branch: in a project copy,
+     `docs/<project>-workspace` (`git switch -c docs/<project>-workspace` keeps the changes; if
+     that branch already exists, stop and ask); in a full copy,
+     `git switch -c docs/<short-description>`.
    - Confirm the author with `git config user.name` and `git config user.email`. Stop and ask
      if it isn't the user.
    - `git add -A`, then commit with a message that summarizes the session.
    - Merge the latest `main`: `git pull origin main` (merge, not rebase, so a pushed branch
      never needs a force push). On conflicts, stop and report.
    - `git push -u origin <branch>`.
-   - `gh pr view --json url,state` shows whether the branch already has a pull request. If
-     none: `gh pr create --base main --title "<summary>" --body "<what changed and why>"`.
+   - `gh pr view --json url,state` shows whether the branch has a pull request; a long-lived
+     project branch keeps its merged ones, so only an open one counts. If none is open:
+     `gh pr create --base main --title "<summary>" --body "<what changed and why>"`.
    - Record the pull request link in each task's resume point. If that changed a file, commit
      and push again.
 8. **Report:** what was saved, the library pull request link, checks run and their results,
