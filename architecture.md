@@ -245,6 +245,8 @@ its requirements and implementation history are not lost when the work ends.
   resuming cheap.
 - **Repositories:** the task lists only the repositories it involves, so agents don't load the
   others.
+- **Owner:** the front matter's `owner` is the developer working on the task (their GitHub
+  login), so on a shared project each developer resumes only their own tasks (section 10.1).
 - **Done means verified:** a task is `done` only when its acceptance criteria are met and the
   required checks were run. If implementation is finished but checks remain, it stays
   `in progress` or `blocked`.
@@ -662,7 +664,8 @@ A project can track its work on a GitHub Project board (an organization's or a d
 The library records which one in the project README's **Issue tracking** section (section
 4.2) and links each task record to its issues, so agents never guess a board or re-discover it.
 
-- **Finding the board:** when the section says `Pending`, agents check which boards the
+- **Finding the board:** when the section says `Pending`, or an older README has no such
+  section yet, agents check which boards the
   project's registered repositories are linked to, then confirm with the developer; if none
   is found, they ask. A project with no board records `None`. A board can link many
   repositories and a repository can be on many boards: the README records the project's
@@ -749,6 +752,8 @@ Git repository with its own history and remote. This library ignores them, so:
 | Project-wide architecture, requirements, feature and task records, engineering decisions, cross-repository implementation details, completed work, status | `workspace_knowledge/` |
 | Documentation that already exists in a code repository (its README, setup steps, API references, team rules) | The code repository. Agents edit it only when the task requires; they never add new documentation files there unless the user explicitly asks |
 | Technical explanations that apply beyond one project | `knowledge/` |
+| Agent workflow skills (`/start-task`, `/checkpoint`, `/resume`, `/create-issue`, `/add-project`) | This library's `.claude/skills/` only. Code repositories carry none: agents never add them, and remove existing ones only when the user asks, through that repository's own pull request |
+| A repository's own coding, test, and branch rules (`AGENTS.md`, `CLAUDE.md`, `.github/copilot-instructions.md`) | The code repository. They stay, and agents read them before working there |
 
 Code repositories stay free of the user's documentation: no notes, task records, resume points,
 or agent instruction files are added to them. New documentation always goes in this library,
