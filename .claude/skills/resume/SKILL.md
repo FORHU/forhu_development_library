@@ -36,7 +36,8 @@ Never discard, reset, stash, or commit existing work while resuming.
      checkpoint branch, switch to it, and if several match, ask which.
    - Merge the latest `main` into the project branch (`git merge main`) so it includes what was
      merged from other copies. On conflicts, stop and report.
-4. **Find open tasks** in `workspace_knowledge/<group>/<project>/tasks/`: files whose State is
+4. **Find open tasks** in `workspace_knowledge/<group>/<project>/tasks/` and in each
+   repository folder's `<project>/<repo-name>/tasks/`: files whose State is
    `in progress` or `blocked`. Read only each one's top **Status and resume point** section.
 5. **Check the code clones** listed in each resume point against what it recorded: branch and
    working-tree status (`git -C active_workspace/<repo> status -sb`). Report any difference.

@@ -23,7 +23,8 @@ no AI attribution: no `Co-Authored-By`, no "Generated with" lines.
 ## Steps
 
 1. **Save task state.** For every task worked on, update the **Status and resume point**
-   section of `workspace_knowledge/<group>/<project>/tasks/<task>.md`: state, done so far,
+   section of its task record (`workspace_knowledge/<group>/<project>/tasks/<task>.md`, or
+   `<project>/<repo-name>/tasks/<task>.md` for a one-repository task): state, done so far,
    next steps (starting with the very next action), working branches (library branch and pull
    request, each code repository's branch and working-tree status), blockers and open
    questions, last verified date. Create a task record from `templates/task-template.md` for

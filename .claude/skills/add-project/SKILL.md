@@ -69,6 +69,10 @@ pull request on GitHub.
      the branch workflow), everything else `Pending`. Its **Repositories** table is the
      project's repository registry: one row per repository with its name, URL, role, and
      dependencies.
+   - For each registered repository, `workspace_knowledge/<group>/<name>/<repo-name>/README.md`
+     from `templates/repository-template.md`, filled from what step 5 inspected (role, the
+     commands and branch rules its own instructions define, where its docs live), everything
+     else `Pending`.
    - A row in `workspace_knowledge/<group>/README.md`. For a new group, create that README
      and add the group to `workspace_knowledge/README.md`.
 7. **Validate.**
