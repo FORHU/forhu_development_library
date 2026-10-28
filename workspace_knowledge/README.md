@@ -6,6 +6,16 @@ Each project starts with a `README.md` based on
 [templates/project-template.md](../templates/project-template.md). Add task records,
 requirements, decisions, and other documents only when useful.
 
+```text
+<group>/<project>/
+├── README.md          overview, Repositories, Issue tracking, Team
+├── architecture.md    how the repositories fit together
+├── tasks/  requirements/  decisions/
+├── report_summary/    YYYY-MM-DD-<github-username>.md, one per person per day
+└── repositories/
+    └── <repo-name>/   that repository's own README and docs
+```
+
 See [architecture.md](../architecture.md#4-workspace-knowledge) for the full rules.
 
 | Group | Projects |
