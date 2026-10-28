@@ -16,6 +16,7 @@ local workspace where project code repositories are cloned. Their code is never 
 | [knowledge/](knowledge/README.md) | Optional technical knowledge reusable across projects |
 | [templates/](templates/) | Document formats: project, decision, requirement, task |
 | [developer_note.md](developer_note.md) | My note: the keywords I use with agents |
+| [complete_cloning_guide.md](complete_cloning_guide.md) | Step-by-step cloning: libraries, project copies, code repositories |
 
 ## Finding things
 
@@ -51,8 +52,8 @@ template and pulled into each library. Setup steps: [developer_note.md](develope
 
 1. Clone this library into a folder named `<project>-library` (for example `storefront-library`),
    anywhere on the PC, and open that folder. Its name tells agents which project the copy
-   serves; the folder around it doesn't matter. Terminal steps:
-   [developer_note.md](developer_note.md).
+   serves; the folder around it doesn't matter. Terminal steps for every cloning case:
+   [complete_cloning_guide.md](complete_cloning_guide.md).
 2. Run `/add-project <project>`. It asks whether the project joins an existing group or a new
    one, hides other projects' documents in this copy (sparse checkout), creates the
    `docs/<project>-workspace` branch (the copy's one long-lived library branch), and creates
