@@ -14,15 +14,20 @@ local workspace where project code repositories are cloned. Their code is never 
 | [active_workspace/](active_workspace/README.md) | Local clones of code repositories (never committed) |
 | [workspace_knowledge/](workspace_knowledge/README.md) | Permanent project documentation: `workspace_knowledge/<group>/<project>/` |
 | [knowledge/](knowledge/README.md) | Optional technical knowledge reusable across projects |
-| [templates/](templates/) | Document formats: project, repository, decision, requirement, task |
+| [templates/](templates/) | Document formats: project, repository, decision, requirement, task, report summary |
 | [developer_note.md](developer_note.md) | My note: the keywords I use with agents |
 | [complete_cloning_guide.md](complete_cloning_guide.md) | Step-by-step cloning: libraries, project copies, code repositories |
 
 ## Finding things
 
 - **A project's documentation:** `workspace_knowledge/<group>/<project>/README.md`, with its
-  tasks, requirements, and decisions beside it.
-- **A project's repositories:** the Repositories table in its README.
+  architecture, tasks, requirements, and decisions beside it.
+- **A project's repositories:** the Repositories table in its README; each repository's own
+  docs are in `<project>/repositories/<repo-name>/`.
+- **Who works on a project:** the Team table in its README. Every document also records who
+  created it and who changed it (`created_by`, `updated_by`).
+- **What happened each day:** `<project>/report_summary/YYYY-MM-DD-<github-username>.md`, one
+  per person per day, starting with a plain-language summary anyone can read.
 - **A project's GitHub Project board:** the Issue tracking section in its README. Say
   **create issue** (`/create-issue`) to add an issue to it.
 - **A repository's code:** `active_workspace/<repo-name>/`, once cloned.
