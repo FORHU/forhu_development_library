@@ -351,14 +351,15 @@ Cloning changes the filesystem, so it is never automatic.
 
 The library is cloned once per project on the same machine, into a folder named
 `<project>-library` (for example `storefront-library`). Every copy has the same remote and
-history. The copy named `development_library` is the full copy, used to maintain the shared
-rules, skills, and templates.
+history. A **full copy**, named `development_library` (a developer's own library) or
+`<owner>_development_library` (a team library, for example `acme_development_library`), has
+no fixed project and holds every project of that library.
 
 - **Project identity:** the copy's folder name minus `-library` identifies its project,
   matching the project's folder in `workspace_knowledge/<group>/` (`storefront-library` ↔
   `workspace_knowledge/acme/storefront/`). It can't be stored in a tracked file, because
   every copy shares the same files. The folder around the copy doesn't matter. The
-  `development_library` copy has no fixed project, so the agent asks. At the start of a
+  full copy has no fixed project, so the agent asks. At the start of a
   session, the agent checks that every clone in `active_workspace/` is registered to that
   project, and stops to ask if the folder name matches no project or a clone belongs to
   another one. This keeps an agent from working in the wrong project's code.
@@ -389,16 +390,19 @@ rules, skills, and templates.
 
 ### 6.6 Template and per-developer libraries
 
-Each developer has their own library: a private repository on their own GitHub account, never
-shared with other developers, so one developer's projects (including client and personal ones)
-never reach another. What developers share is the **template repository**,
-`development_library_template`:
+Each library is a private repository that belongs to one owner: a developer's own library on
+their GitHub account, or a team library on an organization's account for that team's projects
+(for example a client's projects, shared with that client's developers). A developer can use
+both: a team library for the team's projects and their own library for personal ones. Projects
+never mix across owners, so one owner's documents never reach another. What every library
+shares is the **template repository**, `development_library_template`:
 
 | Repository | Holds | Who |
 |---|---|---|
 | `development_library_template` | Shared files only: `AGENTS.md`, `CLAUDE.md`, `architecture.md`, `README.md`, `developer_note.md`, skills, templates, the hook, `.claude/settings.json`, the empty indexes. No project data, ever | Maintained by its owner; developers get read access |
-| `<developer>/<library>` | The template's files plus that developer's own `workspace_knowledge/` projects | One developer |
-| `<project>-library` folders | Local clones of the developer's own library, one per project (section 6.5) | One developer |
+| `<developer>/<library>` | The template's files plus that developer's own projects | One developer |
+| `<organization>/<library>` | The template's files plus that team's projects | The team's developers |
+| `<project>-library` folders | Local clones of a library, one per project (section 6.5) | Whoever works on that project |
 
 - **Creating a library** (once per developer): clone the template, point `origin` at a new
   private repository on the developer's account, keep the template as a second remote named
