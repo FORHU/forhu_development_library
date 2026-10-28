@@ -49,8 +49,8 @@ Saved as `workspace_knowledge/forhu/foxpassport/tasks/open-items.md`. Carries fo
      open pull requests and its release.
 - **Working branches** (28 Oct 2026): app `fix/remove-stale-nav-and-routes` (from
   `staging`, no upstream set, uncommitted); API and mobile clones on `main`. Library:
-  `docs/foxpassport-open-items-28-oct` (the earlier `docs/foxpassport-resume-point` merged
-  as PR #6). A branch created with `git switch -c <name> origin/staging` tracks
+  `docs/foxpassport-workspace`, this copy's one long-lived library branch (earlier branches
+  `docs/foxpassport-resume-point` and `docs/foxpassport-open-items-28-oct` are merged). A branch created with `git switch -c <name> origin/staging` tracks
   `origin/staging`, so a bare `git push` would target `staging`; run
   `git branch --unset-upstream` and push with `git push -u origin <name>`.
 - **Repository state on 28 Oct 2026:** `staging` ahead of `main` by 3 commits in the API
