@@ -206,6 +206,7 @@ Rules:
 | Substantial, multi-step, or ongoing tasks: requirements, implementation notes, QA outcomes, known limitations (outcomes also go into the permanent documents above) | `tasks/<task>.md` (section 4.4) |
 | Engineering and architecture decisions | `decisions/NNNN-<short-title>.md` (section 5) |
 | Long lists of links and external references | `references.md` |
+| A daily summary for people, written at every checkpoint: what we've done today, current tasks, next tasks, completed, blockers | `report_summary/YYYY-MM-DD.md`, from [templates/report-summary-template.md](templates/report-summary-template.md), at the project level and in each repository folder worked on that day (section 15.1) |
 
 Existing canonical documents are updated whenever possible. A separate document is created
 only when content becomes too large for its current home.
@@ -260,8 +261,10 @@ workspace_knowledge/<group>/<project>/
 ├── requirements/           shared by two or more repositories
 ├── tasks/                  work spanning two or more repositories
 ├── decisions/
+├── report_summary/         YYYY-MM-DD.md: the whole day, written at each checkpoint
 └── <repo-name>/            one per registered repository
     ├── README.md           role, setup, commands, branch rules, quirks, links to its docs
+    ├── report_summary/     YYYY-MM-DD.md: that repository's day, when it was worked on
     ├── requirements/
     ├── tasks/              work in this repository only
     └── decisions/
@@ -489,6 +492,7 @@ never created in advance.
 | [repository-template.md](templates/repository-template.md) | `workspace_knowledge/<group>/<project>/<repo-name>/README.md` | Role, setup and commands, branch and pull request rules, quirks, where its own docs live, current state |
 | [decision-template.md](templates/decision-template.md) | `workspace_knowledge/<group>/<project>/decisions/NNNN-<short-title>.md` | Context and problem, options, decision, rationale, consequences, related documents |
 | [requirement-template.md](templates/requirement-template.md) | `workspace_knowledge/<group>/<project>/requirements/<area>.md` | Summary, users and permissions, behavior and business rules, edge cases, acceptance criteria, affected repositories, related documents |
+| [report-summary-template.md](templates/report-summary-template.md) | `workspace_knowledge/<group>/<project>/report_summary/YYYY-MM-DD.md` and `<project>/<repo-name>/report_summary/YYYY-MM-DD.md` | What we've done today, current tasks, next tasks, completed, blockers |
 | [task-template.md](templates/task-template.md) | `workspace_knowledge/<group>/<project>/tasks/<task>.md` | Status and resume point (first, so resuming reads only it), objective, affected repositories, requirements with scope, acceptance criteria, testing requirements, dependencies and open questions, implementation notes, QA outcomes, known limitations, permanent documentation updated |
 
 Rules:
@@ -511,8 +515,11 @@ most of what they hold is already recorded elsewhere:
 | Work on a project, its state, and where to resume | The project's task records (section 4.4) |
 | Why a project made a choice | The project's decisions (section 5) |
 | A project's current state | The project README's Current status |
+| What happened each working day, for people | The daily report summaries in `report_summary/`, by project and by repository (section 15.1) |
 
-If a genuine need for chronological logs appears, add them then (section 18).
+The report summaries are the one chronological record, added because a short daily summary
+for people proved worth having. They summarize and link; the task records' resume points
+remain what agents resume from, so the summaries are never read as task context.
 
 ## 10. Metadata, naming, and links
 
@@ -831,18 +838,23 @@ The canonical procedure is the [checkpoint skill](.claude/skills/checkpoint/SKIL
    (section 4.4): its Status and resume point section: state, what is done so far, the
    next steps starting with the very next action, the working branch in each repository, and
    blockers and open questions. Ongoing work without a task record gets one now.
-2. **Update project status.** If the project's current status changed, update its README.
-3. **Handle code clones.** For each clone with changes, report its branch and uncommitted work.
+2. **Write the report summaries.** From the report summary template, with five sections
+   (what we've done today, current tasks, next tasks, completed, blockers): one for the
+   project, `report_summary/YYYY-MM-DD.md`, and one in each repository folder worked on that
+   day, `<repo-name>/report_summary/YYYY-MM-DD.md`. A later checkpoint the same day updates
+   them in place.
+3. **Update project status.** If the project's current status changed, update its README.
+4. **Handle code clones.** For each clone with changes, report its branch and uncommitted work.
    Commit or push in a clone only if the user's request covers that repository, following
    its own workflow, and never commit to or push a protected branch. Record the
    branch and whether work is committed in the task's resume point either way.
-4. **Review the library diff** since the last checkpoint, and check it for secrets, credentials,
+5. **Review the library diff** since the last checkpoint, and check it for secrets, credentials,
    and sensitive data. Stop and report if any are found.
-5. **Check what's staged.** Nothing inside an `active_workspace/` subdirectory is staged (only
+6. **Check what's staged.** Nothing inside an `active_workspace/` subdirectory is staged (only
    files directly in it), and no clone has been added as an embedded repository.
-6. **Check quality.** Links resolve and no template placeholders remain in finished documents. If the
+7. **Check quality.** Links resolve and no template placeholders remain in finished documents. If the
    structure or conventions changed, update this document.
-7. **Commit, sync, push, and open the pull request.** Confirm the Git author identity, then
+8. **Commit, sync, push, and open the pull request.** Confirm the Git author identity, then
    commit on the library branch, never on a protected branch, with a message summarizing the
    session. Merge the latest `staging` into the branch (`git pull origin staging`), since another copy or
    machine may have merged changes since. A merge rather than a rebase keeps an already
@@ -852,7 +864,7 @@ The canonical procedure is the [checkpoint skill](.claude/skills/checkpoint/SKIL
    branch's existing open pull request (`gh pr list --head <branch> --state open`). Never merge it; the user merges it on GitHub. Record the
    library branch and pull request in each task's resume point. This step applies only to
    the library, never to code clones (step 3 covers those).
-8. **Report** what was saved, the library pull request, what validation was performed, any
+9. **Report** what was saved (including the report summaries), the library pull request, what validation was performed, any
    failures, and where each task resumes.
 
 ### 15.2 Resuming
