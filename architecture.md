@@ -1,0 +1,931 @@
+---
+title: Library architecture
+status: active
+updated: 2026-10-28
+---
+
+# Library architecture
+
+The complete specification of how this library is organized, used, and maintained.
+
+- **Who reads it:** anyone onboarding, changing the library's structure or conventions, or
+  unsure where something belongs.
+- **Who doesn't need it:** agents doing routine coding tasks. [AGENTS.md](AGENTS.md) contains
+  everything they need to work.
+- **Placeholders:** names in angle brackets, such as `<project>`, `<group>`, and `<repo-name>`,
+  stand for real values. This document contains no real project data.
+
+**Core principle:** store knowledge once, identify the active repositories, load only the
+relevant context, and add structure only when real use justifies it.
+
+## Contents
+
+1. [Purpose and goals](#1-purpose-and-goals)
+2. [Structure](#2-structure)
+3. [Root files](#3-root-files)
+4. [Workspace knowledge](#4-workspace-knowledge)
+5. [Decisions](#5-decisions)
+6. [Active workspace](#6-active-workspace)
+7. [Shared knowledge](#7-shared-knowledge)
+8. [Templates](#8-templates)
+9. [History](#9-history)
+10. [Metadata, naming, and links](#10-metadata-naming-and-links)
+11. [Agent workflow and context loading](#11-agent-workflow-and-context-loading)
+12. [AI tool instructions](#12-ai-tool-instructions)
+13. [Code repositories and documentation ownership](#13-code-repositories-and-documentation-ownership)
+14. [Git and version control](#14-git-and-version-control)
+15. [Checkpoints](#15-checkpoints)
+16. [Security and confidentiality](#16-security-and-confidentiality)
+17. [Document lifecycle and maintenance](#17-document-lifecycle-and-maintenance)
+18. [Expanding the structure](#18-expanding-the-structure)
+19. [Local retrieval (later)](#19-local-retrieval-later)
+20. [Roadmap](#20-roadmap)
+21. [Acceptance criteria](#21-acceptance-criteria)
+
+## 1. Purpose and goals
+
+A centralized, Markdown-based repository (plus a few Claude Code configuration files) for
+managing development projects: project
+documentation, reusable technical knowledge, AI coding instructions, decisions, and history.
+It also serves as the local workspace where project code repositories are cloned, without ever
+committing their code. It supports many projects and many AI coding agents without requiring an
+agent to load every document or browse every repository.
+
+| Goal | What it means in practice |
+|---|---|
+| Simplicity | No unnecessary folders, abstractions, or automation |
+| Modularity | Project knowledge and reusable knowledge live in separate places |
+| Token efficiency | Agents read only the documents the current task needs |
+| Multi-repository support | One project can span several code repositories, coordinated together |
+| Consistency | Templates define recurring document formats |
+| Traceability | Requirements, decisions, completed work, and meaningful history are preserved |
+| Maintainability | Permanent knowledge is kept apart from local code clones |
+| Extensibility | Structure is added only when real usage calls for it |
+
+Non-goals:
+
+- Committing source code. Code repositories are cloned locally but never committed here
+  (section 13).
+- Duplicating Git history. Git records every change; no separate change logs are kept.
+- Storing secrets or credentials of any kind (section 16).
+- Building retrieval infrastructure before there is enough material to retrieve (section 19).
+
+## 2. Structure
+
+```text
+development_library/
+├── README.md               # entry point: purpose, map, how to add a project
+├── AGENTS.md               # self-contained operating rules for AI agents
+├── CLAUDE.md               # adapter: `@AGENTS.md` imports AGENTS.md for Claude Code
+├── architecture.md         # this specification
+├── LICENSE                 # proprietary, all rights reserved
+├── .gitignore              # keeps code clones out of Git
+├── .claude/settings.json   # shared Claude Code settings (commit attribution off)
+├── .claude/hooks/          # source of the PC-wide push-to-main safeguard (section 14)
+├── .claude/skills/         # checkpoint, resume, add-project procedures (section 12)
+├── developer_note.md       # the user's shortcut keywords (agents update it, never read it for context)
+├── active_workspace/
+│   ├── README.md           # short workspace overview (tracked)
+│   ├── <doc>.md            # optional shared workspace guidance (tracked)
+│   └── <repo-name>/        # local clone of a code repository (ignored, own Git history)
+├── workspace_knowledge/
+│   ├── README.md           # index of groups and projects
+│   └── <group>/
+│       ├── README.md       # index of the group's projects
+│       └── <project>/
+│           └── README.md   # the project's canonical overview
+├── knowledge/
+│   └── README.md           # optional reusable knowledge; documents added only when needed
+└── templates/
+    ├── project-template.md
+    ├── decision-template.md
+    ├── requirement-template.md
+    └── task-template.md
+```
+
+This is the starting structure, not a list of folders to create in advance. A folder or
+document exists only once it has real content.
+
+| Location | Responsibility | Tracked in Git |
+|---|---|---|
+| Root files | Instructions, navigation, specification, license | Yes |
+| `active_workspace/` | Local code clones, plus the workspace overview and other workspace Markdown | Files directly in the folder; every subdirectory (clone) is ignored |
+| `workspace_knowledge/` | Permanent project-specific documentation: architecture, requirements, tasks, implementation, decisions, completed work, status | Yes |
+| `knowledge/` | Optional technical knowledge that genuinely applies across projects | Yes |
+| `templates/` | Formats for recurring documents | Yes |
+
+### 2.1 Folder rules at a glance
+
+| Folder | What goes in | What never goes in | Who writes | When agents read it | Details |
+|---|---|---|---|---|---|
+| Root | `README.md`, `AGENTS.md`, `CLAUDE.md`, `architecture.md`, `developer_note.md`, `LICENSE`, `.gitignore` | Project content, notes, code | User; agents only when changing conventions | `AGENTS.md` every session; the rest on demand | Section 3 |
+| `active_workspace/` | Code clones as subfolders; `README.md` and other Markdown as files directly in the folder | Documentation in subfolders, project knowledge, task records, absolute paths, secrets | Agents (clones with authorization) | Clones only for the repositories a task involves | Section 6 |
+| `workspace_knowledge/` | One folder per project under its group: README, architecture, requirements, tasks, decisions, references | Code, cross-project lessons, unverified claims | Agents and user | The target project's README, then only the documents the task touches | Sections 4–5 |
+| `knowledge/` | Explanations and lessons that genuinely apply to several projects | Project-specific facts, confidential details, content created just to fill the folder | Agents and user, only for genuinely reusable knowledge | Only the documents relevant to a task | Section 7 |
+| `templates/` | One template per recurring document type | Filled-in documents, project data | User; a new template only when a workflow repeats | Only when creating that type of document | Section 8 |
+
+## 3. Root files
+
+| File | Purpose | Contents | Changes when |
+|---|---|---|---|
+| `README.md` | Entry point for humans | Purpose, directory map, where to find things, how to add a project, license | Structure or navigation changes |
+| `AGENTS.md` | Operating rules for agents that load this convention | Everything an agent needs for routine work: task workflow, documentation placement, checkpoint procedure | An agent rule changes |
+| `CLAUDE.md` | Adapter for Claude Code, which loads `CLAUDE.md` rather than `AGENTS.md` | `@AGENTS.md`, which imports `AGENTS.md` automatically; Claude-only differences, if any | Claude-specific behavior is needed |
+| `architecture.md` | This specification | Every rule and convention, in detail | Any convention or structure changes |
+| `developer_note.md` | The user's quick reference | The shortcut keywords and slash commands the user can say to agents, and what each does | A keyword or shortcut is added or changed; agents update it then, but never read it as task context |
+| `LICENSE` | Legal terms | Proprietary, all rights reserved; third-party content stays with its owner | Licensing changes |
+| `.gitignore` | Keeps code clones out of Git | `/active_workspace/*/`: ignores every subdirectory of `active_workspace/`, so files directly in it stay tracked; also ignores `.claude/settings.local.json` | Tracked/ignored rules change |
+| `.claude/settings.json` | Shared Claude Code settings for sessions started at a library copy, on any developer's PC | Empty commit and pull request attribution, and the push, merge, and branch-deletion hook (section 14) | Claude Code behavior needs enforcing by settings |
+| `.claude/skills/` | The long, occasional procedures, loaded only when used | `checkpoint`, `resume`, and `add-project` skills; `AGENTS.md` links to each | A procedure changes |
+| `.claude/hooks/` | Versioned source of the PC-wide push-to-main safeguard | `block_push_to_main.py`, installed into `~/.claude/hooks/` (section 14) | The safeguard changes |
+
+Rules for root files:
+
+- `AGENTS.md` is self-contained for routine work, so agents never need to open this document
+  to do a task. This document explains the design and reasoning behind those rules.
+- When a rule changes, `AGENTS.md` and the matching section here are updated together.
+- `README.md` links to this document instead of repeating it.
+- Adapters such as `CLAUDE.md` only import or point to `AGENTS.md` and add tool-specific differences.
+  They never duplicate its rules.
+- **No real project data in shared files:** root files, skills, templates, and
+  `active_workspace/README.md` are shared by every project copy, so their examples use
+  placeholders (`<project>`, `<group>`) or the fictional `acme/storefront` project
+  (`storefront-library` ↔ `workspace_knowledge/acme/storefront/`). Real names and details live
+  only in each project's folder and the group indexes. The exception is `LICENSE`, whose
+  ownership notice names the organizations it protects.
+
+## 4. Workspace knowledge
+
+`workspace_knowledge/` is the permanent, canonical record for every project. It holds
+everything worth knowing about a project beyond what lives in the code itself.
+
+### 4.1 Groups
+
+Projects are grouped by owner or organization under `workspace_knowledge/<group>/`. Each group
+has a `README.md` listing its projects with a one-line summary. `workspace_knowledge/README.md`
+lists every group. A new group is created when a project doesn't belong to an existing owner.
+
+### 4.2 Project README
+
+Every project starts as a single `workspace_knowledge/<group>/<project>/README.md`, created
+from [templates/project-template.md](templates/project-template.md). It is the canonical
+overview of the project and contains these sections:
+
+| Section | Contents |
+|---|---|
+| Overview | Purpose, main features, intended users, goals and constraints |
+| Technology stack | Frontend, backend, database, infrastructure, authentication, AI services; implemented technologies kept apart from planned or evaluated ones |
+| Repositories | Verified repository names and URLs, each repository's responsibility, and dependencies between them |
+| Architecture summary | Main components, their responsibilities, and how they interact; links to detailed architecture documents |
+| Constraints and conventions | Lasting rules: authentication, permissions, API conventions, database requirements, deployment, testing; links to detailed specifications |
+| Related references | Links to shared knowledge, other projects, specifications, decisions, tasks, issues, pull requests |
+| Current status | Project status (`active`, `paused`, `blocked`, or `completed`), blockers, current priorities; concise, updated when the state materially changes |
+
+Rules:
+
+- The README is a snapshot of the current state, not an activity log.
+- Unknown information is written as **Pending**, never guessed.
+- Implemented and planned technology are always distinguished.
+- Repository names and URLs are recorded only once verified.
+
+### 4.3 What belongs here
+
+| Content | Where |
+|---|---|
+| Project overview and status | `README.md` |
+| Detailed architecture | `architecture.md` |
+| Requirements and specifications: behavior, business rules, permissions, edge cases | `requirements/<area>.md`, from [templates/requirement-template.md](templates/requirement-template.md) (section 4.7) |
+| Substantial, multi-step, or ongoing tasks: requirements, implementation notes, QA outcomes, known limitations (outcomes also go into the permanent documents above) | `tasks/<task>.md` (section 4.4) |
+| Engineering and architecture decisions | `decisions/NNNN-<short-title>.md` (section 5) |
+| Long lists of links and external references | `references.md` |
+
+Existing canonical documents are updated whenever possible. A separate document is created
+only when content becomes too large for its current home.
+
+### 4.4 Tasks
+
+A task document records one piece of work (a feature, fix, or change) from start to finish, so
+its requirements and implementation history are not lost when the work ends.
+
+- **Location:** `workspace_knowledge/<group>/<project>/tasks/<task>.md`, created from
+  [templates/task-template.md](templates/task-template.md).
+- **Scope:** only work substantial enough to need a specification or a lasting record. Small
+  or routine changes don't get a task document.
+- **Status and resume point:** the first section of every task file. It holds the state
+  (`planned`, `in progress`, `blocked`, or `done`), what is done so far, the next steps,
+  the working branch in each repository, and blockers. It is updated as work progresses and at
+  every checkpoint, and it is the only part read when resuming (section 15), which keeps
+  resuming cheap.
+- **Repositories:** the task lists only the repositories it involves, so agents don't load the
+  others.
+- **Done means verified:** a task is `done` only when its acceptance criteria are met and the
+  required checks were run. If implementation is finished but checks remain, it stays
+  `in progress` or `blocked`.
+- **On completion:** set the state to `done`, record what was implemented, QA outcomes, and
+  known limitations, and move lasting facts into the project README, `architecture.md`,
+  `requirements/`, or a decision. A task record is never the only record of a lasting rule or
+  decision.
+
+### 4.5 Growth
+
+```text
+workspace_knowledge/<group>/<project>/
+├── README.md
+├── architecture.md
+├── references.md
+├── requirements/
+├── tasks/
+└── decisions/
+```
+
+None of these exist by default. Each is created only when there is content for it.
+
+### 4.6 Adding a project
+
+The canonical procedure is the
+[add-project skill](.claude/skills/add-project/SKILL.md) (`/add-project <name>`). In summary:
+
+1. Ask the developer which group the project belongs to, then use or create
+   `workspace_knowledge/<group>/`. Agents never guess the group: a repository's GitHub owner
+   or local folder doesn't reliably show who the project belongs to.
+2. Create `workspace_knowledge/<group>/<project>/README.md` from the project template.
+3. Fill in verified facts; mark everything else Pending.
+4. Add the project to `workspace_knowledge/<group>/README.md` (and the group to
+   `workspace_knowledge/README.md` if new).
+5. Register its repositories in the README's Repositories table once they are known.
+
+### 4.7 Requirements
+
+A requirement document is the canonical specification of one area of behavior, shared by
+every repository that implements it, so API, web, and mobile build the same thing.
+
+- **Location:** `workspace_knowledge/<group>/<project>/requirements/<area>.md`, created from
+  [templates/requirement-template.md](templates/requirement-template.md).
+- **When:** a feature has business rules, permissions, edge cases, or acceptance criteria that
+  must outlive a single task. Simple features stay in the project README or a task record.
+- **Content:** summary, users and permissions, numbered testable rules, edge cases, acceptance
+  criteria, affected repositories, related documents.
+- **Tasks link here:** a task lists only its task-specific requirements and links to this
+  document instead of copying it.
+- **Changes:** when behavior changes, the requirement is updated in place and `updated` is set.
+  If the change came from a decision, the requirement links to it.
+
+## 5. Decisions
+
+Decisions record meaningful architecture and engineering choices so their reasoning survives.
+
+- **Location:** `workspace_knowledge/<group>/<project>/decisions/NNNN-<short-title>.md`.
+- **Numbering:** four digits, sequential per project, starting at `0001`. Numbers are never
+  reused.
+- **Format:** [templates/decision-template.md](templates/decision-template.md): context and
+  problem, options considered, decision, rationale, consequences, and related documents, plus
+  status and date. Each decision explains why a choice was made; when the system itself changes,
+  the project's architecture or implementation documents are updated separately.
+- **Status:** `draft` while proposed, `active` once accepted, `deprecated` when replaced.
+- **Superseding:** a decision is never rewritten after it is accepted. A new decision replaces
+  it, and the old one is set to `deprecated` with a note naming its replacement.
+- **Lasting:** decisions are permanent project knowledge, not history notes.
+- **Scope:** only choices whose reasoning someone would need later. Routine choices are not
+  recorded.
+
+## 6. Active workspace
+
+`active_workspace/` is where code repositories are cloned for local work. The clones keep their
+own Git histories and are ignored by this library, so pushing the library never pushes their
+code. Only files directly in the folder are tracked. Agent rules are in
+[AGENTS.md](AGENTS.md); a short overview is in
+[active_workspace/README.md](active_workspace/README.md).
+
+### 6.1 Contents
+
+| Path | Purpose | Tracked in Git |
+|---|---|---|
+| `README.md` | Short overview: layout, tracking, cloning, and where documentation goes | Yes |
+| `<other>.md` | Other workspace Markdown, as a file directly in the folder | Yes |
+| `<repo-name>/` | Local clone of a code repository, with its own `.git`; every subdirectory is treated as a clone | No |
+
+### 6.2 Registry
+
+- Each project's repository registry is the **Repositories** table in its
+  `workspace_knowledge/<group>/<project>/README.md`: one row per repository with its name,
+  remote URL, role (API, web, mobile, …), and dependencies. There is no central registry
+  file, so a project copy's sparse checkout (section 6.5) shows only its own repositories,
+  and each repository's details are stored once.
+- To check whether a URL is registered in any project, including ones hidden by sparse
+  checkout and ones merged from other copies since the last pull: `git fetch origin`, then
+  `git grep -n <url> origin/main HEAD -- workspace_knowledge`. A plain search of the folder
+  misses hidden projects.
+- The local path is always `active_workspace/<repo-name>/`, where `<repo-name>` is the
+  repository's name on its Git host. The registry records the name, not the path.
+- Shared across machines, so it holds no absolute local paths, credentials, or
+  machine-specific details.
+- Listing means a repository is known, not that it is cloned or being worked on.
+- Only verified names, URLs, and valid documentation paths are recorded.
+
+### 6.3 Registration flow
+
+- **Unregistered repository:** inspect it before registering, from its clone if present or
+  otherwise on its Git host: its existing AI instructions (`AGENTS.md`, `CLAUDE.md`,
+  `.github/copilot-instructions.md`), package metadata (`package.json`, `pubspec.yaml`, and
+  similar), its Git remote, and its top-level structure → verify its name, project, role,
+  and URL from these, and confirm it belongs to this copy's project → read only the relevant
+  documentation in `workspace_knowledge/` → add a row to the project README's Repositories
+  table.
+- **Registered repository:** read its row in the project README → load only what the task
+  needs. Discovery is not repeated.
+
+### 6.4 Cloning
+
+Cloning changes the filesystem, so it is never automatic.
+
+1. Confirm the repository URL from the project README's Repositories table or the user.
+2. Check whether `active_workspace/<repo-name>/` already exists. If it does, inspect it to
+   determine whether it is the intended repository instead of cloning again. Never overwrite
+   or delete an existing directory without explicit authorization.
+3. Clone only with the user's authorization.
+4. Never commit or push in a clone unless the user explicitly asks for that
+   repository, usually at a checkpoint (section 15), and follow that repository's own branch
+   and pull request rules. Agents never merge pull requests; the user merges them on GitHub.
+
+### 6.5 Working copies per project
+
+The library is cloned once per project on the same machine, into a folder named
+`<project>-library` (for example `storefront-library`). Every copy has the same remote and
+history. The copy named `development_library` is the full copy, used to maintain the shared
+rules, skills, and templates.
+
+- **Project identity:** the copy's folder name minus `-library` identifies its project,
+  matching the project's folder in `workspace_knowledge/<group>/` (`storefront-library` ↔
+  `workspace_knowledge/acme/storefront/`). It can't be stored in a tracked file, because
+  every copy shares the same files. The folder around the copy doesn't matter. The
+  `development_library` copy has no fixed project, so the agent asks. At the start of a
+  session, the agent checks that every clone in `active_workspace/` is registered to that
+  project, and stops to ask if the folder name matches no project or a clone belongs to
+  another one. This keeps an agent from working in the wrong project's code.
+- **Only its own documents:** a project copy uses Git sparse checkout so `workspace_knowledge/`
+  shows only the index, its own group's index, and its own project folder. Other groups and
+  projects stay in Git history and on GitHub but never appear in the copy, so agents can't load
+  or change them by accident. The add-project skill sets it up; the patterns for a copy are:
+
+  ```bash
+  git sparse-checkout set --no-cone --stdin <<'EOF'
+  /*
+  !/workspace_knowledge/*/
+  /workspace_knowledge/<group>/
+  !/workspace_knowledge/<group>/*/
+  /workspace_knowledge/<group>/<project>/
+  EOF
+  ```
+
+  The patterns go on standard input because Git Bash on Windows rewrites `/`-prefixed
+  arguments into Windows paths. `git sparse-checkout disable` shows everything again.
+  Because each project's repository registry lives in its own README (section 6.2), a copy
+  sees only its own repositories too.
+- A copy holds clones only for its own project. Never delete another project's documentation
+  to tidy a copy: all copies share one history, so a deletion would reach every copy.
+- Registry entries and documentation written in one copy reach the others at the next
+  checkpoint (pushed) and resume (pulled).
+- When resuming, a copy picks up only the tasks of its own project (section 15.2).
+
+### 6.6 Template and per-developer libraries
+
+Each developer has their own library: a private repository on their own GitHub account, never
+shared with other developers, so one developer's projects (including client and personal ones)
+never reach another. What developers share is the **template repository**,
+`development_library_template`:
+
+| Repository | Holds | Who |
+|---|---|---|
+| `development_library_template` | Shared files only: `AGENTS.md`, `CLAUDE.md`, `architecture.md`, `README.md`, `developer_note.md`, skills, templates, the hook, `.claude/settings.json`, the empty indexes. No project data, ever | Maintained by its owner; developers get read access |
+| `<developer>/<library>` | The template's files plus that developer's own `workspace_knowledge/` projects | One developer |
+| `<project>-library` folders | Local clones of the developer's own library, one per project (section 6.5) | One developer |
+
+- **Creating a library** (once per developer): clone the template, point `origin` at a new
+  private repository on the developer's account, keep the template as a second remote named
+  `template`, and push. The steps are in `developer_note.md` ("New developer setup").
+- **Changing shared files:** in a clone of the template, on a `docs/` branch, through a pull
+  request to the template's `main`. Changing them only in one library makes it drift from the
+  template and from other libraries.
+- **Getting updates:** in a library, on a `docs/` branch, `git fetch template` and
+  `git merge template/main`, then a pull request to the library's own `main` as usual. A library
+  that started before the template existed shares no history with it, so its first merge
+  needs `--allow-unrelated-histories`; after that, merges are normal.
+- **Isolation:** the template's history starts fresh, without any project documents, so nothing
+  from one developer's library can reach another through it. Never copy project documents into
+  the template.
+- **URLs:** nothing in the shared files names a specific developer's repository. Commands that
+  clone the library use the current copy's own `git remote get-url origin`.
+
+### 6.7 Refreshing documentation
+
+Documentation is re-read only when a document is missing or moved, new requirements or
+decisions appear, documentation conflicts with the code, repository relationships may have
+changed, current context is insufficient, or the user asks. Starting a new task is not a
+reason to refresh.
+
+## 7. Shared knowledge
+
+`knowledge/` is optional. It holds technical knowledge that genuinely applies across projects
+and is never filled just to have content. If something useful is specific to one project, it
+belongs in `workspace_knowledge/` instead.
+
+Rules:
+
+1. Facts specific to one project belong in that project's documentation.
+2. Generalizable knowledge belongs in `knowledge/`, added only once it has been identified as
+   reusable.
+3. Projects link to knowledge documents instead of copying them.
+4. Confidential project details are removed before a lesson becomes shared knowledge.
+5. Each topic has one canonical explanation unless several perspectives are genuinely useful.
+
+Organization: start with flat documents in `knowledge/`. Group them into topic folders
+(`knowledge/<topic>/`) only once a topic has several documents. Topics and categories are
+never created in advance.
+
+## 8. Templates
+
+| Template | Creates | Sections |
+|---|---|---|
+| [project-template.md](templates/project-template.md) | `workspace_knowledge/<group>/<project>/README.md` | Overview, technology stack (implemented vs. planned), repositories, architecture summary, constraints and conventions, related references, current status |
+| [decision-template.md](templates/decision-template.md) | `workspace_knowledge/<group>/<project>/decisions/NNNN-<short-title>.md` | Context and problem, options, decision, rationale, consequences, related documents |
+| [requirement-template.md](templates/requirement-template.md) | `workspace_knowledge/<group>/<project>/requirements/<area>.md` | Summary, users and permissions, behavior and business rules, edge cases, acceptance criteria, affected repositories, related documents |
+| [task-template.md](templates/task-template.md) | `workspace_knowledge/<group>/<project>/tasks/<task>.md` | Status and resume point (first, so resuming reads only it), objective, affected repositories, requirements with scope, acceptance criteria, testing requirements, dependencies and open questions, implementation notes, QA outcomes, known limitations, permanent documentation updated |
+
+Rules:
+
+- Read a template only when creating that kind of document.
+- Copy its structure into the destination; fill in verified facts and mark unknowns Pending.
+- No template placeholders remain in a finished document.
+- Small or routine changes don't need documents.
+- A new template is added only when a workflow has repeated enough to need one.
+
+## 9. History
+
+There is no `logs/` folder. Logs would be another place for agents to write and read, and
+most of what they hold is already recorded elsewhere:
+
+| What happened | Where it is recorded |
+|---|---|
+| Every change to the library | Git history and commit messages |
+| Why the library is structured this way | This document |
+| Work on a project, its state, and where to resume | The project's task records (section 4.4) |
+| Why a project made a choice | The project's decisions (section 5) |
+| A project's current state | The project README's Current status |
+
+If a genuine need for chronological logs appears, add them then (section 18).
+
+## 10. Metadata, naming, and links
+
+### 10.1 Front matter
+
+Permanent documents (project READMEs, architecture and requirement documents, tasks,
+decisions, knowledge documents, this file) start with:
+
+```yaml
+---
+title: <Human-readable title>
+status: <status>
+updated: YYYY-MM-DD
+---
+```
+
+| Status | Meaning |
+|---|---|
+| `draft` | Incomplete or proposed; contains Pending items |
+| `active` | Current and trusted |
+| `deprecated` | Replaced by something newer; kept for reference with a link to its replacement |
+| `archived` | No longer relevant; kept for history only |
+
+- `updated` is the date of the last meaningful change.
+- A task's progress is tracked in its Status and resume point section, not in front matter.
+  Its front matter `status` is `active` while the State is `planned`, `in progress`, or
+  `blocked`, and becomes `archived` once the State is `done`.
+- A project's lifecycle (`active`, `paused`, `blocked`, `completed`) is tracked in its README's
+  Current status section. The front matter `status` describes the document itself.
+- Index files (`README.md` of a folder) don't need front matter.
+- IDs, tags, or owner fields are added only when they provide real benefit.
+
+### 10.2 Naming
+
+- Lowercase kebab-case for documents and project folders: `<short-title>.md`, `<project>/`.
+- Top-level library folders use underscores: `active_workspace/`, `workspace_knowledge/`.
+- Clones use the repository's exact name: `active_workspace/<repo-name>/`.
+- Every folder's entry point is `README.md`.
+- Decisions: `NNNN-<short-title>.md`.
+- Dates are always ISO 8601: `YYYY-MM-DD`.
+
+### 10.3 Links
+
+- Relative Markdown links only, so they work on GitHub and locally.
+- Each fact has one canonical document; everywhere else links to it.
+- When a document moves or is renamed, every link to it is updated in the same change.
+
+## 11. Agent workflow and context loading
+
+Token cost depends on what an agent reads, not on how many folders exist.
+
+### 11.1 Workflow for a task
+
+1. Load the AI instructions the tool uses (`AGENTS.md` or its adapter). When continuing
+   earlier work, start from the task records' resume points instead (section 15.2).
+2. Check the project README's Repositories table for the target repository.
+3. If the repository is unknown, perform minimal discovery and register it (section 6.3).
+4. If it isn't cloned locally, clone it into `active_workspace/<repo-name>/` only after
+   verifying the URL and destination and with the user's authorization (section 6.4).
+5. Find the relevant documents in `workspace_knowledge/`: the project README, and any related
+   task, requirement, or decision.
+6. Load only the documentation the current task needs.
+7. Read the code repository's own instruction files (section 12), inspect the actual code,
+   implement the change, and run and verify the tests with the commands that repository defines.
+8. Update permanent knowledge in `workspace_knowledge/` when meaningful information changes,
+   including the task document's state.
+9. When the user explicitly requests a checkpoint or turning point, follow section 15
+   for the development_library repository. Save task resume points, review the library
+   changes, and commit the library branch, push it, and open or update its pull request to
+   `main`, only within the authorized scope. For code
+   repositories, follow their own instructions and the authorization rules in section 15.3.
+
+Throughout: keep verified facts, assumptions, and open questions distinct, and follow the code
+repository's own instructions while working in it.
+
+### 11.2 Loading policy
+
+| Content | When to load |
+|---|---|
+| `AGENTS.md` / adapter | Per the tool's conventions |
+| Root `README.md` | Navigation or onboarding |
+| `architecture.md` | When library rules matter |
+| Target project `README.md`, including its Repositories table | Project-specific work, and before working on a repository |
+| The task's `tasks/<task>.md` | When working on that task |
+| Requirements, decisions, architecture docs | Only those the task touches |
+| Other projects' documents | Only if the task requires them |
+| `knowledge/` | Only the relevant documents |
+| Templates | Only when creating a document |
+| `developer_note.md` | Never as task context; only to update it when a user shortcut is added or changed |
+| Clones in `active_workspace/` | Only the repositories the task involves |
+| A code repository's instruction files | Always, before working in that repository (section 12) |
+| Skills in `.claude/skills/` | Only when invoked: at a checkpoint, resume, or when adding a project |
+
+The library is never loaded in full by default.
+
+### 11.3 Avoiding duplication
+
+Instructions are not repeated across root files, project documents, templates, and code
+repositories; each lives in one place and others link to it. Coding agents may also load
+instruction files from the code repository they run in, so check what a tool actually loads
+rather than assuming this library's instructions apply.
+
+### 11.4 Working efficiently (for the user)
+
+Most token use comes from conversation length, not from the library: every message re-sends
+the whole session. These habits keep it low:
+
+- **One task per session.** Say "checkpoint" when stopping, start a new session (`/clear` in
+  Claude Code), then say "continue". The resume point carries the context forward.
+- **Name the project and task up front**, so the agent goes straight to the right documents.
+- **Ask targeted questions** ("check that X matches Y") rather than whole-library audits.
+- **Paste only what should be applied.** Long pasted text is re-sent with every later message.
+- **Compact long sessions** (`/compact`) when one task genuinely runs long.
+
+## 12. AI tool instructions
+
+| Tool | File it loads automatically | How this library supports it |
+|---|---|---|
+| Agents supporting the `AGENTS.md` convention | `AGENTS.md` | Root `AGENTS.md` |
+| Claude Code | `CLAUDE.md` | Root `CLAUDE.md` adapter containing `@AGENTS.md`, which imports it automatically |
+| GitHub Copilot | `.github/copilot-instructions.md` | Add an adapter only if needed |
+| Chat assistants without file loading | Nothing | Paste `AGENTS.md` into custom instructions |
+
+Rules:
+
+- `AGENTS.md` is the single source of agent rules. Long procedures used only occasionally
+  (checkpoint, resume, adding a project) live in `.claude/skills/<name>/SKILL.md`, and
+  `AGENTS.md` links to each, so they load only when needed. Claude Code runs them as slash
+  commands; other agents read the linked file.
+- An adapter is added only when a tool in real use ignores `AGENTS.md`, and it contains only a
+  pointer or import plus tool-specific differences.
+- A code repository's own instruction files apply alongside this library's when an agent works
+  in that repository. The library stays language-agnostic: it owns the shared workflow,
+  documentation, and Git permissions, while each repository owns its language, architecture,
+  coding conventions, test and build commands, and branch and pull request rules. Repositories
+  in one project may differ (for example a TypeScript API and web app with a Flutter mobile
+  app), and adding a project in a new language changes nothing here.
+- Agents read a repository's instruction files before working in it, because they aren't
+  always loaded automatically: Claude Code loads `CLAUDE.md` files but not `AGENTS.md`, and
+  some repositories have only `AGENTS.md`. Where a
+  repository has no instructions, agents follow its existing code and configuration instead
+  of introducing conventions.
+- **Conflicts:** a repository's rules win on how its code is written, tested, branched, and
+  reviewed; the library's rules win on permissions and safety (when to commit, push, open pull
+  requests, never merging, and never pushing to `main`), so the stricter rule always applies. A
+  repository rule that needs something the library forbids, such as new documentation inside
+  the repository, is put to the user instead of being decided by the agent.
+
+## 13. Code repositories and documentation ownership
+
+### 13.1 Where code lives
+
+Code repositories are cloned into `active_workspace/<repo-name>/`. Each clone is an independent
+Git repository with its own history and remote. This library ignores them, so:
+
+- Their source code is never committed to the library.
+- Committing or pushing the library never affects them, and the reverse.
+- The library is never added as a submodule of them, nor they of it.
+
+### 13.2 Who owns which documentation
+
+| Content | Owner |
+|---|---|
+| Project-wide architecture, requirements, feature and task records, engineering decisions, cross-repository implementation details, completed work, status | `workspace_knowledge/` |
+| Documentation that already exists in a code repository (its README, setup steps, API references, team rules) | The code repository. Agents edit it only when the task requires; they never add new documentation files there unless the user explicitly asks |
+| Technical explanations that apply beyond one project | `knowledge/` |
+
+Code repositories stay free of the user's documentation: no notes, task records, resume points,
+or agent instruction files are added to them. New documentation always goes in this library,
+which links to a repository's existing documentation instead of copying it.
+
+### 13.3 Where agents start
+
+Agent sessions start from the library root, never from inside a clone:
+
+- **Rules:** only Claude Code walks up parent folders to find `CLAUDE.md`. Tools that read
+  `AGENTS.md`, such as Codex or Copilot, stop at the clone's own Git root, so a session started
+  inside a clone never sees this library's rules, and clones get no instruction files of their
+  own (section 13.2).
+- **Permissions:** writing task records and repository registrations from a session inside a clone
+  means editing outside its working directory, which triggers permission prompts.
+- **Settings:** the library's `.claude/settings.json` (section 14) applies only to sessions
+  started at the library root. The push safeguard and attribution setting are also installed
+  in the user's global settings, so they hold wherever a session starts.
+
+From the root, agents work in a clone through its path, for example
+`git -C active_workspace/<repo-name> status`.
+
+## 14. Git and version control
+
+| Path | Tracked | Reason |
+|---|---|---|
+| Root files, `workspace_knowledge/`, `knowledge/`, `templates/` | Yes | Permanent shared knowledge |
+| `active_workspace/README.md` | Yes | Shared workspace rules |
+| Other `active_workspace/*.md` files | Yes | Shared workspace documentation |
+| `active_workspace/<subdirectory>/` | No | Local code clones with their own Git histories (`/active_workspace/*/` in `.gitignore`) |
+
+- The default branch is `main`. Nothing is committed or pushed to it directly.
+- **Branch and pull request:** every library change (a new project, a repository
+  registration, or documentation updates) is made on a descriptive branch created from the
+  latest `main`, such as `docs/add-<project>`, and reaches `main` only through a pull request.
+  Creating a local branch needs no authorization; committing, pushing, and opening a pull
+  request each need the user's explicit request (section 15), and agents never merge: the user
+  merges every pull request manually on GitHub. Branch protection, reviews, and checks are
+  never bypassed. Where the hosting plan allows, protect `main` on GitHub so this is enforced
+  and not only instructed.
+- **Branches are never deleted** by agents, local or remote, in the library or any code
+  repository, even after a merge. They are kept for audit, rollback, and recovery; the user
+  deletes one manually if ever wanted. GitHub's "Automatically delete head branches" setting
+  stays off for the same reason.
+- **Two separate workflows:** the library's branches and pull requests target the library's
+  `main`. A code repository in `active_workspace/` follows its own rules (for example,
+  task branches may start from `staging`, with pull requests targeting `staging`).
+  A change touching both is two branches, two commits, and two pull requests. Registering a
+  project changes only the library. Because one copy holds the library and several code
+  repositories, the shortcuts **commit library** and **commit project** (defined in
+  `AGENTS.md` step 11, listed in `developer_note.md`) name which side to commit. "commit
+  project" makes one commit per changed repository, each on its own task branch.
+- **Push safeguard (Claude Code, PC-wide):** GitHub can't protect `main` on this repository's
+  plan, so a Claude Code hook does it locally.
+  [.claude/hooks/block_push_to_main.py](.claude/hooks/block_push_to_main.py) blocks any
+  `git push` that would update `main`, `master`, or `staging` (named directly, through
+  `HEAD:main`, `--all`, or a bare push while on one of them) in the library and in every code
+  repository, and lets task-branch pushes through. `staging` is included because it is a code
+  repository's integration branch, where a push can deploy; work reaches it only through pull
+  requests. It finds commands wherever they run, not only at the start of a line, so PowerShell
+  forms such as `if ($?) { git push ... }` and `& git push ...` are covered, while text that
+  merely mentions git (`echo git push origin main`) is not blocked. Heredoc bodies
+  (`<<'EOF'` ... `EOF`), such as commit messages and pull request descriptions, are data and
+  are skipped. It also blocks `gh pr merge`, so Claude Code can't merge a
+  pull request; merging is always done manually on GitHub. And it blocks deleting branches:
+  `git branch -d`/`-D`/`--delete`, `git push --delete`, and pushing an empty source
+  (`git push origin :<branch>`). It is installed in the user's
+  global settings, not this library's, so it covers every project on the PC. To install it
+  on another PC, copy the script to `~/.claude/hooks/` and merge this into
+  `~/.claude/settings.json` (it needs Python 3 and runs under Git Bash on Windows):
+
+  ```json
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -I \"$HOME/.claude/hooks/block_push_to_main.py\"",
+            "shell": "bash",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  }
+  ```
+
+  The library's tracked `.claude/settings.json` also registers the hook (with
+  `$CLAUDE_PROJECT_DIR/.claude/hooks/block_push_to_main.py`), so every session started at a
+  library copy is protected on any developer's PC without a manual install; Claude Code asks
+  each developer to trust the project's hooks once. The global install above additionally
+  covers sessions started anywhere else, such as inside a code clone; where both are
+  installed, the hook simply runs twice. The script here is the versioned source; after
+  changing it, copy it to `~/.claude/hooks/` again. Only Claude Code obeys it: other agents,
+  tools, and manual `git push` are not blocked.
+- Git history is the record of every change, so commit messages summarize what changed and why.
+- **Authorship:** commits and pull requests show only the user as author, in the library and in
+  every code repository. AI agents are never added as co-authors or collaborators: no
+  `Co-Authored-By` trailers naming an AI, no "Generated with" lines, and no AI attribution in
+  commit messages or pull request descriptions. For Claude Code this is also enforced by
+  setting `attribution` to `{"commit": "", "pr": "", "sessionUrl": false}`: in the user's
+  global `~/.claude/settings.json`, so it covers every repository on the PC even when a code
+  clone is opened directly, and in this library's tracked `.claude/settings.json` as a
+  fallback on a PC where the global setting isn't installed yet. To set up another PC, merge
+  that key into its global settings alongside the push safeguard above.
+  `.claude/settings.local.json` holds machine-specific settings and is ignored.
+
+## 15. Checkpoints
+
+A **checkpoint** (also called a **turning point**) is an explicit user request, made when the user
+stops working for now and wants to continue the current tasks later, typically at the end of a
+session or day. A pause, a session ending, or a request to continue later does not authorize a
+checkpoint or any Git operation. The request's scope determines which repositories and
+operations are authorized (section 15.3). A checkpoint saves everything the next session needs
+to resume, then commits the library branch, pushes it, and opens or updates its pull request.
+
+Agents never commit, push, or open pull requests on their own, and never merge at all.
+Editing documents never implies permission to commit them. A checkpoint is the usual
+authorization; an explicit request at another time ("commit this and open a PR") also counts,
+for the repositories and operations it names. Merging is always done by the user, manually on
+GitHub. Between checkpoints, edits stay uncommitted on the working branch.
+
+### 15.1 Checkpoint procedure
+
+The canonical procedure is the [checkpoint skill](.claude/skills/checkpoint/SKILL.md)
+(`/checkpoint`). This section explains it; when the two differ, update both.
+
+1. **Save task state.** For every task worked on in the session, update its task record
+   (section 4.4): its Status and resume point section: state, what is done so far, the
+   next steps starting with the very next action, the working branch in each repository, and
+   blockers and open questions. Ongoing work without a task record gets one now.
+2. **Update project status.** If the project's current status changed, update its README.
+3. **Handle code clones.** For each clone with changes, report its branch and uncommitted work.
+   Commit or push in a clone only if the user's request covers that repository, following
+   its own workflow, and never push to its main branch without explicit permission. Record the
+   branch and whether work is committed in the task's resume point either way.
+4. **Review the library diff** since the last checkpoint, and check it for secrets, credentials,
+   and sensitive data. Stop and report if any are found.
+5. **Check what's staged.** Nothing inside an `active_workspace/` subdirectory is staged (only
+   files directly in it), and no clone has been added as an embedded repository.
+6. **Check quality.** Links resolve and no template placeholders remain in finished documents. If the
+   structure or conventions changed, update this document.
+7. **Commit, sync, push, and open the pull request.** Confirm the Git author identity, then
+   commit on the library branch, never on `main`, with a message summarizing the session.
+   Merge the latest `main` into the branch (`git pull origin main`), since another copy or
+   machine may have merged changes since. A merge rather than a rebase keeps an already
+   pushed branch from ever needing a force push, and committing first matters because Git
+   refuses to merge over conflicting uncommitted changes. If there are conflicts, stop and
+   report them. Push the branch and open a pull request targeting `main`, or update the
+   branch's existing pull request. Never merge it; the user merges it on GitHub. Record the
+   library branch and pull request in each task's resume point. This step applies only to
+   the library, never to code clones (step 3 covers those).
+8. **Report** what was saved, the library pull request, what validation was performed, any
+   failures, and where each task resumes.
+
+### 15.2 Resuming
+
+The canonical procedure is the [resume skill](.claude/skills/resume/SKILL.md) (`/resume`).
+
+When the user asks to continue or resume:
+
+1. Pull the library's `main` from the remote, so project READMEs and resume points include
+   checkpoints merged from other copies or machines. If the working tree has uncommitted
+   changes, report them before pulling.
+   Resume points from a checkpoint whose pull request isn't merged yet exist only on that
+   branch, so list open library pull requests (`gh pr list`) and switch to this work's branch
+   before reading them.
+2. Find task records whose state is `in progress` or `blocked` in
+   `workspace_knowledge/<group>/<project>/tasks/`. In a per-project working copy (section
+   6.5), only that project's tasks.
+3. Read only each one's Status and resume point section at the top.
+4. Check each listed clone's branch and status against what the resume point recorded, and
+   report any difference before continuing. On a machine where a listed repository isn't
+   cloned yet, or isn't on the recorded branch, offer to clone it (URL from the project README) and
+   check out that branch, only with the user's authorization. Work committed and pushed at the
+   last checkpoint is then available; uncommitted work stayed on the other machine.
+5. Continue from the next step. Discovery and registration are not repeated.
+
+### 15.3 Scope
+
+The library and each clone are separate repositories with independent histories, so a
+checkpoint's authorization applies only to the repositories and operations the user names. When
+the scope is ambiguous, the agent asks. Within a code repository, that repository's own
+workflow rules also apply.
+
+## 16. Security and confidentiality
+
+Never store:
+
+- API keys, passwords, access tokens, or private keys
+- Connection strings containing credentials
+- Sensitive production data or confidential customer information
+
+Also:
+
+- The repository is private and proprietary ([LICENSE](LICENSE)). Being private is appropriate
+  for proprietary information but doesn't make storing secrets safe.
+- `.gitignore` is not a security boundary; ignored files can still leak.
+- Content about a client's or employer's project is stored only as far as that owner allows,
+  and remains subject to the owner's confidentiality terms.
+- Confidential details are removed before anything is promoted to `knowledge/`.
+- If a secret is committed by mistake, rotate it immediately; removing it from the file does
+  not remove it from Git history.
+
+## 17. Document lifecycle and maintenance
+
+| Action | Rule |
+|---|---|
+| Create | Search first. Create only for a distinct purpose, from a template where one exists |
+| Update | Edit the canonical document in place and set `updated` |
+| Move or rename | Update every link to it in the same change; mention it in the commit message |
+| Deprecate | Set `status: deprecated` and link to the replacement |
+| Archive | Set `status: archived`; content stays for history |
+| Delete | Only for mistakes or duplicates; mention it in the commit message |
+
+General rules:
+
+1. Update existing documents rather than creating duplicates.
+2. Record lasting decisions in the project's documentation (section 5).
+3. Mark unverified information as Pending rather than claiming it is complete.
+4. Save discoveries selectively: discover, verify, classify, then save only what prevents
+   future rediscovery, errors, or repeated investigation, in the project's documentation or,
+   if genuinely reusable, in `knowledge/`. Temporary findings and routine observations are not
+   saved.
+5. Commit only on a library branch and when authorized, usually at a checkpoint (section 15).
+
+## 18. Expanding the structure
+
+Structure is added only to solve a problem that has actually occurred:
+
+| Problem | Addition |
+|---|---|
+| A project README section is too long | A separate project document (section 4.3) |
+| Work needs a specification or lasting record | A `tasks/` document (section 4.4) |
+| A choice's reasoning needs preserving | A `decisions/` folder (section 5) |
+| Chronological history becomes genuinely necessary | A `logs/` folder (section 9) |
+| A feature has rules that must outlive one task | A `requirements/<area>.md` document (section 4.7) |
+| A document type keeps being written by hand | A new template (section 8) |
+| Reusable knowledge is identified | A `knowledge/` document (section 7) |
+| A tool in use ignores `AGENTS.md` | A tool adapter (section 12) |
+| A long procedure is needed only occasionally | A skill in `.claude/skills/`, linked from `AGENTS.md` (section 12) |
+| A project fits no existing owner | A new `workspace_knowledge/<group>/` (section 4.1) |
+
+Every structural addition is described in this document and in the checkpoint commit message.
+
+## 19. Local retrieval (later)
+
+No retrieval infrastructure is part of the current implementation. Once the library holds
+enough useful material, a local retrieval system can index it using:
+
+- Markdown parsing and front matter extraction
+- Section-aware chunking
+- Keyword, vector, and hybrid search
+- Source paths for provenance
+- Re-indexing when documents change
+
+The Markdown files remain the source of truth. Any index or search database is derived data
+and can be rebuilt from them at any time. Code clones in `active_workspace/` are excluded from
+the index. The front matter and naming conventions in section 10 are what make this possible
+later without restructuring.
+
+## 20. Roadmap
+
+1. **Foundation** *(done):* root files, `active_workspace/` with its rules,
+   `workspace_knowledge/` with groups, optional `knowledge/`, and the project, decision, requirement, and task templates.
+2. **Document projects:** fill in each project's README with verified facts and register its
+   repositories. Start with the most active project; don't reconstruct all history at once.
+3. **Work through the workspace:** clone repositories into `active_workspace/` as work begins,
+   record substantial work in `tasks/`, and keep project documentation current as work ends.
+4. **Refine from use:** add documents, templates, knowledge, and tool adapters as
+   real work calls for them (section 18).
+5. **Retrieval:** consider local retrieval once there is enough material (section 19).
+
+## 21. Acceptance criteria
+
+The library is working as intended when:
+
+- The structure matches section 2 and the agent instructions are concise.
+- Each active project has a useful README with verified repository references.
+- Every known repository is registered and linked to its documentation.
+- Code clones live in `active_workspace/` and are never committed to the library.
+- Substantial work is recorded in `workspace_knowledge/`, not lost when it ends.
+- Shared knowledge is reusable without duplication, and added only when genuinely reusable.
+- Templates help with recurring documents without becoming paperwork.
+- Agents find relevant context without loading every file.
+- Sensitive information stays out.
+- Changes reach `main` only through reviewed pull requests from library branches.
+- The structure can grow without a redesign.

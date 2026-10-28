@@ -1,0 +1,216 @@
+# Developer note
+
+Keywords I use with agents. Agents add to this list whenever a new shortcut is created.
+
+| Keyword | Use |
+|---|---|
+| **checkpoint** / **turning point** | Stop for now: save where each task is (next step, branches), commit the library branch, push it, and open a pull request to `main`. Code repositories are committed only if I name them. I merge the pull request myself on GitHub. |
+| **continue** / **resume** | Pick up from the last checkpoint's next step, including the open library branch if its pull request isn't merged yet. |
+| **commit library** | Commit only the library's changes, on its docs branch (never `main`). No push. |
+| **commit project** | Commit only this project's code repositories: one commit per changed repository, each on its own task branch following that repository's rules (for example, a branch from `staging`). No push. **commit project api** (or another repository) limits it to one. |
+| **... and open a PR** | Add to either commit shortcut to also push the branch and open its pull request (library → `main`; a code repository → its own target, such as `staging`). |
+| **commit this** / **open a PR** | Allowed anytime when I say it explicitly, for the repositories I name. |
+
+Agents never merge. I review and merge every pull request myself on GitHub.
+Agents never delete branches, even after a merge; I delete one myself if I ever want to.
+
+## Slash commands (Claude Code)
+
+| Command | Use |
+|---|---|
+| `/checkpoint` | Same as **checkpoint**. |
+| `/resume` | Same as **continue**. |
+| `/add-project <name>` | Onboard a project: asks me for its group and repository URLs, inspects and registers each repository, clones with my OK, writes its README, and validates. Nothing is committed until a checkpoint. |
+
+## Using the terminal
+
+Always start Claude Code at the root of a library copy, never inside a code repository.
+
+**Copy names:** each project copy's folder is `<project>-library`, where `<project>` matches
+the project's folder in `workspace_knowledge/<group>/`. Example:
+
+```
+storefront-library/               ← the copy (folder name = project + "-library")
+├── active_workspace/             ← Storefront's code repositories only
+├── templates/
+├── workspace_knowledge/
+│   └── acme/
+│       └── storefront/           ← only this project's docs appear
+├── AGENTS.md
+└── README.md
+```
+
+Other projects' docs stay in Git but are hidden in each copy (sparse checkout, set up by
+`/add-project`). The `development_library` copy is the full one, for changing shared rules.
+
+**Where copies live:** a copy is a clone of `development_library`, so it sits next to it, not
+inside it. Anywhere else works; only the copy's own folder name matters, and the folder around
+it can be anything, or nothing:
+
+| Library copy location (examples) | Works? |
+|---|---|
+| `GitHub/acme/development_library` | Yes: the full copy, for changing shared rules (no fixed project) |
+| `GitHub/acme/storefront-library` | Yes: next to `development_library` |
+| `GitHub/storefront-library` (no group folder at all) | Yes |
+| `GitHub/acme/development_library/storefront-library` (inside it) | No: it would be a Git repository nested inside the library, which Git would show as untracked |
+| `GitHub/acme/storefront` (missing `-library`) | No: the agent stops and asks which project |
+| `GitHub/acme/store-front-library` (name doesn't match) | No: the agent stops and asks |
+
+So if the folder around the copies is removed or renamed, nothing breaks: move or re-clone the copies
+wherever I like and keep each copy's folder name.
+
+In the commands below, `<folder>` is wherever I keep copies and `<project>` is the project's
+folder name.
+
+**Work on an existing project:**
+
+```bash
+cd <folder>/<project>-library    # e.g. cd GitHub/acme/storefront-library
+claude
+```
+
+Then say **continue** (or `/resume`) to pick up where I left off, or describe the task.
+
+**Add a new project:**
+
+```bash
+git clone <my library's URL> <folder>/<project>-library
+cd <folder>/<project>-library    # e.g. GitHub/acme/storefront-library
+claude
+```
+
+Then run `/add-project <project>`. `<project>` is the lowercase project name (for example
+`storefront`), and the folder must be exactly `<project>-library`.
+
+Step by step, for example a project called Storefront (the same commands work in PowerShell and Git Bash).
+
+Always **clone from GitHub, never copy the `development_library` folder**: a copied folder brings
+that copy's current branch, uncommitted work, and settings along, while a fresh clone starts
+clean on `main`.
+
+1. Open a terminal and go to the folder where I keep copies:
+
+   ```bash
+   cd <folder where I keep copies>    # e.g. C:/Users/<me>/Documents/GitHub/acme
+   ```
+
+   If I'm already inside `development_library`, go up one level instead, so the new copy sits
+   next to it and not inside it:
+
+   ```bash
+   cd ..
+   ```
+
+2. Clone my library under the project's name. `<my library's URL>` is my own library
+   repository; `git -C development_library remote get-url origin` prints it:
+
+   ```bash
+   git clone <my library's URL> storefront-library
+   ```
+
+3. Go into the new copy and start Claude Code, in a new terminal or VS Code window (any session
+   already open in `development_library` stays as it is):
+
+   ```bash
+   cd storefront-library
+   claude
+   ```
+
+   The new copy starts from GitHub's `main`, so it has everything `/add-project` needs, but not
+   changes still waiting in an unmerged pull request.
+
+4. In Claude Code, start the onboarding:
+
+   ```
+   /add-project storefront
+   ```
+
+5. Answer its questions:
+   - **Group:** pick an existing one from its list or name a new one.
+   - **Repositories:** paste each repository URL.
+   - **Cloning:** say yes to clone each repository into `active_workspace/`.
+
+   Meanwhile it creates the `docs/add-storefront` branch, hides other projects' docs in this copy,
+   inspects each repository, writes the project's README (its Repositories table is the
+   registry), and validates everything. Nothing is committed yet.
+
+6. Open the pull request:
+
+   ```
+   checkpoint
+   ```
+
+7. Review and merge the pull request myself on GitHub (agents never merge).
+
+8. Next time, from the same folder:
+
+   ```bash
+   cd <folder where I keep copies>/storefront-library
+   claude
+   ```
+
+   Then say **continue**.
+
+A project that already has an empty placeholder page in `workspace_knowledge/` uses the same
+command: `/add-project <project>` fills that page in instead of creating a new one.
+
+**Add another repository to an existing project:**
+
+```bash
+cd <folder>/<project>-library
+claude
+```
+
+Then say **add repository `<URL>` to this project**. The agent inspects it, registers it, and
+clones it with my OK, on a `docs/` branch. Say **checkpoint** to open its pull request.
+
+**Stop for the day:** say **checkpoint**, then close Claude Code. Next time, start it in the same
+folder and say **continue**.
+
+## New developer setup
+
+Each developer has their own private library on their own GitHub account, created once from the
+shared template. Run these myself in a terminal (the safety hook stops Claude Code from pushing
+to `main`, and a new repository's first push has to go there):
+
+1. Get read access to the template repository from its owner.
+2. Create an empty private repository on my GitHub account, for example
+   `<my-user>/development_library` (no README, no license).
+3. Clone the template under the library's name and connect it:
+
+   ```bash
+   git clone <template URL> development_library
+   cd development_library
+   git remote rename origin template
+   git remote add origin https://github.com/<my-user>/development_library.git
+   git push -u origin main
+   ```
+
+4. Check my Git identity, which every commit uses:
+
+   ```bash
+   git config user.name
+   git config user.email
+   ```
+
+5. Start Claude Code in `development_library` and trust the project's hook when asked. Then
+   create project copies as in "Add a new project" above.
+
+## Getting rule updates from the template
+
+When the template's rules, skills, or templates change, in `development_library`:
+
+```bash
+git switch main
+git pull
+git switch -c docs/template-update
+git fetch template
+git merge template/main
+```
+
+The first time, if my library existed before the template, add `--allow-unrelated-histories` to
+the merge. Then say **open a PR** in Claude Code (or push the branch and open it myself) and
+merge it on GitHub. Each project copy gets the update on its next **continue**.
+
+To change a shared rule myself, make the change in a clone of the template on a `docs/` branch
+and open a pull request there, not only in my library.
