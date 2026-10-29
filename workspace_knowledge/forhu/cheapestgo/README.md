@@ -88,9 +88,10 @@ repo's own `CONTEXT.md` for specifics — not duplicated here).
 - Tasks:
   - [cheapest-go-mobile: Flutter FAOS Migration](repositories/cheapest-go-mobile/tasks/flutter-faos-migration.md)
   - [cheapest-go-mobile: Interactive 2D/3D Map with Airport Hubs and In-Flight Tracker](repositories/cheapest-go-mobile/tasks/map-hub-and-flight-tracker.md)
+  - [cheapest-go-mobile: Native Mapbox 3D Globe and 2D Engine Integration](repositories/cheapest-go-mobile/tasks/mapbox-globe-engine-integration.md)
 
 ## Current status
 
 - **Status:** active
 - **Blockers:** None known.
-- **Current priorities:** Interactive 2D/3D Map with airport hotels, flights, golf getaways, and in-flight tracker.
+- **Current priorities:** Native Mapbox 3D Globe styling and viewport integration on Android physical device.
