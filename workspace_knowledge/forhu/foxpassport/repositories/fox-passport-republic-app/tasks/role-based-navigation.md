@@ -32,7 +32,8 @@ owner: As3l
   3. Commit, push and open a pull request into `staging` only when the user asks. Add
      `Closes #199` to its body, and check that `gh pr checks` passes before calling it
      ready.
-- **Working branches:** library: `docs/foxpassport-workspace` (pull request: none);
+- **Working branches:** library: `docs/foxpassport-workspace` (pull request:
+  https://github.com/FORHU/forhu_development_library/pull/52);
   `fox-passport-republic-app`: `fix/role-based-navigation` (from `origin/staging`
   `e6f940b3`), uncommitted changes
 - **Issues:** `fox-passport-republic-app#199`
