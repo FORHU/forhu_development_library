@@ -162,7 +162,7 @@ branch rules (for example, task branches from `staging`).
 
 | What | How |
 |---|---|
-| Library changes merged from other copies | Say **continue** in the copy; it fetches and merges `origin/staging` into `docs/<project>-workspace` |
+| Library changes merged from other copies | Run `/sync-library` (or say **continue**); it fetches and merges `origin/staging` into `docs/<project>-workspace` |
 | Rule updates from the template | In the full copy, once delivered to the template's `main`: `git fetch origin`, `git switch --no-track -c docs/template-update origin/staging`, `git fetch template`, `git merge template/main`, then **open a PR** to `staging` and merge it on GitHub. Project copies get it on their next **continue** |
 | Delivering to `main` | When I decide: a pull request from `staging` to `main` (say **deliver to main**), merged by me on GitHub |
 | Changing a shared rule | Clone the template, change it on a `docs/` branch, and open a pull request there, not only in one library |
