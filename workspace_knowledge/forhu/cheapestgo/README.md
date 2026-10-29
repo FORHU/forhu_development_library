@@ -1,7 +1,9 @@
 ---
 title: CheapestGo
 status: draft
-updated: 2026-10-28
+created_by: rmValdez
+updated_by: [rmValdez]
+updated: 2026-10-29
 ---
 
 # CheapestGo
@@ -41,6 +43,7 @@ verified names and URLs. Clones live in `active_workspace/<repository>/`.
 | cheapestgo-api-v2 | https://github.com/FORHU/cheapestgo-api-v2.git | API — Express/TypeScript/Prisma backend owning all V2 domain logic (auth, bookings, flights, hotels) | PostgreSQL |
 | cheapestgo-app-v2 | https://github.com/FORHU/cheapestgo-app-v2.git | Web — Next.js 15 frontend, feature-based structure, owns its own design | cheapestgo-api-v2 |
 | [cheapest-go-mobile](repositories/cheapest-go-mobile/README.md) | https://github.com/FORHU/cheapest-go-mobile.git | Mobile — Expo SDK 56 / React Native app on `staging`; planned migration to Flutter (3-Tier FAOS) | Web API (`cheapestgo-api-v2`) |
+| [cheapest-go-app](repositories/cheapest-go-app/README.md) | https://github.com/FORHU/cheapest-go-app.git | Reference — Live V1 Next.js web application (read-only reference for UI, workflows, and schemas) | PostgreSQL, TravelgateX, Stripe |
 
 All three repositories branch feature work from `staging` (confirmed via each repo's CI
 workflow, which gates every push and pull request toward `staging`) and merge to `main`.
