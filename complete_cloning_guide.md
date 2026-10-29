@@ -14,12 +14,10 @@ already have elsewhere. Examples use the fictional owner `acme`, project `storef
 | `<project>-library` | A local clone of one library, limited to one project | A folder, not a repository of its own |
 | Code repositories | A project's API, web, mobile, and other code | `<project>-library/active_workspace/<repo-name>/` |
 
-A **full copy** has no fixed project and is used for library-wide work. A **project copy** serves
-one project: its folder name minus `-library` is the project, it sees only that project's
-documents, and all its library work stays on one branch, `docs/<project>-workspace`.
-
-Pick the library by who owns the project: a team project goes in the team library, a personal
-one in my own. Projects never move between libraries unless I move them on purpose.
+A **full copy** has no fixed project and manages library-wide work. A **project copy** serves
+one project: its folder name minus `-library` identifies the project, Git sparse-checkout limits it
+to that project's documents, and all library work stays on `docs/<project>-workspace`.
+For full architectural rationale and design rules, see [architecture.md](architecture.md) Â§2 and Â§6.
 
 ## 2. Before cloning (once per PC)
 
@@ -108,8 +106,8 @@ steps are in [developer_note.md](developer_note.md) ("New developer setup").
 
    Answer its questions: the **group** (an existing one or a new one; it never guesses), each
    **repository URL**, and **yes** for each repository to clone into `active_workspace/`.
-   It creates `docs/storefront-workspace`, limits the copy to this project's documents, and
-   registers the repositories. Nothing is committed yet.
+   It creates `docs/storefront-workspace`, limits the copy to this project's documents,
+   registers the repositories, and prints an **ALL SYSTEMS INTEGRATED - OK TO DEVELOP** banner in the CLI. Nothing is committed yet.
 
 4. Say **checkpoint** to commit, push, and open the pull request, then merge it myself on GitHub.
 
@@ -138,6 +136,12 @@ When a project is already registered in the library, setting up the fresh clone 
    - Switches to `docs/storefront-workspace`.
    - Reads the registered repositories in `workspace_knowledge/<group>/storefront/README.md` and offers to clone each into `active_workspace/`.
 
+   When complete, the CLI explicitly prints an **ALL SYSTEMS INTEGRATED - OK TO DEVELOP** banner confirming:
+   - Library sparse-checkout isolation is active
+   - Repositories are cloned in `active_workspace/`
+   - Project board and issue tracking connections are integrated
+   - It is now OK to develop in the CLI (prompting you to run `/start-task`).
+
    No manual sparse-checkout pipes or manual branch switches required!
 
 ## 7. Clone a code repository into a project
@@ -156,7 +160,7 @@ branch rules (for example, task branches from `staging`).
 
 | What | How |
 |---|---|
-| Library changes merged from other copies | Say **continue** in the copy; it fetches and merges `origin/staging` into `docs/<project>-workspace` |
+| Library changes merged from other copies | Run `/sync-library` (or say **continue**); it fetches and merges `origin/staging` into `docs/<project>-workspace` |
 | Rule updates from the template | In the full copy, once delivered to the template's `main`: `git fetch origin`, `git switch --no-track -c docs/template-update origin/staging`, `git fetch template`, `git merge template/main`, then **open a PR** to `staging` and merge it on GitHub. Project copies get it on their next **continue** |
 | Delivering to `main` | When I decide: a pull request from `staging` to `main` (say **deliver to main**), merged by me on GitHub |
 | Changing a shared rule | Clone the template, change it on a `docs/` branch, and open a pull request there, not only in one library |

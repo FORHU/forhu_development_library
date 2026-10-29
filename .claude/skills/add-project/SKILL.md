@@ -15,17 +15,12 @@ Nothing is committed or pushed here; that happens at a checkpoint, and the user 
 1. **Preflight.**
    - `git status`: if there are uncommitted changes that aren't for this project, stop and ask.
      Never discard or move existing work.
-   - **Determine project name `<name>`:**
-     If `[name]` was passed as an argument, use that as `<name>`.
-     If `[name]` was not provided, inspect the library root's folder name: if it ends in `-library` (e.g. `foxpassport-library`), strip `-library` to get `<name>` (`foxpassport`).
-     If the folder name does not match `<name>-library` (or is a full copy like `development_library` without an argument), stop and tell the user to create the copy first:
-     `git clone <this library's URL> <folder>/<name>-library`, where the URL is this copy's
-     `git remote get-url origin` (each developer's own library, never someone else's).
-   - `git fetch origin`, then get onto the project's branch. If `docs/<name>-workspace`
-     exists locally or on `origin` (`git ls-remote --heads origin docs/<name>-workspace`),
-     switch to it and pull it. Otherwise create it from the latest staging without tracking
-     it: `git switch --no-track -c docs/<name>-workspace origin/staging`. This copy keeps all
-     of its library work on this one branch from now on.
+   - **Determine project name `<name>` and operating mode:**
+     - **Mode A: Project Copy (`<name>-library`):** If the library root folder ends in `-library` (or `[name]` was passed in a project copy), `<name>` is inferred or confirmed from the folder name. The copy operates under strict sparse checkout (`workspace_knowledge/<group>/<name>/`) and maintains all library work on the long-lived branch `docs/<name>-workspace`.
+     - **Mode B: Full Copy (`development_library` or `<owner>_development_library`):** Requires `[name]` to be passed explicitly (e.g. `/add-project storefront`). If omitted, ask the user for the project name. In a full copy, sparse checkout is NOT applied (so all projects remain accessible), and work is done on a descriptive branch (`docs/add-<name>-project`).
+   - Switch to the target branch:
+     - In Mode A: if `docs/<name>-workspace` exists locally or on `origin`, switch to it and pull; otherwise `git switch --no-track -c docs/<name>-workspace origin/staging`.
+     - In Mode B: create `git switch --no-track -c docs/add-<name>-project origin/staging`.
 2. **Check whether it already exists.** List every project as `<group>/<project>`, including
    ones hidden by sparse checkout, in the current trees of `HEAD` and `origin/staging`: for
    each group from `git ls-tree -d --name-only <ref>:workspace_knowledge`, list
@@ -43,12 +38,31 @@ Nothing is committed or pushed here; that happens at a checkpoint, and the user 
      3. Inspect the project's repository registry in `workspace_knowledge/<group>/<name>/README.md` (the **Repositories** table).
      4. For each registered repository: check if `active_workspace/<repo-name>/` exists. If missing, ask authorization to clone it (`git clone <url> active_workspace/<repo-name>`). If already present, inspect it to verify its remote URL matches.
      5. Run validation (step 7).
-     6. Report that the local copy of `<name>` is fully configured and ready to work on. Stop here (no new files or commits needed).
+     6. Report that the local copy of `<name>` is fully configured and ready to work on. Output a prominent CLI readiness banner informing the developer that everything is integrated and development can begin:
+        ```
+        ================================================================================
+        [OK] INITIAL SETUP COMPLETE - ALL SYSTEMS INTEGRATED
+        ================================================================================
+        Project: <name> (group: <group>)
+
+        Integration Status:
+          [v] Library: Isolated via sparse-checkout on branch 'docs/<name>-workspace'
+          [v] Repositories: Cloned and verified in active_workspace/:
+              * <repo-1> (<url>)
+              * <repo-2> (<url>)
+          [v] Connection: Linked to GitHub Project board and issue tracker
+
+        >>> IT IS NOW OK TO DEVELOP! <<<
+        The library, repositories, and project connections are fully integrated.
+        Next Step: Run `/start-task` to link a GitHub issue and begin coding.
+        ================================================================================
+        ```
+        Stop here (no new files or commits needed).
 3. **Ask for the group.** (New projects only) List the existing groups
    (`git ls-tree -d --name-only HEAD:workspace_knowledge`) and ask whether the project joins
    one of them or a new one. For a new group, ask its name (lowercase kebab-case). Never guess
    the group from the GitHub owner, folder location, or name.
-4. **Limit this copy to the project's documents** (sparse checkout; other projects and groups
+4. **Limit this copy to the project's documents (Mode A project copy only).** (Full copies in Mode B skip step 4). Apply sparse checkout (other projects and groups
    disappear from the folder but stay in Git):
 
    ```bash
@@ -108,5 +122,25 @@ Nothing is committed or pushed here; that happens at a checkpoint, and the user 
      `git add -A --dry-run` lists no file inside a clone.
    - Links resolve, no template placeholders remain, `git diff --check` is clean.
 8. **Report** the group, each repository's role and starting branch, the project's board,
-   what was cloned, the files changed on `docs/<name>-workspace`, and validation results. The
-   next step is a checkpoint to open the pull request, which the user merges on GitHub.
+   what was cloned, the files changed on `docs/<name>-workspace`, and validation results.
+   Output a prominent CLI readiness banner informing the developer:
+   ```
+   ================================================================================
+   [OK] INITIAL SETUP COMPLETE - ALL SYSTEMS INTEGRATED
+   ================================================================================
+   Project '<name>' is registered and initialized in the CLI.
+
+   Integration Status:
+     [v] Library: Isolated via sparse-checkout on branch 'docs/<name>-workspace'
+     [v] Repositories: Cloned and verified in active_workspace/:
+         * <repo-1> (<url>)
+         * <repo-2> (<url>)
+     [v] Connection: Linked to GitHub Project board and issue tracker
+
+   >>> IT IS NOW OK TO DEVELOP! <<<
+   The library, repositories, and project connections are fully integrated.
+   Next Step: Run `/checkpoint` to open the PR for your new project docs, or
+              run `/start-task` to begin development immediately.
+   ================================================================================
+   ```
+   The next step is a checkpoint to open the pull request, which the user merges on GitHub.

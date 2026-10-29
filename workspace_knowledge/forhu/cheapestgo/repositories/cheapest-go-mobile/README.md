@@ -1,7 +1,9 @@
 ---
 title: cheapest-go-mobile
 status: active
-updated: 2026-10-28
+created_by: rmValdez
+updated_by: [rmValdez]
+updated: 2026-10-29
 ---
 
 # cheapest-go-mobile
@@ -10,7 +12,7 @@ updated: 2026-10-28
 
 - **URL:** https://github.com/FORHU/cheapest-go-mobile.git
 - **Responsibility:** Mobile application for CheapestGo (hotel and flight discovery, prebook, checkout, saved hotels, booked trips, and user profile).
-- **Depends on:** Web/API backend (`cheapestgo-api-v2` target for V2 parity; existing `staging` Expo codebase points to `EXPO_PUBLIC_WEB_API_URL`).
+- **Depends on:** Web/API backend (`cheapestgo-api-v2` mounted at `/api/v2/*`; `EXPO_PUBLIC_WEB_API_URL` configures the base URL).
 
 ## Setup and commands
 
@@ -21,9 +23,9 @@ updated: 2026-10-28
 - **Lint:** `npm run lint` (`eslint . --ext .ts,.tsx`)
 - **Test:** `npm test` (`jest`), `npm run test:coverage` (`jest --coverage`)
 
-### Planned Flutter FAOS architecture (in migration)
+### Planned Flutter FAOS architecture (in migration on `feat/flutter-faos`)
 - **Architecture:** 3-Tier FAOS (`lib/app/`, `lib/features/`, `lib/shared/`) modeled after `next-template-v1`, enforced by `tools/validate_architecture.dart`.
-- **Commands (once scaffolded):**
+- **Commands:**
   - Install: `flutter pub get`
   - Static analysis: `flutter analyze`
   - Architecture boundary check: `dart run tools/validate_architecture.dart`
@@ -39,6 +41,15 @@ updated: 2026-10-28
 ## Quirks and gotchas
 
 - `main` currently holds only `.github/` CI/CD workflow files (`eas env:push` commits), while the full Expo SDK 56 / React Native 0.85 codebase lives on `staging` (and unmerged commits on `origin/feat/hotel-changes` and `origin/feat/profile-fixes`).
+- **Legacy V1 vs `cheapestgo-api-v2` (`/api/v2/*`) endpoint mismatch:** The Expo app on `staging` called retired V1 routes (`/api/fn/travelgatex-search`, `/api/booking/prebook`, `/api/booking/create-payment`, `/api/booking/confirm`, `/api/auth/signup`), which caused hotel search, property details, and booking flows to fail against `cheapestgo-api-v2`. On `feat/flutter-faos`, all clients target `/api/v2/*`:
+  - Destination autocomplete: `POST /api/v2/autocomplete` (fallback `GET /api/v2/hotels/destinations`)
+  - Hotel search: `POST /api/v2/hotels/search` with `{ destination, checkIn, checkOut, adults, children, rooms, countryCode, currency }` (returns `price` as nightly rate and `stayTotal` as full stay price)
+  - Hotel property details: `GET /api/v2/hotels/property/:id?checkIn=...&checkOut=...&adults=...&children=...` (returns `{ content, reviews, reviewItems, rooms }`)
+  - Hotel prebook & checkout: `POST /api/v2/hotels/prebook`, `POST /api/v2/hotels/create-payment` (`requireAuth`), and `POST /api/v2/hotels/confirm` (`requireAuth`)
+  - Flight search & booking: `POST /api/v2/flights/search` (requires top-level `origin`, `destination`, `departureDate`, `adults`, `children`, `infants`), `POST /api/v2/mobile/flights/book`, and `POST /api/v2/mobile/flights/confirm`
+  - Trips: `GET /api/v2/mobile/trips` (`requireAuth`, returns `{ hotels: [...], flights: [...] }`)
+  - Auth: `POST /api/v2/auth/register` (`first_name`, `last_name`), `POST /api/v2/auth/login` (sets `__Host-access_token` / `access_token` + `refresh_token` cookies; mobile parses `Set-Cookie` and sends both `Cookie` and `Authorization: Bearer <token>`), `GET /api/v2/auth/me`, `POST /api/v2/auth/request-reset`, `POST /api/v2/auth/logout`
+  - Safe local hotel booking testing: `cheapestgo-api-v2` supports `HOTEL_PROVIDER=mock` (and `MOCK_HOTEL_SCENARIO`) to test the full search → prebook → payment → confirm flow without calling TravelgateX.
 - In the existing Expo app, React Native 0.76+ non-writable `Event.prototype` constants require `polyfills/EventPatch.js` loaded first in `metro.config.js`.
 - Landing page data (`flight_deals`, `unique_stays`) in the Expo app is stubbed in `lib/landing.ts`.
 
@@ -50,11 +61,12 @@ updated: 2026-10-28
 
 ## Current state
 
-- **Checked-out branch:** `feat/flutter-faos` (branched from `staging`; Flutter 3-Tier FAOS migration scaffolded and verified)
+- **Checked-out branch:** `feat/map-continents-and-tier-enhancements` (branched from `staging`)
 - **Open pull requests:** None
-- **Current focus:** Flutter 3-Tier FAOS architecture (`lib/app/`, `lib/features/`, `lib/shared/`) with all `staging` features ported (`auth`, `hotels`, `flights`, `trips`, `saved`, `explore`, `profile`).
+- **Current focus:** Native Mapbox GL 3D Globe and 2D Mercator map engine integration with dusk atmospheric lighting, CheapestGo travel hubs, and live flight tracking.
 
 ## Tasks
 
 - [Flutter FAOS Migration](tasks/flutter-faos-migration.md) (`in progress`)
-
+- [Interactive 2D/3D Map with Airport Hubs and In-Flight Tracker](tasks/map-hub-and-flight-tracker.md) (`completed`)
+- [Native Mapbox 3D Globe and 2D Engine Integration](tasks/mapbox-globe-engine-integration.md) (`in progress`)

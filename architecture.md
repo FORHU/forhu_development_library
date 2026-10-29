@@ -83,7 +83,7 @@ development_library/
 ├── .claude/settings.json   # shared Claude Code settings (commit attribution off)
 ├── .vscode/settings.json   # VS Code: show the code clones in Source Control
 ├── .claude/hooks/          # source of the PC-wide push-to-main safeguard (section 14)
-├── .claude/skills/         # checkpoint, resume, add-project, start-task, create-issue procedures (section 12)
+├── .claude/skills/         # workflow skills: checkpoint, resume, add-project, start-task, create-issue, code-reviewer, sync-library (section 12)
 ├── .agents/skills.json     # points Antigravity at .claude/skills/ (section 12)
 ├── developer_note.md       # the user's shortcut keywords (agents update it, never read it for context)
 ├── complete_cloning_guide.md # how to clone libraries, project copies, and code repositories
@@ -100,12 +100,13 @@ development_library/
 │           └── repositories/
 │               └── <repo-name>/README.md  # one per registered repository (section 4.3)
 ├── knowledge/
-│   └── README.md           # optional reusable knowledge; documents added only when needed
+│   └── README.md           # index of cross-project reusable knowledge; documents added as needed
 └── templates/
     ├── project-template.md
     ├── repository-template.md
     ├── decision-template.md
     ├── requirement-template.md
+    ├── report-summary-template.md
     └── task-template.md
 ```
 
@@ -144,7 +145,7 @@ document exists only once it has real content.
 | `.gitignore` | Keeps code clones out of Git | `/active_workspace/*/`: ignores every subdirectory of `active_workspace/`, so files directly in it stay tracked; also ignores `.claude/settings.local.json` | Tracked/ignored rules change |
 | `.claude/settings.json` | Shared Claude Code settings for sessions started at a library copy, on any developer's PC | Empty commit and pull request attribution; a shared `permissions.allow` list of read-only `git` and `gh` commands (status, log, diff, fetch, viewing pull requests, issues, and boards), so every PC skips those prompts while commits, pushes, pull requests, and issue or board changes still ask; per-PC approvals stay in the ignored `.claude/settings.local.json`; the push, merge, and branch-deletion hook (section 14); and sandbox settings that run `git` and `gh` outside the sandbox (the sandbox write-protects `.git/` and blocks the network, so they would otherwise fail and be retried) and let sandboxed commands reach GitHub. Excluded commands still go through permissions and the hook | Claude Code behavior needs enforcing by settings |
 | `.vscode/settings.json` | Shared VS Code settings for a library copy opened as a folder | `git.repositoryScanMaxDepth: 2`, so Source Control lists each clone in `active_workspace/<repo-name>/` (two levels down; VS Code's default scans one) next to the library, `git.scanRepositories: ["active_workspace"]` to scan that folder directly, and `scm.alwaysShowRepositories`. VS Code reads them when the window opens, so reload the window after they change | Editor behavior every copy needs changes |
-| `.claude/skills/` | The long, occasional procedures, loaded only when used | `checkpoint`, `resume`, `add-project`, `start-task`, `create-issue`, and `code-reviewer` skills; `AGENTS.md` links to each | A procedure changes |
+| `.claude/skills/` | The long, occasional procedures, loaded only when used | `checkpoint`, `resume`, `add-project`, `start-task`, `create-issue`, and `code-reviewer`, and `sync-library` skills; `AGENTS.md` links to each | A procedure changes |
 | `.agents/skills.json` | Lets Antigravity load the same skills | One entry, `.claude/skills`, so Antigravity and Claude Code share one copy of each skill | Antigravity's skill discovery changes |
 | `.claude/hooks/` | Versioned source of the PC-wide push-to-main safeguard | `block_push_to_main.py`, installed into `~/.claude/hooks/` (section 14) | The safeguard changes |
 
@@ -482,9 +483,11 @@ reason to refresh.
 
 ## 7. Shared knowledge
 
-`knowledge/` is optional. It holds technical knowledge that genuinely applies across projects
-and is never filled just to have content. If something useful is specific to one project, it
-belongs in `workspace_knowledge/` instead.
+`knowledge/` holds technical knowledge that genuinely applies across projects and is never
+filled just to have content. If something useful is specific to one project, it belongs in
+`workspace_knowledge/` instead. `knowledge/README.md` exists from the start as a lightweight
+index defining what belongs in `knowledge/` versus `workspace_knowledge/`. Individual technical
+documents and topic subfolders are added only once genuinely reusable knowledge is identified.
 
 Rules:
 
@@ -577,9 +580,11 @@ updated_by: [<github-username>, ...]
 - Index files (`README.md` of a folder) don't need front matter.
 - `created_by` and `updated_by` are GitHub logins (`gh api user --jq .login`), so a library
   shared by a team shows who wrote each document and everyone who worked on it.
-  `created_by` is one name and never changes. `updated_by` is a list, empty for a new
-  document: each developer who later makes a meaningful change is added once, the creator
-  included, in the order they first changed it, and nobody is removed. Line-by-line
+  `created_by` is set upon document creation and never changes. `updated_by` is an ordered list,
+  empty (`[]`) for a new document: the creator is not listed in `updated_by` at creation time.
+  When any developer—including the original creator—subsequently makes a meaningful modification
+  to an already existing document, their login is appended to `updated_by` (if not already present),
+  and `updated` is updated to the current date; nobody is removed from `updated_by`. Line-by-line
   history stays in Git (`git log` and `git blame`). Task records also have
   `owner`, the developer working on the task, which `/resume` uses to pick up only that
   developer's tasks. Entries in a task's Done so far, QA outcomes, and decisions end with
@@ -588,10 +593,12 @@ updated_by: [<github-username>, ...]
   Logins are never configured in advance: each agent detects its developer from `gh`, and a
   login missing from the project README's **Team** table is a new developer, whom the agent
   checks (`gh` scopes, Git identity), asks for a name and role, and adds to the table.
-  Anyone may edit a document, but only its creator removes it: agents never delete, move, or
-  rename another developer's document (they mark it `deprecated` or ask), and a checkpoint
-  stops on such a change (section 15.1). GitHub can't enforce this on a private repository
-  without a paid plan; with one, a `CODEOWNERS` file and branch protection can.
+  Anyone may edit a document, but deletion, moving, and renaming are strictly governed by creator ownership:
+  - Uncommitted mistakes created in the current session can be pruned freely.
+  - A committed document can be deleted, moved, or renamed only by its original creator (`created_by`), or with that creator's explicit recorded authorization.
+  - When authorization is missing or ambiguous, agents must stop and ask before proceeding.
+  - If a document created by another developer is superseded, mark it `status: deprecated` with a link to its replacement instead of deleting, moving, or renaming it. A checkpoint halts if any document created by another author is removed or renamed without recorded authorization (section 15.1).
+  GitHub can't enforce this on a private repository without a paid plan; with one, a `CODEOWNERS` file and branch protection can.
 - IDs and tags are added only when they provide real benefit.
 
 ### 10.2 Naming
@@ -624,16 +631,21 @@ Token cost depends on what an agent reads, not on how many folders exist.
 5. Find the relevant documents in `workspace_knowledge/`: the project README, and any related
    task, requirement, or decision.
 6. Load only the documentation the current task needs.
-7. Read the code repository's own instruction files (section 12), inspect the actual code,
-   implement the change adhering to the **Minimal-Change Principle** (keep edits surgical; touch only files
-   and lines directly required for the task; avoid unrelated reformatting), and run and verify tests.
+7. **Load code repository instructions first:** Read the code repository's own instruction files
+   (`AGENTS.md`, `CLAUDE.md`, `.github/copilot-instructions.md`) to absorb its coding standards, test commands,
+   and branch rules BEFORE modifying any code. Then inspect the actual code, implement the change adhering
+   to the **Minimal-Change Principle** (keep edits surgical; touch only files and lines directly required
+   for the task; avoid unrelated reformatting), and run and verify tests.
 8. Update permanent knowledge in `workspace_knowledge/` when meaningful information changes,
    including the task document's state.
 9. When the user explicitly requests a checkpoint or turning point, follow section 15
-   for the library. Save task resume points, review the library changes, and commit the
-   library branch, push it, and open or update its pull request to `staging`, only within the
-   authorized scope. For code
-   repositories, follow their own instructions and the authorization rules in section 15.3.
+   for the library. A bare checkpoint authorizes strictly the standard library checkpoint workflow:
+   save task resume points, update linked issue board statuses, write the daily report summary,
+   review library diffs, commit the library branch, push it, and open or update its pull request to `staging`.
+   Verify CI on staging PRs: if no workflows exist in `.github/workflows/`, report `N/A â€” no CI configured`;
+   if workflows exist but report no checks, treat as `BLOCKED â€” expected checks missing`; all reported checks
+   must pass. Committing or pushing in code repositories is not authorized by a bare checkpoint; it requires the
+   request to explicitly name those repositories (section 15.3).
 
 Throughout: keep verified facts, assumptions, and open questions distinct, and follow the code
 repository's own instructions while working in it.
@@ -654,18 +666,65 @@ repository's own instructions while working in it.
 | `developer_note.md` | Never as task context; only to update it when a user shortcut is added or changed |
 | Clones in `active_workspace/` | Only the repositories the task involves |
 | A code repository's instruction files | Always, before working in that repository (section 12) |
-| Skills in `.claude/skills/` | Only when invoked: at a checkpoint, resume, when adding a project, when starting a code task, when creating an issue, or when reviewing code (`/code-reviewer`) |
+| Skills in `.claude/skills/` | Only when invoked: at a checkpoint, resume, when adding a project, when starting a code task, when creating an issue, or when reviewing code (`/code-reviewer`, `/sync-library`) |
 
 The library is never loaded in full by default.
 
-### 11.3 Avoiding duplication
+### 11.3 Progressive loading strategy
+
+To keep token usage lean and prevent cognitive overload, agents follow a 4-layer progressive loading model:
+
+- **Layer 1 — Always Loaded (Global Instructions):** Minimal, stable rules in `AGENTS.md` and safety boundaries. Loaded automatically by the tool. (Target budget: 500–1,200 tokens).
+- **Layer 2 — Task Routing:** The target project `README.md` and the specific `repositories/<repo-name>/README.md` for repositories touched by the task. Loaded to understand repository roles, conventions, and test commands. (Target budget: 300–800 tokens).
+- **Layer 3 — Task-Specific Context:** Only the specific requirements (`requirements/<area>.md`), architectural decisions (`decisions/NNNN-<name>.md`), and source code files directly relevant to the task. (Target budget: 1,000–3,000 tokens).
+- **Layer 4 — Recovery Context:** When resuming work, load only the top **Status and resume point** section of the task record. (Target budget: 300–800 tokens).
+- **Unrelated documentation:** Never loaded (0 tokens).
+
+**Core Rule:** Being referenced or linked by a document does *not* mean that file must be loaded immediately. Retrieve referenced files only when their specific contents are required to solve the task.
+
+### 11.4 Context budget guidelines
+
+These suggested targets serve as operational benchmarks to prevent context pollution:
+
+| Context Category | Suggested Target | Notes |
+|---|---|---|
+| Global instructions (`AGENTS.md` + adapter) | 500–1,200 tokens | Stable baseline rules; no project or task data |
+| Project routing & overview (`README.md`, repository guide) | 300–800 tokens | Stack overview, commands, branch workflows |
+| Task-specific documentation (Requirements, ADRs) | 1,000–3,000 tokens | Only sections relevant to the active problem |
+| Checkpoint for resuming work (Resume point) | 300–800 tokens | State, next concrete action, blockers, verification |
+| Unrelated project / repository documentation | 0 tokens | Kept completely out of context |
+
+*Note:* These budgets apply strictly to documentation loaded from the library, not source code files, tool outputs, or user messages. For large multi-file refactors, exceeding targets is expected and permitted; the goal is eliminating gratuitous context loading, not artificially restricting complex work.
+
+### 11.5 Operational vs. descriptive checkpoints
+
+Task records and checkpoints are operational handoffs, not descriptive narrative essays. To minimize token waste across sessions:
+- **Link instead of copy:** Never duplicate static requirements, full architecture diagrams, or API schemas into a checkpoint or task record. Link to the canonical document instead.
+- **Answer the 8 handoff questions:**
+  1. What was the task?
+  2. What has been completed?
+  3. Which files were changed?
+  4. What verification was performed and what were the outcomes?
+  5. What work remains?
+  6. What is blocking progress?
+  7. What is the very next concrete action?
+  8. Which documents must be loaded to continue?
+
+### 11.6 Correctness over token compression
+
+Never optimize tokens at the expense of correctness:
+- Input tokens and repeated rediscovery are expensive, but implementing the wrong architecture due to aggressive summarization is far more costly.
+- Never omit security boundaries, database constraints, error handling requirements, or architectural trade-offs to save tokens.
+- Precision and surgical correctness always take precedence over brevity.
+
+### 11.7 Avoiding duplication
 
 Instructions are not repeated across root files, project documents, templates, and code
 repositories; each lives in one place and others link to it. Coding agents may also load
 instruction files from the code repository they run in, so check what a tool actually loads
 rather than assuming this library's instructions apply.
 
-### 11.4 Working efficiently (for the user)
+### 11.8 Working efficiently (for the user)
 
 Most token use comes from conversation length, not from the library: every message re-sends
 the whole session. These habits keep it low:
@@ -677,7 +736,7 @@ the whole session. These habits keep it low:
 - **Paste only what should be applied.** Long pasted text is re-sent with every later message.
 - **Compact long sessions** (`/compact`) when one task genuinely runs long.
 
-### 11.5 Issues and project boards
+### 11.9 Issues and project boards
 
 A project can track its work on a GitHub Project board (an organization's or a developer's).
 The library records which one in the project README's **Issue tracking** section (section
@@ -775,7 +834,7 @@ Git repository with its own history and remote. This library ignores them, so:
 | Project-wide architecture, requirements, feature and task records, engineering decisions, cross-repository implementation details, completed work, status | `workspace_knowledge/` |
 | Documentation that already exists in a code repository (its README, setup steps, API references, team rules) | The code repository. Agents edit it only when the task requires; they never add new documentation files there unless the user explicitly asks |
 | Technical explanations that apply beyond one project | `knowledge/` |
-| Agent workflow skills (`/start-task`, `/checkpoint`, `/resume`, `/create-issue`, `/add-project`, `/code-reviewer`) | This library's `.claude/skills/` only. Code repositories carry none: agents never add them, and remove existing ones only when the user asks, through that repository's own pull request |
+| Agent workflow skills (`/start-task`, `/checkpoint`, `/resume`, `/create-issue`, `/add-project`, `/code-reviewer`, `/sync-library`) | This library's `.claude/skills/` only. Code repositories carry none: agents never add them, and remove existing ones only when the user asks, through that repository's own pull request |
 | A repository's own coding, test, and branch rules (`AGENTS.md`, `CLAUDE.md`, `.github/copilot-instructions.md`) | The code repository. They stay, and agents read them before working there |
 
 Code repositories stay free of the user's documentation: no notes, task records, resume points,
@@ -819,6 +878,7 @@ From the root, agents work in a clone through its path, for example
   request only when asked. The same flow applies to the template and to code repositories
   whose rules use `staging`, so every repository works the same way. The default branch on
   GitHub can stay `main`; copies sync from `origin/staging`.
+  Because `staging` is the continuous integration branch, pull requests from task and workspace branches target `staging` and trigger CI workflows. When a pull request is opened, the agent checks `gh pr checks <pr-number>`: if no workflows exist in `.github/workflows/`, report `N/A â€” no CI configured`; if workflows exist but report no checks, treat as `BLOCKED â€” expected checks missing`; in repositories with active workflows, all reported checks must pass before reporting ready for review.
 - **One project, one branch:** a project copy (section 6.5) does all its library work on one
   long-lived branch, `docs/<project>-workspace`, created once from the latest `origin/staging`
   without tracking it (`git switch --no-track -c docs/<project>-workspace origin/staging`, so a
@@ -844,7 +904,9 @@ From the root, agents work in a clone through its path, for example
   project changes only the library. Because one copy holds the library and several code
   repositories, the shortcuts **commit library** and **commit project** (defined in
   `AGENTS.md` step 11, listed in `developer_note.md`) name which side to commit. "commit
-  project" makes one commit per changed repository, each on its own task branch.
+  project" makes one commit per changed repository, each on its own task branch. A bare
+  checkpoint authorizes strictly the library workflow; code clones are committed and pushed
+  only when explicitly named in the request (section 15.3).
 - **Push safeguard (Claude Code, PC-wide):** GitHub can't protect branches on this repository's
   plan, so a Claude Code hook does it locally.
   [.claude/hooks/block_push_to_main.py](.claude/hooks/block_push_to_main.py) blocks any
@@ -888,8 +950,12 @@ From the root, agents work in a clone through its path, for example
   each developer to trust the project's hooks once. The global install above additionally
   covers sessions started anywhere else, such as inside a code clone; where both are
   installed, the hook simply runs twice. The script here is the versioned source; after
-  changing it, copy it to `~/.claude/hooks/` again. Only Claude Code obeys it: other agents,
-  tools, and manual `git push` are not blocked.
+  changing it, copy it to `~/.claude/hooks/` again. Only Claude Code obeys this local hook: other agents, IDE tools, and manual `git push` from external shells
+  are not blocked. The hook is therefore a local operational safeguard to prevent accidental direct pushes,
+  not a cryptographic or server-side security boundary. Where hosting plans allow, enforce native GitHub
+  branch protection rules on `staging` and `main` so protections are validated by the host. Never attempt
+  force-pushes (`git push --force`) to recover from branch divergence; always reconcile via clean merges or
+  forward fixes.
 - Git history is the record of every change, so commit messages summarize what changed and why.
 - **Authorship:** commits and pull requests show only the user as author, in the library and in
   every code repository. AI agents are never added as co-authors or collaborators: agents
@@ -910,9 +976,17 @@ From the root, agents work in a clone through its path, for example
 A **checkpoint** (also called a **turning point**) is an explicit user request, made when the user
 stops working for now and wants to continue the current tasks later, typically at the end of a
 session or day. A pause, a session ending, or a request to continue later does not authorize a
-checkpoint or any Git operation. The request's scope determines which repositories and
-operations are authorized (section 15.3). A checkpoint saves everything the next session needs
-to resume, then commits the library branch, pushes it, and opens or updates its pull request.
+checkpoint or any Git operation.
+
+A bare checkpoint request (such as saying "checkpoint", "turning point", or running `/checkpoint`)
+authorizes strictly the standard library checkpoint workflow: updating task resume points, syncing
+linked issue board statuses, writing the developer's daily report summary, reviewing the library diff,
+committing on the library branch, pushing, and opening or updating the library pull request to `staging`.
+A bare checkpoint **never authorizes committing or pushing code repositories** in `active_workspace/`.
+Committing or pushing in code clones strictly requires the user request to explicitly name those
+repositories (for example, "checkpoint, and commit the API" or `commit project <repo>`). A narrower
+request (such as `commit library` without push/PR, or naming specific operations/repositories)
+overrides the default library workflow and authorizes only what is explicitly specified.
 
 Agents never commit, push, or open pull requests on their own, and never merge at all.
 Editing documents never implies permission to commit them. A checkpoint is the usual
@@ -945,24 +1019,30 @@ The canonical procedure is the [checkpoint skill](.claude/skills/checkpoint/SKIL
 5. **Review the library diff** since the last checkpoint, and check it for secrets, credentials,
    and sensitive data. Stop and report if any are found. Also stop and ask when the diff
    deletes, moves, or renames a document another developer created (its `created_by`, or
-   for an older document its first commit's author), even if it was done by hand: agents
-   never remove another developer's documents; they mark them `deprecated` or ask.
+   for an older document its first commit's author), even if it was done by hand: uncommitted
+   mistakes created in the current session can be pruned freely; once committed, only a document's
+   creator (`created_by`) may delete, move, or rename it (or with their explicit recorded authorization).
+   When authorization is missing or ambiguous, agents stop and ask. If superseded, mark it `deprecated`
+   with a link to its replacement instead.
 6. **Check what's staged.** Nothing inside an `active_workspace/` subdirectory is staged (only
    files directly in it), and no clone has been added as an embedded repository.
 7. **Check quality.** Links resolve and no template placeholders remain in finished documents. If the
    structure or conventions changed, update this document.
 8. **Commit, sync, push, and open the pull request.** Confirm the Git author identity and
    the GitHub login, add the developer to `updated_by` on every changed document, then commit on the library
-   branch, never on a protected branch, with a message summarizing the session. Merge
-   teammates' checkpoints from the same branch on `origin` (several developers share a
-   project's `docs/<project>-workspace`), then merge the latest `staging` into the branch (`git pull origin staging`), since another copy or
-   machine may have merged changes since. A merge rather than a rebase keeps an already
-   pushed branch from ever needing a force push, and committing first matters because Git
-   refuses to merge over conflicting uncommitted changes. If there are conflicts, stop and
-   report them. Push the branch and open a pull request targeting `staging`, or update the
-   branch's existing open pull request (`gh pr list --head <branch> --state open`). Never merge it; the user merges it on GitHub. Record the
-   library branch and pull request in each task's resume point. This step applies only to
-   the library, never to code clones (step 3 covers those).
+   branch, never on a protected branch, with a message summarizing the session.
+   - **Merge teammates' checkpoints:** `git pull origin <branch>` (several developers share a project's `docs/<project>-workspace` branch).
+   - **Merge latest staging:** `git pull origin staging` (merges upstream changes from other projects or features).
+   - **Merge conflict recovery:** If merging `origin/staging` or teammates' checkpoints produces merge conflicts:
+     1. *Stop immediately:* Never commit or push unresolved conflict markers or broken intermediate states.
+     2. *Report affected files:* List the conflicting files and show the conflict context to the user.
+     3. *Resolution:* If the conflict is solely in mechanical metadata (such as merging `updated_by: []` list entries), combine both lists in chronological order without removing names. If the conflict involves document content or semantic ambiguity, halt and wait for human instruction.
+     4. *Never force-push:* Never use `git push --force` or `--force-with-lease` under any circumstances to bypass a rejected push or merge conflict.
+   - **Concurrent push recovery:** If `git push origin <branch>` is rejected because a teammate pushed a checkpoint concurrently, recover cleanly without force-pushing: run `git pull origin <branch>` to fetch and integrate their commit following the merge conflict recovery steps above. Once clean, push again.
+   - **Pull request creation or update:** Check `gh pr list --head <branch> --state open`. If an open PR already exists for the branch, it updates automatically with the push; if none is open, create one: `gh pr create --base staging --head <branch> --title "<summary>" --body "<what changed and why>"`.
+   - **Verify CI:** Run `gh pr checks <pr-number>` to verify continuous integration. Inspect `.github/workflows/`: if no workflows exist in the repository, record `CI: N/A (no CI configured)` and proceed; if workflows are defined but no checks are reported, record `CI: BLOCKED (expected checks missing)` and investigate; if checks run, verify all pass (`CI: PASSED`) before declaring ready for review. Never merge it; the user merges it on GitHub.
+   Record the library branch, pull request, and CI status in each task's resume point. This step applies only to
+   the library; code clones in `active_workspace/` are committed and pushed only when explicitly named in the user's request (step 4).
 9. **Report** what was saved (including the report summaries), the library pull request, what validation was performed, any
    failures, and where each task resumes.
 
@@ -994,10 +1074,10 @@ When the user asks to continue or resume:
 
 ### 15.3 Scope
 
-The library and each clone are separate repositories with independent histories, so a
-checkpoint's authorization applies only to the repositories and operations the user names. When
-the scope is ambiguous, the agent asks. Within a code repository, that repository's own
-workflow rules also apply.
+The library and each clone are separate repositories with independent histories. Therefore:
+- A bare checkpoint authorizes strictly the standard library workflow (section 15.1); it does not authorize code repository Git operations.
+- Code repository commits and pushes require the user request to explicitly name those repositories (e.g. "checkpoint and commit API and mobile", or `commit project`).
+- A narrower request overrides the default library workflow to cover only the operations and repositories named. When the scope is ambiguous, the agent stops and asks before proceeding. Within a code repository, that repository's own workflow rules also apply.
 
 ## 16. Security and confidentiality
 
@@ -1027,7 +1107,7 @@ Also:
 | Move or rename | Update every link to it in the same change; mention it in the commit message |
 | Deprecate | Set `status: deprecated` and link to the replacement |
 | Archive | Set `status: archived`; content stays for history |
-| Delete | Only for mistakes or duplicates; mention it in the commit message |
+| Delete | Only for mistakes or duplicates, strictly governed by creator ownership: uncommitted mistakes created in the current session can be pruned freely; once committed, only a document's creator (`created_by`) may delete, move, or rename it (or with their explicit recorded authorization). Checkpoint safeguards (section 15.1) halt if any document created by another author is deleted, moved, or renamed without recorded authorization. Mention the deletion in the commit message |
 
 General rules:
 

@@ -8,7 +8,7 @@ Keywords I use with agents. Agents add to this list whenever a new shortcut is c
 | **continue** / **resume** | Pick up from the last checkpoint's next step, on the project's `docs/<project>-workspace` branch. Only my own open tasks; teammates' are listed by owner. |
 | **commit library** | Commit only the library's changes, on the project's `docs/<project>-workspace` branch (never `staging` or `main`). No push. |
 | **commit project** | Commit only this project's code repositories: one commit per changed repository, each on its own task branch following that repository's rules (for example, a branch from `staging`). No push. **commit project api** (or another repository) limits it to one. |
-| **... and open a PR** | Add to either commit shortcut to also push the branch and open its pull request (library → `staging`; a code repository → its own target, such as `staging`). |
+| **... and open a PR** | Add to either commit shortcut to also push the branch, open its pull request targeting `staging`, and verify that all CI checks pass (`gh pr checks`). |
 | **deliver to main** | Only when I decide: open a pull request from `staging` to `main` (library or a named code repository). I merge it myself on GitHub. |
 | **create issue** | Draft a GitHub issue (feature, bug, chore) in one of this project's repositories, show it to me, and after I confirm create it and add it to the project's board with a status. If the board isn't recorded yet, the agent checks which board the repositories use, or asks me. |
 | **commit this** / **open a PR** | Allowed anytime when I say it explicitly, for the repositories I name. |
@@ -31,6 +31,7 @@ branch.
 | `/create-issue <title>` | Same as **create issue**. `/start-task` also offers to link or create the task's issue, and a checkpoint moves linked issues on the board to match their task's state. Once an issue's pull request is merged into `staging`, the agent closes the issue (delivered to `staging` = closed). |
 | `/add-project [name]` | Onboard a project or set up a fresh clone: infers name from `<project>-library` if omitted. For a new project, asks for group and repository URLs, registers and clones them, writes README. For an existing project (fresh clone), automatically applies sparse-checkout, switches to its branch, and clones its repositories into `active_workspace/`. |
 | `/code-reviewer [repo]` | Audit task branch diffs for logic bugs, error handling, edge cases, and minimal changes before checkpoints. |
+| `/sync-library` | Fetch and merge latest `origin/staging` into the current library workspace branch (and optionally sync code clones in `active_workspace/`). |
 
 ## Using the terminal
 
@@ -149,7 +150,11 @@ clean on `main`.
 
    Meanwhile it creates the `docs/storefront-workspace` branch (this copy's only library branch), hides other projects' docs in this copy,
    inspects each repository, records the project's GitHub Project board, writes the project's README (its Repositories table is the
-   registry), and validates everything. Nothing is committed yet.
+   registry), and validates everything.
+
+   When setup finishes (for either a fresh clone or a new project), the assistant prints the confirmation banner:
+   `[OK] INITIAL SETUP COMPLETE - ALL SYSTEMS INTEGRATED: OK TO DEVELOP`
+   confirming that the library, code repositories in `active_workspace/`, and project issue connections are fully integrated and ready. Next, run `/start-task` to begin development. Nothing is committed yet.
 
 6. Open the pull request (new project):
 
