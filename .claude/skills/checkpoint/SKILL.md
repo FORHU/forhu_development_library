@@ -97,13 +97,18 @@ no AI attribution: no `Co-Authored-By`, no "Generated with" lines.
      branch never needs a force push). A conflict only in an `updated_by` list is resolved by
      keeping every name from both sides, in order; on any other conflict in either merge,
      stop and report. Never force-push.
-   - `git push -u origin <branch>`.
+   - `git push -u origin <branch>`. If the push is rejected due to concurrent pushes from teammates on the shared branch, recover cleanly: run `git pull origin <branch>` to merge their commits (resolving `updated_by` conflicts by combining names, or stopping to report content conflicts), then push again. Never use `--force`.
    - `gh pr list --head <branch> --state open --json number,url` shows whether the branch has
      an open pull request (a long-lived project branch keeps its merged ones, which don't
      count). If none is open:
      `gh pr create --base staging --head <branch> --title "<summary>" --body "<what changed and why>"`.
+    - **Verify CI on pull request targeting `staging`:**
+      Run `gh pr checks <number> --repo <owner>/<repo>`. Confirm that all continuous integration
+      checks pass (`pass`). If any check fails, do not report the pull request as ready for review or merge;
+      triage the failure (`gh run view --log-failed`), commit and push a fix, and re-verify until CI passes.
+      If no checks are configured on the repository, explicitly report `CI: None configured`.
    - Record the pull request link in each task's resume point. If that changed a file, commit
      and push again.
 9. **Report:** what was saved (including the report summary), board status changes, the
-   library pull request link, each check run as passed, failed, skipped (with the reason), or
-   blocked, and where each task resumes.
+   library pull request link, CI check status on the PR to `staging` (passed, failed, or none configured),
+   each check run as passed, failed, skipped (with the reason), or blocked, and where each task resumes.
