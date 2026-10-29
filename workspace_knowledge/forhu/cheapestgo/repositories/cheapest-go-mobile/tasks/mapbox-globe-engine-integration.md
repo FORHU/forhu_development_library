@@ -3,7 +3,7 @@ title: Native Mapbox 3D Globe and 2D Engine Integration
 status: active
 updated: 2026-10-29
 created_by: rmValdez
-updated_by: [rmValdez]
+updated_by: []
 owner: rmValdez
 ---
 
@@ -67,9 +67,30 @@ Replace the custom vector canvas math renderer in `cheapest-go-mobile` with the 
 - `flutter test`
 - `flutter build apk --debug` & physical device verification
 
+## Dependencies and open questions
+
+- `MAPBOX_DOWNLOADS_TOKEN` configured in local developer properties (`~/.gradle/gradle.properties`) for Mapbox Maven SDK access.
+- `MAPBOX_ACCESS_TOKEN` loaded at runtime via `.env` / `--dart-define` (untracked, never committed to git).
+- Open question: Viewport padding and camera vertical offset so the 3D globe sphere remains centered above the curved `GlobeBottomNav` dome on Android 11 screens.
+
+## Implementation notes
+
+- Android 11 / API 30 compatibility requires Java 8 desugaring (`isCoreLibraryDesugaringEnabled = true` with `desugar_jdk_libs:2.1.4`) in `android/app/build.gradle.kts` to satisfy Mapbox Common HTTP backend classes.
+- Standard style uses `basemap` import configurations (`lightPreset: 'dusk'`, `colorWater: '#1D4A70'`, `colorLand: '#4C7656'`).
+- The test environment (`Platform.environment.containsKey('FLUTTER_TEST')`) falls back to `_MapCanvasPainter` to ensure CI automated tests run headlessly without OpenGL hardware contexts.
+
 ## QA outcomes
 
 - `dart run tools/validate_architecture.dart`: passed (0 violations) (rmValdez, 2026-10-29)
 - `flutter analyze`: passed (0 issues found) (rmValdez, 2026-10-29)
 - `flutter test`: passed (13/13 passing tests) (rmValdez, 2026-10-29)
 - `flutter build apk --debug`: passed (assembled in 29.6s, installed and launched on Realme C21Y) (rmValdez, 2026-10-29)
+
+## Known limitations
+
+- Mapbox GL renders via an Android SurfaceTexture/TextureView; layout bounds must not be constrained by redundant nested `Scaffold` widgets within `IndexedStack`.
+
+## Permanent documentation updated
+
+- [CheapestGo Project README](../../../README.md)
+- [cheapest-go-mobile Repository README](../README.md)
