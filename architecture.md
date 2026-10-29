@@ -502,6 +502,7 @@ never created in advance.
 Topics in real use:
 - `knowledge/antigravity/`: Antigravity configuration, rules, hooks, skills, and plugins.
 - `knowledge/runbooks/`: Standard operational engineering runbooks:
+  - `workspace-knowledge-blueprint.md`: Decision flow, hierarchy, and lifecycle for project documents in `workspace_knowledge/`.
   - `bug-investigation.md`: 5-step root-cause analysis, regression testing, and surgical fix protocol.
   - `zero-downtime-migrations.md`: Expand-and-contract pattern for safe PostgreSQL and Prisma schema evolution.
   - `feature-delivery.md`: Lifecycle pipeline from requirement and ADR to synchronized task branches and review.
