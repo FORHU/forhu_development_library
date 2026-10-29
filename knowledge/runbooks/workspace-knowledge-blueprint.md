@@ -4,34 +4,10 @@ The definitive blueprint for organizing, tracking, and updating Markdown documen
 
 ---
 
-## 1. Structural Blueprint
+## 1. Structural Reference
 
-```
-workspace_knowledge/
-├── README.md                                  ← Index of all Groups
-└── <group>/                                   ← Group/Organization (e.g., "forhu", "personal")
-    ├── README.md                              ← Group Index of Projects
-    └── <project>/                             ← Project Name (e.g., "foxpassport", "cheapestgo")
-        ├── README.md                          ← Project Hub: Stack, Repos, Team, Board, Status
-        ├── architecture.md                    ← [Optional] Cross-repository system architecture
-        │
-        ├── repositories/                      ← SCOPE: REPOSITORY-SPECIFIC
-        │   └── <repo-name>/                   ← Exactly matches active_workspace/<repo-name>
-        │       ├── README.md                  ← Commands, setup, branch rules, quirks
-        │       └── tasks/                     ← Single-repository task records
-        │
-        ├── tasks/                             ← SCOPE: PROJECT-WIDE (Touches 2+ repos)
-        │   └── <task-name>.md                 ← Resume point, affected repos, acceptance criteria
-        │
-        ├── requirements/                      ← PERMANENT BUSINESS SPECS
-        │   └── <area>.md                      ← Rules, edge cases, permissions (e.g., "booking.md")
-        │
-        ├── decisions/                         ← ARCHITECTURAL DECISIONS (ADRs)
-        │   └── NNNN-<title>.md                ← Context, evaluated options, chosen path, consequences
-        │
-        └── report_summary/                    ← DAILY CHECKPOINT SUMMARIES
-            └── YYYY-MM-DD[-<user>].md         ← Stakeholder summary + team technical details
-```
+The canonical directory layout, naming rules, and file schemas are defined in [architecture.md](../../architecture.md) Â§4.
+In summary: multi-repository documents live at the project level (<project>/), single-repository documents live inside epositories/<repo-name>/, and genuinely reusable technical knowledge lives in knowledge/.
 
 ---
 
