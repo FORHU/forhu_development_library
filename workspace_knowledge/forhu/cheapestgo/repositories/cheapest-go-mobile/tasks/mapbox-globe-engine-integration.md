@@ -23,13 +23,14 @@ Saved as `workspace_knowledge/forhu/cheapestgo/repositories/cheapest-go-mobile/t
   - Maintained headless test fallback (`_MapCanvasPainter`) to preserve 100% CI automated test compatibility (13/13 passing tests) (rmValdez, 2026-10-29)
   - Built debug APK and verified live execution on physical Realme C21Y (`0151312S28102753`) (rmValdez, 2026-10-29)
   - Clarified design scope with user: strictly porting the visual map styling and projection engine from `gate-closes-app-v2`, while keeping CheapestGo hubs, hotels, flights, and tracking features intact (rmValdez, 2026-10-29)
+  - Registered and created GitHub issue #10 on Project Board 17 (cheapestgo) with status `In progress` (rmValdez, 2026-10-29)
 - **Next steps:**
   1. Adjust `MapView` body layout (replace inner `Scaffold` with `ColoredBox` / `Stack`, adjust globe camera center, zoom, and padding above `GlobeBottomNav`).
   2. Verify full-screen globe rendering and annotation tap behavior on physical Realme device.
   3. Run verification suite (`dart run tools/validate_architecture.dart`, `flutter analyze`, `flutter test`).
-  4. On user approval, push `feat/map-continents-and-tier-enhancements` and open PR to `staging`.
+  4. On user approval, push `feat/map-continents-and-tier-enhancements` and open PR to `staging` linking `Closes #10`.
 - **Working branches:** library: `docs/cheapestgo-workspace` (pull request: https://github.com/FORHU/forhu_development_library/pull/46); `cheapest-go-mobile`: `feat/map-continents-and-tier-enhancements`; working tree clean
-- **Issues:** none (direct feature iteration on mobile map engine)
+- **Issues:** `cheapest-go-mobile#10` (https://github.com/FORHU/cheapest-go-mobile/issues/10), board status `In progress`
 - **Blockers and open questions:** None
 - **Last verified:** 2026-10-29
 
