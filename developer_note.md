@@ -149,7 +149,11 @@ clean on `main`.
 
    Meanwhile it creates the `docs/storefront-workspace` branch (this copy's only library branch), hides other projects' docs in this copy,
    inspects each repository, records the project's GitHub Project board, writes the project's README (its Repositories table is the
-   registry), and validates everything. Nothing is committed yet.
+   registry), and validates everything.
+
+   When setup finishes (for either a fresh clone or a new project), the assistant prints the confirmation banner:
+   `[OK] INITIAL SETUP COMPLETE - ALL SYSTEMS INTEGRATED: OK TO DEVELOP`
+   confirming that the library, code repositories in `active_workspace/`, and project issue connections are fully integrated and ready. Next, run `/start-task` to begin development. Nothing is committed yet.
 
 6. Open the pull request (new project):
 
