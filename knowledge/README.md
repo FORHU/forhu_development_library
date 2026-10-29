@@ -26,3 +26,4 @@ Full rules: [architecture.md](../architecture.md#7-shared-knowledge).
 | Topic | What it covers |
 |---|---|
 | [antigravity/](antigravity/README.md) | Antigravity's customization system: rules, skills, plugins, hooks, MCP servers, and JSON configs, and how this library's rules and skills reach it |
+| [runbooks/](runbooks/README.md) | Standard engineering procedures: bug investigation, zero-downtime database migrations, and feature delivery pipelines |
