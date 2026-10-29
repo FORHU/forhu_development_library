@@ -15,17 +15,12 @@ Nothing is committed or pushed here; that happens at a checkpoint, and the user 
 1. **Preflight.**
    - `git status`: if there are uncommitted changes that aren't for this project, stop and ask.
      Never discard or move existing work.
-   - **Determine project name `<name>`:**
-     If `[name]` was passed as an argument, use that as `<name>`.
-     If `[name]` was not provided, inspect the library root's folder name: if it ends in `-library` (e.g. `foxpassport-library`), strip `-library` to get `<name>` (`foxpassport`).
-     If the folder name does not match `<name>-library` (or is a full copy like `development_library` without an argument), stop and tell the user to create the copy first:
-     `git clone <this library's URL> <folder>/<name>-library`, where the URL is this copy's
-     `git remote get-url origin` (each developer's own library, never someone else's).
-   - `git fetch origin`, then get onto the project's branch. If `docs/<name>-workspace`
-     exists locally or on `origin` (`git ls-remote --heads origin docs/<name>-workspace`),
-     switch to it and pull it. Otherwise create it from the latest staging without tracking
-     it: `git switch --no-track -c docs/<name>-workspace origin/staging`. This copy keeps all
-     of its library work on this one branch from now on.
+   - **Determine project name `<name>` and operating mode:**
+     - **Mode A: Project Copy (`<name>-library`):** If the library root folder ends in `-library` (or `[name]` was passed in a project copy), `<name>` is inferred or confirmed from the folder name. The copy operates under strict sparse checkout (`workspace_knowledge/<group>/<name>/`) and maintains all library work on the long-lived branch `docs/<name>-workspace`.
+     - **Mode B: Full Copy (`development_library` or `<owner>_development_library`):** Requires `[name]` to be passed explicitly (e.g. `/add-project storefront`). If omitted, ask the user for the project name. In a full copy, sparse checkout is NOT applied (so all projects remain accessible), and work is done on a descriptive branch (`docs/add-<name>-project`).
+   - Switch to the target branch:
+     - In Mode A: if `docs/<name>-workspace` exists locally or on `origin`, switch to it and pull; otherwise `git switch --no-track -c docs/<name>-workspace origin/staging`.
+     - In Mode B: create `git switch --no-track -c docs/add-<name>-project origin/staging`.
 2. **Check whether it already exists.** List every project as `<group>/<project>`, including
    ones hidden by sparse checkout, in the current trees of `HEAD` and `origin/staging`: for
    each group from `git ls-tree -d --name-only <ref>:workspace_knowledge`, list
@@ -67,7 +62,7 @@ Nothing is committed or pushed here; that happens at a checkpoint, and the user 
    (`git ls-tree -d --name-only HEAD:workspace_knowledge`) and ask whether the project joins
    one of them or a new one. For a new group, ask its name (lowercase kebab-case). Never guess
    the group from the GitHub owner, folder location, or name.
-4. **Limit this copy to the project's documents** (sparse checkout; other projects and groups
+4. **Limit this copy to the project's documents (Mode A project copy only).** (Full copies in Mode B skip step 4). Apply sparse checkout (other projects and groups
    disappear from the folder but stay in Git):
 
    ```bash
