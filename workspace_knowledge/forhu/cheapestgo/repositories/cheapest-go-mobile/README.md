@@ -61,10 +61,12 @@ updated: 2026-10-29
 
 ## Current state
 
-- **Checked-out branch:** `feat/flutter-faos` (branched from `staging`; Flutter 3-Tier FAOS migration scaffolded, `/api/v2/*` contracts aligned, and verified)
+- **Checked-out branch:** `feat/map-continents-and-tier-enhancements` (branched from `staging`)
 - **Open pull requests:** None
-- **Current focus:** Flutter 3-Tier FAOS architecture (`lib/app/`, `lib/features/`, `lib/shared/`) with all `staging` features ported (`auth`, `hotels`, `flights`, `trips`, `saved`, `explore`, `profile`) and wired to `cheapestgo-api-v2` (`/api/v2/*`).
+- **Current focus:** Native Mapbox GL 3D Globe and 2D Mercator map engine integration with dusk atmospheric lighting, CheapestGo travel hubs, and live flight tracking.
 
 ## Tasks
 
 - [Flutter FAOS Migration](tasks/flutter-faos-migration.md) (`in progress`)
+- [Interactive 2D/3D Map with Airport Hubs and In-Flight Tracker](tasks/map-hub-and-flight-tracker.md) (`completed`)
+- [Native Mapbox 3D Globe and 2D Engine Integration](tasks/mapbox-globe-engine-integration.md) (`in progress`)
