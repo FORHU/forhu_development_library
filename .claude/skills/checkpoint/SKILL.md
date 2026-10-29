@@ -102,8 +102,13 @@ no AI attribution: no `Co-Authored-By`, no "Generated with" lines.
      an open pull request (a long-lived project branch keeps its merged ones, which don't
      count). If none is open:
      `gh pr create --base staging --head <branch> --title "<summary>" --body "<what changed and why>"`.
+    - **Verify CI on pull request targeting `staging`:**
+      Run `gh pr checks <number> --repo <owner>/<repo>`. Confirm that all continuous integration
+      checks pass (`pass`). If any check fails, do not report the pull request as ready for review or merge;
+      triage the failure (`gh run view --log-failed`), commit and push a fix, and re-verify until CI passes.
+      If no checks are configured on the repository, explicitly report `CI: None configured`.
    - Record the pull request link in each task's resume point. If that changed a file, commit
      and push again.
 9. **Report:** what was saved (including the report summary), board status changes, the
-   library pull request link, each check run as passed, failed, skipped (with the reason), or
-   blocked, and where each task resumes.
+   library pull request link, CI check status on the PR to `staging` (passed, failed, or none configured),
+   each check run as passed, failed, skipped (with the reason), or blocked, and where each task resumes.

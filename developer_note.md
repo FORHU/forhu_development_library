@@ -8,7 +8,7 @@ Keywords I use with agents. Agents add to this list whenever a new shortcut is c
 | **continue** / **resume** | Pick up from the last checkpoint's next step, on the project's `docs/<project>-workspace` branch. Only my own open tasks; teammates' are listed by owner. |
 | **commit library** | Commit only the library's changes, on the project's `docs/<project>-workspace` branch (never `staging` or `main`). No push. |
 | **commit project** | Commit only this project's code repositories: one commit per changed repository, each on its own task branch following that repository's rules (for example, a branch from `staging`). No push. **commit project api** (or another repository) limits it to one. |
-| **... and open a PR** | Add to either commit shortcut to also push the branch and open its pull request (library → `staging`; a code repository → its own target, such as `staging`). |
+| **... and open a PR** | Add to either commit shortcut to also push the branch, open its pull request targeting `staging`, and verify that all CI checks pass (`gh pr checks`). |
 | **deliver to main** | Only when I decide: open a pull request from `staging` to `main` (library or a named code repository). I merge it myself on GitHub. |
 | **create issue** | Draft a GitHub issue (feature, bug, chore) in one of this project's repositories, show it to me, and after I confirm create it and add it to the project's board with a status. If the board isn't recorded yet, the agent checks which board the repositories use, or asks me. |
 | **commit this** / **open a PR** | Allowed anytime when I say it explicitly, for the repositories I name. |
