@@ -144,7 +144,7 @@ document exists only once it has real content.
 | `.gitignore` | Keeps code clones out of Git | `/active_workspace/*/`: ignores every subdirectory of `active_workspace/`, so files directly in it stay tracked; also ignores `.claude/settings.local.json` | Tracked/ignored rules change |
 | `.claude/settings.json` | Shared Claude Code settings for sessions started at a library copy, on any developer's PC | Empty commit and pull request attribution; a shared `permissions.allow` list of read-only `git` and `gh` commands (status, log, diff, fetch, viewing pull requests, issues, and boards), so every PC skips those prompts while commits, pushes, pull requests, and issue or board changes still ask; per-PC approvals stay in the ignored `.claude/settings.local.json`; the push, merge, and branch-deletion hook (section 14); and sandbox settings that run `git` and `gh` outside the sandbox (the sandbox write-protects `.git/` and blocks the network, so they would otherwise fail and be retried) and let sandboxed commands reach GitHub. Excluded commands still go through permissions and the hook | Claude Code behavior needs enforcing by settings |
 | `.vscode/settings.json` | Shared VS Code settings for a library copy opened as a folder | `git.repositoryScanMaxDepth: 2`, so Source Control lists each clone in `active_workspace/<repo-name>/` (two levels down; VS Code's default scans one) next to the library, `git.scanRepositories: ["active_workspace"]` to scan that folder directly, and `scm.alwaysShowRepositories`. VS Code reads them when the window opens, so reload the window after they change | Editor behavior every copy needs changes |
-| `.claude/skills/` | The long, occasional procedures, loaded only when used | `checkpoint`, `resume`, `add-project`, `start-task`, `create-issue`, and `code-reviewer` skills; `AGENTS.md` links to each | A procedure changes |
+| `.claude/skills/` | The long, occasional procedures, loaded only when used | `checkpoint`, `resume`, `add-project`, `start-task`, `create-issue`, and `code-reviewer`, and `sync-library` skills; `AGENTS.md` links to each | A procedure changes |
 | `.agents/skills.json` | Lets Antigravity load the same skills | One entry, `.claude/skills`, so Antigravity and Claude Code share one copy of each skill | Antigravity's skill discovery changes |
 | `.claude/hooks/` | Versioned source of the PC-wide push-to-main safeguard | `block_push_to_main.py`, installed into `~/.claude/hooks/` (section 14) | The safeguard changes |
 
@@ -654,7 +654,7 @@ repository's own instructions while working in it.
 | `developer_note.md` | Never as task context; only to update it when a user shortcut is added or changed |
 | Clones in `active_workspace/` | Only the repositories the task involves |
 | A code repository's instruction files | Always, before working in that repository (section 12) |
-| Skills in `.claude/skills/` | Only when invoked: at a checkpoint, resume, when adding a project, when starting a code task, when creating an issue, or when reviewing code (`/code-reviewer`) |
+| Skills in `.claude/skills/` | Only when invoked: at a checkpoint, resume, when adding a project, when starting a code task, when creating an issue, or when reviewing code (`/code-reviewer`, `/sync-library`) |
 
 The library is never loaded in full by default.
 
@@ -775,7 +775,7 @@ Git repository with its own history and remote. This library ignores them, so:
 | Project-wide architecture, requirements, feature and task records, engineering decisions, cross-repository implementation details, completed work, status | `workspace_knowledge/` |
 | Documentation that already exists in a code repository (its README, setup steps, API references, team rules) | The code repository. Agents edit it only when the task requires; they never add new documentation files there unless the user explicitly asks |
 | Technical explanations that apply beyond one project | `knowledge/` |
-| Agent workflow skills (`/start-task`, `/checkpoint`, `/resume`, `/create-issue`, `/add-project`, `/code-reviewer`) | This library's `.claude/skills/` only. Code repositories carry none: agents never add them, and remove existing ones only when the user asks, through that repository's own pull request |
+| Agent workflow skills (`/start-task`, `/checkpoint`, `/resume`, `/create-issue`, `/add-project`, `/code-reviewer`, `/sync-library`) | This library's `.claude/skills/` only. Code repositories carry none: agents never add them, and remove existing ones only when the user asks, through that repository's own pull request |
 | A repository's own coding, test, and branch rules (`AGENTS.md`, `CLAUDE.md`, `.github/copilot-instructions.md`) | The code repository. They stay, and agents read them before working there |
 
 Code repositories stay free of the user's documentation: no notes, task records, resume points,
