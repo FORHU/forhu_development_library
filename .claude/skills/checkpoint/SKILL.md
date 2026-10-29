@@ -97,7 +97,7 @@ no AI attribution: no `Co-Authored-By`, no "Generated with" lines.
      branch never needs a force push). A conflict only in an `updated_by` list is resolved by
      keeping every name from both sides, in order; on any other conflict in either merge,
      stop and report. Never force-push.
-   - `git push -u origin <branch>`.
+   - `git push -u origin <branch>`. If the push is rejected due to concurrent pushes from teammates on the shared branch, recover cleanly: run `git pull origin <branch>` to merge their commits (resolving `updated_by` conflicts by combining names, or stopping to report content conflicts), then push again. Never use `--force`.
    - `gh pr list --head <branch> --state open --json number,url` shows whether the branch has
      an open pull request (a long-lived project branch keeps its merged ones, which don't
      count). If none is open:

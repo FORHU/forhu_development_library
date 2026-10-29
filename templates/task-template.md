@@ -16,7 +16,8 @@ when it involves one repository only.
 ## Status and resume point
 
 Kept first so resuming only needs this section. Update when pausing work or reaching a
-meaningful checkpoint, not after every minor action.
+meaningful checkpoint, not after every minor action. Keep compact (target: 300–800 tokens);
+link to historical details rather than copying them.
 
 - **State:** planned | in progress | blocked | done
 - **Done so far:** each item ends with who did it and when: `(<github-username>, YYYY-MM-DD)`
