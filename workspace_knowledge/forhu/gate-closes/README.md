@@ -69,7 +69,6 @@ The GitHub Project board where this project's issues are tracked, used by `/crea
 
 ## Constraints and conventions
 
-- **Prohibited terminology:** Never use the word "Chumme" in branch names or commit messages.
 - **Branching (all active repositories):** `main` is production and `staging` is the continuous integration branch. All task branches start from the latest `staging`, and pull requests target `staging`. Synchronizing `staging` into `main` is an on-demand delivery decision approved by the team lead/repo owner.
 - **Cross-repository work:** Tasks spanning multiple repositories must use the identical task branch name across all affected repositories.
 - **Design ownership:** Do not modify landing or admin themes, colors, or layout unless asked; design is owned by Jahzel.

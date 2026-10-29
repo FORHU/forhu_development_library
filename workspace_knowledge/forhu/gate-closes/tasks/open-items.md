@@ -48,7 +48,6 @@ Consolidate operational readiness, ongoing issues, and verification rules across
 
 ## Key operational gotchas & rules
 
-- **Prohibited terminology:** Never use the word "Chumme" in branch names or commit messages.
 - **Physical device testing:**
   - USB testing requires port reverse: `adb reverse tcp:3006 tcp:3006` (API) and `adb reverse tcp:9200 tcp:9200` (MinIO voice storage).
   - A disconnected or loose USB cable wipes `adb reverse`; verify with `adb reverse --list`.
@@ -67,3 +66,4 @@ Consolidate operational readiness, ongoing issues, and verification rules across
 - [`repositories/gate-closes-app-v2/README.md`](../repositories/gate-closes-app-v2/README.md)
 - [`repositories/gate-closes-api-v2/README.md`](../repositories/gate-closes-api-v2/README.md)
 - [`repositories/gate-closes-landing/README.md`](../repositories/gate-closes-landing/README.md)
+
