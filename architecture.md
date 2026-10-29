@@ -100,7 +100,7 @@ development_library/
 │           └── repositories/
 │               └── <repo-name>/README.md  # one per registered repository (section 4.3)
 ├── knowledge/
-│   └── README.md           # optional reusable knowledge; documents added only when needed
+│   └── README.md           # index of cross-project reusable knowledge; documents added as needed
 └── templates/
     ├── project-template.md
     ├── repository-template.md
@@ -483,9 +483,11 @@ reason to refresh.
 
 ## 7. Shared knowledge
 
-`knowledge/` is optional. It holds technical knowledge that genuinely applies across projects
-and is never filled just to have content. If something useful is specific to one project, it
-belongs in `workspace_knowledge/` instead.
+`knowledge/` holds technical knowledge that genuinely applies across projects and is never
+filled just to have content. If something useful is specific to one project, it belongs in
+`workspace_knowledge/` instead. `knowledge/README.md` exists from the start as a lightweight
+index defining what belongs in `knowledge/` versus `workspace_knowledge/`. Individual technical
+documents and topic subfolders are added only once genuinely reusable knowledge is identified.
 
 Rules:
 
@@ -578,9 +580,11 @@ updated_by: [<github-username>, ...]
 - Index files (`README.md` of a folder) don't need front matter.
 - `created_by` and `updated_by` are GitHub logins (`gh api user --jq .login`), so a library
   shared by a team shows who wrote each document and everyone who worked on it.
-  `created_by` is one name and never changes. `updated_by` is a list, empty for a new
-  document: each developer who later makes a meaningful change is added once, the creator
-  included, in the order they first changed it, and nobody is removed. Line-by-line
+  `created_by` is set upon document creation and never changes. `updated_by` is an ordered list,
+  empty (`[]`) for a new document: the creator is not listed in `updated_by` at creation time.
+  When any developer—including the original creator—subsequently makes a meaningful modification
+  to an already existing document, their login is appended to `updated_by` (if not already present),
+  and `updated` is updated to the current date; nobody is removed from `updated_by`. Line-by-line
   history stays in Git (`git log` and `git blame`). Task records also have
   `owner`, the developer working on the task, which `/resume` uses to pick up only that
   developer's tasks. Entries in a task's Done so far, QA outcomes, and decisions end with
@@ -589,10 +593,12 @@ updated_by: [<github-username>, ...]
   Logins are never configured in advance: each agent detects its developer from `gh`, and a
   login missing from the project README's **Team** table is a new developer, whom the agent
   checks (`gh` scopes, Git identity), asks for a name and role, and adds to the table.
-  Anyone may edit a document, but only its creator removes it: agents never delete, move, or
-  rename another developer's document (they mark it `deprecated` or ask), and a checkpoint
-  stops on such a change (section 15.1). GitHub can't enforce this on a private repository
-  without a paid plan; with one, a `CODEOWNERS` file and branch protection can.
+  Anyone may edit a document, but deletion, moving, and renaming are strictly governed by creator ownership:
+  - Uncommitted mistakes created in the current session can be pruned freely.
+  - A committed document can be deleted, moved, or renamed only by its original creator (`created_by`), or with that creator's explicit recorded authorization.
+  - When authorization is missing or ambiguous, agents must stop and ask before proceeding.
+  - If a document created by another developer is superseded, mark it `status: deprecated` with a link to its replacement instead of deleting, moving, or renaming it. A checkpoint halts if any document created by another author is removed or renamed without recorded authorization (section 15.1).
+  GitHub can't enforce this on a private repository without a paid plan; with one, a `CODEOWNERS` file and branch protection can.
 - IDs and tags are added only when they provide real benefit.
 
 ### 10.2 Naming
@@ -633,10 +639,11 @@ Token cost depends on what an agent reads, not on how many folders exist.
 8. Update permanent knowledge in `workspace_knowledge/` when meaningful information changes,
    including the task document's state.
 9. When the user explicitly requests a checkpoint or turning point, follow section 15
-   for the library. Save task resume points, review the library changes, and commit the
-   library branch, push it, and open or update its pull request to `staging`, only within the
-   authorized scope. For code
-   repositories, follow their own instructions and the authorization rules in section 15.3.
+   for the library. A bare checkpoint authorizes strictly the standard library checkpoint workflow:
+   save task resume points, update linked issue board statuses, write the daily report summary,
+   review library diffs, commit the library branch, push it, and open or update its pull request to `staging`.
+   Committing or pushing in code repositories is not authorized by a bare checkpoint; it requires the
+   request to explicitly name those repositories (section 15.3).
 
 Throughout: keep verified facts, assumptions, and open questions distinct, and follow the code
 repository's own instructions while working in it.
@@ -895,7 +902,9 @@ From the root, agents work in a clone through its path, for example
   project changes only the library. Because one copy holds the library and several code
   repositories, the shortcuts **commit library** and **commit project** (defined in
   `AGENTS.md` step 11, listed in `developer_note.md`) name which side to commit. "commit
-  project" makes one commit per changed repository, each on its own task branch.
+  project" makes one commit per changed repository, each on its own task branch. A bare
+  checkpoint authorizes strictly the library workflow; code clones are committed and pushed
+  only when explicitly named in the request (section 15.3).
 - **Push safeguard (Claude Code, PC-wide):** GitHub can't protect branches on this repository's
   plan, so a Claude Code hook does it locally.
   [.claude/hooks/block_push_to_main.py](.claude/hooks/block_push_to_main.py) blocks any
@@ -965,9 +974,17 @@ From the root, agents work in a clone through its path, for example
 A **checkpoint** (also called a **turning point**) is an explicit user request, made when the user
 stops working for now and wants to continue the current tasks later, typically at the end of a
 session or day. A pause, a session ending, or a request to continue later does not authorize a
-checkpoint or any Git operation. The request's scope determines which repositories and
-operations are authorized (section 15.3). A checkpoint saves everything the next session needs
-to resume, then commits the library branch, pushes it, and opens or updates its pull request.
+checkpoint or any Git operation.
+
+A bare checkpoint request (such as saying "checkpoint", "turning point", or running `/checkpoint`)
+authorizes strictly the standard library checkpoint workflow: updating task resume points, syncing
+linked issue board statuses, writing the developer's daily report summary, reviewing the library diff,
+committing on the library branch, pushing, and opening or updating the library pull request to `staging`.
+A bare checkpoint **never authorizes committing or pushing code repositories** in `active_workspace/`.
+Committing or pushing in code clones strictly requires the user request to explicitly name those
+repositories (for example, "checkpoint, and commit the API" or `commit project <repo>`). A narrower
+request (such as `commit library` without push/PR, or naming specific operations/repositories)
+overrides the default library workflow and authorizes only what is explicitly specified.
 
 Agents never commit, push, or open pull requests on their own, and never merge at all.
 Editing documents never implies permission to commit them. A checkpoint is the usual
@@ -1000,8 +1017,11 @@ The canonical procedure is the [checkpoint skill](.claude/skills/checkpoint/SKIL
 5. **Review the library diff** since the last checkpoint, and check it for secrets, credentials,
    and sensitive data. Stop and report if any are found. Also stop and ask when the diff
    deletes, moves, or renames a document another developer created (its `created_by`, or
-   for an older document its first commit's author), even if it was done by hand: agents
-   never remove another developer's documents; they mark them `deprecated` or ask.
+   for an older document its first commit's author), even if it was done by hand: uncommitted
+   mistakes created in the current session can be pruned freely; once committed, only a document's
+   creator (`created_by`) may delete, move, or rename it (or with their explicit recorded authorization).
+   When authorization is missing or ambiguous, agents stop and ask. If superseded, mark it `deprecated`
+   with a link to its replacement instead.
 6. **Check what's staged.** Nothing inside an `active_workspace/` subdirectory is staged (only
    files directly in it), and no clone has been added as an embedded repository.
 7. **Check quality.** Links resolve and no template placeholders remain in finished documents. If the
@@ -1011,7 +1031,12 @@ The canonical procedure is the [checkpoint skill](.claude/skills/checkpoint/SKIL
    branch, never on a protected branch, with a message summarizing the session.
    - **Merge teammates' checkpoints:** `git pull origin <branch>` (several developers share a project's `docs/<project>-workspace` branch).
    - **Merge latest staging:** `git pull origin staging` (merges upstream changes from other projects or features).
-   - **Concurrent push recovery:** If `git push origin <branch>` is rejected because a teammate pushed a checkpoint concurrently, recover cleanly without force-pushing: run `git pull origin <branch>` to fetch and integrate their commit. If a conflict occurs in `updated_by: []`, combine both lists in order; if a content conflict occurs in a document, stop immediately and report it for human review. Once clean, push again. Never use `git push --force`.
+   - **Merge conflict recovery:** If merging `origin/staging` or teammates' checkpoints produces merge conflicts:
+     1. *Stop immediately:* Never commit or push unresolved conflict markers or broken intermediate states.
+     2. *Report affected files:* List the conflicting files and show the conflict context to the user.
+     3. *Resolution:* If the conflict is solely in mechanical metadata (such as merging `updated_by: []` list entries), combine both lists in chronological order without removing names. If the conflict involves document content or semantic ambiguity, halt and wait for human instruction.
+     4. *Never force-push:* Never use `git push --force` or `--force-with-lease` under any circumstances to bypass a rejected push or merge conflict.
+   - **Concurrent push recovery:** If `git push origin <branch>` is rejected because a teammate pushed a checkpoint concurrently, recover cleanly without force-pushing: run `git pull origin <branch>` to fetch and integrate their commit following the merge conflict recovery steps above. Once clean, push again.
    - **Pull request creation or update:** Check `gh pr list --head <branch> --state open`. If an open PR already exists for the branch, it updates automatically with the push; if none is open, create one: `gh pr create --base staging --head <branch> --title "<summary>" --body "<what changed and why>"`.
    - **Verify CI:** Run `gh pr checks <pr-number>` to verify that continuous integration checks pass on the staging PR before declaring it ready for review. Never merge it; the user merges it on GitHub.
    Record the library branch, pull request, and CI status in each task's resume point. This step applies only to
@@ -1047,10 +1072,10 @@ When the user asks to continue or resume:
 
 ### 15.3 Scope
 
-The library and each clone are separate repositories with independent histories, so a
-checkpoint's authorization applies only to the repositories and operations the user names. When
-the scope is ambiguous, the agent asks. Within a code repository, that repository's own
-workflow rules also apply.
+The library and each clone are separate repositories with independent histories. Therefore:
+- A bare checkpoint authorizes strictly the standard library workflow (section 15.1); it does not authorize code repository Git operations.
+- Code repository commits and pushes require the user request to explicitly name those repositories (e.g. "checkpoint and commit API and mobile", or `commit project`).
+- A narrower request overrides the default library workflow to cover only the operations and repositories named. When the scope is ambiguous, the agent stops and asks before proceeding. Within a code repository, that repository's own workflow rules also apply.
 
 ## 16. Security and confidentiality
 
@@ -1080,7 +1105,7 @@ Also:
 | Move or rename | Update every link to it in the same change; mention it in the commit message |
 | Deprecate | Set `status: deprecated` and link to the replacement |
 | Archive | Set `status: archived`; content stays for history |
-| Delete | Only for mistakes or duplicates, strictly governed by document ownership: uncommitted mistakes created in the current session can be pruned freely; once committed, only a document's creator (`created_by`) may delete it (or with their explicit recorded authorization). Checkpoint safeguards (section 15.1) halt if any document created by another author is deleted. Mention the deletion in the commit message |
+| Delete | Only for mistakes or duplicates, strictly governed by creator ownership: uncommitted mistakes created in the current session can be pruned freely; once committed, only a document's creator (`created_by`) may delete, move, or rename it (or with their explicit recorded authorization). Checkpoint safeguards (section 15.1) halt if any document created by another author is deleted, moved, or renamed without recorded authorization. Mention the deletion in the commit message |
 
 General rules:
 
