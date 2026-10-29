@@ -144,7 +144,7 @@ document exists only once it has real content.
 | `.gitignore` | Keeps code clones out of Git | `/active_workspace/*/`: ignores every subdirectory of `active_workspace/`, so files directly in it stay tracked; also ignores `.claude/settings.local.json` | Tracked/ignored rules change |
 | `.claude/settings.json` | Shared Claude Code settings for sessions started at a library copy, on any developer's PC | Empty commit and pull request attribution; a shared `permissions.allow` list of read-only `git` and `gh` commands (status, log, diff, fetch, viewing pull requests, issues, and boards), so every PC skips those prompts while commits, pushes, pull requests, and issue or board changes still ask; per-PC approvals stay in the ignored `.claude/settings.local.json`; the push, merge, and branch-deletion hook (section 14); and sandbox settings that run `git` and `gh` outside the sandbox (the sandbox write-protects `.git/` and blocks the network, so they would otherwise fail and be retried) and let sandboxed commands reach GitHub. Excluded commands still go through permissions and the hook | Claude Code behavior needs enforcing by settings |
 | `.vscode/settings.json` | Shared VS Code settings for a library copy opened as a folder | `git.repositoryScanMaxDepth: 2`, so Source Control lists each clone in `active_workspace/<repo-name>/` (two levels down; VS Code's default scans one) next to the library, `git.scanRepositories: ["active_workspace"]` to scan that folder directly, and `scm.alwaysShowRepositories`. VS Code reads them when the window opens, so reload the window after they change | Editor behavior every copy needs changes |
-| `.claude/skills/` | The long, occasional procedures, loaded only when used | `checkpoint`, `resume`, `add-project`, `start-task`, and `create-issue` skills; `AGENTS.md` links to each | A procedure changes |
+| `.claude/skills/` | The long, occasional procedures, loaded only when used | `checkpoint`, `resume`, `add-project`, `start-task`, `create-issue`, and `code-reviewer` skills; `AGENTS.md` links to each | A procedure changes |
 | `.agents/skills.json` | Lets Antigravity load the same skills | One entry, `.claude/skills`, so Antigravity and Claude Code share one copy of each skill | Antigravity's skill discovery changes |
 | `.claude/hooks/` | Versioned source of the PC-wide push-to-main safeguard | `block_push_to_main.py`, installed into `~/.claude/hooks/` (section 14) | The safeguard changes |
 
@@ -283,19 +283,25 @@ start. Everything else is created only when there is content for it.
 ### 4.6 Adding a project
 
 The canonical procedure is the
-[add-project skill](.claude/skills/add-project/SKILL.md) (`/add-project <name>`). In summary:
+[add-project skill](.claude/skills/add-project/SKILL.md) (`/add-project [name]`).
+If `[name]` is omitted, it is inferred automatically from the folder name `<name>-library`.
+The skill handles both new projects and fresh clones:
 
-1. Ask the developer which group the project belongs to, then use or create
-   `workspace_knowledge/<group>/`. Agents never guess the group: a repository's GitHub owner
-   or local folder doesn't reliably show who the project belongs to.
-2. Create `workspace_knowledge/<group>/<project>/README.md` from the project template.
-3. Fill in verified facts; mark everything else Pending.
-4. Add the project to `workspace_knowledge/<group>/README.md` (and the group to
-   `workspace_knowledge/README.md` if new).
-5. Register its repositories in the README's Repositories table once they are known, and
-   create each one's `repositories/<repo-name>/README.md` from the repository template.
-6. Record its GitHub Project board in the README's Issue tracking section (section 11.5),
-   found from the boards its repositories are linked to and confirmed with the developer.
+- **New project:**
+  1. Asks the developer which group the project belongs to, then uses or creates
+     `workspace_knowledge/<group>/`. Agents never guess the group.
+  2. Creates `workspace_knowledge/<group>/<project>/README.md` from the project template.
+  3. Fills in verified facts; marks everything else Pending.
+  4. Adds the project to `workspace_knowledge/<group>/README.md` (and the group to
+     `workspace_knowledge/README.md` if new).
+  5. Sets up sparse-checkout to limit the copy to `<project>`.
+  6. Registers repositories and creates each one's `repositories/<repo-name>/README.md`.
+  7. Records its GitHub Project board and sets up `docs/<project>-workspace`.
+- **Existing project (fresh clone):**
+  When `<project>` is already registered in `workspace_knowledge/<group>/<project>/`, it
+  auto-detects the group without asking, applies sparse-checkout to isolate the project's
+  documents, switches to `docs/<project>-workspace`, and offers to clone each registered
+  repository into `active_workspace/`.
 
 ### 4.7 Requirements
 
@@ -493,6 +499,13 @@ Organization: start with flat documents in `knowledge/`. Group them into topic f
 (`knowledge/<topic>/`) only once a topic has several documents. Topics and categories are
 never created in advance.
 
+Topics in real use:
+- `knowledge/antigravity/`: Antigravity configuration, rules, hooks, skills, and plugins.
+- `knowledge/runbooks/`: Standard operational engineering runbooks:
+  - `bug-investigation.md`: 5-step root-cause analysis, regression testing, and surgical fix protocol.
+  - `zero-downtime-migrations.md`: Expand-and-contract pattern for safe PostgreSQL and Prisma schema evolution.
+  - `feature-delivery.md`: Lifecycle pipeline from requirement and ADR to synchronized task branches and review.
+
 ## 8. Templates
 
 | Template | Creates | Sections |
@@ -611,7 +624,8 @@ Token cost depends on what an agent reads, not on how many folders exist.
    task, requirement, or decision.
 6. Load only the documentation the current task needs.
 7. Read the code repository's own instruction files (section 12), inspect the actual code,
-   implement the change, and run and verify the tests with the commands that repository defines.
+   implement the change adhering to the **Minimal-Change Principle** (keep edits surgical; touch only files
+   and lines directly required for the task; avoid unrelated reformatting), and run and verify tests.
 8. Update permanent knowledge in `workspace_knowledge/` when meaningful information changes,
    including the task document's state.
 9. When the user explicitly requests a checkpoint or turning point, follow section 15
@@ -639,7 +653,7 @@ repository's own instructions while working in it.
 | `developer_note.md` | Never as task context; only to update it when a user shortcut is added or changed |
 | Clones in `active_workspace/` | Only the repositories the task involves |
 | A code repository's instruction files | Always, before working in that repository (section 12) |
-| Skills in `.claude/skills/` | Only when invoked: at a checkpoint, resume, when adding a project, when starting a code task, or when creating an issue |
+| Skills in `.claude/skills/` | Only when invoked: at a checkpoint, resume, when adding a project, when starting a code task, when creating an issue, or when reviewing code (`/code-reviewer`) |
 
 The library is never loaded in full by default.
 
@@ -760,7 +774,7 @@ Git repository with its own history and remote. This library ignores them, so:
 | Project-wide architecture, requirements, feature and task records, engineering decisions, cross-repository implementation details, completed work, status | `workspace_knowledge/` |
 | Documentation that already exists in a code repository (its README, setup steps, API references, team rules) | The code repository. Agents edit it only when the task requires; they never add new documentation files there unless the user explicitly asks |
 | Technical explanations that apply beyond one project | `knowledge/` |
-| Agent workflow skills (`/start-task`, `/checkpoint`, `/resume`, `/create-issue`, `/add-project`) | This library's `.claude/skills/` only. Code repositories carry none: agents never add them, and remove existing ones only when the user asks, through that repository's own pull request |
+| Agent workflow skills (`/start-task`, `/checkpoint`, `/resume`, `/create-issue`, `/add-project`, `/code-reviewer`) | This library's `.claude/skills/` only. Code repositories carry none: agents never add them, and remove existing ones only when the user asks, through that repository's own pull request |
 | A repository's own coding, test, and branch rules (`AGENTS.md`, `CLAUDE.md`, `.github/copilot-instructions.md`) | The code repository. They stay, and agents read them before working there |
 
 Code repositories stay free of the user's documentation: no notes, task records, resume points,
