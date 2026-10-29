@@ -1,0 +1,57 @@
+---
+title: FoxPassport Architecture & Stack
+status: active
+updated: 2026-10-29
+---
+
+# FoxPassport Architecture & Technical Specifications
+
+Detailed architecture, technology stack, and cross-repository documentation matrix for FoxPassport.
+
+## Technology stack
+
+Implemented technologies are taken from each repository's dependencies.
+
+| Layer | Implemented | Planned or evaluated |
+|---|---|---|
+| Frontend (web) | Next.js 16, React 19, Tailwind CSS 4, TypeScript; TanStack Query, Zustand; Mapbox and Cesium maps | |
+| Frontend (mobile) | Flutter, Riverpod, go_router, fpdart, Dio | |
+| Backend | Node.js, Express 4, TypeScript; Socket.io (realtime) | |
+| Database | PostgreSQL via Prisma 7 (schema split by domain in `prisma/schema/`) | |
+| Cache and queues | Redis; AWS SQS (`src/infrastructure/queue/`) | |
+| Storage and mail | AWS S3 presigned uploads, optionally behind CloudFront; Resend and Nodemailer | Static images to S3/CloudFront (open item) |
+| Infrastructure | Docker images in Amazon ECR, deployed through AWS SSM to one shared dev EC2 instance (ap-southeast-1), on pushes to `main` (API and web `deploy-dev.yml`). CI on every repository; an API health-check workflow | Production deployment: Pending |
+| Authentication | Better Auth (API, web, mobile); the custom JWT system was removed on 21 Oct 2026 | Native Google/Facebook sign-in on a device |
+| Payments | Stripe, with Stripe Connect payouts (API, web; `flutter_stripe` on mobile) | |
+| AI services | None in use. The API configures the OpenAI SDK (`src/config/openai.config.ts`), but nothing calls it as of 28 Oct 2026 | |
+
+The web app still contains Supabase client helpers (`src/shared/lib/supabase.ts` and `server/supabase.ts`), but they are dead code (see the [web app notes](repositories/fox-passport-republic-app/README.md#quirks-and-gotchas)).
+
+## Architecture details
+
+- **The API is the only authority.** It owns the data, sign-in sessions, permissions, money (Stripe and Connect payouts), mail, and file uploads, all under `/api/v1` (port 6002). Inside it, requests go routes → controller → service → repository → Prisma, with one folder per domain in `src/modules/` (ADR 0004).
+- **Web (port 6001):** Server components call the API directly; the browser calls the web app's own `/api/proxy/*` route, which forwards the Better Auth session cookie to the API, so the browser never talks to the API directly for authenticated work.
+- **Mobile:** Calls the API directly (`BASE_URL`, `/api/v1`) with the Better Auth session token as a bearer token; it does not use the web proxy.
+- **Realtime:** Socket.io pushes events (one private room per user); clients refetch through their normal API path, so the socket carries no data of its own. Without Redis no socket ticket can be issued and the web app falls back to polling.
+- **Background work:** Scheduled jobs (for example the daily 01:00 unattended-event check, ADR 0006) and an SQS queue.
+
+**Outdated sources in code repos:** Web app's `docs/ARCHITECTURE.md` (auth section) and the API's `README.md` (Auth model, `ACCESS_TOKEN_SECRET` / `REFRESH_TOKEN_SECRET`) still describe the JWT cookies (`fox_token`) removed on 21 Oct 2026. The API's `docs/BETTER-AUTH-CONSOLIDATION.md` is current: phases 1, 2, and 4 are done.
+
+## Where the docs live
+
+The team's documentation stays in the code repositories, where every developer maintains it; this library links to it and never copies it. Paths are relative to each repository's root in `active_workspace/`. Each repository's `AGENTS.md` (and `CLAUDE.md`) holds its coding, testing, and branch rules.
+
+| Topic | API (`fox-passport-republic-api`) | Web (`fox-passport-republic-app`) | Mobile (`fox-passport-republic-mobile`) |
+|---|---|---|---|
+| Open work | `docs/NEXT.md` | `docs/NEXT.md` (the main list: §2 verification, §3 decisions) | |
+| Domain language | `CONTEXT.md` (source of truth) | `CONTEXT.md` (copy) | |
+| Architecture | `docs/adr/0003`–`0004` (schema and source tree by domain) | `docs/ARCHITECTURE.md`, `docs/app-architecture.md` | `SYSTEM_ARCHITECTURE.md` |
+| Decisions (ADRs) | `docs/adr/` (0001–0006; two files are numbered 0003) | `docs/adr/0001-dynamic-events-architecture.md` | |
+| Roles and permissions | ADR 0005 (organizer role) | `docs/RBAC.md`, `docs/RBAC-PLAN.md`, `docs/ROLE_FLOWS.md`, `docs/roles-and-spaces.md` | |
+| Auth | `docs/BETTER-AUTH-CONSOLIDATION.md`, `docs/IDENTITY-MODULAR-REFACTOR-PLAN.md` | `docs/AUTH_HARDENING.md` | |
+| Payments and pricing | `docs/PAYMENTS.md`, `docs/PRICING-ADMINISTRATION-PRODUCT.md`, ADR 0002 (Stripe Connect) | | |
+| Dynamic Events | ADR 0001 (markup and event total) | `docs/DYNAMIC-EVENTS-PLAN.md`, `-PRODUCT-MASTER.md`, `-PROJECT-MASTER.md` | |
+| Product and strategy | | `PRODUCT.md`, `docs/findings/` (business strategy, feature audit, UX reviews) | `docs/findings/` (some of the same files) |
+| Design and UX | | `DESIGN.md`, `docs/responsive-plan.md`, `docs/SPATIAL-PLAN.md` | `docs/mobile-design.md`, `THEMING.md`, `DESIGN_SYSTEM_AND_INTEGRATION.md`, `docs/mockups/` |
+| Integration with the API | | `docs/api-audit.md` | `docs/BACKEND_INTEGRATION.md`, `docs/CITIZEN_CORE_PORT_PLAN.md` |
+| Setup and verification | `README.md`, `DOCKER_SETUP.md`, `docs/GOTCHAS.md`, `docs/REDIS-PLAN.md` | `README.md`, `docs/VERIFY.md` (browser runbook) | `README.md`, `docs/Framework-Guide/` |
