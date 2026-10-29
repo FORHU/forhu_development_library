@@ -27,9 +27,10 @@ branch.
 |---|---|
 | `/checkpoint` | Same as **checkpoint**. |
 | `/resume` | Same as **continue**. |
-| `/start-task <type>/<name>` | Start a code task (also **start task**): confirms which repositories it touches, links or (if I say yes) creates the task's issue on the project's board, checks each one, creates the same task branch in each from `staging`, and creates the task record. Nothing is committed. |
+| `/start-task <type>/<name>` | Start a code task (also **start task**): confirms which repositories it touches, requires and links (or creates) the task's issue on the project's board, checks each one, creates the same task branch in each from `staging`, and creates the task record. Nothing is committed. |
 | `/create-issue <title>` | Same as **create issue**. `/start-task` also offers to link or create the task's issue, and a checkpoint moves linked issues on the board to match their task's state. Once an issue's pull request is merged into `staging`, the agent closes the issue (delivered to `staging` = closed). |
-| `/add-project <name>` | Onboard a project: asks me for its group and repository URLs, inspects and registers each repository, clones with my OK, records its GitHub Project board (checking which board the repositories use, or asking me), writes its README, and validates. Nothing is committed until a checkpoint. |
+| `/add-project [name]` | Onboard a project or set up a fresh clone: infers name from `<project>-library` if omitted. For a new project, asks for group and repository URLs, registers and clones them, writes README. For an existing project (fresh clone), automatically applies sparse-checkout, switches to its branch, and clones its repositories into `active_workspace/`. |
+| `/code-reviewer [repo]` | Audit task branch diffs for logic bugs, error handling, edge cases, and minimal changes before checkpoints. |
 
 ## Using the terminal
 
@@ -75,7 +76,7 @@ wherever I like and keep each copy's folder name.
 In the commands below, `<folder>` is wherever I keep copies and `<project>` is the project's
 folder name.
 
-**Work on an existing project:**
+**Work on an existing project (already set up):**
 
 ```bash
 cd <folder>/<project>-library    # e.g. cd GitHub/acme/storefront-library
@@ -84,7 +85,7 @@ claude
 
 Then say **continue** (or `/resume`) to pick up where I left off, or describe the task.
 
-**Add a new project:**
+**Set up a project copy (new project OR fresh clone of an existing project):**
 
 ```bash
 git clone <my library's URL> <folder>/<project>-library
@@ -92,8 +93,9 @@ cd <folder>/<project>-library    # e.g. GitHub/acme/storefront-library
 claude
 ```
 
-Then run `/add-project <project>`. `<project>` is the lowercase project name (for example
-`storefront`), and the folder must be exactly `<project>-library`.
+Then run `/add-project`. It infers the project name from the folder `<project>-library` automatically (or pass `/add-project <project>` explicitly):
+- If it's a **new project**: asks for group and repository URLs, registers them, and writes documentation.
+- If it's an **existing project** (fresh clone): detects the group, configures sparse-checkout, switches to `docs/<project>-workspace`, and offers to clone its code repositories.
 
 Step by step, for example a project called Storefront (the same commands work in PowerShell and Git Bash).
 
@@ -114,8 +116,7 @@ clean on `main`.
    cd ..
    ```
 
-2. Clone my library under the project's name. `<my library's URL>` is my own library
-   repository; `git -C development_library remote get-url origin` prints it:
+2. Clone the library under the project's name:
 
    ```bash
    git clone <my library's URL> storefront-library
@@ -133,13 +134,15 @@ clean on `main`.
    branch from the latest `staging`, so it has everything merged so far, but not changes still
    waiting in an unmerged pull request.
 
-4. In Claude Code, start the onboarding:
+4. In Claude Code, start the onboarding or clone setup:
 
    ```
-   /add-project storefront
+   /add-project
    ```
 
-5. Answer its questions:
+   (The project name `storefront` is automatically inferred from `storefront-library`; you can also type `/add-project storefront`.)
+
+5. For a new project, answer its questions:
    - **Group:** pick an existing one from its list or name a new one.
    - **Repositories:** paste each repository URL.
    - **Cloning:** say yes to clone each repository into `active_workspace/`.
@@ -148,7 +151,7 @@ clean on `main`.
    inspects each repository, records the project's GitHub Project board, writes the project's README (its Repositories table is the
    registry), and validates everything. Nothing is committed yet.
 
-6. Open the pull request:
+6. Open the pull request (new project):
 
    ```
    checkpoint
@@ -166,7 +169,9 @@ clean on `main`.
    Then say **continue**.
 
 A project that already has an empty placeholder page in `workspace_knowledge/` uses the same
-command: `/add-project <project>` fills that page in instead of creating a new one.
+command: `/add-project` fills that page in instead of creating a new one.
+
+Setting up a fresh clone of a project that is already registered also uses `/add-project`: it recognizes the existing project, configures sparse-checkout, switches to `docs/<project>-workspace`, and clones its repositories into `active_workspace/`.
 
 **Add another repository to an existing project:**
 
