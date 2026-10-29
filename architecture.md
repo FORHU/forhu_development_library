@@ -819,6 +819,7 @@ From the root, agents work in a clone through its path, for example
   request only when asked. The same flow applies to the template and to code repositories
   whose rules use `staging`, so every repository works the same way. The default branch on
   GitHub can stay `main`; copies sync from `origin/staging`.
+  Because `staging` is the continuous integration branch, pull requests from task and workspace branches target `staging` and trigger CI workflows. When a pull request is opened, the agent checks `gh pr checks <pr-number>` and verifies all automated checks pass before reporting the pull request as ready for merge.
 - **One project, one branch:** a project copy (section 6.5) does all its library work on one
   long-lived branch, `docs/<project>-workspace`, created once from the latest `origin/staging`
   without tracking it (`git switch --no-track -c docs/<project>-workspace origin/staging`, so a
@@ -960,7 +961,7 @@ The canonical procedure is the [checkpoint skill](.claude/skills/checkpoint/SKIL
    pushed branch from ever needing a force push, and committing first matters because Git
    refuses to merge over conflicting uncommitted changes. If there are conflicts, stop and
    report them. Push the branch and open a pull request targeting `staging`, or update the
-   branch's existing open pull request (`gh pr list --head <branch> --state open`). Never merge it; the user merges it on GitHub. Record the
+    branch's existing open pull request (`gh pr list --head <branch> --state open`). Run `gh pr checks <pr-number>` to verify that continuous integration checks pass. Never merge it; the user merges it on GitHub. Record the
    library branch and pull request in each task's resume point. This step applies only to
    the library, never to code clones (step 3 covers those).
 9. **Report** what was saved (including the report summaries), the library pull request, what validation was performed, any

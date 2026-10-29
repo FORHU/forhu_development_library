@@ -29,5 +29,10 @@ The standard pipeline for taking a feature from concept to pull request across f
 
 ### Phase 5: Review & Checkpoint
 1. Run `/code-reviewer` to audit diffs against the base branch.
-2. Say `checkpoint` (or `/checkpoint`) to write today's report summary, commit, push, and open the pull request to `staging`.
+2. Say `checkpoint` (or `/checkpoint`) to write today's report summary, commit, push, and open the pull request targeting `staging`.
 
+### Phase 6: CI Verification on Staging PR
+1. Continuous Integration runs automatically against the pull request into `staging`.
+2. Run `gh pr checks <pr-number>` to monitor all automated checks (tests, linter, typecheck, migrations).
+3. If CI fails, triage and resolve errors immediately (`gh run view --log-failed`). Never ask the team to review or merge a PR with failing CI.
+4. Only when all CI checks pass (`passed`) is the PR declared ready for human review and merge.
