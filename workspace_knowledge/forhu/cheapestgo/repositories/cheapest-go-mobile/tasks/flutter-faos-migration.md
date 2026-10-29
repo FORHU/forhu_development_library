@@ -1,6 +1,6 @@
 ---
 title: Migrate cheapest-go-mobile to Flutter with 3-Tier FAOS Architecture
-status: in progress
+status: done
 owner: rmValdez
 created_by: rmValdez
 updated_by: [rmValdez]
@@ -11,7 +11,7 @@ updated: 2026-10-29
 
 ## Status and resume point
 
-- **State:** in progress
+- **State:** done
 - **Done so far:**
   - Inspected `cheapest-go-mobile` branches (`main`, `staging`, `feat/hotel-changes`, `feat/profile-fixes`) and domain glossary (`CONTEXT.md`). (rmValdez, 2026-10-28)
   - Inspected `next-template-v1` FAOS 3-Tier specification (`src/app`, `src/features`, `src/shared`, and `tools/validate-architecture.mjs`). (rmValdez, 2026-10-28)
@@ -37,10 +37,10 @@ updated: 2026-10-29
   - Opened pull request #7 to `staging`: https://github.com/FORHU/cheapest-go-mobile/pull/7. (rmValdez, 2026-10-29)
   - Resolved merge conflict with `staging` and upgraded GitHub CI workflows (`ci.yml`, `staging.yml`) to Flutter test, analysis, and FAOS architecture verification. (rmValdez, 2026-10-29)
   - GitHub Actions CI run #40825820050 passed (`Validate`: 100% GREEN, status: `CLEAN` / `MERGEABLE`). (rmValdez, 2026-10-29)
+  - Pull request #7 successfully merged into `staging` on GitHub. (rmValdez, 2026-10-29)
 - **Next steps:**
-  1. User merges PR #7 on GitHub into `staging`.
-  2. Implement native Stripe payment sheet (`flutter_stripe`) and Mapbox WebView integration for interactive hotel map view.
-- **Working branches:** library: `docs/cheapestgo-workspace`; `cheapest-go-mobile`: `feat/flutter-faos` (PR #7 open to `staging`); `cheapestgo-api-v2`: `main` (clean); `cheapestgo-app-v2`: `main` (clean)
+  1. Start next task branch from updated `staging` for native Stripe payment sheet (`flutter_stripe`) and Mapbox interactive maps.
+- **Working branches:** library: `docs/cheapestgo-workspace`; `cheapest-go-mobile`: `staging` (merged PR #7); `cheapestgo-api-v2`: `main` (clean); `cheapestgo-app-v2`: `main` (clean)
 - **Blockers and open questions:** None.
 - **Last verified:** 2026-10-29
 
