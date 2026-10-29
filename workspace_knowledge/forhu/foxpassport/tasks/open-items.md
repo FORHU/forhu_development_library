@@ -2,6 +2,7 @@
 title: FoxPassport open items
 status: active
 updated: 2026-10-29
+updated_by: [As3l]
 ---
 
 # FoxPassport open items
@@ -12,18 +13,19 @@ Saved as `workspace_knowledge/forhu/foxpassport/tasks/open-items.md`. Carries fo
 
 - **State:** in progress
 - **Current milestone:** Core MVP features delivered and live on dev (sign-in links, back-button fixes, payment expiry status, unattended event flagging, app #197 stale nav cleanup). Historical delivery details in [2026-10-28 report](../report_summary/2026-10-28.md).
+- **Done 29 Oct:** app PR #197 (stale nav cleanup) was merged into `staging` on 28 Oct, and app PR #198 (land on a dashboard after login, one top bar) on 29 Oct; task record [land-on-dashboard-after-login](../repositories/fox-passport-republic-app/tasks/land-on-dashboard-after-login.md). Follow-up work is under way as app issue #199, task record [role-based-navigation](../repositories/fox-passport-republic-app/tasks/role-based-navigation.md). (As3l, 2026-10-29)
 - **Next steps:**
-  1. Review app PR FORHU/fox-passport-republic-app#197 (`fix/remove-stale-nav-and-routes` → `staging`, commit `ea44c466`, all 5 checks passed; waiting for team lead review).
+  1. Finish app issue #199 (see its task record).
   2. Apply test database migration in `fox-passport-republic-api` (`DATABASE_URL=.../foxpassportrepublic_test; npx prisma migrate deploy`).
   3. Execute verification and decisions from app `docs/NEXT.md` (§2 manual checks, §3 product decisions, §3 AWS/Facebook access items).
   4. Coordinate decision on app `chore/responsive-phase-0` with team lead.
 - **Working branches:**
   - Library: `docs/foxpassport-workspace` (targets `staging`).
-  - App: `fix/remove-stale-nav-and-routes` (PR #197 open to `staging`).
-  - API & Mobile: clean on `staging`.
-- **Issues:** Board #29 ("FoxPassport"); PR #197 linked.
+  - App: `fix/role-based-navigation` (from `staging`, uncommitted work for #199); `fix/remove-stale-nav-and-routes` (#197) and `fix/land-on-dashboard-after-login` (#198) are merged.
+  - API and Mobile: clean on `main` in this copy.
+- **Issues:** Board #29 ("FoxPassport"). App #199 is `In progress` (role-based navigation).
 - **Blockers & open questions:** §3 decisions in `docs/NEXT.md` require team lead input.
-- **Last verified:** 2026-10-28 (all app checks passed; repo states verified via `gh pr list`).
+- **Last verified:** 2026-10-29 (#197 and #198 merge state checked with `gh pr view`).
 
 `done` means acceptance criteria are met and required verification was performed.
 

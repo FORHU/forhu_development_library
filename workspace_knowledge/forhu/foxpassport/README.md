@@ -2,6 +2,7 @@
 title: FoxPassport
 status: active
 updated: 2026-10-29
+updated_by: [As3l]
 ---
 
 # FoxPassport
@@ -26,6 +27,16 @@ Single-repository guides, test commands, and quirks live in each repository's `R
 - **Status mapping:** planned → `To-Do`; in progress → `In progress`; done → `Dev - Done`. Other statuses managed manually.
 - **Default repository:** repository where code changes belong.
 
+## Team
+
+Everyone who works on this project, added by their agent the first time they start a session
+here (`AGENTS.md` step 10). The GitHub login is what `created_by`, `updated_by`, and `owner`
+use; the name and role come from the developer, never guessed from the login.
+
+| GitHub login | Name | Role | Since |
+|---|---|---|---|
+| As3l | Jahz | Developer | 2026-10-29 |
+
 ## Architecture & stack summary
 
 - **Authority:** API owns data, Better Auth sessions, permissions, Stripe Connect payouts, SQS queues, and uploads.
@@ -44,5 +55,5 @@ Single-repository guides, test commands, and quirks live in each repository's `R
 
 - **Status:** active (live on dev environment).
 - **Current priorities:** Developer verification (§2 in web `docs/NEXT.md`), product decisions, test migrations.
-- **Active tasks:** [open items](tasks/open-items.md).
-- **Recent reports:** [2026-10-28 summary](report_summary/2026-10-28.md).
+- **Active tasks:** [open items](tasks/open-items.md); [role-based navigation and dashboard access](repositories/fox-passport-republic-app/tasks/role-based-navigation.md) (app issue #199, in progress).
+- **Recent reports:** [2026-10-29, As3l](report_summary/2026-10-29-As3l.md); [2026-10-28 summary](report_summary/2026-10-28.md).
