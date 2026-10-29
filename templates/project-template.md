@@ -8,6 +8,10 @@ updated_by: []                  # everyone who changed it after it was created; 
 
 # Project name
 
+This README serves as the Layer 2 routing document (target budget: 300–800 tokens).
+Keep repository links, issue tracking, and current status concise. Link to dedicated
+specifications (e.g. `architecture.md`, `requirements/`) for comprehensive documentation.
+
 ## Overview
 
 - **Purpose:**
