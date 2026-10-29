@@ -17,15 +17,11 @@ nothing changes on GitHub unless the user says yes in step 2.
    `<project>/repositories/<repo-name>/README.md` and its own instruction files (`AGENTS.md`, `CLAUDE.md`,
    `.github/copilot-instructions.md`). The developer is `gh api user --jq .login`; if they
    aren't in the project README's **Team** table yet, add them first (`AGENTS.md` step 10).
-2. **Issue.** If the project README's **Issue tracking** section names a board (if it says
-   `Pending` or is missing, find or ask for it as in [create-issue](../create-issue/SKILL.md)
-   step 1; if `None`, skip this step), ask whether the task has an issue:
-   - **Existing:** check it with `gh issue view <number> --repo <owner>/<repo>`.
-   - **New:** create it with the create-issue skill, only if the user says yes.
-   - **None:** continue without one.
-
-   For a linked issue, offer to move it on the board to the option mapped to `in progress`
-   (create-issue step 6), and do it only on a yes.
+2. **Issue (Mandatory Gate).** Every task must be linked to a GitHub issue on the project's board before work begins. Check the project README's **Issue tracking** section.
+   - **Existing issue:** If the user provided an issue number, view and confirm it: `gh issue view <number> --repo <owner>/<repo>`.
+   - **Search:** If no number was provided, search open issues: `gh issue list --repo <owner>/<repo> --search "<keywords>"`. If a match is found, show it and ask to link.
+   - **New issue:** If no matching issue exists, draft and create one following the [create-issue skill](../create-issue/SKILL.md), showing title, body, checklist, and board status for confirmation.
+   - - **Strict requirement:** Never create a task branch or edit code without an issue confirmed and linked. Move the linked issue to the board option mapped to `in progress`.
 3. **Branch name.** One name for every repository the task touches, so the work lines up
    across them: `<type>/<short-description>` in lowercase kebab-case, with the type its rules
    allow (`feat`, `fix`, `perf`, `refactor`, `docs`, `test`, `chore`, ...). Ask if unclear.
