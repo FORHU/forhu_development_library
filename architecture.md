@@ -661,14 +661,61 @@ repository's own instructions while working in it.
 
 The library is never loaded in full by default.
 
-### 11.3 Avoiding duplication
+### 11.3 Progressive loading strategy
+
+To keep token usage lean and prevent cognitive overload, agents follow a 4-layer progressive loading model:
+
+- **Layer 1 — Always Loaded (Global Instructions):** Minimal, stable rules in `AGENTS.md` and safety boundaries. Loaded automatically by the tool. (Target budget: 500–1,200 tokens).
+- **Layer 2 — Task Routing:** The target project `README.md` and the specific `repositories/<repo-name>/README.md` for repositories touched by the task. Loaded to understand repository roles, conventions, and test commands. (Target budget: 300–800 tokens).
+- **Layer 3 — Task-Specific Context:** Only the specific requirements (`requirements/<area>.md`), architectural decisions (`decisions/NNNN-<name>.md`), and source code files directly relevant to the task. (Target budget: 1,000–3,000 tokens).
+- **Layer 4 — Recovery Context:** When resuming work, load only the top **Status and resume point** section of the task record. (Target budget: 300–800 tokens).
+- **Unrelated documentation:** Never loaded (0 tokens).
+
+**Core Rule:** Being referenced or linked by a document does *not* mean that file must be loaded immediately. Retrieve referenced files only when their specific contents are required to solve the task.
+
+### 11.4 Context budget guidelines
+
+These suggested targets serve as operational benchmarks to prevent context pollution:
+
+| Context Category | Suggested Target | Notes |
+|---|---|---|
+| Global instructions (`AGENTS.md` + adapter) | 500–1,200 tokens | Stable baseline rules; no project or task data |
+| Project routing & overview (`README.md`, repository guide) | 300–800 tokens | Stack overview, commands, branch workflows |
+| Task-specific documentation (Requirements, ADRs) | 1,000–3,000 tokens | Only sections relevant to the active problem |
+| Checkpoint for resuming work (Resume point) | 300–800 tokens | State, next concrete action, blockers, verification |
+| Unrelated project / repository documentation | 0 tokens | Kept completely out of context |
+
+*Note:* These budgets apply strictly to documentation loaded from the library, not source code files, tool outputs, or user messages. For large multi-file refactors, exceeding targets is expected and permitted; the goal is eliminating gratuitous context loading, not artificially restricting complex work.
+
+### 11.5 Operational vs. descriptive checkpoints
+
+Task records and checkpoints are operational handoffs, not descriptive narrative essays. To minimize token waste across sessions:
+- **Link instead of copy:** Never duplicate static requirements, full architecture diagrams, or API schemas into a checkpoint or task record. Link to the canonical document instead.
+- **Answer the 8 handoff questions:**
+  1. What was the task?
+  2. What has been completed?
+  3. Which files were changed?
+  4. What verification was performed and what were the outcomes?
+  5. What work remains?
+  6. What is blocking progress?
+  7. What is the very next concrete action?
+  8. Which documents must be loaded to continue?
+
+### 11.6 Correctness over token compression
+
+Never optimize tokens at the expense of correctness:
+- Input tokens and repeated rediscovery are expensive, but implementing the wrong architecture due to aggressive summarization is far more costly.
+- Never omit security boundaries, database constraints, error handling requirements, or architectural trade-offs to save tokens.
+- Precision and surgical correctness always take precedence over brevity.
+
+### 11.7 Avoiding duplication
 
 Instructions are not repeated across root files, project documents, templates, and code
 repositories; each lives in one place and others link to it. Coding agents may also load
 instruction files from the code repository they run in, so check what a tool actually loads
 rather than assuming this library's instructions apply.
 
-### 11.4 Working efficiently (for the user)
+### 11.8 Working efficiently (for the user)
 
 Most token use comes from conversation length, not from the library: every message re-sends
 the whole session. These habits keep it low:
@@ -680,7 +727,7 @@ the whole session. These habits keep it low:
 - **Paste only what should be applied.** Long pasted text is re-sent with every later message.
 - **Compact long sessions** (`/compact`) when one task genuinely runs long.
 
-### 11.5 Issues and project boards
+### 11.9 Issues and project boards
 
 A project can track its work on a GitHub Project board (an organization's or a developer's).
 The library records which one in the project README's **Issue tracking** section (section
