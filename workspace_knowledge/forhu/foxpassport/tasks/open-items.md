@@ -1,7 +1,8 @@
 ---
 title: FoxPassport open items
 status: active
-updated: 2026-10-28
+updated: 2026-10-29
+updated_by: [eyyannnn]
 ---
 
 # FoxPassport open items
@@ -70,8 +71,40 @@ snapshots of work since merged. Nothing else in it is needed.
      from 26 Aug, pushed as a backup on 28 Oct) as a pull request into `staging`; see the
      [app notes](../repositories/fox-passport-republic-app/README.md#quirks-and-gotchas).
   4. Optional: release the app's staging commits to `main` (a push to `main` deploys dev
-     through `deploy-dev.yml`, so the team decides when); review the mobile repository's
-     open pull requests and its release.
+     through `deploy-dev.yml`, so the team decides when). Mobile has no open pull requests
+     as of 29 Oct (see item 5).
+  5. **Mobile, as of 29 Oct 2026** (developer's handoff; nothing in progress, no open pull
+     requests, working tree clean). Waiting on the owner:
+     - One phone test pass of everything from the last week (profile, Passport, bio and
+       social links, post screen, drafts, video upload, add/edit service and gear, role
+       applications, gear bids). Nothing has run on a device yet.
+     - A real S3 bucket for videos: `AWS_S3_VIDEO_BUCKET` plus keys or an AWS profile,
+       public read or a CDN, and CORS if tested in Chrome. Until then every video post
+       shows "not set up". Never invent credentials.
+     - When mobile `staging` (171 commits ahead) syncs to `main`.
+     - The owner's checkout is on stale local branches (mobile `dev/mobile-combined`, API
+       `dev/api-open-prs`); the owner switches back to `staging` and deletes them. Don't
+       switch the API checkout without asking: it affects the dev database.
+
+     Next mobile features, in order (each: branch from latest `staging`, tests, `dart
+     format` + `analyze` + isolation check, trial-merge against other open pull requests,
+     pull request into `staging`, issue card on FORHU project 28, no merging):
+     1. Role applications still on the web: Venue Foxer, Event Foxer, Organizer, Investor,
+        and resubmitting an application an admin sent back. Same pattern as
+        `lib/features/roles/`; check the API's `POST /role-requests/apply` required fields
+        for each role first (source: web `FoxerApplicationClient` / `HostApplicationClient`).
+     2. Play videos inside a post (today the phone's player opens). Needs `video_player`
+        and native setup; after the phone test.
+     3. Photos on a saved service or gear listing: needs an API change first (the update
+        call has no `imgIds`).
+     4. Smaller ideas: link previews in posts (the API must fetch title and image),
+        promotions for gear and services, push notifications, Stripe onboarding and
+        `/creator-dashboard` (web-only).
+
+     Loose ends: API `pnpm lint` fails on five older dev-branch files (asset-booking,
+     booking-edit-request, calendar, event-template, service-booking), not from recent
+     work; the NBI clearance is a phone photo, not a PDF as on the web, and it isn't
+     confirmed that the API's private storage accepts it (test with a real application).
 - **Working branches** (28 Oct 2026): app `fix/remove-stale-nav-and-routes` (from
   `staging`, pushed, clean, pull request #197); API and mobile clones on `main`. Library:
   `docs/foxpassport-workspace`, this copy's one long-lived library branch (earlier branches
@@ -80,10 +113,31 @@ snapshots of work since merged. Nothing else in it is needed.
   `origin/staging`, so a bare `git push` would target `staging`; create task branches with
   `git switch --no-track -c <name> origin/staging` (or run `git branch --unset-upstream`)
   and push with `git push -u origin <name>`.
-- **Repository state on 28 Oct 2026:** `staging` ahead of `main` by 3 commits in the API
-  (incl. #208 auth fix), 13 in the app (incl. #195 auth fix, tests, CI, docs), and 121 in
-  mobile (mobile `main` also has 2 commits not in `staging`). Open pull requests: app
-  #196, API #209, mobile #256, #260, #261, #262. No mobile release yet.
+- **Repository state on 28 Oct 2026** (superseded for mobile and the API by the 29 Oct entry
+  below): `staging` ahead of `main` by 3 commits in the API (incl. #208 auth fix), 13 in the
+  app (incl. #195 auth fix, tests, CI, docs), and 121 in mobile (mobile `main` also has 2
+  commits not in `staging`). Open pull requests: app #196, API #209, mobile #256, #260,
+  #261, #262. No mobile release yet.
+- **Mobile and API state on 29 Oct 2026** (developer's handoff; mobile `staging` HEAD
+  `97f4301` confirmed with `git fetch`, the rest not re-checked by the agent):
+  - All mobile work is merged into `staging`; no open pull requests in mobile or the API;
+    CI on mobile `staging` is green. Mobile `main` is 171 commits behind `origin/staging`.
+  - Merged: author profile with bio and social links, Passport, the Republic feed (post
+    screen, notifications opening posts, compose drafts, loading skeleton, tabs, video
+    upload), gear bids, the add/edit service and gear form, and Talent, Performer and Gear
+    role applications.
+  - Not verified on a phone yet. Video posts need a real AWS S3 bucket
+    (`AWS_S3_VIDEO_BUCKET` plus keys) that the developer supplies; never point videos at
+    local MinIO or invent credentials.
+  - Still only on the web: Venue, Event Foxer, Organizer and Investor applications, and
+    resubmitting an application.
+  - The local-only branches `dev/mobile-combined` (mobile) and `dev/api-open-prs` (API) run
+    the developer's live app and are now stale. Don't touch them; the developer deletes them.
+  - Mobile rules: branch from the latest `staging`, pull request into `staging`, ask the
+    owner before merging; mobile work gets an issue card on FORHU project 28 (In Progress
+    while the pull request is open, Done once merged); feature code must not import other
+    features (except auth; use `lib/shared/`); run `dart format`, `dart analyze` and the
+    isolation check before pushing; no hard-coded PHP currency, en-PH locale or +63 phone.
 - **Blockers and open questions:** the §3 decisions above need the developer or team lead.
 - **Last verified:** 2026-10-28 (repository state and open pull requests re-checked with
   `git fetch` and `gh pr list`).

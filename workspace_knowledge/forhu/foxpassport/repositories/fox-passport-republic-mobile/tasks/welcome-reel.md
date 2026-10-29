@@ -1,0 +1,91 @@
+---
+title: Welcome reel (auto-playing first-launch carousel)
+status: active
+updated: 2026-10-29
+created_by: eyyannnn
+updated_by: []
+owner: eyyannnn
+---
+
+# Welcome reel (auto-playing first-launch carousel)
+
+Saved as `workspace_knowledge/forhu/foxpassport/repositories/fox-passport-republic-mobile/tasks/welcome-reel.md`.
+
+## Status and resume point
+
+- **State:** in progress (code and checks done; not committed, pushed, or on a phone)
+- **Done so far:**
+  - Issue #282 created and put on project 29 as In progress; branch `feat/welcome-reel` created from `origin/staging` (`97f4301`) (eyyannnn, 2026-10-29).
+  - Built the reel through three design passes: "Onboarding Energy" (5 scenes), then "Onboarding UX Pass" (3 scenes, calm words panel, pinned sign-up and log in, pause), then its round 2, which is what is on the branch now (eyyannnn, 2026-10-29).
+  - Round 2: headlines say what you get (Plan any occasion, What's on near you, Tickets and stamps); scene 1 is four occasion tiles in their occasion colours lighting up in turn; scene 2 is the Mapbox globe held on the Philippines (neon look: city lights, a lime pin and name on Metro Manila, Baguio, Cebu and Davao, routes from Metro Manila) with an "Every Foxer is verified" pill; scene 3 is a passport page with stamps (TAG, MNL, CEB) and a ticket that works offline (eyyannnn, 2026-10-29).
+  - Pause, the pause button, a held finger and the app going to the background now freeze the whole stage including the globe, without reloading it: `RotatingGlobe` got `paused`, `spin`, `still` and `onReady`; the globe page got `foxSetRunning`, a `ready` signal, route and label layers; the phone web view (`FoxGlobe` channel) and the Flutter web iframe (messages) both pass these on (eyyannnn, 2026-10-29).
+  - A still picture of the same view (`ReelNightMap`, drawn in code) shows until the live globe has drawn, and whenever there is no Mapbox token or web view; the live globe fades in over it (eyyannnn, 2026-10-29).
+  - Scene 2 motion: the globe turns slowly (2° of longitude a second, from 129°E so it passes over the Philippines at 122.5°E during the 6.5 s scene; with reduced motion it does not turn and sits on 122.5°E); the pins pulse and the route dashes flow; the still picture's cities ping and its routes flow, and the still is dropped once the live globe has faded in. An earlier sway ("drift") was tried and removed in favour of the turn (eyyannnn, 2026-10-29).
+  - Files: `lib/features/welcome/presentation/pages/welcome_page.dart`, `.../widgets/reel_scenes.dart`, `.../widgets/reel_night_map.dart`, `lib/theme/tokens/reel_palette.dart`, `lib/shared/widgets/rotating_globe/{rotating_globe,globe_html,globe_view_io,globe_view_web}.dart`; new copy in `lib/l10n/app_en.arb` and generated l10n; tests rewritten (22 welcome, new globe tests); `docs/mobile-design.md` section 4 rewritten (eyyannnn, 2026-10-29).
+- **Next steps:**
+  1. Look at it on a phone or emulator (nothing has been run on a device). Check the globe slide above all: that the live globe draws over the still picture, that the labels show (they use the `DIN Pro Medium` font from the Mapbox style), that pause and hold stop it, and that the Flutter web iframe pause and ready messages work.
+  2. Check these claims against the product, and change the copy if one is wrong: tickets work offline at the door; venues can be found by the date they are free; the cities named (Metro Manila, Baguio, Cebu, Davao) are where listings are; the sample ticket ("Garden Wedding", "Sat 15 Nov") is an illustration. Once the team decides what stamps unlock (open decision, spec section 9), say it in scene 3's line.
+  3. Decide whether the design spec should name the welcome as the one place with soft glows and gradients (section 2 says none; section 4 now notes the exception).
+  4. Optional, not built: count how many people reach scene 3, how many sign up or log in, where they pause or leave, and how long until the first tap (the design asks for these four numbers once it ships); and test it with about five people.
+  5. On the owner's say-so: commit, trial-merge against other open pull requests (none open on 29 Oct), push, open a pull request into `staging` (no generated footer), and ask before merging. Move the card to Done when it merges.
+  6. Optional: save the "Onboarding UX Pass" HTML into `docs/mockups/` (it was only attached in chat, so it isn't in the repository), and update issue #282's title and checklist, which still describe the 5-scene version.
+- **Working branches:** library: `docs/foxpassport-workspace` (uncommitted docs; pull request: none); `fox-passport-republic-mobile`: `feat/welcome-reel` (from `origin/staging`, uncommitted changes, no upstream, not pushed)
+- **Issues:** `fox-passport-republic-mobile#282` (https://github.com/FORHU/fox-passport-republic-mobile/issues/282), board FORHU project 29, status `In progress`.
+- **Blockers and open questions:** the product claims (next step 2) and the spec exception (step 3). The board is project 29 because project 28 is closed.
+- **Last verified:** 2026-10-29
+
+## Objective
+
+Replace the first-launch welcome carousel with the welcome reel from the "Onboarding UX Pass" design (round 2): three self-playing scenes with the words on a still panel, a globe on the Philippines, and sign-up and log in always in reach.
+
+## Affected repositories
+
+- `fox-passport-republic-mobile`: all the work (mobile only). It also edits the shared `RotatingGlobe` (opt-in options, the Home hero is unchanged).
+
+## Requirements
+
+- **In scope:** reel player, three scenes, the globe options, l10n, widget tests, design doc section 4.
+- **Out of scope:** the post-sign-in `OnboardingPage`; video assets; API and web; event pins on the welcome globe from live data (the welcome cannot import the Home feature's provider).
+- **Decisions:** no invented figures on the scenes (labels only); the last scene stays instead of looping; the pause button is hidden when nothing moves on its own (reduced motion or a screen reader).
+
+## Acceptance criteria
+
+First launch plays the three scenes with story bars; tap, swipe, arrow keys, hold and the pause button work as described in `docs/mobile-design.md` section 4, and pause stops the globe too; `Create a free account` and `Log in` are on every scene and mark the welcome seen; the globe slide is never blank; reduced motion or a screen reader stops the auto-advance.
+
+## Testing requirements
+
+`flutter gen-l10n`, `dart format --output=none --set-exit-if-changed .`, `flutter analyze`, `bash tools/check_feature_isolation.sh`, `flutter test`.
+
+## Dependencies and open questions
+
+A phone check; the product claims; `MAPBOX_ACCESS_TOKEN` (set in `.env.dev`).
+
+## Implementation notes
+
+- One looping 24 s controller drives all ambient motion and is stopped while the reel is frozen; every wave uses a whole number of cycles so the loop has no jump. A second controller (6.5 s) drives the story bar and the zoom.
+- The words of all three scenes are stacked in one panel (only the current one shows), so the panel keeps the height of the tallest and the stage does not resize between scenes. Each scene carries its own 70px fade into the panel.
+- Gestures sit on the stage and words, above the pinned footer, so the buttons keep their own taps.
+- The globe is told to freeze with `foxSetRunning(false)` (phone web view) or a `{fox: 'run', on}` message (Flutter web); it reports back with the `FoxGlobe` channel or a `{fox: 'ready'}` message. The still picture sits under the live globe, and the live one fades in over it.
+- Scenery colours live in `lib/theme/tokens/reel_palette.dart` because `test/theme/no_hardcoded_colors_test.dart` forbids raw colours outside `lib/theme/`.
+
+## QA outcomes
+
+Run on 2026-10-29 (eyyannnn), in the mobile clone on `feat/welcome-reel`, after round 2:
+
+- `flutter gen-l10n`: passed.
+- `dart format --output=none --set-exit-if-changed .`: passed (451 files, 0 changed).
+- `flutter analyze`: passed, no issues.
+- Feature isolation scan: passed, no new cross-feature imports.
+- `flutter test`: passed, 1152 tests (22 welcome tests, new globe-page tests).
+- On a phone or emulator, and against a live Mapbox map: not run. The tests have no token, so they cover the still picture and the options passed to the globe, not the live map, the web view channel or the iframe messages.
+
+## Known limitations
+
+- Performance on a real phone is unverified; the globe is a web view and the scenes use blurred, blended paint.
+- The live globe will not match the still picture exactly: the still is a drawn night-view with a curved planet edge, the live one is the Mapbox globe at zoom 3.5.
+- Routes on the live globe are straight dashed lines (not curved and not animated); the still picture has curved ones.
+- Issue #282's text still describes the 5-scene version.
+
+## Permanent documentation updated
+
+- Mobile repository `docs/mobile-design.md` section 4 (uncommitted).

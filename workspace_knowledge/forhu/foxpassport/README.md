@@ -1,7 +1,7 @@
 ---
 title: FoxPassport
 status: draft
-updated: 2026-10-28
+updated: 2026-10-29
 ---
 
 # FoxPassport
@@ -123,6 +123,15 @@ on 20 Oct), native social sign-in on a device (the mobile app ID is still
 - **Authentication and caching:** Better Auth is the only authentication system; no custom
   JWT logic. Public catalog data may be cached, while authenticated flows (profiles,
   bookings, payments, checkout) stay dynamic. Details are in each repository's `AGENTS.md`.
+
+## Team
+
+Everyone who works on this project, added by their agent the first time they start a session
+here. The GitHub login is what `created_by`, `updated_by`, and `owner` use.
+
+| GitHub login | Name | Role | Since |
+|---|---|---|---|
+| eyyannnn | Ian Julius Visperas | Developer | 2026-10-29 |
 
 ## Related references
 
