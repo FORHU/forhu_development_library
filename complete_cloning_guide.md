@@ -101,50 +101,50 @@ steps are in [developer_note.md](developer_note.md) ("New developer setup").
 3. Run:
 
    ```
-   /add-project storefront
+   /add-project
    ```
+
+   (The project name is automatically inferred from the folder name `<project>-library`; you can also pass it explicitly, e.g. `/add-project storefront`).
 
    Answer its questions: the **group** (an existing one or a new one; it never guesses), each
    **repository URL**, and **yes** for each repository to clone into `active_workspace/`.
-   It creates `docs/storefront-workspace`, limits the copy to this project's documents, and
-   registers the repositories. Nothing is committed yet.
+   It creates `docs/storefront-workspace`, limits the copy to this project's documents,
+   registers the repositories, and prints an **ALL SYSTEMS INTEGRATED - OK TO DEVELOP** banner in the CLI. Nothing is committed yet.
 
 4. Say **checkpoint** to commit, push, and open the pull request, then merge it myself on GitHub.
 
 ## 6. Clone an existing project (another PC, or a lost copy)
 
-The project is already registered, so `/add-project` would stop. Instead:
+When a project is already registered in the library, setting up the fresh clone uses the exact same `/add-project` command:
 
-1. Clone the library as in section 5, step 1, under the same `<project>-library` name.
-2. Limit the copy to the project's documents (`<group>` and `<project>` as in
-   `workspace_knowledge/<group>/<project>/`):
+1. Clone the library under the project's name:
 
    ```bash
-   cd storefront-library
-   git sparse-checkout set --no-cone --stdin <<'EOF'
-   /*
-   !/workspace_knowledge/*/
-   /workspace_knowledge/acme/
-   !/workspace_knowledge/acme/*/
-   /workspace_knowledge/acme/storefront/
-   EOF
+   cd <folder where I keep copies>
+   git clone <library URL> storefront-library
    ```
 
-   In PowerShell, pipe the same lines instead:
-   `"/*","!/workspace_knowledge/*/","/workspace_knowledge/acme/","!/workspace_knowledge/acme/*/","/workspace_knowledge/acme/storefront/" | git sparse-checkout set --no-cone --stdin`
+2. Start Claude Code in the copy: `cd storefront-library` then `claude` (or open it in VS Code).
 
-3. Switch to the project's branch if it's on GitHub:
+3. Run:
 
-   ```bash
-   git switch docs/storefront-workspace
+   ```
+   /add-project
    ```
 
-   If it doesn't exist yet, stay where you are; the agent creates it from the latest `staging`
-   when library changes are needed.
+   `/add-project` automatically infers the project name from `storefront-library`, sees it already exists in `workspace_knowledge/<group>/storefront/`, and configures the clone in one step:
+   - Auto-detects the project's group from the repository tree (no prompting needed).
+   - Configures sparse-checkout so other projects are hidden.
+   - Switches to `docs/storefront-workspace`.
+   - Reads the registered repositories in `workspace_knowledge/<group>/storefront/README.md` and offers to clone each into `active_workspace/`.
 
-4. Start Claude Code and say **continue**. It reads the open tasks and offers to clone each
-   repository in the project README's **Repositories** table that isn't in `active_workspace/`
-   yet, on the branch the last checkpoint recorded.
+   When complete, the CLI explicitly prints an **ALL SYSTEMS INTEGRATED - OK TO DEVELOP** banner confirming:
+   - Library sparse-checkout isolation is active
+   - Repositories are cloned in `active_workspace/`
+   - Project board and issue tracking connections are integrated
+   - It is now OK to develop in the CLI (prompting you to run `/start-task`).
+
+   No manual sparse-checkout pipes or manual branch switches required!
 
 ## 7. Clone a code repository into a project
 
@@ -173,7 +173,7 @@ branch rules (for example, task branches from `staging`).
 |---|---|
 | A library repository was renamed or moved | In every copy of it: `git remote set-url origin <new URL>`. GitHub redirects the old URL, but update it anyway |
 | "Folder name matches no project" | Rename the folder to exactly `<project>-library` |
-| Another project's documents show up | The sparse checkout is missing; run section 6, step 2 |
+| Another project's documents show up | The sparse checkout is missing; run `/add-project` to reapply it |
 | `active_workspace/<repo-name>/` already exists | Inspect it before anything else; never overwrite or delete it |
 | The hook fails with "python not found" | Install Python or put it on the `PATH`, then restart Claude Code |
 | VS Code's Source Control doesn't list the code clones | Open the copy's root folder itself (its `.vscode/settings.json` scans `active_workspace/`), then run **Developer: Reload Window**. Still missing: **Git: Open Repository** and pick `active_workspace/<repo-name>` |

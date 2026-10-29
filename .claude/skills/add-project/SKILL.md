@@ -1,23 +1,24 @@
 ---
 name: add-project
-description: Onboards a project into this development library - asks the developer whether it joins an existing group or a new one, creates its docs branch and workspace_knowledge/<group>/<project>/ folder, limits this copy to that project's documents, inspects, registers, and clones its repositories with authorization, records its GitHub Project board, and validates the setup without committing. Use when the user runs /add-project <name>, or asks to add a new project or register its repositories.
+description: Onboards a new project or sets up an existing project in this library copy - infers the project name from the folder (<name>-library) if omitted, configures sparse-checkout, switches to docs/<name>-workspace, and either clones registered repositories (for an existing project) or registers and writes documentation for a new project. Use when the user runs /add-project [name], or asks to add or set up a project.
 ---
 
 # Add a project
 
-Usage: `/add-project <name>`, where `<name>` is the project folder name in lowercase
-kebab-case (for example `storefront`). Run it in a library copy whose folder is named
-`<name>-library` (for example `storefront-library`).
-Nothing is committed or pushed here; that happens at a checkpoint, and the user merges the
-pull request on GitHub.
+Usage: `/add-project [name]`, where `[name]` is the project folder name in lowercase kebab-case (for example `storefront` or `foxpassport`).
+If `[name]` is omitted, it is inferred automatically from the current folder name `<name>-library` (for example, inside `foxpassport-library`, it automatically infers `foxpassport`).
+Run it in a library copy whose folder is named `<name>-library`.
+Nothing is committed or pushed here; that happens at a checkpoint, and the user merges the pull request on GitHub.
 
 ## Steps
 
 1. **Preflight.**
    - `git status`: if there are uncommitted changes that aren't for this project, stop and ask.
      Never discard or move existing work.
-   - The library root's folder name must be `<name>-library`. If it isn't, stop and tell the
-     user to create the copy first, then start Claude Code in it:
+   - **Determine project name `<name>`:**
+     If `[name]` was passed as an argument, use that as `<name>`.
+     If `[name]` was not provided, inspect the library root's folder name: if it ends in `-library` (e.g. `foxpassport-library`), strip `-library` to get `<name>` (`foxpassport`).
+     If the folder name does not match `<name>-library` (or is a full copy like `development_library` without an argument), stop and tell the user to create the copy first:
      `git clone <this library's URL> <folder>/<name>-library`, where the URL is this copy's
      `git remote get-url origin` (each developer's own library, never someone else's).
    - `git fetch origin`, then get onto the project's branch. If `docs/<name>-workspace`
@@ -31,13 +32,38 @@ pull request on GitHub.
    `git ls-tree -d --name-only <ref>:workspace_knowledge/<group>`. Only these two levels are
    projects; deeper folders are document folders and the `repositories/` folder inside a
    project.
-   - **Not found:** a new project; continue.
+   - **Not found:** a new project; proceed to step 3.
    - **Found as an empty placeholder** (its README's Repositories section lists no
-     repositories, only `Pending`): use its existing group and folder, skip step 3, and fill
+     repositories, only `Pending`): use its existing group and folder, skip step 3, apply sparse-checkout (step 4), and fill
      in its README in step 6 instead of creating one. Tell the user it was a placeholder.
-   - **Found with registered repositories:** stop. Report what's there and ask whether to add
-     repositories to it instead. Never recreate or overwrite a project.
-3. **Ask for the group.** List the existing groups
+   - **Found with registered repositories (fresh clone of an existing project):**
+     This copy is setting up a project that is already registered in the library.
+     1. Automatically use its existing `<group>` from the path found (e.g. `forhu` for `workspace_knowledge/forhu/<name>`). Do not ask for group.
+     2. Limit this copy to this project's documents via sparse-checkout (step 4) using that `<group>` and `<name>`, hiding all other projects.
+     3. Inspect the project's repository registry in `workspace_knowledge/<group>/<name>/README.md` (the **Repositories** table).
+     4. For each registered repository: check if `active_workspace/<repo-name>/` exists. If missing, ask authorization to clone it (`git clone <url> active_workspace/<repo-name>`). If already present, inspect it to verify its remote URL matches.
+     5. Run validation (step 7).
+     6. Report that the local copy of `<name>` is fully configured and ready to work on. Output a prominent CLI readiness banner informing the developer that everything is integrated and development can begin:
+        ```
+        ================================================================================
+        [OK] INITIAL SETUP COMPLETE - ALL SYSTEMS INTEGRATED
+        ================================================================================
+        Project: <name> (group: <group>)
+
+        Integration Status:
+          [v] Library: Isolated via sparse-checkout on branch 'docs/<name>-workspace'
+          [v] Repositories: Cloned and verified in active_workspace/:
+              * <repo-1> (<url>)
+              * <repo-2> (<url>)
+          [v] Connection: Linked to GitHub Project board and issue tracker
+
+        >>> IT IS NOW OK TO DEVELOP! <<<
+        The library, repositories, and project connections are fully integrated.
+        Next Step: Run `/start-task` to link a GitHub issue and begin coding.
+        ================================================================================
+        ```
+        Stop here (no new files or commits needed).
+3. **Ask for the group.** (New projects only) List the existing groups
    (`git ls-tree -d --name-only HEAD:workspace_knowledge`) and ask whether the project joins
    one of them or a new one. For a new group, ask its name (lowercase kebab-case). Never guess
    the group from the GitHub owner, folder location, or name.
@@ -101,5 +127,25 @@ pull request on GitHub.
      `git add -A --dry-run` lists no file inside a clone.
    - Links resolve, no template placeholders remain, `git diff --check` is clean.
 8. **Report** the group, each repository's role and starting branch, the project's board,
-   what was cloned, the files changed on `docs/<name>-workspace`, and validation results. The
-   next step is a checkpoint to open the pull request, which the user merges on GitHub.
+   what was cloned, the files changed on `docs/<name>-workspace`, and validation results.
+   Output a prominent CLI readiness banner informing the developer:
+   ```
+   ================================================================================
+   [OK] INITIAL SETUP COMPLETE - ALL SYSTEMS INTEGRATED
+   ================================================================================
+   Project '<name>' is registered and initialized in the CLI.
+
+   Integration Status:
+     [v] Library: Isolated via sparse-checkout on branch 'docs/<name>-workspace'
+     [v] Repositories: Cloned and verified in active_workspace/:
+         * <repo-1> (<url>)
+         * <repo-2> (<url>)
+     [v] Connection: Linked to GitHub Project board and issue tracker
+
+   >>> IT IS NOW OK TO DEVELOP! <<<
+   The library, repositories, and project connections are fully integrated.
+   Next Step: Run `/checkpoint` to open the PR for your new project docs, or
+              run `/start-task` to begin development immediately.
+   ================================================================================
+   ```
+   The next step is a checkpoint to open the pull request, which the user merges on GitHub.
