@@ -44,6 +44,11 @@ updated_by: [rmValdez]
 | [`gate-closes-api-v2`](repositories/gate-closes-api-v2/README.md) | https://github.com/FORHU/gate-closes-api-v2 | Backend REST & Socket.io API, PostGIS database schema, auth | |
 | [`gate-closes-landing`](repositories/gate-closes-landing/README.md) | https://github.com/FORHU/gate-closes-landing | Marketing landing page and staff admin web application | `gate-closes-api-v2` |
 
+### Retired repositories (v1)
+
+- `gate-closes-api` (https://github.com/FORHU/gate-closes-api): v1 API (MongoDB). Retired: changes only on request; new API changes need not stay backwards-compatible.
+- `gate-closes-app` (https://github.com/FORHU/gate-closes-app): v1 mobile client (Expo/React Native). Retired: changes only on request.
+
 Each repository's folder holds its setup, commands, branch rules, quirks, and its own tasks;
 work spanning several repositories stays in this folder's `tasks/`.
 
@@ -64,11 +69,15 @@ The GitHub Project board where this project's issues are tracked, used by `/crea
 
 ## Constraints and conventions
 
-- **Branching (all three repositories):** `main` is production and `staging` is the continuous integration branch. All task branches start from the latest `staging`, and pull requests target `staging`. Synchronizing `staging` into `main` is an on-demand delivery decision approved by the team lead/repo owner.
+- **Prohibited terminology:** Never use the word "Chumme" in branch names or commit messages.
+- **Branching (all active repositories):** `main` is production and `staging` is the continuous integration branch. All task branches start from the latest `staging`, and pull requests target `staging`. Synchronizing `staging` into `main` is an on-demand delivery decision approved by the team lead/repo owner.
 - **Cross-repository work:** Tasks spanning multiple repositories must use the identical task branch name across all affected repositories.
+- **Design ownership:** Do not modify landing or admin themes, colors, or layout unless asked; design is owned by Jahzel.
+- **Physical device testing:** Testing on an Android phone over USB requires `adb reverse tcp:3006 tcp:3006` (API) and `adb reverse tcp:9200 tcp:9200` (MinIO, without which voice notes fail to play). Reconnects wipe reverse rules; verify with `adb reverse --list`.
+- **Location testing:** Posting echoes and replies requires being inside an airport perimeter. Away from an airport, log in as `developer@example.com` and enable Settings → Developer → Simulated airport (e.g. MNL). Disable simulation prior to logging out.
 - **Database rules:** PostGIS functions reside in the `extensions` schema with search path `public, extensions`. Never add `?schema=public` to `DATABASE_URL`.
 - **Authentication:** Better Auth is the sole authentication system across the API, mobile app, and web admin.
-- **Commit messages:** Conventional commits (`feat: ...`, `fix: ...`, `chore: ...`).
+- **Commit messages:** Conventional commits (`feat: ...`, `fix: ...`, `chore: ...`). No AI attribution.
 
 ## Team
 
@@ -95,11 +104,11 @@ testing, and branch rules.
 ## Related references
 
 - Daily reports: [2026-10-29](report_summary/2026-10-29-rmValdez.md)
+- Tasks: [Open items and operational readiness](tasks/open-items.md)
 - Shared knowledge: None yet.
-- Tasks: None yet.
 
 ## Current status
 
 - **Status:** active
-- **Blockers:** None
-- **Current priorities:** Mobile radar and terminal echo integration, API step 5 verification, and admin features.
+- **Blockers:** GCP access for Android OAuth package name configuration (`com.reeethepuffer.gateclosesapp`).
+- **Current priorities:** Admin Terminal / On-map browser verification, cold-start render guard verification (GC-64), and step 5 API echoes. See [open items](tasks/open-items.md).
