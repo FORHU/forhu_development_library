@@ -1,6 +1,6 @@
 ---
 title: Interactive 2D/3D Map with Airport Hubs and In-Flight Tracker
-status: active
+status: completed
 updated: 2026-10-29
 created_by: rmValdez
 updated_by: [rmValdez]
@@ -13,7 +13,7 @@ Saved in `workspace_knowledge/forhu/cheapestgo/repositories/cheapest-go-mobile/t
 
 ## Status and resume point
 
-- **State:** in progress
+- **State:** done
 - **Done so far:**
   - Registered and created GitHub issue #8 on Project board 17 (cheapestgo) with status `In progress` (rmValdez, 2026-10-29)
   - Created task branch `feat/map-hub-and-flight-tracker` from `origin/staging` in `active_workspace/cheapest-go-mobile` (rmValdez, 2026-10-29)
@@ -24,12 +24,12 @@ Saved in `workspace_knowledge/forhu/cheapestgo/repositories/cheapest-go-mobile/t
   - Validated FAOS architecture boundaries (0 violations), static analysis (0 issues), and full test suite (13 passing tests) (rmValdez, 2026-10-29)
   - Committed, pushed `feat/map-hub-and-flight-tracker`, and opened PR #9 targeting `staging` (rmValdez, 2026-10-29)
   - Resolved RenderFlex horizontal overflows on device in `AirportHubSheet`, `FlightTelemetryHud`, and `explore_view.dart` by adding `Flexible`/`Expanded` constraints with `TextOverflow.ellipsis`, verified on physical Realme device (rmValdez, 2026-10-29)
-- **Next steps:**
-  1. Await CI workflow completion on PR #9.
-  2. Deliver PR #9 for user review and merge into `staging`.
-  3. Close issue #8 and update board status to `Done` once merged into `staging`.
-- **Working branches:** library: `docs/cheapestgo-workspace`; `cheapest-go-mobile`: `feat/map-hub-and-flight-tracker` (pull request: https://github.com/FORHU/cheapest-go-mobile/pull/9); working tree clean
-- **Issues:** `cheapest-go-mobile#8` (https://github.com/FORHU/cheapest-go-mobile/issues/8), board status `In progress`
+  - User confirmed and merged PR #9 into `staging` on GitHub (rmValdez, 2026-10-29)
+  - Closed GitHub issue #8 with reason completed and updated status on project board 17 to `Done` (rmValdez, 2026-10-29)
+  - Fast-forwarded local `cheapest-go-mobile` `staging` branch to `origin/staging` (rmValdez, 2026-10-29)
+- **Next steps:** None (task completed and delivered).
+- **Working branches:** library: `docs/cheapestgo-workspace`; `cheapest-go-mobile`: `staging` (in sync with `origin/staging`); working tree clean
+- **Issues:** `cheapest-go-mobile#8` (https://github.com/FORHU/cheapest-go-mobile/issues/8), board status `Done`
 - **Blockers and open questions:** None
 - **Last verified:** 2026-10-29
 
