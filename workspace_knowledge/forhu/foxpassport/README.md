@@ -57,4 +57,4 @@ use; the name and role come from the developer, never guessed from the login.
 - **Status:** active (live on dev environment).
 - **Current priorities:** Developer verification (§2 in web `docs/NEXT.md`), product decisions, test migrations.
 - **Active tasks:** [open items](tasks/open-items.md); [role-based navigation and dashboard access](repositories/fox-passport-republic-app/tasks/role-based-navigation.md) (app issue #199, in progress); [welcome reel](repositories/fox-passport-republic-mobile/tasks/welcome-reel.md) (mobile issue #282, in progress).
-- **Recent reports:** [2026-10-29, As3l](report_summary/2026-10-29-As3l.md); [2026-10-28 summary](report_summary/2026-10-28.md).
+- **Recent reports:** [2026-10-29, eyyannnn](report_summary/2026-10-29-eyyannnn.md); [2026-10-29, As3l](report_summary/2026-10-29-As3l.md); [2026-10-28 summary](report_summary/2026-10-28.md).

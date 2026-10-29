@@ -3,7 +3,7 @@ title: Welcome reel (auto-playing first-launch carousel)
 status: active
 updated: 2026-10-29
 created_by: eyyannnn
-updated_by: []
+updated_by: [eyyannnn]
 owner: eyyannnn
 ---
 
@@ -30,7 +30,7 @@ Saved as `workspace_knowledge/forhu/foxpassport/repositories/fox-passport-republ
   4. Optional, not built: count how many people reach scene 3, how many sign up or log in, where they pause or leave, and how long until the first tap (the design asks for these four numbers once it ships); and test it with about five people.
   5. On the owner's say-so: commit, trial-merge against other open pull requests (none open on 29 Oct), push, open a pull request into `staging` (no generated footer), and ask before merging. Move the card to Done when it merges.
   6. Optional: save the "Onboarding UX Pass" HTML into `docs/mockups/` (it was only attached in chat, so it isn't in the repository), and update issue #282's title and checklist, which still describe the 5-scene version.
-- **Working branches:** library: `docs/foxpassport-workspace` (uncommitted docs; pull request: none); `fox-passport-republic-mobile`: `feat/welcome-reel` (from `origin/staging`, uncommitted changes, no upstream, not pushed)
+- **Working branches:** library: `docs/foxpassport-workspace` (pushed; pull request: https://github.com/FORHU/forhu_development_library/pull/52); `fox-passport-republic-mobile`: `feat/welcome-reel` (from `origin/staging`, uncommitted changes, no upstream, not pushed)
 - **Issues:** `fox-passport-republic-mobile#282` (https://github.com/FORHU/fox-passport-republic-mobile/issues/282), board FORHU project 29, status `In progress`.
 - **Blockers and open questions:** the product claims (next step 2) and the spec exception (step 3). The board is project 29 because project 28 is closed.
 - **Last verified:** 2026-10-29

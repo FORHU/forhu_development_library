@@ -3,7 +3,7 @@ title: Remaining role applications in the mobile app
 status: active
 updated: 2026-10-29
 created_by: eyyannnn
-updated_by: []
+updated_by: [eyyannnn]
 owner: eyyannnn
 ---
 
@@ -21,7 +21,7 @@ Saved as `workspace_knowledge/forhu/foxpassport/repositories/fox-passport-republ
   2. Build the Venue Foxer application in `lib/features/roles/` (draft model, repository, controller, form page), with tests and l10n strings.
   3. Run the five checks, trial-merge against other open pull requests (none open on 29 Oct), then ask before pushing and opening a pull request into `staging`.
   4. Repeat per role on its own branch: Event Foxer, Organizer, Investor, then resubmission.
-- **Working branches:** library: `docs/foxpassport-workspace` (uncommitted docs; pull request: none); `fox-passport-republic-mobile`: `feat/role-applications-venue-foxer` (from `origin/staging`, clean, no upstream, not pushed)
+- **Working branches:** library: `docs/foxpassport-workspace` (pushed; pull request: https://github.com/FORHU/forhu_development_library/pull/52); `fox-passport-republic-mobile`: `feat/role-applications-venue-foxer` (from `origin/staging`, clean, no upstream, not pushed)
 - **Issues:** `fox-passport-republic-mobile#281` (https://github.com/FORHU/fox-passport-republic-mobile/issues/281), board FORHU project 29, status `In progress`
 - **Blockers and open questions:** the issue was put on project 29, because project 28 ("Foxpassport-Mobile") is closed on GitHub; the owner's handoff names 28.
 - **Last verified:** 2026-10-29
