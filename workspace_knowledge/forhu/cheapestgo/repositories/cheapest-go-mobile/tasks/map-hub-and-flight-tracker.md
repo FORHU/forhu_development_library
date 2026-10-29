@@ -23,6 +23,7 @@ Saved in `workspace_knowledge/forhu/cheapestgo/repositories/cheapest-go-mobile/t
   - Implemented Live In-Flight Tracking mode with geodesic flight corridor rendering, animated plane icon, pulsing radar ripple ("blue thing" location beacon), and `FlightTelemetryHud` (rmValdez, 2026-10-29)
   - Validated FAOS architecture boundaries (0 violations), static analysis (0 issues), and full test suite (13 passing tests) (rmValdez, 2026-10-29)
   - Committed, pushed `feat/map-hub-and-flight-tracker`, and opened PR #9 targeting `staging` (rmValdez, 2026-10-29)
+  - Resolved RenderFlex horizontal overflows on device in `AirportHubSheet`, `FlightTelemetryHud`, and `explore_view.dart` by adding `Flexible`/`Expanded` constraints with `TextOverflow.ellipsis`, verified on physical Realme device (rmValdez, 2026-10-29)
 - **Next steps:**
   1. Await CI workflow completion on PR #9.
   2. Deliver PR #9 for user review and merge into `staging`.
