@@ -103,10 +103,10 @@ no AI attribution: no `Co-Authored-By`, no "Generated with" lines.
      count). If none is open:
      `gh pr create --base staging --head <branch> --title "<summary>" --body "<what changed and why>"`.
     - **Verify CI on pull request targeting `staging`:**
-      Run `gh pr checks <number> --repo <owner>/<repo>`. Confirm that all continuous integration
-      checks pass (`pass`). If any check fails, do not report the pull request as ready for review or merge;
-      triage the failure (`gh run view --log-failed`), commit and push a fix, and re-verify until CI passes.
-      If no checks are configured on the repository, explicitly report `CI: None configured`.
+      Run `gh pr checks <number> --repo <owner>/<repo>`. Check whether `.github/workflows/` exists in the repository:
+      - If no workflows are configured (e.g. documentation libraries): record `CI: N/A (no CI configured)`.
+      - If workflows exist but `gh pr checks` reports no checks: record `CI: BLOCKED (expected checks missing)`. Do not present for review until workflows trigger.
+      - If checks run: confirm all pass (`pass`). If any check fails, record `CI: FAILED`, triage (`gh run view --log-failed`), commit/push fixes, and re-verify. Never present failing PRs for review.
    - Record the pull request link in each task's resume point. If that changed a file, commit
      and push again.
 9. **Report:** what was saved (including the report summary), board status changes, the

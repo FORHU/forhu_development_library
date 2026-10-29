@@ -1,7 +1,9 @@
 ---
 title: CheapestGo
 status: draft
-updated: 2026-10-28
+created_by: rmValdez
+updated_by: [rmValdez]
+updated: 2026-10-29
 ---
 
 # CheapestGo
@@ -24,7 +26,7 @@ existing functionality.
 | Layer | Implemented | Planned or evaluated |
 |---|---|---|
 | Frontend (Web) | Next.js 15, React 18, Tailwind, next-intl (`cheapestgo-app-v2`) | |
-| Frontend (Mobile) | Expo SDK 56, React Native 0.85, Expo Router, NativeWind v4, Stripe React Native, Mapbox (`cheapest-go-mobile`, on `staging`) | Flutter with 3-Tier FAOS architecture (`lib/app`, `lib/features`, `lib/shared`) |
+| Frontend (Mobile) | Flutter 3.44.2 with 3-Tier FAOS architecture (`lib/app`, `lib/features`, `lib/shared`) | |
 | Backend | Express + TypeScript (`cheapestgo-api-v2`) | |
 | Database | PostgreSQL via Prisma | |
 | Infrastructure | Docker, EC2 (`cheapestgo-api-v2`); EAS Build (`cheapest-go-mobile`) | |
@@ -40,11 +42,21 @@ verified names and URLs. Clones live in `active_workspace/<repository>/`.
 |---|---|---|---|
 | cheapestgo-api-v2 | https://github.com/FORHU/cheapestgo-api-v2.git | API — Express/TypeScript/Prisma backend owning all V2 domain logic (auth, bookings, flights, hotels) | PostgreSQL |
 | cheapestgo-app-v2 | https://github.com/FORHU/cheapestgo-app-v2.git | Web — Next.js 15 frontend, feature-based structure, owns its own design | cheapestgo-api-v2 |
-| [cheapest-go-mobile](repositories/cheapest-go-mobile/README.md) | https://github.com/FORHU/cheapest-go-mobile.git | Mobile — Expo SDK 56 / React Native app on `staging`; planned migration to Flutter (3-Tier FAOS) | Web API (`cheapestgo-api-v2`) |
+| [cheapest-go-mobile](repositories/cheapest-go-mobile/README.md) | https://github.com/FORHU/cheapest-go-mobile.git | Mobile — Flutter 3-Tier FAOS app on `staging` | Web API (`cheapestgo-api-v2`) |
+| [cheapest-go-app](repositories/cheapest-go-app/README.md) | https://github.com/FORHU/cheapest-go-app.git | Reference — Live V1 Next.js web application (read-only reference for UI, workflows, and schemas) | PostgreSQL, TravelgateX, Stripe |
 
 All three repositories branch feature work from `staging` (confirmed via each repo's CI
 workflow, which gates every push and pull request toward `staging`) and merge to `main`.
 None has an `AGENTS.md` or `CLAUDE.md`.
+
+## Issue tracking
+
+The GitHub Project board where this project's issues are tracked, used by `/create-issue`,
+`/start-task`, and checkpoints.
+
+- **Board:** FORHU project 17, https://github.com/orgs/FORHU/projects/17
+- **Status mapping:** planned → `Todo`; in progress → `In progress`; done → `Done`
+- **Default repository for new issues:** `cheapest-go-mobile`
 
 ## Architecture summary
 
@@ -59,7 +71,13 @@ repo's own `CONTEXT.md` for specifics — not duplicated here).
 - `cheapestgo-api-v2` CI mirrors a prior V1 repo's CI (type check, test, lint, build; plus
   a Prisma step).
 - `cheapestgo-app-v2` CI mirrors the same pattern using pnpm instead of npm.
-- `cheapest-go-mobile` CI uses npm, TypeScript, lint, and test.
+- `cheapest-go-mobile` CI uses subosito/flutter-action, validate_architecture.dart, flutter analyze, and flutter test.
+
+## Team
+
+| GitHub login | Name | Role | Since |
+|---|---|---|---|
+| rmValdez | Reign Mark Valdez | Full Stack Mobile & Web Developer | 2026-10-29 |
 
 ## Related references
 
@@ -69,9 +87,11 @@ repo's own `CONTEXT.md` for specifics — not duplicated here).
 - Decisions:
 - Tasks:
   - [cheapest-go-mobile: Flutter FAOS Migration](repositories/cheapest-go-mobile/tasks/flutter-faos-migration.md)
+  - [cheapest-go-mobile: Interactive 2D/3D Map with Airport Hubs and In-Flight Tracker](repositories/cheapest-go-mobile/tasks/map-hub-and-flight-tracker.md)
+  - [cheapest-go-mobile: Native Mapbox 3D Globe and 2D Engine Integration](repositories/cheapest-go-mobile/tasks/mapbox-globe-engine-integration.md)
 
 ## Current status
 
 - **Status:** active
 - **Blockers:** None known.
-- **Current priorities:** Migrate `cheapest-go-mobile` to Flutter using the 3-Tier FAOS architecture (`lib/app`, `lib/features`, `lib/shared`).
+- **Current priorities:** Native Mapbox 3D Globe styling and viewport integration on Android physical device.

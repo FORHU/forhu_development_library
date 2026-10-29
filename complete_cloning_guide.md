@@ -14,12 +14,10 @@ already have elsewhere. Examples use the fictional owner `acme`, project `storef
 | `<project>-library` | A local clone of one library, limited to one project | A folder, not a repository of its own |
 | Code repositories | A project's API, web, mobile, and other code | `<project>-library/active_workspace/<repo-name>/` |
 
-A **full copy** has no fixed project and is used for library-wide work. A **project copy** serves
-one project: its folder name minus `-library` is the project, it sees only that project's
-documents, and all its library work stays on one branch, `docs/<project>-workspace`.
-
-Pick the library by who owns the project: a team project goes in the team library, a personal
-one in my own. Projects never move between libraries unless I move them on purpose.
+A **full copy** has no fixed project and manages library-wide work. A **project copy** serves
+one project: its folder name minus `-library` identifies the project, Git sparse-checkout limits it
+to that project's documents, and all library work stays on `docs/<project>-workspace`.
+For full architectural rationale and design rules, see [architecture.md](architecture.md) Â§2 and Â§6.
 
 ## 2. Before cloning (once per PC)
 
