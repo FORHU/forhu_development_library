@@ -105,10 +105,15 @@ no AI attribution: no `Co-Authored-By`, no "Generated with" lines.
     - **Verify CI on pull request targeting `staging`:**
       Run `gh pr checks <number> --repo <owner>/<repo>`. Check whether `.github/workflows/` exists in the repository:
       - If no workflows are configured (e.g. documentation libraries): record `CI: N/A (no CI configured)`.
-      - If workflows exist but `gh pr checks` reports no checks: record `CI: BLOCKED (expected checks missing)`. Do not present for review until workflows trigger.
-      - If checks run: confirm all pass (`pass`). If any check fails, record `CI: FAILED`, triage (`gh run view --log-failed`), commit/push fixes, and re-verify. Never present failing PRs for review.
-   - Record the pull request link in each task's resume point. If that changed a file, commit
+      - If workflows exist but `gh pr checks` reports no checks: record `CI: BLOCKED (expected checks missing)`. Do not auto-merge until workflows trigger.
+      - If checks run: confirm all pass (`pass`). If any check fails, record `CI: FAILED`, triage (`gh run view --log-failed`), commit/push fixes, and re-verify. Never merge failing PRs.
+    - **Auto-merge pull request targeting `staging`:**
+      Once CI verification passes (or is `N/A`), automatically merge the pull request into `staging`:
+      `gh pr merge <number> --merge`. Confirm it merges cleanly (`Merged`).
+      Then sync local `staging`: `git fetch origin staging && git merge origin/staging --ff-only`.
+      (Note: delivery pull requests from `staging` to `main` are never auto-merged; they remain strictly manual on GitHub).
+   - Record the pull request link and merge status in each task's resume point. If that changed a file, commit
      and push again.
 9. **Report:** what was saved (including the report summary), board status changes, the
-   library pull request link, CI check status on the PR to `staging` (passed, failed, or none configured),
+   library pull request link, merge status into `staging`, CI check status on the PR to `staging` (passed, failed, or none configured),
    each check run as passed, failed, skipped (with the reason), or blocked, and where each task resumes.
