@@ -1059,7 +1059,33 @@ The canonical procedure is the [checkpoint skill](.claude/skills/checkpoint/SKIL
 9. **Report** what was saved (including the report summaries), the library pull request, what validation was performed, any
    failures, and where each task resumes.
 
-### 15.2 Checkpoint safeguards
+### 15.2 The sole integration trigger and separation of concerns
+
+The architecture enforces a strict division of responsibility across development actions:
+
+| Action | Behavior |
+|---|---|
+| Regular commit | Commit only |
+| Git push | Push developer branch only |
+| PR creation | Create PR targeting `staging`, but do not merge |
+| PR update | Update PR, but do not merge |
+| Conflict detection | Check and report |
+| `/checkpoint` | Run integration: fetch staging, resolve safe conflicts, validate, and auto-merge |
+| Manual PR merge | Governed by repository permissions and policy (e.g. human delivery to `main`) |
+
+**The Integration Axiom:**
+> **"PR creation is for integration readiness; `/checkpoint` is for integration execution."**
+
+`/checkpoint` is the **only integration trigger**. Ordinary commits, pushes, and PR creations or updates never trigger merging.
+
+#### Enforcement rules:
+- **No external auto-merge bots or workflows:** Disable external GitHub Actions, bots, or apps that automatically merge PRs independently.
+- **Ordinary PR creation/updates remain unmerged:** PRs targeting `staging` wait for `/checkpoint` to execute integration.
+- **Single point of integration:** `/checkpoint` is the sole authorized automation responsible for resolving safe conflicts and merging into `staging`.
+- **Branch protection & CI checks:** Protected branches (`staging`, `main`) and required CI gates remain fully active.
+- **Human release gate:** Delivery PRs from `staging` to `main` are strictly manual on GitHub by the human maintainer.
+
+### 15.3 Checkpoint safeguards
 1. Never force-push (`git push --force` or `--force-with-lease`).
 2. Never discard another developer's commits.
 3. Always fetch the latest staging before opening or updating a PR.
@@ -1068,7 +1094,7 @@ The canonical procedure is the [checkpoint skill](.claude/skills/checkpoint/SKIL
 6. Verify PR mergeability and CI again before merging.
 7. If a conflict changes product behavior or architecture, require human approval.
 
-### 15.3 Resuming
+### 15.4 Resuming
 
 The canonical procedure is the [resume skill](.claude/skills/resume/SKILL.md) (`/resume`).
 
