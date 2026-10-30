@@ -1,6 +1,6 @@
 ---
 name: resume
-description: Resumes work in this development library from the last checkpoint - syncs the library, switches to the project's docs/<project>-workspace branch and merges the latest staging into it, reads only the current developer's open tasks' resume points, checks each code clone's branch, and continues from the next step. Use when the user says "continue" or "resume", or runs /resume, at the start of a session.
+description: Resumes work in this development library from the last checkpoint - syncs the library, switches to the project's docs/<developer>-<project>-workspace branch and merges the latest staging into it, reads only the current developer's open tasks' resume points, checks each code clone's branch, and continues from the next step. Use when the user says "continue" or "resume", or runs /resume, at the start of a session.
 ---
 
 # Resume
@@ -27,14 +27,14 @@ Never discard, reset, stash, or commit existing work while resuming.
      protected branch (`staging`, `main`).
    - On a protected branch with uncommitted changes: don't switch or pull. Report the changes
      and ask whether to move them to the library branch first
-     (`git switch --no-track -c docs/<project>-workspace` keeps them in a project copy;
+     (`git switch --no-track -c docs/<developer>-<project>-workspace` keeps them in a project copy;
      `docs/<short-description>` in a full copy).
    - **Switch to the project branch.** A project copy works on one long-lived branch,
-     `docs/<project>-workspace`. If it exists locally or on `origin`
-     (`git ls-remote --heads origin docs/<project>-workspace`), `git switch` to it and
+     `docs/<developer>-<project>-workspace`. If it exists locally or on `origin`
+     (`git ls-remote --heads origin docs/<developer>-<project>-workspace`), `git switch` to it and
      `git pull` (ask first if the working tree isn't clean); resume points from an unmerged
      checkpoint exist only there. If it doesn't exist anywhere yet, create it when library
-     changes are first needed: `git switch --no-track -c docs/<project>-workspace origin/staging`.
+     changes are first needed: `git switch --no-track -c docs/<developer>-<project>-workspace origin/staging`.
      In a full copy, check `gh pr list --state open --json number,title,headRefName,url` for
      this work's unmerged checkpoint branch, switch to it, and if several match, ask which.
    - Merge the latest staging into the project branch (`git merge origin/staging`) so it

@@ -2,6 +2,7 @@
 title: FoxPassport open items
 status: active
 updated: 2026-10-29
+updated_by: [As3l, eyyannnn]
 ---
 
 # FoxPassport open items
@@ -12,18 +13,26 @@ Saved as `workspace_knowledge/forhu/foxpassport/tasks/open-items.md`. Carries fo
 
 - **State:** in progress
 - **Current milestone:** Core MVP features delivered and live on dev (sign-in links, back-button fixes, payment expiry status, unattended event flagging, app #197 stale nav cleanup). Historical delivery details in [2026-10-28 report](../report_summary/2026-10-28.md).
+- **Done 29 Oct:** app PR #197 (stale nav cleanup) was merged into `staging` on 28 Oct, and app PR #198 (land on a dashboard after login, one top bar) on 29 Oct; task record [land-on-dashboard-after-login](../repositories/fox-passport-republic-app/tasks/land-on-dashboard-after-login.md). Follow-up work is under way as app issue #199, task record [role-based-navigation](../repositories/fox-passport-republic-app/tasks/role-based-navigation.md). (As3l, 2026-10-29)
+- **Mobile, 29 Oct:** from the developer's handoff; mobile `staging` HEAD `97f4301` was confirmed with `git fetch`, the rest was not re-checked. All mobile work is merged into `staging`, there are no open pull requests in mobile or the API, and CI on mobile `staging` is green; mobile `main` is 171 commits behind. Merged: author profile with bio and social links, Passport, the Republic feed (post screen, drafts, loading skeleton, tabs, video upload), gear bids, the add/edit service and gear form, and Talent, Performer and Gear role applications. Still only on the web: Venue, Event Foxer, Organizer and Investor applications, and resubmission. Nothing has been run on a phone yet. (eyyannnn, 2026-10-29)
 - **Next steps:**
-  1. Review app PR FORHU/fox-passport-republic-app#197 (`fix/remove-stale-nav-and-routes` → `staging`, commit `ea44c466`, all 5 checks passed; waiting for team lead review).
+  1. Finish app issue #199 (see its task record).
   2. Apply test database migration in `fox-passport-republic-api` (`DATABASE_URL=.../foxpassportrepublic_test; npx prisma migrate deploy`).
   3. Execute verification and decisions from app `docs/NEXT.md` (§2 manual checks, §3 product decisions, §3 AWS/Facebook access items).
   4. Coordinate decision on app `chore/responsive-phase-0` with team lead.
+  5. **Mobile** (more in the [mobile README](../repositories/fox-passport-republic-mobile/README.md)).
+     - In progress: [welcome reel](../repositories/fox-passport-republic-mobile/tasks/welcome-reel.md) (mobile issue #282). Paused: [remaining role applications](../repositories/fox-passport-republic-mobile/tasks/role-applications.md) (#281).
+     - Waiting on the owner: one phone test pass of everything from the last week; a real S3 bucket for videos (`AWS_S3_VIDEO_BUCKET` plus keys or an AWS profile, public read or a CDN, CORS if tested in Chrome; until then video posts show "not set up"; never invent credentials or use local MinIO); when mobile `staging` syncs to `main`; the owner's checkouts are on stale local branches (mobile `dev/mobile-combined`, API `dev/api-open-prs`), which the owner deletes (don't switch the API checkout without asking, it affects the dev database).
+     - Next mobile features, in order: (1) the role applications still on the web (Venue Foxer, Event Foxer, Organizer, Investor, resubmission), checking the API's `POST /role-requests/apply` fields for each role first; (2) play videos inside a post (`video_player`, after the phone test); (3) photos on a saved service or gear listing (needs an API change: the update call has no `imgIds`); (4) smaller ideas: link previews in posts, promotions for gear and services, push notifications, Stripe onboarding and `/creator-dashboard` (web-only).
+     - Loose ends: API `pnpm lint` fails on five older files (asset-booking, booking-edit-request, calendar, event-template, service-booking), not from recent work; the NBI clearance is a phone photo (not a PDF as on the web) and it isn't confirmed that the API's private storage accepts it.
 - **Working branches:**
   - Library: `docs/foxpassport-workspace` (targets `staging`).
-  - App: `fix/remove-stale-nav-and-routes` (PR #197 open to `staging`).
-  - API & Mobile: clean on `staging`.
-- **Issues:** Board #29 ("FoxPassport"); PR #197 linked.
+  - App: `fix/role-based-navigation` (from `staging`, uncommitted work for #199); `fix/remove-stale-nav-and-routes` (#197) and `fix/land-on-dashboard-after-login` (#198) are merged.
+  - API: clean on `main` in this copy (dependencies installed).
+  - Mobile: `feat/welcome-reel` (from `staging`, uncommitted, not pushed, mobile issue #282); `feat/role-applications-venue-foxer` (no commits, paused).
+- **Issues:** Board #29 ("FoxPassport"). App #199 is `In progress` (role-based navigation). Mobile #282 (welcome reel) is `In progress`; mobile #281 (remaining role applications) is `In progress` but paused. Both are on board #29, because the older mobile board (project 28) is closed.
 - **Blockers & open questions:** §3 decisions in `docs/NEXT.md` require team lead input.
-- **Last verified:** 2026-10-28 (all app checks passed; repo states verified via `gh pr list`).
+- **Last verified:** 2026-10-29 (#197 and #198 merge state checked with `gh pr view`).
 
 `done` means acceptance criteria are met and required verification was performed.
 

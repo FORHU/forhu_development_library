@@ -16,10 +16,10 @@ Nothing is committed or pushed here; that happens at a checkpoint, and the user 
    - `git status`: if there are uncommitted changes that aren't for this project, stop and ask.
      Never discard or move existing work.
    - **Determine project name `<name>` and operating mode:**
-     - **Mode A: Project Copy (`<name>-library`):** If the library root folder ends in `-library` (or `[name]` was passed in a project copy), `<name>` is inferred or confirmed from the folder name. The copy operates under strict sparse checkout (`workspace_knowledge/<group>/<name>/`) and maintains all library work on the long-lived branch `docs/<name>-workspace`.
+     - **Mode A: Project Copy (`<name>-library`):** If the library root folder ends in `-library` (or `[name]` was passed in a project copy), `<name>` is inferred or confirmed from the folder name. Obtain developer login `<dev>` via `gh api user --jq .login`. The copy operates under strict sparse checkout (`workspace_knowledge/<group>/<name>/`) and maintains library work on a dedicated developer workspace branch `docs/<dev>-<name>-workspace`.
      - **Mode B: Full Copy (`development_library` or `<owner>_development_library`):** Requires `[name]` to be passed explicitly (e.g. `/add-project storefront`). If omitted, ask the user for the project name. In a full copy, sparse checkout is NOT applied (so all projects remain accessible), and work is done on a descriptive branch (`docs/add-<name>-project`).
    - Switch to the target branch:
-     - In Mode A: if `docs/<name>-workspace` exists locally or on `origin`, switch to it and pull; otherwise `git switch --no-track -c docs/<name>-workspace origin/staging`.
+     - In Mode A: if `docs/<dev>-<name>-workspace` exists locally or on `origin`, switch to it and pull; otherwise `git switch --no-track -c docs/<dev>-<name>-workspace origin/staging`.
      - In Mode B: create `git switch --no-track -c docs/add-<name>-project origin/staging`.
 2. **Check whether it already exists.** List every project as `<group>/<project>`, including
    ones hidden by sparse checkout, in the current trees of `HEAD` and `origin/staging`: for
@@ -46,7 +46,7 @@ Nothing is committed or pushed here; that happens at a checkpoint, and the user 
         Project: <name> (group: <group>)
 
         Integration Status:
-          [v] Library: Isolated via sparse-checkout on branch 'docs/<name>-workspace'
+          [v] Library: Isolated via sparse-checkout on branch 'docs/<dev>-<name>-workspace'
           [v] Repositories: Cloned and verified in active_workspace/:
               * <repo-1> (<url>)
               * <repo-2> (<url>)
@@ -122,7 +122,7 @@ Nothing is committed or pushed here; that happens at a checkpoint, and the user 
      `git add -A --dry-run` lists no file inside a clone.
    - Links resolve, no template placeholders remain, `git diff --check` is clean.
 8. **Report** the group, each repository's role and starting branch, the project's board,
-   what was cloned, the files changed on `docs/<name>-workspace`, and validation results.
+   what was cloned, the files changed on `docs/<dev>-<name>-workspace`, and validation results.
    Output a prominent CLI readiness banner informing the developer:
    ```
    ================================================================================
@@ -131,7 +131,7 @@ Nothing is committed or pushed here; that happens at a checkpoint, and the user 
    Project '<name>' is registered and initialized in the CLI.
 
    Integration Status:
-     [v] Library: Isolated via sparse-checkout on branch 'docs/<name>-workspace'
+     [v] Library: Isolated via sparse-checkout on branch 'docs/<dev>-<name>-workspace'
      [v] Repositories: Cloned and verified in active_workspace/:
          * <repo-1> (<url>)
          * <repo-2> (<url>)
