@@ -17,16 +17,16 @@ Saved as `workspace_knowledge/forhu/foxpassport/repositories/fox-passport-republ
 - **Done so far:**
   - Issue created and put on the board as In progress; task branch created from `origin/staging` (`97f4301`) (eyyannnn, 2026-10-29).
   - Venue Foxer built (eyyannnn, 2026-10-30): the draft gained contact number, address and description; the form shows venue name, contact, address, TIN (required), description, up to 3 venue categories and the five documents, and hides services, experience, portfolio and NBI; `venueFoxer` now applies in the app (Roles page, route guard, onboarding); l10n and tests added. Checks: gen-l10n, format, analyze, isolation scan, `flutter test` (1136) passed. Not run against a live API or on a phone.
-  - Pull request opened into `staging`: https://github.com/FORHU/fox-passport-republic-mobile/pull/283 (CI `build_and_test` pending at the time of writing) (eyyannnn, 2026-10-30).
+  - Pull request opened into `staging`: https://github.com/FORHU/fox-passport-republic-mobile/pull/283 (CI `build_and_test` passed on 30 Oct; waiting for the owner's review, not merged) (eyyannnn, 2026-10-30).
 - **Next steps:**
   1. ~~Read the API contract~~ (done, see Implementation notes). Optionally skim the web `MayorApplicationClient` (the Venue Foxer form) for labels and field order.
-  2. ~~Build the Venue Foxer application~~ (done, PR #283). Check its CI and wait for the owner's review; do not merge.
+  2. ~~Build the Venue Foxer application~~ (done, PR #283). CI passed; wait for the owner's review, do not merge.
   3. Event Foxer next, on its own branch from `origin/staging`: read its Prisma model (not read yet), then build it the same way and open a pull request into `staging`.
   4. Then Organizer, Investor, then resubmission, each on its own branch.
-- **Working branches:** library: `docs/foxpassport-workspace` (pushed; pull request: https://github.com/FORHU/forhu_development_library/pull/52); `fox-passport-republic-mobile`: `feat/role-applications-venue-foxer` (from `origin/staging`, clean, pushed, pull request #283)
+- **Working branches:** library: `docs/foxpassport-workspace` (pushed; pull request: https://github.com/FORHU/forhu_development_library/pull/65); `fox-passport-republic-mobile`: `feat/role-applications-venue-foxer` (from `origin/staging`, clean, pushed, pull request #283)
 - **Issues:** `fox-passport-republic-mobile#281` (https://github.com/FORHU/fox-passport-republic-mobile/issues/281), board FORHU project 29, status `In progress`
 - **Blockers and open questions:** the issue was put on project 29, because project 28 ("Foxpassport-Mobile") is closed on GitHub; the owner's handoff names 28.
-- **Last verified:** 2026-10-30
+- **Last verified:** 2026-10-30 (CI on #283 passed)
 
 ## Objective
 
