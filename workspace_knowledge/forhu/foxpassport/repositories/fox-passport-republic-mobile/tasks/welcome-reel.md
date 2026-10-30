@@ -13,7 +13,7 @@ Saved as `workspace_knowledge/forhu/foxpassport/repositories/fox-passport-republ
 
 ## Status and resume point
 
-- **State:** in progress (code and checks done and committed locally; not pushed, no pull request, not on a phone)
+- **State:** in review (version 10 built, checks pass, pushed, pull request #288 open; not run on a phone). The reel now loops and has no pause button (`1bfc7ff`, 30 Oct).
 - **Design (latest):** "Onboarding UX Pass", version 10: https://claude.ai/artifact/752WM4bDEZCkZtKQGNpFoK. It is private, so share it from the page's Share menu before teammates can open it. The earlier "Onboarding Energy" pass, kept for comparison: https://claude.ai/artifact/WXjUfgv6HtQp5jNyhN4hxB. The FoxPassport Mobile design system: https://claude.ai/artifact/DeQDqLyJXL2Q92eUMiEGrw.
 - **Done so far:**
   - Issue #282 created and put on project 29 as In progress; branch `feat/welcome-reel` created from `origin/staging` (`97f4301`) (eyyannnn, 2026-10-29).
@@ -33,38 +33,41 @@ Saved as `workspace_knowledge/forhu/foxpassport/repositories/fox-passport-republ
     - Scene 3 is a passport page (security pattern, microtext, page number, the fox-keyhole watermark) with worn-ink stamps from Tokyo, Paris and New York, and a thermal-paper ticket for the same Lisbon wedding, dated Sun 15 Nov 2026. The earlier "Sat 15 Nov" was wrong: 15 Nov 2026 is a Sunday.
     - Headlines: Plan any occasion · What's on near you · Tickets and stamps. A light film grain sits over the pictures.
     - Checked on screen in a browser, not on a phone.
+  - Built the latest design (version 10) on `feat/welcome-reel` and committed it locally as `1e541b1` on top of `8eeabc1` (not pushed) (eyyannnn, 2026-10-30):
+    - `reel_scenes.dart` rewritten: the pile of objects (`_OccasionPile`), the split-flap board (`ReelBoard`, five rows that flip one at a time to other cities every 2.4 s and back, letters a few milliseconds apart, the phone's local time in 24-hour form) and the passport page with three worn-ink stamps and the thermal ticket. All drawn in code, no network.
+    - All motion is worked out from the one 24 s loop, so pause freezes it exactly and the loop ends where it began; reduced motion shows the first frame.
+    - The welcome no longer uses the globe: `reel_night_map.dart` and `reel_coast_data.dart` deleted, and the shared `RotatingGlobe` files and their test put back as on `97f4301` (the options were only used by the welcome). Home's globe is unchanged.
+    - New colours in `reel_palette.dart`; `AppTypography.script` (Cormorant Garamond italic) for the invitation names; scene 2's body now says "Tokyo, Paris, New York or your own city: events this week and venues free on your date, wherever you are."; old scene strings removed and the board, invitation, badge, stamp and ticket labels added to `app_en.arb`.
+    - Welcome tests rewritten for the new art, with unit tests of the board's flip order and timing and a test that it holds still when paused. `docs/mobile-design.md` section 4 rewritten.
 - **Next steps:**
-  1. Decide whether to rebuild the three scenes on `feat/welcome-reel` to the latest design (linked above) before the pull request. The branch still has round 2: occasion tiles, the globe on the Philippines, and TAG, MNL and CEB stamps. If yes, scene 2 drops the globe (the new `RotatingGlobe` options can stay for Home), and scenes 1 and 3 become the pile of objects and the passport page. If no, the design changes wait for a follow-up.
-  2. Look at it on a phone or emulator (nothing has been run on a device). Check the globe slide above all: that the live globe draws over the still picture, that the labels show (they use the `DIN Pro Medium` font from the Mapbox style), that pause and hold stop it, and that the Flutter web iframe pause and ready messages work.
-  3. Check these claims against the product, and change the copy if one is wrong: tickets work offline at the door; venues can be found by the date they are free; the sample ticket ("Garden Wedding", "Sun 15 Nov", Lisbon) is an illustration. On round 2 the cities named (Metro Manila, Baguio, Cebu, Davao) must be where listings are; in the latest design the board's cities and events (Tokyo, Paris, New York and others) are sample content until they come from real listings. Once the team decides what stamps unlock (open decision, spec section 9), say it in scene 3's line.
-  4. Decide whether the design spec should name the welcome as the one place with soft glows and gradients (section 2 says none; section 4 now notes the exception).
-  5. Optional, not built: count how many people reach scene 3, how many sign up or log in, where they pause or leave, and how long until the first tap (the design asks for these four numbers once it ships); and test it with about five people.
-  6. On the owner's say-so: push (it is committed locally), trial-merge against other open pull requests (none open on 29 Oct), push, open a pull request into `staging` (no generated footer), and ask before merging. Move the card to Done when it merges.
-  7. Share the linked design with the team, since the artifact is private. Optionally save its HTML into `docs/mockups/` if the team wants it in the repository. Update issue #282's title and checklist, which still describe the 5-scene version.
-- **Working branches:** library: `docs/foxpassport-workspace` (pushed; pull request: https://github.com/FORHU/forhu_development_library/pull/52); `fox-passport-republic-mobile`: `feat/welcome-reel` (from `origin/staging`, one local commit `8eeabc1`, clean, no upstream, not pushed)
+  1. Look at it on a phone or emulator (nothing has been run on a device, and the new scenes have not been screenshotted from Flutter yet, only in the artifact). Check that the board's flips are smooth, that the paper grain and worn stamps do not slow a mid-range phone, and that nothing is cropped on a small phone.
+  2. Check these claims against the product, and change the copy if one is wrong: tickets work offline at the door; venues can be found by the date they are free; the board's cities and events (Tokyo, Paris, New York and others), the invitation and the sample ticket ("Garden Wedding", Sun 15 Nov, 16:00, Lisbon) are sample content. Once the team decides what stamps unlock (open decision, spec section 9), say it in scene 3's line.
+  3. Decide whether the design spec should name the welcome as the one place with soft glows and gradients (section 2 says none; section 4 now notes the exception).
+  4. Optional, not built: count how many people reach scene 3, how many sign up or log in, where they pause or leave, and how long until the first tap (the design asks for these four numbers once it ships); and test it with about five people.
+  5. Pull request #288 into `staging` is open (CI pending at the last check). Wait for the owner's review; do not merge it. Move the card to Done when it merges.
+  6. Share the linked design with the team, since the artifact is private. Optionally save its HTML into `docs/mockups/` if the team wants it in the repository. Issue #282's title and checklist were updated to the 3-scene version on 30 Oct (done).
+- **Working branches:** library: `docs/foxpassport-workspace` (pushed; pull request: https://github.com/FORHU/forhu_development_library/pull/59); `fox-passport-republic-mobile`: `feat/welcome-reel` (from `origin/staging`, three commits `8eeabc1`, `1e541b1`, `1bfc7ff`, clean, pushed, pull request https://github.com/FORHU/fox-passport-republic-mobile/pull/288)
 - **Issues:** `fox-passport-republic-mobile#282` (https://github.com/FORHU/fox-passport-republic-mobile/issues/282), board FORHU project 29, status `In progress`.
-- **Blockers and open questions:** whether to build the latest design (next step 1), the product claims (step 3) and the spec exception (step 4). The board is project 29 because project 28 is closed.
+- **Blockers and open questions:** the phone check (next step 1), the product claims (step 2) and the spec exception (step 3). The board is project 29 because project 28 is closed.
 - **Last verified:** 2026-10-30
 
 ## Objective
 
-Replace the first-launch welcome carousel with the welcome reel from the "Onboarding UX Pass" design (round 2): three self-playing scenes with the words on a still panel, a globe on the Philippines, and sign-up and log in always in reach.
-
-The design has since moved on, as linked under Design (latest): the occasions as objects you hold, a global departure board instead of the globe, and a real passport page. Whether to build that version is next step 1.
+Replace the first-launch welcome carousel with the welcome reel from the "Onboarding UX Pass" design (version 10): three self-playing scenes with the words on a still panel (a pile of occasion objects, a global departure board, a passport page with a ticket), and sign-up and log in always in reach.
 
 ## Affected repositories
 
-- `fox-passport-republic-mobile`: all the work (mobile only). It also edits the shared `RotatingGlobe` (opt-in options, the Home hero is unchanged).
+- `fox-passport-republic-mobile`: all the work (mobile only). The shared `RotatingGlobe` is left as it was.
 
 ## Requirements
 
-- **In scope:** reel player, three scenes, the globe options, l10n, widget tests, design doc section 4.
-- **Out of scope:** the post-sign-in `OnboardingPage`; video assets; API and web; event pins on the welcome globe from live data (the welcome cannot import the Home feature's provider).
+- **In scope:** reel player, three scenes drawn in code, l10n, widget tests, design doc section 4.
+- **Out of scope:** the post-sign-in `OnboardingPage`; video assets; API and web; board rows from live listings (the welcome cannot import other features' providers).
 - **Decisions:** no invented figures on the scenes (labels only); the last scene stays instead of looping; the pause button is hidden when nothing moves on its own (reduced motion or a screen reader).
 
 ## Acceptance criteria
 
-First launch plays the three scenes with story bars; tap, swipe, arrow keys, hold and the pause button work as described in `docs/mobile-design.md` section 4, and pause stops the globe too; `Create a free account` and `Log in` are on every scene and mark the welcome seen; the globe slide is never blank; reduced motion or a screen reader stops the auto-advance.
+First launch plays the three scenes with story bars; tap, swipe, arrow keys, hold and the pause button work as described in `docs/mobile-design.md` section 4, and pause freezes the whole stage; `Create a free account` and `Log in` are on every scene and mark the welcome seen; no scene needs the network; reduced motion or a screen reader stops the auto-advance.
 
 ## Testing requirements
 
@@ -72,35 +75,33 @@ First launch plays the three scenes with story bars; tap, swipe, arrow keys, hol
 
 ## Dependencies and open questions
 
-A phone check; the product claims; `MAPBOX_ACCESS_TOKEN` (set in `.env.dev`).
+A phone check; the product claims.
 
 ## Implementation notes
 
 - One looping 24 s controller drives all ambient motion and is stopped while the reel is frozen; every wave uses a whole number of cycles so the loop has no jump. A second controller (6.5 s) drives the story bar and the zoom.
 - The words of all three scenes are stacked in one panel (only the current one shows), so the panel keeps the height of the tallest and the stage does not resize between scenes. Each scene carries its own 70px fade into the panel.
 - Gestures sit on the stage and words, above the pinned footer, so the buttons keep their own taps.
-- The globe is told to freeze with `foxSetRunning(false)` (phone web view) or a `{fox: 'run', on}` message (Flutter web); it reports back with the `FoxGlobe` channel or a `{fox: 'ready'}` message. The still picture sits under the live globe, and the live one fades in over it.
+- The board, the prop lifts and the stamps are worked out from the loop's value alone (`ReelBoard.at` and `ReelBoard.flipOf` are pure functions), so pausing freezes them and the tests can check them without timers. The board shows the first five rows, flips them in the order 0, 2, 4, 1, 3 to five other cities, then back.
 - Scenery colours live in `lib/theme/tokens/reel_palette.dart` because `test/theme/no_hardcoded_colors_test.dart` forbids raw colours outside `lib/theme/`.
 
 ## QA outcomes
 
-Run on 2026-10-29 (eyyannnn), in the mobile clone on `feat/welcome-reel`, after round 2:
+Run on 2026-10-30 (eyyannnn), in the mobile clone on `feat/welcome-reel`, after building version 10 (commit `1e541b1`):
 
-- `flutter gen-l10n`: passed.
-- `dart format --output=none --set-exit-if-changed .`: passed (451 files, 0 changed).
+- `flutter gen-l10n`: passed, generated files up to date.
+- `dart format --output=none --set-exit-if-changed lib test`: passed (450 files, 0 changed). Run on `.` it crashes on a stale `build/` folder, not on the code.
 - `flutter analyze`: passed, no issues.
-- Feature isolation scan: passed, no new cross-feature imports.
-- `flutter test`: passed, 1158 tests (new welcome and globe-page tests; the last run was on 30 Oct after the night-map and reveal fixes).
-- On a phone or emulator, and against a live Mapbox map: not run. The tests have no token, so they cover the still picture and the options passed to the globe, not the live map, the web view channel or the iframe messages.
+- Feature isolation scan: passed, no new cross-feature imports (only notes about stale baseline lines for other features).
+- `flutter test`: passed, 1151 tests (38 in the welcome file).
+- On a phone, emulator or Flutter web build: not run for version 10.
 
 ## Known limitations
 
-- Performance on a real phone is unverified; the globe is a web view and the scenes use blurred, blended paint.
-- The live globe will not match the still picture exactly: the still is a drawn night-view with a curved planet edge, the live one is the Mapbox globe at zoom 3.5.
-- Routes on the live globe are straight dashed lines (not curved and not animated); the still picture has curved ones.
+- Performance on a real phone is unverified; the scenes use layered paint (grain, worn ink in a save layer, a tilted board).
+- The board's clock reads the time when the scene is built, so it does not tick during the 6.5 s scene.
 - Issue #282's text still describes the 5-scene version.
-- The code on `feat/welcome-reel` is round 2. The linked design is newer (see next step 1).
 
 ## Permanent documentation updated
 
-- Mobile repository `docs/mobile-design.md` section 4 (uncommitted).
+- Mobile repository `docs/mobile-design.md` section 4 (committed in `1e541b1`).
