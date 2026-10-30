@@ -396,7 +396,7 @@ Cloning changes the filesystem, so it is never automatic.
 3. Clone only with the user's authorization.
 4. Never commit or push in a clone unless the user explicitly asks for that
    repository, usually at a checkpoint (section 15), and follow that repository's own branch
-   and pull request rules. Agents never merge pull requests; the user merges them on GitHub.
+   and pull request rules. Staging PRs are auto-merged by /checkpoint once CI passes; delivery PRs to main are merged manually on GitHub.
 
 ### 6.5 Working copies per project
 
@@ -888,11 +888,11 @@ From the root, agents work in a clone through its path, for example
   teammates are eliminated. Each checkpoint pushes the developer branch, fetches and merges `origin/staging`, resolves safe conflicts
   automatically (or halts on semantic conflicts), verifies CI, and auto-merges into `staging` via `gh pr merge <pr> --merge`.
   A full copy has no fixed project, so it uses a descriptive branch per change, such as `docs/<short-description>`.
-  Creating a local branch needs no authorization; committing, pushing, and opening a pull
-  request each need the user's explicit request (section 15), and agents never merge: the user
-  merges every pull request manually on GitHub. Branch protection, reviews, and checks are
-  never bypassed. Where the hosting plan allows, protect `staging` and `main` on GitHub so
-  this is enforced and not only instructed.
+  Creating a local branch needs no authorization; committing, pushing, and executing a checkpoint
+  each need the user's explicit request (section 15). /checkpoint automatically resolves safe conflicts,
+  verifies CI, and merges pull requests into `staging`, while delivery pull requests from `staging` to `main`
+  are merged manually on GitHub. Branch protection, reviews, and checks are never bypassed. Where the hosting
+  plan allows, protect `staging` and `main` on GitHub so this is enforced and not only instructed.
 - **Branches are never deleted** by agents, local or remote, in the library or any code
   repository, even after a merge. They are kept for audit, rollback, and recovery; the user
   deletes one manually if ever wanted. GitHub's "Automatically delete head branches" setting
@@ -990,8 +990,8 @@ repositories (for example, "checkpoint, and commit the API" or `commit project <
 request (such as `commit library` without push/PR, or naming specific operations/repositories)
 overrides the default library workflow and authorizes only what is explicitly specified.
 
-Agents never commit, push, or open pull requests on their own, and never merge at all.
-Editing documents never implies permission to commit them. A checkpoint is the usual
+Agents never commit, push, or open pull requests on their own, and never merge outside a checkpoint.
+Editing documents never implies permission to commit them. A checkpoint is the sole authorized
 authorization; an explicit request at another time ("commit this and open a PR") also counts,
 for the repositories and operations it names. Merging is always done by the user, manually on
 GitHub. Between checkpoints, edits stay uncommitted on the working branch.
