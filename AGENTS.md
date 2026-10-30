@@ -35,14 +35,14 @@ Shared files change only in template via PR to `staging`, then `main`. Never edi
 
 11. **Safety:**
     - Never commit, push, or open PR without authorization. Checkpoint requires user request.
-    - **Integration trigger:** PR creation is for readiness; [`/checkpoint`](.claude/skills/checkpoint/SKILL.md) is the sole integration trigger that resolves safe conflicts, verifies CI, and auto-merges to `staging`. Delivery to `main` is manual.
+    - **Integration trigger:** PRs indicate readiness; [`/checkpoint`](.claude/skills/checkpoint/SKILL.md) integrates, resolves safe conflicts, verifies CI, and auto-merges project copies to `staging`. Core library PRs and `main` delivery are manual.
     - **Never delete branches:** Preserve for audit/recovery.
     - **Protected branches:** `staging`, `main`, `master`. Never push/commit to them (see [hooks](knowledge/antigravity/hooks.md)).
-    - **Staging-first:** Task PRs target `staging`. Delivery to `main` is manual.
+    - **Staging-first:** Task PRs target `staging`.
     - **CI gate:** Run `gh pr checks <num>` on `staging` PRs. If `.github/workflows/` is missing, log `N/A (no CI)`. If workflows exist with no checks, treat as `BLOCKED (missing checks)`. Active checks must pass.
     - **Branches:** Project copies use `docs/<dev>-<project>-workspace` (`--no-track`). Full copies use `docs/<desc>`.
     - **Shortcuts** (`developer_note.md`): `commit library`; `commit project [repo]`.
-12. **Checkpoints:** Run [`/checkpoint`](.claude/skills/checkpoint/SKILL.md) to commit, push, merge staging, resolve safe conflicts, verify CI, auto-merge PR, and sync.
+12. **Checkpoints:** Run [`/checkpoint`](.claude/skills/checkpoint/SKILL.md) to commit, push, resolve safe conflicts, verify CI, auto-merge project copies (or open PR for core review), and sync.
 13. **Resuming:** Run [`/resume`](.claude/skills/resume/SKILL.md) to fetch, sync `staging`, inspect resume points, and continue.
 14. **Human author:** Commits/PRs show human user as author. No AI attribution or co-author trailers.
 

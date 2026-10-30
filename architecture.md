@@ -396,7 +396,7 @@ Cloning changes the filesystem, so it is never automatic.
 3. Clone only with the user's authorization.
 4. Never commit or push in a clone unless the user explicitly asks for that
    repository, usually at a checkpoint (section 15), and follow that repository's own branch
-   and pull request rules. Agents never merge pull requests; the user merges them on GitHub.
+   and pull request rules. Staging PRs are auto-merged by /checkpoint once CI passes; delivery PRs to main are merged manually on GitHub.
 
 ### 6.5 Working copies per project
 
@@ -644,8 +644,9 @@ Token cost depends on what an agent reads, not on how many folders exist.
    review library diffs, commit on the developer branch (`docs/<developer>-<project>-workspace`), push it,
    open its pull request to `staging`, fetch latest staging, merge and auto-resolve safe conflicts,
    verify CI (N/A if no workflows configured, BLOCKED if expected workflows missing, or all active checks passing),
-   and automatically merge the pull request into `staging` (`gh pr merge <pr-number> --merge`).
-   Delivery pull requests from `staging` to `main` remain strictly manual on GitHub by the human maintainer.
+   and in project copies automatically merge the pull request into `staging` (`gh pr merge <pr-number> --merge`).
+   In core library copies (`development_library`, template), pull requests to `staging` are inspected and merged manually on GitHub,
+   and delivery pull requests from `staging` to `main` remain strictly manual on GitHub by the human maintainer.
    Committing or pushing in code repositories is not authorized by a bare checkpoint; it requires the
    request to explicitly name those repositories (section 15.3).
 
@@ -886,13 +887,14 @@ From the root, agents work in a clone through its path, for example
   created from the latest `origin/staging` without tracking it (`git switch --no-track -c docs/<developer>-<project>-workspace origin/staging`,
   so a bare push can't target `staging`). Because each developer maintains their own branch, push collisions between
   teammates are eliminated. Each checkpoint pushes the developer branch, fetches and merges `origin/staging`, resolves safe conflicts
-  automatically (or halts on semantic conflicts), verifies CI, and auto-merges into `staging` via `gh pr merge <pr> --merge`.
+  automatically (or halts on semantic conflicts), verifies CI, and in project copies auto-merges into `staging` via `gh pr merge <pr> --merge`
+  (core library copies require manual maintainer review on GitHub before merging into `staging`).
   A full copy has no fixed project, so it uses a descriptive branch per change, such as `docs/<short-description>`.
-  Creating a local branch needs no authorization; committing, pushing, and opening a pull
-  request each need the user's explicit request (section 15), and agents never merge: the user
-  merges every pull request manually on GitHub. Branch protection, reviews, and checks are
-  never bypassed. Where the hosting plan allows, protect `staging` and `main` on GitHub so
-  this is enforced and not only instructed.
+  Creating a local branch needs no authorization; committing, pushing, and executing a checkpoint
+  each need the user's explicit request (section 15). /checkpoint automatically resolves safe conflicts,
+  verifies CI, and merges pull requests into `staging`, while delivery pull requests from `staging` to `main`
+  are merged manually on GitHub. Branch protection, reviews, and checks are never bypassed. Where the hosting
+  plan allows, protect `staging` and `main` on GitHub so this is enforced and not only instructed.
 - **Branches are never deleted** by agents, local or remote, in the library or any code
   repository, even after a merge. They are kept for audit, rollback, and recovery; the user
   deletes one manually if ever wanted. GitHub's "Automatically delete head branches" setting
@@ -990,8 +992,8 @@ repositories (for example, "checkpoint, and commit the API" or `commit project <
 request (such as `commit library` without push/PR, or naming specific operations/repositories)
 overrides the default library workflow and authorizes only what is explicitly specified.
 
-Agents never commit, push, or open pull requests on their own, and never merge at all.
-Editing documents never implies permission to commit them. A checkpoint is the usual
+Agents never commit, push, or open pull requests on their own, and never merge outside a checkpoint.
+Editing documents never implies permission to commit them. A checkpoint is the sole authorized
 authorization; an explicit request at another time ("commit this and open a PR") also counts,
 for the repositories and operations it names. Merging is always done by the user, manually on
 GitHub. Between checkpoints, edits stay uncommitted on the working branch.
@@ -1051,8 +1053,11 @@ The canonical procedure is the [checkpoint skill](.claude/skills/checkpoint/SKIL
       | Tests or validations fail after resolution | Stop immediately and report |
       If safe, resolve, commit resolution, and push to the developer branch. If semantic or ambiguous, halt and report conflicting lines for human instruction.
    7. *Run validation & CI checks:* Verify links, quality checks, and CI gate: `gh pr checks <pr-number>`. If `.github/workflows/` is missing, log `N/A (no CI configured)`; if workflows exist but report no checks, treat as `BLOCKED (expected checks missing)`; active checks must pass (`PASSED`).
-   8. *Auto-merge pull request into staging:* Once safe conflicts are resolved and CI passes, automatically merge the PR: `gh pr merge <pr-number> --merge`. Confirm clean merge. (Delivery PRs to `main` remain strictly manual on GitHub).
-   9. *Fast-forward local staging:* `git fetch origin staging && git merge origin/staging --ff-only`.
+   8. *Staging merge decision:*
+      - **Project copies (`<name>-library`):** Once safe conflicts are resolved and CI passes, automatically merge the PR: `gh pr merge <pr-number> --merge`. Confirm clean merge.
+      - **Core library copies (`development_library`, `development_library_template`):** Do NOT auto-merge. Report the PR link for the maintainer to review and merge manually on GitHub.
+      - **Production delivery (`staging` → `main`):** Strictly manual on GitHub across all repositories.
+   9. *Fast-forward local staging:* In project copies that auto-merged: `git fetch origin staging && git merge origin/staging --ff-only`. In core copies, sync after the maintainer merges the PR.
    10. *Update task records & report:* Record branch, PR, merge status, and resume point. Report saved items, merge status, CI checks, and next steps.
    Record the library branch, pull request, merge status, and CI status in each task's resume point. This step applies only to
    the library; code clones in `active_workspace/` are committed and pushed only when explicitly named in the user's request (step 4).
@@ -1070,7 +1075,7 @@ The architecture enforces a strict division of responsibility across development
 | PR creation | Create PR targeting `staging`, but do not merge |
 | PR update | Update PR, but do not merge |
 | Conflict detection | Check and report |
-| `/checkpoint` | Run integration: fetch staging, resolve safe conflicts, validate, and auto-merge |
+| `/checkpoint` | Run integration: fetch staging, resolve safe conflicts, validate, and auto-merge (project copies only; core library PRs merged manually) |
 | Manual PR merge | Governed by repository permissions and policy (e.g. human delivery to `main`) |
 
 **The Integration Axiom:**

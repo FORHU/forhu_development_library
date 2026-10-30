@@ -175,4 +175,4 @@ branch rules (for example, task branches from `staging`).
 | `active_workspace/<repo-name>/` already exists | Inspect it before anything else; never overwrite or delete it |
 | The hook fails with "python not found" | Install Python or put it on the `PATH`, then restart Claude Code |
 | VS Code's Source Control doesn't list the code clones | Open the copy's root folder itself (its `.vscode/settings.json` scans `active_workspace/`), then run **Developer: Reload Window**. Still missing: **Git: Open Repository** and pick `active_workspace/<repo-name>` |
-| Pushing to `staging` or `main`, or merging, is blocked | Intended: work goes through `docs/<developer>-<project>-workspace` and a pull request to `staging` I merge on GitHub |
+| Pushing directly to `staging` or `main` is blocked | Intended: work goes through `docs/<developer>-<project>-workspace` and `/checkpoint` auto-merges into `staging`; delivery to `main` is manual on GitHub |
