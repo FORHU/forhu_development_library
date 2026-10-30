@@ -641,10 +641,11 @@ Token cost depends on what an agent reads, not on how many folders exist.
 9. When the user explicitly requests a checkpoint or turning point, follow section 15
    for the library. A bare checkpoint authorizes strictly the standard library checkpoint workflow:
    save task resume points, update linked issue board statuses, write the daily report summary,
-   review library diffs, commit the library branch, push it, and open or update its pull request to `staging`.
-   Verify CI on staging PRs: if no workflows exist in `.github/workflows/`, report `N/A â€” no CI configured`;
-   if workflows exist but report no checks, treat as `BLOCKED â€” expected checks missing`; all reported checks
-   must pass. Committing or pushing in code repositories is not authorized by a bare checkpoint; it requires the
+   review library diffs, commit the library branch, push it, open its pull request to `staging`,
+   verify CI (N/A if no workflows configured, BLOCKED if expected workflows missing, or all active checks passing),
+   and automatically merge the pull request into `staging` (`gh pr merge <pr-number> --merge`).
+   Delivery pull requests from `staging` to `main` remain strictly manual on GitHub by the human maintainer.
+   Committing or pushing in code repositories is not authorized by a bare checkpoint; it requires the
    request to explicitly name those repositories (section 15.3).
 
 Throughout: keep verified facts, assumptions, and open questions distinct, and follow the code
@@ -918,8 +919,9 @@ From the root, agents work in a clone through its path, for example
   forms such as `if ($?) { git push ... }` and `& git push ...` are covered, while text that
   merely mentions git (`echo git push origin main`) is not blocked. Heredoc bodies
   (`<<'EOF'` ... `EOF`), such as commit messages and pull request descriptions, are data and
-  are skipped. It also blocks `gh pr merge`, so Claude Code can't merge a
-  pull request; merging is always done manually on GitHub. And it blocks deleting branches:
+  are skipped. It allows `gh pr merge` when targeting `staging` so verified staging pull requests can be
+  auto-merged by the agent, while strictly blocking `gh pr merge` when targeting `main` or `master`
+  (delivery to production is always done manually on GitHub). And it blocks deleting branches:
   `git branch -d`/`-D`/`--delete`, `git push --delete`, and pushing an empty source
   (`git push origin :<branch>`). It is installed in the user's
   global settings, not this library's, so it covers every project on the PC. To install it
@@ -1040,8 +1042,9 @@ The canonical procedure is the [checkpoint skill](.claude/skills/checkpoint/SKIL
      4. *Never force-push:* Never use `git push --force` or `--force-with-lease` under any circumstances to bypass a rejected push or merge conflict.
    - **Concurrent push recovery:** If `git push origin <branch>` is rejected because a teammate pushed a checkpoint concurrently, recover cleanly without force-pushing: run `git pull origin <branch>` to fetch and integrate their commit following the merge conflict recovery steps above. Once clean, push again.
    - **Pull request creation or update:** Check `gh pr list --head <branch> --state open`. If an open PR already exists for the branch, it updates automatically with the push; if none is open, create one: `gh pr create --base staging --head <branch> --title "<summary>" --body "<what changed and why>"`.
-   - **Verify CI:** Run `gh pr checks <pr-number>` to verify continuous integration. Inspect `.github/workflows/`: if no workflows exist in the repository, record `CI: N/A (no CI configured)` and proceed; if workflows are defined but no checks are reported, record `CI: BLOCKED (expected checks missing)` and investigate; if checks run, verify all pass (`CI: PASSED`) before declaring ready for review. Never merge it; the user merges it on GitHub.
-   Record the library branch, pull request, and CI status in each task's resume point. This step applies only to
+   - **Verify CI:** Run `gh pr checks <pr-number>` to verify continuous integration. Inspect `.github/workflows/`: if no workflows exist in the repository, record `CI: N/A (no CI configured)` and proceed; if workflows are defined but no checks are reported, record `CI: BLOCKED (expected checks missing)` and investigate; if checks run, verify all pass (`CI: PASSED`) before auto-merging.
+   - **Auto-merge staging PR:** Once CI passes (or is `N/A`), automatically merge the pull request into `staging`: `gh pr merge <pr-number> --merge`. Then fetch and fast-forward local `staging` (`git fetch origin staging && git merge origin/staging --ff-only`). Delivery pull requests from `staging` to `main` remain strictly manual on GitHub by the human maintainer.
+   Record the library branch, pull request, merge status, and CI status in each task's resume point. This step applies only to
    the library; code clones in `active_workspace/` are committed and pushed only when explicitly named in the user's request (step 4).
 9. **Report** what was saved (including the report summaries), the library pull request, what validation was performed, any
    failures, and where each task resumes.
