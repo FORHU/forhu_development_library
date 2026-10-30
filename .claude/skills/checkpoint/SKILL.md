@@ -125,11 +125,22 @@ no AI attribution: no `Co-Authored-By`, no "Generated with" lines.
    library pull request link, merge status into `staging`, CI check status on the PR to `staging` (passed, failed, or none configured),
    each check run as passed, failed, skipped (with the reason), or blocked, and where each task resumes.
 
-## Important Safeguards
-1. Never force-push (`git push --force` or `--force-with-lease`).
-2. Never discard another developer's commits.
-3. Always fetch the latest staging before opening or updating a PR.
-4. Merge the latest staging into the developer branch before merging to staging.
-5. Run validation after conflict resolution.
-6. Verify PR mergeability and CI again before merging.
-7. If a conflict changes product behavior or architecture, require human approval.
+## Important Safeguards & Enforcement
+- **Action vs. Behavior Separation:**
+  | Action | Behavior |
+  |---|---|
+  | Regular commit | Commit only |
+  | Git push | Push developer branch only |
+  | PR creation | Create PR targeting `staging`, but do not merge |
+  | PR update | Update PR, but do not merge |
+  | Conflict detection | Check and report |
+  | `/checkpoint` | Run integration: fetch staging, resolve safe conflicts, validate, and auto-merge |
+  | Manual PR merge | Governed by repository permissions and policy (e.g. human delivery to `main`) |
+- **Sole Integration Trigger:** `/checkpoint` is the sole authorized automation that merges into `staging`. Disable external bots or workflows that auto-merge PRs independently.
+- **Never force-push:** (`git push --force` or `--force-with-lease`).
+- **Never discard another developer's commits.**
+- **Always fetch the latest staging** before opening or updating a PR.
+- **Merge the latest staging into the developer branch** before merging to staging.
+- **Run validation after conflict resolution.**
+- **Verify PR mergeability and CI again** before merging.
+- **Human approval required:** If a conflict changes product behavior or architecture, require human approval.
