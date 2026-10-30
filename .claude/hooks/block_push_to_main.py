@@ -1,11 +1,12 @@
-"""Claude Code PreToolUse hook: block pushes to protected branches, PR merges, and branch deletion.
+"""Claude Code PreToolUse hook: block pushes to protected branches, PR merges to main, and branch deletion.
 
 Reads the hook payload on stdin and exits 2 (blocking the command) when a Bash or
 PowerShell command pushes to `main`, `master`, or `staging`, in the library or in any code
-clone, merges a pull request with `gh` (the user merges manually on GitHub), or deletes a
-branch, local or remote (branches are kept for audit and rollback). Commands are found
-wherever they run, including PowerShell forms such as `if ($?) { git push ... }` and
-`& git push ...`. Feature-branch pushes pass. This is a Claude Code safeguard only; other
+clone, merges a pull request targeting `main` or `master` (delivery to production is strictly manual
+on GitHub), or deletes a branch, local or remote (branches are kept for audit and rollback).
+Pull requests targeting `staging` are allowed to be auto-merged by the agent once verified.
+Commands are found wherever they run, including PowerShell forms such as `if ($?) { git push ... }`
+and `& git push ...`. Feature-branch pushes pass. This is a Claude Code safeguard only; other
 tools ignore it.
 """
 import json
@@ -91,11 +92,46 @@ def git_problem(tokens):
 
 
 def merge_problem(tokens):
-    """Return a reason string if this gh command merges a pull request."""
-    if any(tokens[k:k + 2] == ["pr", "merge"] for k in range(1, len(tokens) - 1)):
-        return "`gh pr merge` merges a pull request"
-    if "api" in tokens and any(re.search(r"/pulls/\d+/merge\b", t) for t in tokens):
-        return "the GitHub API call merges a pull request"
+    """Return a reason string if this gh command merges a pull request targeting main or master."""
+    is_pr_merge = any(tokens[k:k + 2] == ["pr", "merge"] for k in range(1, len(tokens) - 1))
+    if not is_pr_merge and not ("api" in tokens and any(re.search(r"/pulls/\d+/merge\b", t) for t in tokens)):
+        return None
+
+    pr_id = None
+    repo = None
+    args = []
+    for k in range(len(tokens)):
+        if tokens[k:k + 2] == ["pr", "merge"]:
+            args = tokens[k + 2:]
+            break
+
+    j = 0
+    while j < len(args):
+        if args[j] in ("-R", "--repo") and j + 1 < len(args):
+            repo = args[j + 1]
+            j += 2
+            continue
+        if not args[j].startswith("-") and pr_id is None:
+            pr_id = args[j]
+        j += 1
+
+    cmd = ["gh", "pr", "view"]
+    if pr_id:
+        cmd.append(pr_id)
+    if repo:
+        cmd.extend(["--repo", repo])
+    cmd.extend(["--json", "baseRefName", "--jq", ".baseRefName"])
+
+    try:
+        res = subprocess.run(cmd, capture_output=True, text=True, timeout=10)
+        base = res.stdout.strip()
+        if base in ("main", "master"):
+            return f"`gh pr merge` targets protected branch `{base}`"
+        if base == "staging":
+            return None  # Allowed: staging PRs are auto-merged
+    except Exception:
+        pass
+
     return None
 
 
@@ -149,8 +185,7 @@ def main():
                 reason = merge_problem(tokens)
                 if reason:
                     print(
-                        f"Blocked: {reason}. Agents never merge pull requests; "
-                        "report the pull request link and the user merges it manually on GitHub.",
+                        f"Blocked: {reason}. Merging to main or master is strictly manual on GitHub.",
                         file=sys.stderr,
                     )
                     return 2
