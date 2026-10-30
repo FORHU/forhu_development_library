@@ -14,6 +14,7 @@ Saved as `workspace_knowledge/forhu/foxpassport/repositories/fox-passport-republ
 ## Status and resume point
 
 - **State:** in progress (code and checks done and committed locally; not pushed, no pull request, not on a phone)
+- **Design (latest):** "Onboarding UX Pass", version 10: https://claude.ai/artifact/752WM4bDEZCkZtKQGNpFoK. It is private, so share it from the page's Share menu before teammates can open it. The earlier "Onboarding Energy" pass, kept for comparison: https://claude.ai/artifact/WXjUfgv6HtQp5jNyhN4hxB. The FoxPassport Mobile design system: https://claude.ai/artifact/DeQDqLyJXL2Q92eUMiEGrw.
 - **Done so far:**
   - Issue #282 created and put on project 29 as In progress; branch `feat/welcome-reel` created from `origin/staging` (`97f4301`) (eyyannnn, 2026-10-29).
   - Built the reel through three design passes: "Onboarding Energy" (5 scenes), then "Onboarding UX Pass" (3 scenes, calm words panel, pinned sign-up and log in, pause), then its round 2, which is what is on the branch now (eyyannnn, 2026-10-29).
@@ -26,21 +27,30 @@ Saved as `workspace_knowledge/forhu/foxpassport/repositories/fox-passport-republ
   - Files: `lib/features/welcome/presentation/pages/welcome_page.dart`, `.../widgets/reel_scenes.dart`, `.../widgets/reel_night_map.dart`, `lib/theme/tokens/reel_palette.dart`, `lib/shared/widgets/rotating_globe/{rotating_globe,globe_html,globe_view_io,globe_view_web}.dart`; new copy in `lib/l10n/app_en.arb` and generated l10n; tests rewritten (22 welcome, new globe tests); `docs/mobile-design.md` section 4 rewritten (eyyannnn, 2026-10-29).
   - Slides 1 and 3 art made larger (occasion tiles taller; the passport board trimmed of its empty top and the page made taller). Then built it for web and screenshotted all three slides in headless Chrome: slide 1 and 3 fill the stage, slide 2 shows the real Philippines drawing with correctly placed cities. The live Mapbox globe did not replace the still there (headless has no real graphics), so that is still unverified (eyyannnn, 2026-10-30).
   - Committed locally on `feat/welcome-reel` as `8eeabc1` (not pushed) so the role-applications branch could be worked on (eyyannnn, 2026-10-30).
+  - The design moved past round 2, in the artifact only; no code yet (eyyannnn, 2026-10-30):
+    - Scene 1 is a pile of things you would hold for each occasion, one lifting at a time: a die-cut birthday sticker, a wedding invitation for Ana and Leo in Lisbon, a FoxCon conference badge on its lanyard and a VIP wristband.
+    - Scene 2 is global: a split-flap departure board ("What's on · Tonight", the viewer's local time) with rows such as Tokyo · Jazz night · Live that flip to other cities every few seconds. The welcome no longer uses the Mapbox globe; Home keeps it.
+    - Scene 3 is a passport page (security pattern, microtext, page number, the fox-keyhole watermark) with worn-ink stamps from Tokyo, Paris and New York, and a thermal-paper ticket for the same Lisbon wedding, dated Sun 15 Nov 2026. The earlier "Sat 15 Nov" was wrong: 15 Nov 2026 is a Sunday.
+    - Headlines: Plan any occasion · What's on near you · Tickets and stamps. A light film grain sits over the pictures.
+    - Checked on screen in a browser, not on a phone.
 - **Next steps:**
-  1. Look at it on a phone or emulator (nothing has been run on a device). Check the globe slide above all: that the live globe draws over the still picture, that the labels show (they use the `DIN Pro Medium` font from the Mapbox style), that pause and hold stop it, and that the Flutter web iframe pause and ready messages work.
-  2. Check these claims against the product, and change the copy if one is wrong: tickets work offline at the door; venues can be found by the date they are free; the cities named (Metro Manila, Baguio, Cebu, Davao) are where listings are; the sample ticket ("Garden Wedding", "Sat 15 Nov") is an illustration. Once the team decides what stamps unlock (open decision, spec section 9), say it in scene 3's line.
-  3. Decide whether the design spec should name the welcome as the one place with soft glows and gradients (section 2 says none; section 4 now notes the exception).
-  4. Optional, not built: count how many people reach scene 3, how many sign up or log in, where they pause or leave, and how long until the first tap (the design asks for these four numbers once it ships); and test it with about five people.
-  5. On the owner's say-so: push (it is committed locally), trial-merge against other open pull requests (none open on 29 Oct), push, open a pull request into `staging` (no generated footer), and ask before merging. Move the card to Done when it merges.
-  6. Optional: save the "Onboarding UX Pass" HTML into `docs/mockups/` (it was only attached in chat, so it isn't in the repository), and update issue #282's title and checklist, which still describe the 5-scene version.
+  1. Decide whether to rebuild the three scenes on `feat/welcome-reel` to the latest design (linked above) before the pull request. The branch still has round 2: occasion tiles, the globe on the Philippines, and TAG, MNL and CEB stamps. If yes, scene 2 drops the globe (the new `RotatingGlobe` options can stay for Home), and scenes 1 and 3 become the pile of objects and the passport page. If no, the design changes wait for a follow-up.
+  2. Look at it on a phone or emulator (nothing has been run on a device). Check the globe slide above all: that the live globe draws over the still picture, that the labels show (they use the `DIN Pro Medium` font from the Mapbox style), that pause and hold stop it, and that the Flutter web iframe pause and ready messages work.
+  3. Check these claims against the product, and change the copy if one is wrong: tickets work offline at the door; venues can be found by the date they are free; the sample ticket ("Garden Wedding", "Sun 15 Nov", Lisbon) is an illustration. On round 2 the cities named (Metro Manila, Baguio, Cebu, Davao) must be where listings are; in the latest design the board's cities and events (Tokyo, Paris, New York and others) are sample content until they come from real listings. Once the team decides what stamps unlock (open decision, spec section 9), say it in scene 3's line.
+  4. Decide whether the design spec should name the welcome as the one place with soft glows and gradients (section 2 says none; section 4 now notes the exception).
+  5. Optional, not built: count how many people reach scene 3, how many sign up or log in, where they pause or leave, and how long until the first tap (the design asks for these four numbers once it ships); and test it with about five people.
+  6. On the owner's say-so: push (it is committed locally), trial-merge against other open pull requests (none open on 29 Oct), push, open a pull request into `staging` (no generated footer), and ask before merging. Move the card to Done when it merges.
+  7. Share the linked design with the team, since the artifact is private. Optionally save its HTML into `docs/mockups/` if the team wants it in the repository. Update issue #282's title and checklist, which still describe the 5-scene version.
 - **Working branches:** library: `docs/foxpassport-workspace` (pushed; pull request: https://github.com/FORHU/forhu_development_library/pull/52); `fox-passport-republic-mobile`: `feat/welcome-reel` (from `origin/staging`, one local commit `8eeabc1`, clean, no upstream, not pushed)
 - **Issues:** `fox-passport-republic-mobile#282` (https://github.com/FORHU/fox-passport-republic-mobile/issues/282), board FORHU project 29, status `In progress`.
-- **Blockers and open questions:** the product claims (next step 2) and the spec exception (step 3). The board is project 29 because project 28 is closed.
+- **Blockers and open questions:** whether to build the latest design (next step 1), the product claims (step 3) and the spec exception (step 4). The board is project 29 because project 28 is closed.
 - **Last verified:** 2026-10-30
 
 ## Objective
 
 Replace the first-launch welcome carousel with the welcome reel from the "Onboarding UX Pass" design (round 2): three self-playing scenes with the words on a still panel, a globe on the Philippines, and sign-up and log in always in reach.
+
+The design has since moved on, as linked under Design (latest): the occasions as objects you hold, a global departure board instead of the globe, and a real passport page. Whether to build that version is next step 1.
 
 ## Affected repositories
 
@@ -89,6 +99,7 @@ Run on 2026-10-29 (eyyannnn), in the mobile clone on `feat/welcome-reel`, after 
 - The live globe will not match the still picture exactly: the still is a drawn night-view with a curved planet edge, the live one is the Mapbox globe at zoom 3.5.
 - Routes on the live globe are straight dashed lines (not curved and not animated); the still picture has curved ones.
 - Issue #282's text still describes the 5-scene version.
+- The code on `feat/welcome-reel` is round 2. The linked design is newer (see next step 1).
 
 ## Permanent documentation updated
 
