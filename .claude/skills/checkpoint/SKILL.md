@@ -78,11 +78,10 @@ no AI attribution: no `Co-Authored-By`, no "Generated with" lines.
 7. **Check quality.** Links resolve, no template placeholders remain in finished documents,
    `git diff --check` is clean. If structure or conventions changed, `architecture.md` is
    updated. If a user shortcut changed, `developer_note.md` is updated.
-8. **Commit, sync, push, pull request:**
-   - If on a protected branch, first move the work to the library branch: in a project copy,
-     `docs/<project>-workspace` (`git switch --no-track -c docs/<project>-workspace` keeps the
-     changes; if that branch already exists locally or on `origin`, stop and ask); in a full
-     copy, `git switch --no-track -c docs/<short-description>`.
+8. **Commit, sync, conflict check, and auto-merge to staging:**
+   - If on a protected branch, first move the work to the developer's library branch: in a project copy,
+     `docs/<developer>-<project>-workspace` (`git switch --no-track -c docs/<developer>-<project>-workspace` keeps the
+     changes; where `<developer>` is `gh api user --jq .login`); in a full copy, `git switch --no-track -c docs/<short-description>`.
    - Confirm the author with `git config user.name` and `git config user.email`, and the
      GitHub login with `gh api user --jq .login`. Stop and ask if either isn't the user. If
      the login isn't in the project README's **Team** table yet, add it (`AGENTS.md` step 10).
@@ -90,30 +89,47 @@ no AI attribution: no `Co-Authored-By`, no "Generated with" lines.
      `updated_by: []`; every existing document changed this session has that login in its
      `updated_by` list (added once, at the end, never removing anyone) and `updated` set to
      today.
-   - `git add -A`, then commit with a message that summarizes the session.
-   - Merge teammates' checkpoints: if the branch exists on `origin`, `git pull origin <branch>`
-     (several developers share a project's `docs/<project>-workspace` branch).
-   - Merge the latest `staging`: `git pull origin staging` (merge, not rebase, so a pushed
-     branch never needs a force push). A conflict only in an `updated_by` list is resolved by
-     keeping every name from both sides, in order; on any other conflict in either merge,
-     stop and report. Never force-push.
-   - `git push -u origin <branch>`. If the push is rejected due to concurrent pushes from teammates on the shared branch, recover cleanly: run `git pull origin <branch>` to merge their commits (resolving `updated_by` conflicts by combining names, or stopping to report content conflicts), then push again. Never use `--force`.
-   - `gh pr list --head <branch> --state open --json number,url` shows whether the branch has
-     an open pull request (a long-lived project branch keeps its merged ones, which don't
-     count). If none is open:
+   - **Step 1: Commit changes:** `git add -A`, then commit with a message summarizing the session.
+   - **Step 2: Push developer branch:** `git push -u origin <branch>`. Since each developer has their own branch, push collisions with teammates are eliminated. Never force-push.
+   - **Step 3: Create or update pull request targeting `staging`:**
+     Check `gh pr list --head <branch> --state open --json number,url`. If none is open:
      `gh pr create --base staging --head <branch> --title "<summary>" --body "<what changed and why>"`.
-    - **Verify CI on pull request targeting `staging`:**
-      Run `gh pr checks <number> --repo <owner>/<repo>`. Check whether `.github/workflows/` exists in the repository:
-      - If no workflows are configured (e.g. documentation libraries): record `CI: N/A (no CI configured)`.
-      - If workflows exist but `gh pr checks` reports no checks: record `CI: BLOCKED (expected checks missing)`. Do not auto-merge until workflows trigger.
-      - If checks run: confirm all pass (`pass`). If any check fails, record `CI: FAILED`, triage (`gh run view --log-failed`), commit/push fixes, and re-verify. Never merge failing PRs.
-    - **Auto-merge pull request targeting `staging`:**
-      Once CI verification passes (or is `N/A`), automatically merge the pull request into `staging`:
-      `gh pr merge <number> --merge`. Confirm it merges cleanly (`Merged`).
-      Then sync local `staging`: `git fetch origin staging && git merge origin/staging --ff-only`.
-      (Note: delivery pull requests from `staging` to `main` are never auto-merged; they remain strictly manual on GitHub).
-   - Record the pull request link and merge status in each task's resume point. If that changed a file, commit
-     and push again.
+   - **Step 4: Fetch latest staging:** `git fetch origin staging`.
+   - **Step 5: Merge staging into developer branch:** `git merge origin/staging` to detect any recent integration changes.
+   - **Step 6: Conflict resolution policy:**
+     - *Safe automatic resolution:*
+       - Different files modified: merge automatically.
+       - Different sections modified in same file: merge automatically.
+       - Same file, different non-overlapping lines: merge automatically.
+       - Frontmatter author lists (`updated_by: [...]`): combine unique names in order without removing any names.
+     - *Stop and ask human (Safety Guardrails):*
+       - Conflicting architectural decisions or product specifications: stop immediately and ask.
+       - Ambiguous code or documentation changes on same lines: stop immediately and ask.
+       - Deleted file vs modified file: stop immediately and ask.
+       - Tests or validations fail after resolution: stop immediately and report.
+     If safe, resolve, commit the resolution, and push to the developer branch.
+   - **Step 7: Verify validation and CI:**
+     Run `git diff --check`, link verification, and `gh pr checks <number> --repo <owner>/<repo>`. Check whether `.github/workflows/` exists:
+     - If no workflows are configured: record `CI: N/A (no CI configured)`.
+     - If workflows exist but `gh pr checks` reports no checks: record `CI: BLOCKED (expected checks missing)`. Do not merge until workflows trigger.
+     - If checks run: confirm all pass (`pass`). If any check fails, record `CI: FAILED`, triage (`gh run view --log-failed`), commit/push fixes, and re-verify. Never merge failing PRs.
+   - **Step 8: Auto-merge pull request targeting `staging`:**
+     Once safe conflicts are resolved and CI verification passes (or is `N/A`), automatically merge the PR into `staging`:
+     `gh pr merge <number> --merge`. Confirm it merges cleanly (`Merged`).
+     (Note: delivery pull requests from `staging` to `main` are never auto-merged; they remain strictly manual on GitHub).
+   - **Step 9: Fast-forward local staging:**
+     `git fetch origin staging && git merge origin/staging --ff-only`.
+   - **Step 10: Update task records & report:**
+     Record the library pull request link, merge status, and resume point in each task.
 9. **Report:** what was saved (including the report summary), board status changes, the
    library pull request link, merge status into `staging`, CI check status on the PR to `staging` (passed, failed, or none configured),
    each check run as passed, failed, skipped (with the reason), or blocked, and where each task resumes.
+
+## Important Safeguards
+1. Never force-push (`git push --force` or `--force-with-lease`).
+2. Never discard another developer's commits.
+3. Always fetch the latest staging before opening or updating a PR.
+4. Merge the latest staging into the developer branch before merging to staging.
+5. Run validation after conflict resolution.
+6. Verify PR mergeability and CI again before merging.
+7. If a conflict changes product behavior or architecture, require human approval.
