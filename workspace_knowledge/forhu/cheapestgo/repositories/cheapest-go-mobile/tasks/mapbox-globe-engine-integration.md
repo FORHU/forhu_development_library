@@ -24,15 +24,18 @@ Saved as `workspace_knowledge/forhu/cheapestgo/repositories/cheapest-go-mobile/t
   - Built debug APK and verified live execution on physical Realme C21Y (`0151312S28102753`) (rmValdez, 2026-10-29)
   - Clarified design scope with user: strictly porting the visual map styling and projection engine from `gate-closes-app-v2`, while keeping CheapestGo hubs, hotels, flights, and tracking features intact (rmValdez, 2026-10-29)
   - Registered and created GitHub issue #10 on Project Board 17 (cheapestgo) with status `In progress` (rmValdez, 2026-10-29)
+  - Re-architected `MapView` layout replacing inner `Scaffold` with `ColoredBox` and adjusted camera options (`zoom: 2.8`, `pitch: 35.0`) to center the 3D globe above the bottom navigation bar (rmValdez, 2026-10-30)
+  - Repositioned `AirportHubSheet` (`bottom: 84`) to cradle cleanly above `GlobeBottomNav`'s center dome with active tab synchronization (rmValdez, 2026-10-30)
+  - Verified live on physical Realme C21Y (`0151312S28102753`) with 0 crashes, smooth 3D globe rotation, full-screen mapbox layout, and functional `FlightTelemetryHud` and `AirportHubSheet` (rmValdez, 2026-10-30)
+  - Ran validation suite: `validate_architecture.dart` passed (0 violations), `flutter analyze` passed (0 issues), and `flutter test` passed (13/13 passing tests) (rmValdez, 2026-10-30)
 - **Next steps:**
-  1. Adjust `MapView` body layout (replace inner `Scaffold` with `ColoredBox` / `Stack`, adjust globe camera center, zoom, and padding above `GlobeBottomNav`).
-  2. Verify full-screen globe rendering and annotation tap behavior on physical Realme device.
-  3. Run verification suite (`dart run tools/validate_architecture.dart`, `flutter analyze`, `flutter test`).
-  4. On user approval, push `feat/map-continents-and-tier-enhancements` and open PR to `staging` linking `Closes #10`.
-- **Working branches:** library: `docs/cheapestgo-workspace` (pull request: https://github.com/FORHU/forhu_development_library/pull/46); `cheapest-go-mobile`: `feat/map-continents-and-tier-enhancements`; working tree clean
+  1. Commit and push `feat/map-continents-and-tier-enhancements` in `active_workspace/cheapest-go-mobile` and open PR to `staging` linking `Closes #10`.
+  2. Verify GitHub Actions CI on the pull request.
+  3. Once merged to `staging`, close issue #10 and update board status to `Done`.
+- **Working branches:** library: `docs/cheapestgo-workspace` (pull request: https://github.com/FORHU/forhu_development_library/pull/46); `cheapest-go-mobile`: `feat/map-continents-and-tier-enhancements`; uncommitted changes in `map_view.dart`
 - **Issues:** `cheapest-go-mobile#10` (https://github.com/FORHU/cheapest-go-mobile/issues/10), board status `In progress`
 - **Blockers and open questions:** None
-- **Last verified:** 2026-10-29
+- **Last verified:** 2026-10-30
 
 ## Objective
 
@@ -56,8 +59,8 @@ Replace the custom vector canvas math renderer in `cheapest-go-mobile` with the 
 ## Acceptance criteria
 
 - [x] Mapbox GL compiles and runs on physical Android 11 device without desugaring crashes.
-- [ ] 3D Globe renders across full viewport and centers above bottom navigation bar.
-- [ ] Hub selection pins and `AirportHubSheet` interact seamlessly.
+- [x] 3D Globe renders across full viewport and centers above bottom navigation bar.
+- [x] Hub selection pins and `AirportHubSheet` interact seamlessly.
 - [x] Architecture boundary validation passes (0 violations).
 - [x] Automated test suite passes (13/13 passing tests).
 
