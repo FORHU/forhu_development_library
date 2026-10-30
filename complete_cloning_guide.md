@@ -16,7 +16,7 @@ already have elsewhere. Examples use the fictional owner `acme`, project `storef
 
 A **full copy** has no fixed project and manages library-wide work. A **project copy** serves
 one project: its folder name minus `-library` identifies the project, Git sparse-checkout limits it
-to that project's documents, and all library work stays on `docs/<project>-workspace`.
+to that project's documents, and all library work stays on `docs/<developer>-<project>-workspace`.
 For full architectural rationale and design rules, see [architecture.md](architecture.md) Â§2 and Â§6.
 
 ## 2. Before cloning (once per PC)
@@ -106,7 +106,7 @@ steps are in [developer_note.md](developer_note.md) ("New developer setup").
 
    Answer its questions: the **group** (an existing one or a new one; it never guesses), each
    **repository URL**, and **yes** for each repository to clone into `active_workspace/`.
-   It creates `docs/storefront-workspace`, limits the copy to this project's documents,
+   It creates `docs/<my-user>-storefront-workspace`, limits the copy to this project's documents,
    registers the repositories, and prints an **ALL SYSTEMS INTEGRATED - OK TO DEVELOP** banner in the CLI. Nothing is committed yet.
 
 4. Say **checkpoint** to commit, push, and open the pull request, then merge it myself on GitHub.
@@ -133,7 +133,7 @@ When a project is already registered in the library, setting up the fresh clone 
    `/add-project` automatically infers the project name from `storefront-library`, sees it already exists in `workspace_knowledge/<group>/storefront/`, and configures the clone in one step:
    - Auto-detects the project's group from the repository tree (no prompting needed).
    - Configures sparse-checkout so other projects are hidden.
-   - Switches to `docs/storefront-workspace`.
+   - Switches to `docs/<my-user>-storefront-workspace`.
    - Reads the registered repositories in `workspace_knowledge/<group>/storefront/README.md` and offers to clone each into `active_workspace/`.
 
    When complete, the CLI explicitly prints an **ALL SYSTEMS INTEGRATED - OK TO DEVELOP** banner confirming:
@@ -160,7 +160,7 @@ branch rules (for example, task branches from `staging`).
 
 | What | How |
 |---|---|
-| Library changes merged from other copies | Run `/sync-library` (or say **continue**); it fetches and merges `origin/staging` into `docs/<project>-workspace` |
+| Library changes merged from other copies | Run `/sync-library` (or say **continue**); it fetches and merges `origin/staging` into `docs/<developer>-<project>-workspace` |
 | Rule updates from the template | In the full copy, once delivered to the template's `main`: `git fetch origin`, `git switch --no-track -c docs/template-update origin/staging`, `git fetch template`, `git merge template/main`, then **open a PR** to `staging` and merge it on GitHub. Project copies get it on their next **continue** |
 | Delivering to `main` | When I decide: a pull request from `staging` to `main` (say **deliver to main**), merged by me on GitHub |
 | Changing a shared rule | Clone the template, change it on a `docs/` branch, and open a pull request there, not only in one library |
@@ -175,4 +175,4 @@ branch rules (for example, task branches from `staging`).
 | `active_workspace/<repo-name>/` already exists | Inspect it before anything else; never overwrite or delete it |
 | The hook fails with "python not found" | Install Python or put it on the `PATH`, then restart Claude Code |
 | VS Code's Source Control doesn't list the code clones | Open the copy's root folder itself (its `.vscode/settings.json` scans `active_workspace/`), then run **Developer: Reload Window**. Still missing: **Git: Open Repository** and pick `active_workspace/<repo-name>` |
-| Pushing to `staging` or `main`, or merging, is blocked | Intended: work goes through `docs/<project>-workspace` and a pull request to `staging` I merge on GitHub |
+| Pushing to `staging` or `main`, or merging, is blocked | Intended: work goes through `docs/<developer>-<project>-workspace` and a pull request to `staging` I merge on GitHub |

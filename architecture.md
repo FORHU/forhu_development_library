@@ -297,11 +297,11 @@ The skill handles both new projects and fresh clones:
      `workspace_knowledge/README.md` if new).
   5. Sets up sparse-checkout to limit the copy to `<project>`.
   6. Registers repositories and creates each one's `repositories/<repo-name>/README.md`.
-  7. Records its GitHub Project board and sets up `docs/<project>-workspace`.
+  7. Records its GitHub Project board and sets up `docs/<developer>-<project>-workspace`.
 - **Existing project (fresh clone):**
   When `<project>` is already registered in `workspace_knowledge/<group>/<project>/`, it
   auto-detects the group without asking, applies sparse-checkout to isolate the project's
-  documents, switches to `docs/<project>-workspace`, and offers to clone each registered
+  documents, switches to `docs/<developer>-<project>-workspace`, and offers to clone each registered
   repository into `active_workspace/`.
 
 ### 4.7 Requirements
@@ -641,7 +641,8 @@ Token cost depends on what an agent reads, not on how many folders exist.
 9. When the user explicitly requests a checkpoint or turning point, follow section 15
    for the library. A bare checkpoint authorizes strictly the standard library checkpoint workflow:
    save task resume points, update linked issue board statuses, write the daily report summary,
-   review library diffs, commit the library branch, push it, open its pull request to `staging`,
+   review library diffs, commit on the developer branch (`docs/<developer>-<project>-workspace`), push it,
+   open its pull request to `staging`, fetch latest staging, merge and auto-resolve safe conflicts,
    verify CI (N/A if no workflows configured, BLOCKED if expected workflows missing, or all active checks passing),
    and automatically merge the pull request into `staging` (`gh pr merge <pr-number> --merge`).
    Delivery pull requests from `staging` to `main` remain strictly manual on GitHub by the human maintainer.
@@ -880,14 +881,13 @@ From the root, agents work in a clone through its path, for example
   whose rules use `staging`, so every repository works the same way. The default branch on
   GitHub can stay `main`; copies sync from `origin/staging`.
   Because `staging` is the continuous integration branch, pull requests from task and workspace branches target `staging` and trigger CI workflows. When a pull request is opened, the agent checks `gh pr checks <pr-number>`: if no workflows exist in `.github/workflows/`, report `N/A â€” no CI configured`; if workflows exist but report no checks, treat as `BLOCKED â€” expected checks missing`; in repositories with active workflows, all reported checks must pass before reporting ready for review.
-- **One project, one branch:** a project copy (section 6.5) does all its library work on one
-  long-lived branch, `docs/<project>-workspace`, created once from the latest `origin/staging`
-  without tracking it (`git switch --no-track -c docs/<project>-workspace origin/staging`, so a
-  bare push can't target `staging`), by `/add-project` or on first need, and only if it exists
-  neither locally nor on `origin`. It is never left for per-task branches. Each checkpoint
-  merges the latest `origin/staging` into it and opens a new pull request to `staging` when
-  none is open; after the user merges one, work continues on the same branch. A full copy has no fixed project, so it
-  uses a descriptive branch per change, such as `docs/<short-description>`.
+- **One developer, one project workspace branch:** a project copy (section 6.5) does its library work on a
+  dedicated developer workspace branch, `docs/<developer>-<project>-workspace` (e.g. `docs/rmValdez-foxpassport-workspace`),
+  created from the latest `origin/staging` without tracking it (`git switch --no-track -c docs/<developer>-<project>-workspace origin/staging`,
+  so a bare push can't target `staging`). Because each developer maintains their own branch, push collisions between
+  teammates are eliminated. Each checkpoint pushes the developer branch, fetches and merges `origin/staging`, resolves safe conflicts
+  automatically (or halts on semantic conflicts), verifies CI, and auto-merges into `staging` via `gh pr merge <pr> --merge`.
+  A full copy has no fixed project, so it uses a descriptive branch per change, such as `docs/<short-description>`.
   Creating a local branch needs no authorization; committing, pushing, and opening a pull
   request each need the user's explicit request (section 15), and agents never merge: the user
   merges every pull request manually on GitHub. Branch protection, reviews, and checks are
@@ -1030,26 +1030,45 @@ The canonical procedure is the [checkpoint skill](.claude/skills/checkpoint/SKIL
    files directly in it), and no clone has been added as an embedded repository.
 7. **Check quality.** Links resolve and no template placeholders remain in finished documents. If the
    structure or conventions changed, update this document.
-8. **Commit, sync, push, and open the pull request.** Confirm the Git author identity and
-   the GitHub login, add the developer to `updated_by` on every changed document, then commit on the library
-   branch, never on a protected branch, with a message summarizing the session.
-   - **Merge teammates' checkpoints:** `git pull origin <branch>` (several developers share a project's `docs/<project>-workspace` branch).
-   - **Merge latest staging:** `git pull origin staging` (merges upstream changes from other projects or features).
-   - **Merge conflict recovery:** If merging `origin/staging` or teammates' checkpoints produces merge conflicts:
-     1. *Stop immediately:* Never commit or push unresolved conflict markers or broken intermediate states.
-     2. *Report affected files:* List the conflicting files and show the conflict context to the user.
-     3. *Resolution:* If the conflict is solely in mechanical metadata (such as merging `updated_by: []` list entries), combine both lists in chronological order without removing names. If the conflict involves document content or semantic ambiguity, halt and wait for human instruction.
-     4. *Never force-push:* Never use `git push --force` or `--force-with-lease` under any circumstances to bypass a rejected push or merge conflict.
-   - **Concurrent push recovery:** If `git push origin <branch>` is rejected because a teammate pushed a checkpoint concurrently, recover cleanly without force-pushing: run `git pull origin <branch>` to fetch and integrate their commit following the merge conflict recovery steps above. Once clean, push again.
-   - **Pull request creation or update:** Check `gh pr list --head <branch> --state open`. If an open PR already exists for the branch, it updates automatically with the push; if none is open, create one: `gh pr create --base staging --head <branch> --title "<summary>" --body "<what changed and why>"`.
-   - **Verify CI:** Run `gh pr checks <pr-number>` to verify continuous integration. Inspect `.github/workflows/`: if no workflows exist in the repository, record `CI: N/A (no CI configured)` and proceed; if workflows are defined but no checks are reported, record `CI: BLOCKED (expected checks missing)` and investigate; if checks run, verify all pass (`CI: PASSED`) before auto-merging.
-   - **Auto-merge staging PR:** Once CI passes (or is `N/A`), automatically merge the pull request into `staging`: `gh pr merge <pr-number> --merge`. Then fetch and fast-forward local `staging` (`git fetch origin staging && git merge origin/staging --ff-only`). Delivery pull requests from `staging` to `main` remain strictly manual on GitHub by the human maintainer.
+8. **Commit, sync, conflict check, and auto-merge to staging:**
+   Confirm the Git author identity and GitHub login, add the developer to `updated_by` on every changed document, then commit on the developer branch (`docs/<developer>-<project>-workspace`), never on a protected branch. Follow this 10-step automated integration procedure:
+   1. *Commit changes:* Commit with a message summarizing the session.
+   2. *Push developer branch:* `git push -u origin <branch>`. Since each developer has their own branch, push collisions with teammates are eliminated. Never force-push.
+   3. *Create or update PR targeting staging:* Check `gh pr list --head <branch> --state open`. If none is open, create one: `gh pr create --base staging --head <branch> --title "<summary>" --body "<what changed and why>"`.
+   4. *Fetch latest staging:* `git fetch origin staging`.
+   5. *Merge staging into developer branch:* `git merge origin/staging` to detect and integrate any recent merges from other teammates or projects.
+   6. *Conflict Policy & Resolution:* Apply the policy table below:
+      | Situation | Agent Behavior |
+      |---|---|
+      | Different files modified | Automatically merge |
+      | Different sections modified in same file | Automatically merge |
+      | Same file, different non-overlapping lines | Automatically merge |
+      | Frontmatter author lists (`updated_by: [...]`) | Merge unique authors chronologically |
+      | Same lines, different content | Investigate and resolve only if intent is unambiguous |
+      | Conflicting architectural decisions | Stop immediately and ask user |
+      | Deleted file vs modified file | Stop immediately and ask user |
+      | Product behavior changes | Stop immediately and ask user |
+      | Tests or validations fail after resolution | Stop immediately and report |
+      If safe, resolve, commit resolution, and push to the developer branch. If semantic or ambiguous, halt and report conflicting lines for human instruction.
+   7. *Run validation & CI checks:* Verify links, quality checks, and CI gate: `gh pr checks <pr-number>`. If `.github/workflows/` is missing, log `N/A (no CI configured)`; if workflows exist but report no checks, treat as `BLOCKED (expected checks missing)`; active checks must pass (`PASSED`).
+   8. *Auto-merge pull request into staging:* Once safe conflicts are resolved and CI passes, automatically merge the PR: `gh pr merge <pr-number> --merge`. Confirm clean merge. (Delivery PRs to `main` remain strictly manual on GitHub).
+   9. *Fast-forward local staging:* `git fetch origin staging && git merge origin/staging --ff-only`.
+   10. *Update task records & report:* Record branch, PR, merge status, and resume point. Report saved items, merge status, CI checks, and next steps.
    Record the library branch, pull request, merge status, and CI status in each task's resume point. This step applies only to
    the library; code clones in `active_workspace/` are committed and pushed only when explicitly named in the user's request (step 4).
 9. **Report** what was saved (including the report summaries), the library pull request, what validation was performed, any
    failures, and where each task resumes.
 
-### 15.2 Resuming
+### 15.2 Checkpoint safeguards
+1. Never force-push (`git push --force` or `--force-with-lease`).
+2. Never discard another developer's commits.
+3. Always fetch the latest staging before opening or updating a PR.
+4. Merge the latest staging into the developer branch before merging to staging.
+5. Run validation after conflict resolution.
+6. Verify PR mergeability and CI again before merging.
+7. If a conflict changes product behavior or architecture, require human approval.
+
+### 15.3 Resuming
 
 The canonical procedure is the [resume skill](.claude/skills/resume/SKILL.md) (`/resume`).
 
@@ -1058,7 +1077,7 @@ When the user asks to continue or resume:
 1. Fetch the library (`git fetch origin`), so project READMEs and resume points include
    checkpoints merged into `staging` from other copies or machines. If the working tree has
    uncommitted changes, report them before pulling.
-   Switch to the project's `docs/<project>-workspace` branch, pull it, and merge
+   Switch to the project's `docs/<developer>-<project>-workspace` branch, pull it, and merge
    `origin/staging` into it: resume points from a checkpoint whose pull request isn't merged yet exist only there.
    In a full copy, list open library pull requests (`gh pr list`) and switch to this work's
    branch instead.
