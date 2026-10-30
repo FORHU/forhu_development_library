@@ -1,9 +1,9 @@
 ---
 title: Role-based navigation, dashboard switching and access control
 status: active
-updated: 2026-10-29
+updated: 2026-10-30
 created_by: As3l
-updated_by: []
+updated_by: [As3l]
 owner: As3l
 ---
 
@@ -25,22 +25,30 @@ owner: As3l
     (As3l, 2026-10-29)
   - Published a private before/after page of drawn mockups for review:
     https://claude.ai/artifact/53WNEtt1e3Nok3EFkAZ669 (As3l, 2026-10-29)
+  - Reran lint, type-check and test (81 files, 562 tests: passed), committed `68245bb4`,
+    pushed, and opened PR #200 into `staging`
+    (https://github.com/FORHU/fox-passport-republic-app/pull/200), with `Closes #199`.
+    CI `Lint, Build & Test` passed. (As3l, 2026-10-30)
+  - PR #200 hit merge conflicts with `staging` (the new shared `BackButton`); they were
+    resolved on GitHub with "accept both", which left `src/app/scanner/page.tsx` with an
+    un-imported `Link` and two back buttons (CI lint failed). Fixed with one role-aware
+    `BackButton href={back}`, committed `3172bcfc` and pushed; lint and type-check pass and
+    CI `Lint, Build & Test` passes again. (As3l, 2026-10-30)
 - **Next steps:**
+  0. Check `/scanner` as a plain user ("Passport" to `/user`) and a creator ("Dashboard").
   1. Browser check on `pnpm dev`, for each role (see the plan's Verification).
   2. Draft the separate issues (old headers, group A, group C, bugs) and create each only
      on the user's confirmation.
-  3. Commit, push and open a pull request into `staging` only when the user asks. Add
-     `Closes #199` to its body, and check that `gh pr checks` passes before calling it
-     ready.
+  3. Ask the repo owner to review PR #200. Merging is manual on GitHub.
 - **Working branches:** library: `docs/foxpassport-workspace` (pull request:
   https://github.com/FORHU/forhu_development_library/pull/52);
   `fox-passport-republic-app`: `fix/role-based-navigation` (from `origin/staging`
-  `e6f940b3`), uncommitted changes
+  `e6f940b3`), pull request #200 into `staging`
 - **Issues:** `fox-passport-republic-app#199`
   (https://github.com/FORHU/fox-passport-republic-app/issues/199), board status `In progress`
 - **Blockers and open questions:** the "Venue listings open with a Foxer role" message
   contradicts the public venue map; that's for the user to decide.
-- **Last verified:** 2026-10-29
+- **Last verified:** 2026-10-30
 
 ## Objective
 

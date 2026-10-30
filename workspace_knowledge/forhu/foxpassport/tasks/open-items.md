@@ -1,7 +1,7 @@
 ---
 title: FoxPassport open items
 status: active
-updated: 2026-10-29
+updated: 2026-10-30
 updated_by: [As3l, eyyannnn]
 ---
 
@@ -14,6 +14,7 @@ Saved as `workspace_knowledge/forhu/foxpassport/tasks/open-items.md`. Carries fo
 - **State:** in progress
 - **Current milestone:** Core MVP features delivered and live on dev (sign-in links, back-button fixes, payment expiry status, unattended event flagging, app #197 stale nav cleanup). Historical delivery details in [2026-10-28 report](../report_summary/2026-10-28.md).
 - **Done 29 Oct:** app PR #197 (stale nav cleanup) was merged into `staging` on 28 Oct, and app PR #198 (land on a dashboard after login, one top bar) on 29 Oct; task record [land-on-dashboard-after-login](../repositories/fox-passport-republic-app/tasks/land-on-dashboard-after-login.md). Follow-up work is under way as app issue #199, task record [role-based-navigation](../repositories/fox-passport-republic-app/tasks/role-based-navigation.md). (As3l, 2026-10-29)
+- **Done 30 Oct:** username rules enforced on every write path (API PR #217, app PR #205, both merged into `staging`); task record [enforce-username-rules](enforce-username-rules.md). App PR #202 (venue card, asset pills, `BackButton`) merged into `staging`. App PR #200 (#199) had its merge conflict fixed and CI passes; it awaits review. A delivery schedule to Nov 9 for As3l's board items is a private Artifact: https://claude.ai/artifact/CFAgu5D5DnJXCwP5FgTXF1. (As3l, 2026-10-30)
 - **Mobile, 29 Oct:** from the developer's handoff; mobile `staging` HEAD `97f4301` was confirmed with `git fetch`, the rest was not re-checked. All mobile work is merged into `staging`, there are no open pull requests in mobile or the API, and CI on mobile `staging` is green; mobile `main` is 171 commits behind. Merged: author profile with bio and social links, Passport, the Republic feed (post screen, drafts, loading skeleton, tabs, video upload), gear bids, the add/edit service and gear form, and Talent, Performer and Gear role applications. Still only on the web: Venue, Event Foxer, Organizer and Investor applications, and resubmission. Nothing has been run on a phone yet. (eyyannnn, 2026-10-29)
 - **Next steps:**
   1. Finish app issue #199 (see its task record).
