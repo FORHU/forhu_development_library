@@ -1,14 +1,14 @@
 # Agent instructions
 
-Markdown library holding clones in `active_workspace/`. Run clone commands with `git -C active_workspace/<repo> ...`.
+Holds clones in `active_workspace/`. Run clone commands with `git -C active_workspace/<repo> ...`.
 
-Derived from `development_library_template`. Shared files change only in template via PR to `staging`, then `main`. Never edit shared files in a copy.
+Shared files change only in template via PR to `staging`, then `main`. Never edit shared files in a copy.
 
-`<project>-library` isolates `workspace_knowledge/` via sparse-checkout. Never disable it. In a full library, confirm project scope first.
+`<project>-library` isolates `workspace_knowledge/` via sparse-checkout. In a full library, confirm scope first.
 
 ## Working on a task
 
-1. **Registry:** Check project `README.md` Repositories table. Inspect unknown repos first. Run [`/add-project`](.claude/skills/add-project/SKILL.md) for new projects.
+1. **Registry:** Check project `README.md` Repositories table. Use [`/add-project`](.claude/skills/add-project/SKILL.md) for new projects.
 2. **Cloning:** Clone to `active_workspace/<repo>/` only with user consent. Never overwrite.
 3. **Progressive loading:**
    - *Layer 1 (Global):* This file (500–1,000 tokens).
@@ -35,7 +35,7 @@ Derived from `development_library_template`. Shared files change only in templat
 
 11. **Safety:**
     - Never commit, push, or open PR without authorization. Checkpoint requires user request.
-    - **Auto-merge staging:** Merge staging PRs (`gh pr merge <num> --merge`) once CI passes. Delivery to `main` is strictly manual.
+    - **Integration trigger:** PR creation is for readiness; [`/checkpoint`](.claude/skills/checkpoint/SKILL.md) is the sole integration trigger that resolves safe conflicts, verifies CI, and auto-merges to `staging`. Delivery to `main` is manual.
     - **Never delete branches:** Preserve for audit/recovery.
     - **Protected branches:** `staging`, `main`, `master`. Never push/commit to them (see [hooks](knowledge/antigravity/hooks.md)).
     - **Staging-first:** Task PRs target `staging`. Delivery to `main` is manual.
