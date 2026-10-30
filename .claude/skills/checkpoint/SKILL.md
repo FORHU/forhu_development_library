@@ -1,6 +1,6 @@
 ---
 name: checkpoint
-description: Saves the session so work can resume later in this development library - updates task resume points and the board status of their linked issues, reviews the library diff, commits the library branch, pushes it, and opens or updates its pull request to staging. Use when the user says "checkpoint" or "turning point", or runs /checkpoint, usually when stopping for now.
+description: Saves the session so work can resume later in this development library - updates task resume points, commits the developer branch, pushes it, opens/updates its PR to staging, resolves safe conflicts, verifies CI, auto-merges into staging, and syncs local staging. Use when the user says "checkpoint" or "turning point", or runs /checkpoint.
 ---
 
 # Checkpoint
@@ -17,9 +17,9 @@ The user saying "checkpoint" or "turning point", or running `/checkpoint`, autho
   worked on this session to the option mapped to the task's state, and closing a linked
   issue whose pull request has been merged into `staging` (step 1). Nothing else on GitHub:
   no new issues, no comments, and no other closing.
-- **Merging:** never, not even if the user asks in the same request. Open or update the pull
-  request and report its link; the user merges it manually on GitHub. (A PC-wide hook also
-  blocks `gh pr merge`.)
+- **Merging into staging:** authorized automatically once safe conflicts are resolved and CI
+  verification passes (`gh pr merge <number> --merge`). Delivering `staging` to `main` remains
+  strictly manual on GitHub. (A PC-wide hook blocks `gh pr merge` targeting `main` or `master`.)
 
 Never commit to or push a protected branch, `staging` or `main` (a hook also blocks it). Commits and pull requests carry
 no AI attribution: no `Co-Authored-By`, no "Generated with" lines.

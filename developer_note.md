@@ -4,7 +4,7 @@ Keywords I use with agents. Agents add to this list whenever a new shortcut is c
 
 | Keyword | Use |
 |---|---|
-| **checkpoint** / **turning point** | Stop for now: save where each task is (next step, branches), write my report summary for today in the project's `report_summary/` folder, with a section per repository worked on (`YYYY-MM-DD-<my-github-username>.md`: a short plain-language summary anyone can read, then the details: what we've done today, current tasks, next tasks, completed, blockers), commit the library branch, push it, and open a pull request to `staging`. Code repositories are committed only if I name them. I merge the pull request myself on GitHub. |
+| **checkpoint** / **turning point** | Stop for now: save where each task is (next step, branches), write my report summary for today in the project's `report_summary/` folder, with a section per repository worked on (`YYYY-MM-DD-<my-github-username>.md`), commit the developer workspace branch, push it, open/update its pull request to `staging`, resolve safe conflicts, verify CI, auto-merge into `staging`, and sync local staging. Code repositories are committed only if I name them. Delivering `staging` to `main` is manual on GitHub. |
 | **continue** / **resume** | Pick up from the last checkpoint's next step, on the project's `docs/<project>-workspace` branch. Only my own open tasks; teammates' are listed by owner. |
 | **commit library** | Commit only the library's changes, on the project's `docs/<project>-workspace` branch (never `staging` or `main`). No push. |
 | **commit project** | Commit only this project's code repositories: one commit per changed repository, each on its own task branch following that repository's rules (for example, a branch from `staging`). No push. **commit project api** (or another repository) limits it to one. |
@@ -13,7 +13,7 @@ Keywords I use with agents. Agents add to this list whenever a new shortcut is c
 | **create issue** | Draft a GitHub issue (feature, bug, chore) in one of this project's repositories, show it to me, and after I confirm create it and add it to the project's board with a status. If the board isn't recorded yet, the agent checks which board the repositories use, or asks me. |
 | **commit this** / **open a PR** | Allowed anytime when I say it explicitly, for the repositories I name. |
 
-Agents never merge. I review and merge every pull request myself on GitHub.
+/checkpoint auto-merges staging PRs after CI verification. Delivery PRs from staging to main are strictly manual on GitHub.
 Agents never delete branches, even after a merge; I delete one myself if I ever want to.
 Everything goes to `staging` first, in the library, the template, and the code repositories;
 I deliver `staging` to `main` by hand when I decide. Agents never commit to or push either one.
@@ -162,7 +162,7 @@ clean on `main`.
    checkpoint
    ```
 
-7. Review and merge the pull request myself on GitHub (agents never merge).
+7. Checkpoint automatically verifies CI and merges the pull request into `staging`. Delivery to `main` is merged manually on GitHub.
 
 8. Next time, from the same folder:
 
@@ -240,8 +240,8 @@ git merge template/main
 ```
 
 The first time, if my library existed before the template, add `--allow-unrelated-histories` to
-the merge. Then say **open a PR** in Claude Code (or push the branch and open it to `staging`
-myself) and merge it on GitHub. Each project copy gets the update on its next **continue**.
+the merge. Then say **checkpoint** in Claude Code to push the branch, open the PR to `staging`,
+verify CI, and auto-merge. Each project copy gets the update on its next **continue**.
 
 To change a shared rule myself, make the change in a clone of the template on a `docs/` branch
 and open a pull request to the template's `staging` there, not only in my library.
