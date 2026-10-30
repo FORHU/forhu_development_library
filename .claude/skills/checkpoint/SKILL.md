@@ -1,6 +1,6 @@
 ---
 name: checkpoint
-description: Saves the session so work can resume later in this development library - updates task resume points, commits the developer branch, pushes it, opens/updates its PR to staging, resolves safe conflicts, verifies CI, auto-merges into staging, and syncs local staging. Use when the user says "checkpoint" or "turning point", or runs /checkpoint.
+description: Saves the session so work can resume later in this development library - updates task resume points, commits the developer branch, pushes it, opens/updates its PR to staging, resolves safe conflicts, verifies CI, auto-merges project copies into staging (or leaves core library PRs for manual review), and syncs local staging. Use when the user says "checkpoint" or "turning point", or runs /checkpoint.
 ---
 
 # Checkpoint
@@ -17,9 +17,12 @@ The user saying "checkpoint" or "turning point", or running `/checkpoint`, autho
   worked on this session to the option mapped to the task's state, and closing a linked
   issue whose pull request has been merged into `staging` (step 1). Nothing else on GitHub:
   no new issues, no comments, and no other closing.
-- **Merging into staging:** authorized automatically once safe conflicts are resolved and CI
-  verification passes (`gh pr merge <number> --merge`). Delivering `staging` to `main` remains
-  strictly manual on GitHub. (A PC-wide hook blocks `gh pr merge` targeting `main` or `master`.)
+- **Merging into staging:**
+  - **Project copies (`<name>-library`):** Authorized automatically once safe conflicts are resolved
+    and CI verification passes (`gh pr merge <number> --merge`).
+  - **Core library copies (`development_library`, `development_library_template`):** PRs targeting `staging`
+    are opened for maintainer review and merged manually on GitHub, since core architectural changes govern all projects.
+  - **Delivering `staging` to `main`:** Strictly manual on GitHub across all repositories. (A PC-wide hook blocks `gh pr merge` targeting `main` or `master`.)
 
 Never commit to or push a protected branch, `staging` or `main` (a hook also blocks it). Commits and pull requests carry
 no AI attribution: no `Co-Authored-By`, no "Generated with" lines.
@@ -113,12 +116,15 @@ no AI attribution: no `Co-Authored-By`, no "Generated with" lines.
      - If no workflows are configured: record `CI: N/A (no CI configured)`.
      - If workflows exist but `gh pr checks` reports no checks: record `CI: BLOCKED (expected checks missing)`. Do not merge until workflows trigger.
      - If checks run: confirm all pass (`pass`). If any check fails, record `CI: FAILED`, triage (`gh run view --log-failed`), commit/push fixes, and re-verify. Never merge failing PRs.
-   - **Step 8: Auto-merge pull request targeting `staging`:**
-     Once safe conflicts are resolved and CI verification passes (or is `N/A`), automatically merge the PR into `staging`:
-     `gh pr merge <number> --merge`. Confirm it merges cleanly (`Merged`).
+   - **Step 8: Auto-merge pull request targeting `staging` (Project copies only):**
+     - In a project copy (`<name>-library`), once safe conflicts are resolved and CI verification passes (or is `N/A`),
+       automatically merge the PR into `staging`: `gh pr merge <number> --merge`. Confirm it merges cleanly (`Merged`).
+     - In a core library copy (`development_library` or `development_library_template`), do NOT auto-merge: report the pull
+       request link for the maintainer to inspect and merge manually on GitHub.
      (Note: delivery pull requests from `staging` to `main` are never auto-merged; they remain strictly manual on GitHub).
    - **Step 9: Fast-forward local staging:**
-     `git fetch origin staging && git merge origin/staging --ff-only`.
+     In project copies that auto-merged: `git fetch origin staging && git merge origin/staging --ff-only`.
+     In core library copies: local staging is fast-forwarded after the maintainer merges the PR on GitHub.
    - **Step 10: Update task records & report:**
      Record the library pull request link, merge status, and resume point in each task.
 9. **Report:** what was saved (including the report summary), board status changes, the
@@ -134,7 +140,7 @@ no AI attribution: no `Co-Authored-By`, no "Generated with" lines.
   | PR creation | Create PR targeting `staging`, but do not merge |
   | PR update | Update PR, but do not merge |
   | Conflict detection | Check and report |
-  | `/checkpoint` | Run integration: fetch staging, resolve safe conflicts, validate, and auto-merge |
+  | `/checkpoint` | Run integration: fetch staging, resolve safe conflicts, validate, and auto-merge (project copies only; core library PRs merged manually) |
   | Manual PR merge | Governed by repository permissions and policy (e.g. human delivery to `main`) |
 - **Sole Integration Trigger:** `/checkpoint` is the sole authorized automation that merges into `staging`. Disable external bots or workflows that auto-merge PRs independently.
 - **Never force-push:** (`git push --force` or `--force-with-lease`).
