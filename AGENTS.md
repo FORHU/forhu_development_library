@@ -28,6 +28,7 @@ Shared files (rules, skills, templates) change first in the maintainer's `develo
 6. **Canonical docs:** Search first; update canonical files rather than duplicating.
 7. **Layout:** Specs/tasks/reports in `workspace_knowledge/<group>/<project>/` (multi-repo at project root, single-repo in `repositories/<repo>/`); reusable knowledge in `knowledge/`. No docs in clones.
    - *Per developer:* Tasks in `tasks/<github-username>/<task>.md`; reports in `report_summary/<github-username>/YYYY-MM-DD.md` (project level only). `requirements/`, `decisions/`, and READMEs stay shared. Never write in a teammate's folder.
+7b. **Library updates:** A shared change that needs a manual step from each developer also adds `library_updates/YYYY-MM-DD-<title>.md` ([format](library_updates/README.md)). `/resume` shows yours; applying one adds your login to its `applied_by`.
 8. **Tasks:** Track substantial work with `templates/task-template.md`. Mark `done` only when verified.
 9. **Knowledge:** Record verified facts in project docs; mark unverified as `Pending`.
 10. **Attribution:** No secrets. Track author in front matter (`created_by`, `updated_by`). Add new devs to **Team** table. Never delete others' docs (mark `deprecated`).
