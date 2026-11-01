@@ -1,6 +1,6 @@
 ---
 name: checkpoint
-description: Saves the session so work can resume later in this development library - updates task resume points, commits the developer branch, pushes it, opens/updates its PR to staging, resolves safe conflicts, verifies CI, auto-merges project copies into staging (or leaves core library PRs for manual review), and syncs local staging. Use when the user says "checkpoint" or "turning point", or runs /checkpoint.
+description: Saves the session so work can resume later in this development library - updates task resume points, commits the developer branch, and pushes it. When a task was verified done, it also opens each touched code repository's PR to staging (never merged) and integrates the library - opens its PR to staging, resolves safe conflicts, verifies CI, auto-merges project copies into staging (or leaves core library PRs for manual review), and syncs local staging. Use when the user says "checkpoint" or "turning point", or runs /checkpoint, and when a task is verified done.
 ---
 
 # Checkpoint
@@ -9,10 +9,22 @@ description: Saves the session so work can resume later in this development libr
 
 The user saying "checkpoint" or "turning point", or running `/checkpoint`, authorizes exactly:
 
-- **Library:** commit on the library branch, push that branch, open or update its pull request
-  to `staging`. Delivering `staging` to `main` is the developer's, done by hand.
+- **Library:** commit on the library branch and push that branch. Its pull request to
+  `staging` is opened and integrated (step 8, Steps 3–9) only when a task completed (below) or
+  the user asks ("checkpoint and merge"). Delivering `staging` to `main` is the developer's,
+  done by hand.
 - **Code repositories:** nothing, unless the user names them in the request ("checkpoint, and
-  commit the API"). If unclear, ask.
+  commit the API") or a task completed. If unclear, ask.
+
+**Task completion** (a task's state became `done` this session, verified as in
+[AGENTS.md](../../../AGENTS.md) step 8) authorizes, without asking the developer:
+
+- In each code repository the task touched: commit on its task branch, push it, and open its
+  pull request to `staging` with `Closes #<issue>` (step 4). Never merge it.
+- The full library integration (step 8, Steps 1–10).
+
+If checks failed, were skipped, or are blocked, the task isn't `done`: report it and open no
+pull request.
 - **Project board and issues:** moving the board status of issues linked in the task records
   worked on this session to the option mapped to the task's state, and closing a linked
   issue whose pull request has been merged into `staging` (step 1). Nothing else on GitHub:
@@ -30,12 +42,13 @@ no AI attribution: no `Co-Authored-By`, no "Generated with" lines.
 ## Steps
 
 1. **Save task state.** For every task worked on, update the **Status and resume point**
-   section of its task record (`workspace_knowledge/<group>/<project>/tasks/<task>.md`, or
-   `<project>/repositories/<repo-name>/tasks/<task>.md` for a one-repository task): state, done so far,
+   section of its task record (`workspace_knowledge/<group>/<project>/tasks/<github-username>/<task>.md`, or
+   `<project>/repositories/<repo-name>/tasks/<github-username>/<task>.md` for a one-repository task): state, done so far,
    next steps (starting with the very next action), working branches (library branch and pull
    request, each code repository's branch and working-tree status), blockers and open
    questions, last verified date. Create a task record from `templates/task-template.md` for
-   ongoing work that has none, with `created_by` and `owner` set to the developer.
+   ongoing work that has none, in the developer's own `tasks/<github-username>/` folder, with
+   `created_by` and `owner` set to the developer. Never edit a task in a teammate's folder.
 
    For each linked issue (the **Issues** line), sync its status on each board it is on with
    the task's state, using the project README's **Status mapping** (`planned`,
@@ -54,7 +67,7 @@ no AI attribution: no `Co-Authored-By`, no "Generated with" lines.
    got done and why it matters, what's next, what's blocked; no branches, commands, paths, or
    pull request numbers), then the **Details** for the team: **What we've done today**,
    **Current tasks**, **Next tasks**, **Completed**, and **Blockers**. It is saved as
-   `workspace_knowledge/<group>/<project>/report_summary/YYYY-MM-DD-<github-username>.md`:
+   `workspace_knowledge/<group>/<project>/report_summary/<github-username>/YYYY-MM-DD.md`:
    the developer's whole day across every repository and the library, with a section per
    repository worked on. Reports live only at the project level, never in repository
    folders.
@@ -65,8 +78,13 @@ no AI attribution: no `Co-Authored-By`, no "Generated with" lines.
 3. **Project status.** If the project's state changed, update its README's Current status.
 4. **Code clones.** For each clone in `active_workspace/` with changes, report its branch and
    uncommitted work. Commit, push, or open a pull request there only if the user named that
-   repository, following its own rules (branch from and target the branch its `AGENTS.md`
-   says, such as `staging`). Record the branch either way.
+   repository or a task touching it completed, following its own rules (branch from and target
+   the branch its `AGENTS.md` says, such as `staging`). For a completed task, in each repository
+   it touched: commit on the task branch, `git push -u origin <task-branch>`, then, if
+   `gh pr list --repo <owner>/<repo> --head <task-branch> --state open` shows none,
+   `gh pr create --repo <owner>/<repo> --base staging --head <task-branch> --title "<title>" --body "<summary>\n\nCloses #<issue>"`,
+   and run `gh pr checks` (same CI gate as step 8, Step 7). Never merge a code pull request.
+   Record the branch, and the pull request link, on the task either way.
 5. **Review the library diff** (`git status`, `git diff`, including untracked files) for
    secrets, credentials, and sensitive data. If any are found, stop and report.
    - **Deleted, moved, or renamed documents:** `git diff -M --name-status --diff-filter=DR HEAD`
@@ -81,7 +99,9 @@ no AI attribution: no `Co-Authored-By`, no "Generated with" lines.
 7. **Check quality.** Links resolve, no template placeholders remain in finished documents,
    `git diff --check` is clean. If structure or conventions changed, `architecture.md` is
    updated. If a user shortcut changed, `developer_note.md` is updated.
-8. **Commit, sync, conflict check, and auto-merge to staging:**
+8. **Commit, sync, conflict check, and auto-merge to staging.** A mid-task checkpoint runs
+   only Steps 1–2 and Step 10 (the work is saved on the pushed branch; `/resume` pulls it).
+   Steps 3–9 run only when a task completed this session or the user asked to integrate:
    - If on a protected branch, first move the work to the developer's library branch: in a project copy,
      `docs/<developer>-<project>-workspace` (`git switch --no-track -c docs/<developer>-<project>-workspace` keeps the
      changes; where `<developer>` is `gh api user --jq .login`); in a full copy, `git switch --no-track -c docs/<short-description>`.
@@ -127,8 +147,9 @@ no AI attribution: no `Co-Authored-By`, no "Generated with" lines.
      In core library copies: local staging is fast-forwarded after the maintainer merges the PR on GitHub.
    - **Step 10: Update task records & report:**
      Record the library pull request link, merge status, and resume point in each task.
-9. **Report:** what was saved (including the report summary), board status changes, the
-   library pull request link, merge status into `staging`, CI check status on the PR to `staging` (passed, failed, or none configured),
+9. **Report:** what was saved (including the report summary), board status changes, each
+   code pull request opened for a completed task, the library pull request link (or that none
+   was opened because no task completed), merge status into `staging`, CI check status on the PR to `staging` (passed, failed, or none configured),
    each check run as passed, failed, skipped (with the reason), or blocked, and where each task resumes.
 
 ## Important Safeguards & Enforcement
@@ -140,7 +161,8 @@ no AI attribution: no `Co-Authored-By`, no "Generated with" lines.
   | PR creation | Create PR targeting `staging`, but do not merge |
   | PR update | Update PR, but do not merge |
   | Conflict detection | Check and report |
-  | `/checkpoint` | Run integration: fetch staging, resolve safe conflicts, validate, and auto-merge (project copies only; core library PRs merged manually) |
+  | `/checkpoint` (mid-task) | Commit and push the developer branch only |
+  | `/checkpoint` (task completed) | Open code PRs (never merged); run library integration: fetch staging, resolve safe conflicts, validate, and auto-merge (project copies only; core library PRs merged manually) |
   | Manual PR merge | Governed by repository permissions and policy (e.g. human delivery to `main`) |
 - **Sole Integration Trigger:** `/checkpoint` is the sole authorized automation that merges into `staging`. Disable external bots or workflows that auto-merge PRs independently.
 - **Never force-push:** (`git push --force` or `--force-with-lease`).

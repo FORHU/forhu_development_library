@@ -207,10 +207,10 @@ Rules:
 | Project overview and status | `README.md` |
 | Detailed architecture | `architecture.md` |
 | Requirements and specifications: behavior, business rules, permissions, edge cases | `requirements/<area>.md`, from [templates/requirement-template.md](templates/requirement-template.md) (section 4.7) |
-| Substantial, multi-step, or ongoing tasks: requirements, implementation notes, QA outcomes, known limitations (outcomes also go into the permanent documents above) | `tasks/<task>.md` (section 4.4) |
+| Substantial, multi-step, or ongoing tasks: requirements, implementation notes, QA outcomes, known limitations (outcomes also go into the permanent documents above) | `tasks/<github-username>/<task>.md` (section 4.4) |
 | Engineering and architecture decisions | `decisions/NNNN-<short-title>.md` (section 5) |
 | Long lists of links and external references | `references.md` |
-| A daily summary for people, written at every checkpoint: a plain-language summary anyone can read, then details for the team (what we've done today, current tasks, next tasks, completed, blockers) | `report_summary/YYYY-MM-DD-<github-username>.md`, from [templates/report-summary-template.md](templates/report-summary-template.md), one per developer per day, at the project level only, with a section per repository worked on (section 15.1) |
+| A daily summary for people, written at every checkpoint: a plain-language summary anyone can read, then details for the team (what we've done today, current tasks, next tasks, completed, blockers) | `report_summary/<github-username>/YYYY-MM-DD.md`, from [templates/report-summary-template.md](templates/report-summary-template.md), one per developer per day, at the project level only, with a section per repository worked on (section 15.1) |
 
 Existing canonical documents are updated whenever possible. A separate document is created
 only when content becomes too large for its current home.
@@ -233,13 +233,21 @@ never mix. A document goes where its scope is:
 In the paths below, `<project>/` means the project folder or a repository folder in its
 `repositories/`, whichever fits the scope.
 
+**Per-developer folders.** Work that belongs to one developer is kept in that developer's own
+subfolder, named by their GitHub login (`gh api user --jq .login`): tasks in
+`tasks/<github-username>/` and daily reports in `report_summary/<github-username>/`. Each
+developer writes only in their own folders, so teammates never touch the same files and a
+developer's work is found in one place. Documents that describe the project rather than one
+person's work (`README.md`, `architecture.md`, `requirements/`, `decisions/`, `references.md`)
+stay shared.
+
 ### 4.4 Tasks
 
 A task document records one piece of work (a feature, fix, or change) from start to finish, so
 its requirements and implementation history are not lost when the work ends.
 
-- **Location:** `workspace_knowledge/<group>/<project>/tasks/<task>.md`, created from
-  [templates/task-template.md](templates/task-template.md).
+- **Location:** `workspace_knowledge/<group>/<project>/tasks/<github-username>/<task>.md`, in the
+  owner's own folder, created from [templates/task-template.md](templates/task-template.md).
 - **Scope:** only work substantial enough to need a specification or a lasting record. Small
   or routine changes don't get a task document.
 - **Status and resume point:** the first section of every task file. It holds the state
@@ -250,14 +258,16 @@ its requirements and implementation history are not lost when the work ends.
 - **Repositories:** the task lists only the repositories it involves, so agents don't load the
   others.
 - **Owner:** the front matter's `owner` is the developer working on the task (their GitHub
-  login), so on a shared project each developer resumes only their own tasks (section 10.1).
+  login), and the task lives in that developer's `tasks/<github-username>/` folder, so on a
+  shared project each developer resumes only their own tasks (section 10.1). A task taken over
+  from a teammate keeps its folder unless its creator agrees to move it; its `owner` changes.
 - **Done means verified:** a task is `done` only when its acceptance criteria are met and the
   required checks were run. If implementation is finished but checks remain, it stays
   `in progress` or `blocked`.
 - **On completion:** set the state to `done`, record what was implemented, QA outcomes, and
   known limitations, and move lasting facts into the project README, `architecture.md`,
   `requirements/`, or a decision. A task record is never the only record of a lasting rule or
-  decision.
+  decision. Completion then opens the pull requests without asking the developer (section 15).
 
 ### 4.5 Growth
 
@@ -267,14 +277,17 @@ workspace_knowledge/<group>/<project>/
 ├── architecture.md         how the repositories fit together
 ├── references.md
 ├── requirements/           shared by two or more repositories
-├── tasks/                  work spanning two or more repositories
+├── tasks/
+│   └── <github-username>/  that developer's work spanning two or more repositories
 ├── decisions/
-├── report_summary/         YYYY-MM-DD-<github-username>.md: a developer's day, written at each checkpoint
+├── report_summary/
+│   └── <github-username>/  YYYY-MM-DD.md: that developer's day, written at each checkpoint
 └── repositories/           one folder per registered repository, nothing else
     └── <repo-name>/
         ├── README.md       role, setup, commands, branch rules, quirks, links to its docs
         ├── requirements/
-        ├── tasks/          work in this repository only
+        ├── tasks/
+        │   └── <github-username>/  that developer's work in this repository only
         └── decisions/
 ```
 
@@ -395,8 +408,10 @@ Cloning changes the filesystem, so it is never automatic.
    or delete an existing directory without explicit authorization.
 3. Clone only with the user's authorization.
 4. Never commit or push in a clone unless the user explicitly asks for that
-   repository, usually at a checkpoint (section 15), and follow that repository's own branch
-   and pull request rules. Staging PRs are auto-merged by /checkpoint once CI passes; delivery PRs to main are merged manually on GitHub.
+   repository or a task touching it is verified `done` (section 15), and follow that
+   repository's own branch and pull request rules. At task completion the agent opens the
+   clone's pull request to `staging` without asking; code pull requests are never merged by
+   the agent. Library staging PRs are auto-merged by /checkpoint once CI passes; delivery PRs to main are merged manually on GitHub.
 
 ### 6.5 Working copies per project
 
@@ -518,8 +533,8 @@ Topics in real use:
 | [repository-template.md](templates/repository-template.md) | `workspace_knowledge/<group>/<project>/repositories/<repo-name>/README.md` | Role, setup and commands, branch and pull request rules, quirks, where its own docs live, current state |
 | [decision-template.md](templates/decision-template.md) | `workspace_knowledge/<group>/<project>/decisions/NNNN-<short-title>.md` | Context and problem, options, decision, rationale, consequences, related documents |
 | [requirement-template.md](templates/requirement-template.md) | `workspace_knowledge/<group>/<project>/requirements/<area>.md` | Summary, users and permissions, behavior and business rules, edge cases, acceptance criteria, affected repositories, related documents |
-| [report-summary-template.md](templates/report-summary-template.md) | `workspace_knowledge/<group>/<project>/report_summary/YYYY-MM-DD-<github-username>.md` | A plain-language summary for anyone, then details: what we've done today, current tasks, next tasks, completed, blockers |
-| [task-template.md](templates/task-template.md) | `workspace_knowledge/<group>/<project>/tasks/<task>.md` | Status and resume point (first, so resuming reads only it), objective, affected repositories, requirements with scope, acceptance criteria, testing requirements, dependencies and open questions, implementation notes, QA outcomes, known limitations, permanent documentation updated |
+| [report-summary-template.md](templates/report-summary-template.md) | `workspace_knowledge/<group>/<project>/report_summary/<github-username>/YYYY-MM-DD.md` | A plain-language summary for anyone, then details: what we've done today, current tasks, next tasks, completed, blockers |
+| [task-template.md](templates/task-template.md) | `workspace_knowledge/<group>/<project>/tasks/<github-username>/<task>.md` | Status and resume point (first, so resuming reads only it), objective, affected repositories, requirements with scope, acceptance criteria, testing requirements, dependencies and open questions, implementation notes, QA outcomes, known limitations, permanent documentation updated |
 
 Rules:
 
@@ -641,14 +656,19 @@ Token cost depends on what an agent reads, not on how many folders exist.
 9. When the user explicitly requests a checkpoint or turning point, follow section 15
    for the library. A bare checkpoint authorizes strictly the standard library checkpoint workflow:
    save task resume points, update linked issue board statuses, write the daily report summary,
-   review library diffs, commit on the developer branch (`docs/<developer>-<project>-workspace`), push it,
-   open its pull request to `staging`, fetch latest staging, merge and auto-resolve safe conflicts,
-   verify CI (N/A if no workflows configured, BLOCKED if expected workflows missing, or all active checks passing),
-   and in project copies automatically merge the pull request into `staging` (`gh pr merge <pr-number> --merge`).
-   In core library copies (`development_library`, template), pull requests to `staging` are inspected and merged manually on GitHub,
-   and delivery pull requests from `staging` to `main` remain strictly manual on GitHub by the human maintainer.
-   Committing or pushing in code repositories is not authorized by a bare checkpoint; it requires the
-   request to explicitly name those repositories (section 15.3).
+   review library diffs, commit on the developer branch (`docs/<developer>-<project>-workspace`), and push it.
+   Mid-task, that is all: no pull request is opened.
+10. When a task is verified `done` (section 4.4), the agent opens the pull requests without asking
+   the developer (section 15): in each code repository the task touched, it commits on the task
+   branch, pushes it, and opens its pull request to `staging` (`Closes #<issue>`), never merging it;
+   then it integrates the library: open its pull request to `staging`, fetch latest staging, merge and
+   auto-resolve safe conflicts, verify CI (N/A if no workflows configured, BLOCKED if expected workflows
+   missing, or all active checks passing), and in project copies automatically merge the pull request
+   into `staging` (`gh pr merge <pr-number> --merge`). In core library copies (`development_library`,
+   template), pull requests to `staging` are inspected and merged manually on GitHub, and delivery
+   pull requests from `staging` to `main` remain strictly manual on GitHub by the human maintainer.
+   Outside task completion, committing or pushing in code repositories requires the request to
+   explicitly name those repositories (section 15.3).
 
 Throughout: keep verified facts, assumptions, and open questions distinct, and follow the code
 repository's own instructions while working in it.
@@ -661,7 +681,7 @@ repository's own instructions while working in it.
 | Root `README.md` | Navigation or onboarding |
 | `architecture.md` | When library rules matter |
 | Target project `README.md`, including its Repositories table | Project-specific work, and before working on a repository |
-| The task's `tasks/<task>.md` | When working on that task |
+| The task's `tasks/<github-username>/<task>.md` | When working on that task |
 | Requirements, decisions, architecture docs | Only those the task touches |
 | Other projects' documents | Only if the task requires them |
 | `knowledge/` | Only the relevant documents |
@@ -886,9 +906,10 @@ From the root, agents work in a clone through its path, for example
   dedicated developer workspace branch, `docs/<developer>-<project>-workspace` (e.g. `docs/rmValdez-foxpassport-workspace`),
   created from the latest `origin/staging` without tracking it (`git switch --no-track -c docs/<developer>-<project>-workspace origin/staging`,
   so a bare push can't target `staging`). Because each developer maintains their own branch, push collisions between
-  teammates are eliminated. Each checkpoint pushes the developer branch, fetches and merges `origin/staging`, resolves safe conflicts
+  teammates are eliminated. Each checkpoint pushes the developer branch. When a task completed, it also opens the pull request, fetches and merges `origin/staging`, resolves safe conflicts
   automatically (or halts on semantic conflicts), verifies CI, and in project copies auto-merges into `staging` via `gh pr merge <pr> --merge`
-  (core library copies require manual maintainer review on GitHub before merging into `staging`).
+  (core library copies require manual maintainer review on GitHub before merging into `staging`). So the library
+  gets one pull request per finished task, not one per checkpoint.
   A full copy has no fixed project, so it uses a descriptive branch per change, such as `docs/<short-description>`.
   Creating a local branch needs no authorization; committing, pushing, and executing a checkpoint
   each need the user's explicit request (section 15). /checkpoint automatically resolves safe conflicts,
@@ -909,7 +930,8 @@ From the root, agents work in a clone through its path, for example
   `AGENTS.md` step 11, listed in `developer_note.md`) name which side to commit. "commit
   project" makes one commit per changed repository, each on its own task branch. A bare
   checkpoint authorizes strictly the library workflow; code clones are committed and pushed
-  only when explicitly named in the request (section 15.3).
+  only when explicitly named in the request or when a task touching them is verified `done`
+  (section 15.3).
 - **Push safeguard (Claude Code, PC-wide):** GitHub can't protect branches on this repository's
   plan, so a Claude Code hook does it locally.
   [.claude/hooks/block_push_to_main.py](.claude/hooks/block_push_to_main.py) blocks any
@@ -985,18 +1007,32 @@ checkpoint or any Git operation.
 A bare checkpoint request (such as saying "checkpoint", "turning point", or running `/checkpoint`)
 authorizes strictly the standard library checkpoint workflow: updating task resume points, syncing
 linked issue board statuses, writing the developer's daily report summary, reviewing the library diff,
-committing on the library branch, pushing, and opening or updating the library pull request to `staging`.
-A bare checkpoint **never authorizes committing or pushing code repositories** in `active_workspace/`.
-Committing or pushing in code clones strictly requires the user request to explicitly name those
-repositories (for example, "checkpoint, and commit the API" or `commit project <repo>`). A narrower
-request (such as `commit library` without push/PR, or naming specific operations/repositories)
-overrides the default library workflow and authorizes only what is explicitly specified.
+committing on the library branch, and pushing it. Mid-task, no pull request is opened: the pushed
+branch is the save point, and `/resume` pulls it.
+A bare mid-task checkpoint **never authorizes committing or pushing code repositories** in `active_workspace/`.
+Committing or pushing in code clones requires the user request to explicitly name those
+repositories (for example, "checkpoint, and commit the API" or `commit project <repo>`), or task
+completion (below). A narrower request (such as `commit library` without push/PR, or naming specific
+operations/repositories) overrides the default library workflow and authorizes only what is explicitly specified.
 
-Agents never commit, push, or open pull requests on their own, and never merge outside a checkpoint.
-Editing documents never implies permission to commit them. A checkpoint is the sole authorized
-authorization; an explicit request at another time ("commit this and open a PR") also counts,
-for the repositories and operations it names. Merging is always done by the user, manually on
-GitHub. Between checkpoints, edits stay uncommitted on the working branch.
+**Task completion opens the pull requests.** When a task is verified `done` (section 4.4), the
+developer is not asked for a pull request; finishing the task is the authorization. The agent:
+
+1. In each code repository the task touched: commits on its task branch, pushes it, and opens its
+   pull request to `staging` with `Closes #<issue>`, then checks CI. It never merges a code pull
+   request; review and merge are done by people on GitHub.
+2. Runs the full library integration (section 15.1, step 8): opens the library pull request to
+   `staging`, resolves safe conflicts, verifies CI, and auto-merges in project copies.
+
+If checks failed, were skipped, or are blocked, the task is not `done`: the agent reports it and
+opens nothing. So each finished task produces one pull request per code repository and one
+library pull request.
+
+Apart from task completion, agents never commit, push, or open pull requests on their own, and
+never merge outside a checkpoint. Editing documents never implies permission to commit them. An
+explicit request at another time ("commit this and open a PR") also counts, for the repositories
+and operations it names. Code pull requests and delivery to `main` are always merged by people,
+manually on GitHub. Between checkpoints, edits stay uncommitted on the working branch.
 
 ### 15.1 Checkpoint procedure
 
@@ -1011,15 +1047,16 @@ The canonical procedure is the [checkpoint skill](.claude/skills/checkpoint/SKIL
 2. **Write the report summaries.** From the report summary template: a short plain-language
    summary for anyone (non-technical readers included), then the details (what we've done
    today, current tasks, next tasks, completed, blockers), one per developer
-   per day, at the project level only: `report_summary/YYYY-MM-DD-<github-username>.md`, with
+   per day, at the project level only: `report_summary/<github-username>/YYYY-MM-DD.md`, with
    a section per repository worked on. Repository folders get no reports. The same
    developer's later checkpoint that day updates it in place; teammates never edit each
    other's.
 3. **Update project status.** If the project's current status changed, update its README.
 4. **Handle code clones.** For each clone with changes, report its branch and uncommitted work.
-   Commit or push in a clone only if the user's request covers that repository, following
-   its own workflow, and never commit to or push a protected branch. Record the
-   branch and whether work is committed in the task's resume point either way.
+   Commit or push in a clone only if the user's request covers that repository or a task
+   touching it completed (then also open its pull request to `staging`, never merging it),
+   following its own workflow, and never commit to or push a protected branch. Record the
+   branch, whether work is committed, and any pull request in the task's resume point either way.
 5. **Review the library diff** since the last checkpoint, and check it for secrets, credentials,
    and sensitive data. Stop and report if any are found. Also stop and ask when the diff
    deletes, moves, or renames a document another developer created (its `created_by`, or
@@ -1033,7 +1070,7 @@ The canonical procedure is the [checkpoint skill](.claude/skills/checkpoint/SKIL
 7. **Check quality.** Links resolve and no template placeholders remain in finished documents. If the
    structure or conventions changed, update this document.
 8. **Commit, sync, conflict check, and auto-merge to staging:**
-   Confirm the Git author identity and GitHub login, add the developer to `updated_by` on every changed document, then commit on the developer branch (`docs/<developer>-<project>-workspace`), never on a protected branch. Follow this 10-step automated integration procedure:
+   Confirm the Git author identity and GitHub login, add the developer to `updated_by` on every changed document, then commit on the developer branch (`docs/<developer>-<project>-workspace`), never on a protected branch. A mid-task checkpoint runs only sub-steps 1, 2, and 10; sub-steps 3–9 run when a task completed this session or the user asked to integrate. Follow this 10-step automated integration procedure:
    1. *Commit changes:* Commit with a message summarizing the session.
    2. *Push developer branch:* `git push -u origin <branch>`. Since each developer has their own branch, push collisions with teammates are eliminated. Never force-push.
    3. *Create or update PR targeting staging:* Check `gh pr list --head <branch> --state open`. If none is open, create one: `gh pr create --base staging --head <branch> --title "<summary>" --body "<what changed and why>"`.
@@ -1075,8 +1112,9 @@ The architecture enforces a strict division of responsibility across development
 | PR creation | Create PR targeting `staging`, but do not merge |
 | PR update | Update PR, but do not merge |
 | Conflict detection | Check and report |
-| `/checkpoint` | Run integration: fetch staging, resolve safe conflicts, validate, and auto-merge (project copies only; core library PRs merged manually) |
-| Manual PR merge | Governed by repository permissions and policy (e.g. human delivery to `main`) |
+| `/checkpoint` (mid-task) | Commit and push the developer branch only |
+| Task verified `done` | Open each touched code repository's PR (never merged), then run `/checkpoint` integration: fetch staging, resolve safe conflicts, validate, and auto-merge (project copies only; core library PRs merged manually) |
+| Manual PR merge | Governed by repository permissions and policy (code PRs, human delivery to `main`) |
 
 **The Integration Axiom:**
 > **"PR creation is for integration readiness; `/checkpoint` is for integration execution."**
@@ -1112,10 +1150,10 @@ When the user asks to continue or resume:
    `origin/staging` into it: resume points from a checkpoint whose pull request isn't merged yet exist only there.
    In a full copy, list open library pull requests (`gh pr list`) and switch to this work's
    branch instead.
-2. Find task records whose state is `in progress` or `blocked` in
-   `workspace_knowledge/<group>/<project>/tasks/` and each `<project>/repositories/<repo-name>/tasks/`.
-   Resume only the current developer's (`owner` is their GitHub login, or no owner yet);
-   list teammates' by title and owner without loading them. In a per-project working copy (section
+2. Find task records whose state is `in progress` or `blocked` in the developer's own folders,
+   `workspace_knowledge/<group>/<project>/tasks/<github-username>/` and each
+   `<project>/repositories/<repo-name>/tasks/<github-username>/`, and resume those;
+   list teammates' (other `tasks/<login>/` folders) by title and owner without loading them. In a per-project working copy (section
    6.5), only that project's tasks.
 3. Read only each one's Status and resume point section at the top.
 4. Check each listed clone's branch and status against what the resume point recorded, and
@@ -1128,8 +1166,8 @@ When the user asks to continue or resume:
 ### 15.3 Scope
 
 The library and each clone are separate repositories with independent histories. Therefore:
-- A bare checkpoint authorizes strictly the standard library workflow (section 15.1); it does not authorize code repository Git operations.
-- Code repository commits and pushes require the user request to explicitly name those repositories (e.g. "checkpoint and commit API and mobile", or `commit project`).
+- A bare checkpoint authorizes strictly the standard library workflow (section 15.1); it does not authorize code repository Git operations, except for a task verified `done` (section 15).
+- Otherwise, code repository commits and pushes require the user request to explicitly name those repositories (e.g. "checkpoint and commit API and mobile", or `commit project`).
 - A narrower request overrides the default library workflow to cover only the operations and repositories named. When the scope is ambiguous, the agent stops and asks before proceeding. Within a code repository, that repository's own workflow rules also apply.
 
 ## 16. Security and confidentiality
