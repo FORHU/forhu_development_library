@@ -245,5 +245,8 @@ The first time, if my library existed before the template, add `--allow-unrelate
 the merge. Then say **checkpoint** in Claude Code to push the branch, open the PR to `staging`,
 verify CI, and auto-merge. Each project copy gets the update on its next **continue**.
 
-To change a shared rule myself, make the change in a clone of the template on a `docs/` branch
-and open a pull request to the template's `staging` there, not only in my library.
+To change a shared rule (mine or a teammate's, found in any clone), make the change in
+`development_library` on a `docs/` branch and open a pull request to its `staging`; teammates
+without access send it to me. Then port it to the template with a pull request to the
+template's `staging`, deliver the template to `main`, and every other library merges
+`template/main`. Never commit shared-rule edits only in a project copy or a team library.
