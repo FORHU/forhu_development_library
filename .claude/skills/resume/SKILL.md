@@ -19,26 +19,11 @@ Never discard, reset, stash, or commit existing work while resuming.
      project README's **Team** table, they are new: run the new-developer checks in
      `AGENTS.md` step 10 and add them before resuming anything, after step 3's sync, so the
      row is written on the project branch, never on `staging`.
-2. **Working tree.** Run `git status` and note the current branch. If there are uncommitted
-   changes, report them before pulling anything.
-3. **Sync the library.**
-   - `git fetch origin`. Everything below uses the remote-tracking `origin/staging`, the
-     integration branch every library pull request targets; never pull into or commit on a
-     protected branch (`staging`, `main`).
-   - On a protected branch with uncommitted changes: don't switch or pull. Report the changes
-     and ask whether to move them to the library branch first
-     (`git switch --no-track -c docs/<developer>-<project>-workspace` keeps them in a project copy;
-     `docs/<short-description>` in a full copy).
-   - **Switch to the project branch.** A project copy works on one long-lived branch,
-     `docs/<developer>-<project>-workspace`. If it exists locally or on `origin`
-     (`git ls-remote --heads origin docs/<developer>-<project>-workspace`), `git switch` to it and
-     `git pull` (ask first if the working tree isn't clean); resume points from an unmerged
-     checkpoint exist only there. If it doesn't exist anywhere yet, create it when library
-     changes are first needed: `git switch --no-track -c docs/<developer>-<project>-workspace origin/staging`.
-     In a full copy, check `gh pr list --state open --json number,title,headRefName,url` for
-     this work's unmerged checkpoint branch, switch to it, and if several match, ask which.
-   - Merge the latest staging into the project branch (`git merge origin/staging`) so it
-     includes what was merged from other copies. On conflicts, stop and report.
+2. **Working tree.** Run `git status` and note the current branch; report uncommitted changes
+   before pulling anything.
+3. **Sync the library** with the [sync-library](../sync-library/SKILL.md) procedure, steps 1–4:
+   fetch, get on `docs/<developer>-<project>-workspace` (or this work's branch in a full copy),
+   and merge `origin/staging` into it. On conflicts, stop and report.
 4. **Find open tasks** in the developer's own folders, `workspace_knowledge/<group>/<project>/tasks/<github-username>/`
    and each repository folder's `<project>/repositories/<repo-name>/tasks/<github-username>/`
    (the developer is `gh api user --jq .login`): files whose State is `in progress` or
