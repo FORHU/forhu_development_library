@@ -10,8 +10,9 @@ requirements, decisions, and other documents only when useful.
 <group>/<project>/
 ├── README.md          overview, Repositories, Issue tracking, Team
 ├── architecture.md    how the repositories fit together
-├── tasks/  requirements/  decisions/
-├── report_summary/    YYYY-MM-DD-<github-username>.md, one per person per day
+├── requirements/  decisions/
+├── tasks/<github-username>/            each developer's tasks
+├── report_summary/<github-username>/   YYYY-MM-DD.md, one per person per day
 └── repositories/
     └── <repo-name>/   that repository's own README and docs
 ```

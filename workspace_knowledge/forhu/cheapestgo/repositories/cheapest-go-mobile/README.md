@@ -3,7 +3,7 @@ title: cheapest-go-mobile
 status: active
 created_by: rmValdez
 updated_by: [rmValdez]
-updated: 2026-10-29
+updated: 2026-11-02
 ---
 
 # cheapest-go-mobile
@@ -67,6 +67,6 @@ updated: 2026-10-29
 
 ## Tasks
 
-- [Flutter FAOS Migration](tasks/flutter-faos-migration.md) (`in progress`)
-- [Interactive 2D/3D Map with Airport Hubs and In-Flight Tracker](tasks/map-hub-and-flight-tracker.md) (`completed`)
-- [Native Mapbox 3D Globe and 2D Engine Integration](tasks/mapbox-globe-engine-integration.md) (`in progress`)
+- [Flutter FAOS Migration](tasks/rmValdez/flutter-faos-migration.md) (`in progress`)
+- [Interactive 2D/3D Map with Airport Hubs and In-Flight Tracker](tasks/rmValdez/map-hub-and-flight-tracker.md) (`completed`)
+- [Native Mapbox 3D Globe and 2D Engine Integration](tasks/rmValdez/mapbox-globe-engine-integration.md) (`in progress`)
