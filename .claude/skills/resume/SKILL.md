@@ -39,12 +39,15 @@ Never discard, reset, stash, or commit existing work while resuming.
      this work's unmerged checkpoint branch, switch to it, and if several match, ask which.
    - Merge the latest staging into the project branch (`git merge origin/staging`) so it
      includes what was merged from other copies. On conflicts, stop and report.
-4. **Find open tasks** in `workspace_knowledge/<group>/<project>/tasks/` and in each
-   repository folder's `<project>/repositories/<repo-name>/tasks/`: files whose State is
-   `in progress` or `blocked`. The developer is `gh api user --jq .login`; resume only tasks
-   whose `owner` is them (or that have no owner yet), and read only each one's top
-   **Status and resume point** section. List teammates' open tasks by title and owner
-   without loading them; take one over only if the developer asks, then set its `owner`.
+4. **Find open tasks** in the developer's own folders, `workspace_knowledge/<group>/<project>/tasks/<github-username>/`
+   and each repository folder's `<project>/repositories/<repo-name>/tasks/<github-username>/`
+   (the developer is `gh api user --jq .login`): files whose State is `in progress` or
+   `blocked`. Also check task files directly in each `tasks/` (shared tasks, and ones written
+   before per-developer folders): resume those whose `owner` is the developer, or that list the
+   developer in `updated_by` and have no single owner. Read only each one's top **Status and resume point** section. List teammates'
+   open tasks (other `tasks/<login>/` folders, and the rest directly in `tasks/`) by title and owner without loading them; take
+   one over only if the developer asks: move it into the developer's folder only with its
+   creator's agreement (`AGENTS.md` step 10), otherwise set its `owner` and leave it in place.
    For the developer's tasks, close any linked issue whose pull request has been merged into
    `staging` since the last checkpoint, as in the checkpoint skill's step 1.
 5. **Check the code clones** listed in each resume point against what it recorded: branch and

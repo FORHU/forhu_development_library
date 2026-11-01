@@ -1,7 +1,7 @@
 ---
 title: Gate Closes
 status: active
-updated: 2026-10-29
+updated: 2026-11-02
 created_by: rmValdez
 updated_by: [rmValdez]
 ---
@@ -102,7 +102,7 @@ testing, and branch rules.
 
 ## Related references
 
-- Daily reports: [2026-10-29](report_summary/2026-10-29-rmValdez.md)
+- Daily reports: [2026-10-29](report_summary/rmValdez/2026-10-29.md)
 - Tasks: [Open items and operational readiness](tasks/open-items.md)
 - Shared knowledge: None yet.
 

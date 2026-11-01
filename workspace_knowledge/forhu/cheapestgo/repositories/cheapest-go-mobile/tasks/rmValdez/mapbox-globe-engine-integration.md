@@ -1,7 +1,7 @@
 ---
 title: Native Mapbox 3D Globe and 2D Engine Integration
 status: active
-updated: 2026-10-30
+updated: 2026-11-02
 created_by: rmValdez
 updated_by:
   - rmValdez
@@ -34,12 +34,14 @@ Saved as `workspace_knowledge/forhu/cheapestgo/repositories/cheapest-go-mobile/t
   - Implemented Light and Dark map theme modes (`MapThemeMode.light` and `MapThemeMode.dark`) supporting both 2D Mercator and 3D Globe with dynamic Mapbox style switching and fallback palette (rmValdez, 2026-10-30)
   - Cleaned map viewport by removing floating toggle controls from `MapView`, centralizing all 2D/3D and Light/Dark settings in Profile & Account preferences (rmValdez, 2026-10-30)
   - Expanded automated test suite from 13 tests to 22 tests covering hardware ladder policies, UI settings store persistence, and widget interactions (22/22 passing tests) (rmValdez, 2026-10-30)
-  - Verified live on physical Realme C21Y (`0151312S28102753`): clean map rendering, hardware 32-bit detection notification, and theme mode switching (rmValdez, 2026-10-30)
+  - Resolved mobile viewport width overflows (~40px) on the Flights screen (`flights_view.dart`) across Smart Fare Forecast cards, price tracking rows, carrier details, and Duffel verified ECOSAVER ribbons using responsive `Expanded` flex layouts and ellipsis overflow handlers (rmValdez, 2026-10-30)
+  - Verified live on physical Realme C21Y (`0151312S28102753`): clean map rendering, hardware 32-bit detection notification, theme mode switching, and 0 layout overflow errors (rmValdez, 2026-10-30)
+  - Committed and pushed `feat/map-continents-and-tier-enhancements` to `FORHU/cheapest-go-mobile` and opened Pull Request #11 targeting `staging` linking `Closes #10` (rmValdez, 2026-10-30)
+  - GitHub Actions CI check run #41031557763 on PR #11 passed 100% green (Validate job in 1m14s) (rmValdez, 2026-10-30)
 - **Next steps:**
-  1. Commit and push `feat/map-continents-and-tier-enhancements` in `active_workspace/cheapest-go-mobile` upon user authorization and open PR to `staging` linking `Closes #10`.
-  2. Verify GitHub Actions CI on the pull request.
-  3. Once merged to `staging`, close issue #10 and update board status to `Done`.
-- **Working branches:** library: `docs/cheapestgo-workspace`; `cheapest-go-mobile`: `feat/map-continents-and-tier-enhancements`; uncommitted changes in `map_view.dart`, `profile_view.dart`, `ui_store.dart`, `map_tier_toggle.dart`, `auth_form_widgets.dart`, auth views, and test suites
+  1. Review and merge mobile PR #11 into `staging`.
+  2. Once merged, close issue #10 and update Project Board 17 status to `Done`.
+- **Working branches:** library: `docs/rmValdez-cheapestgo-workspace`; `cheapest-go-mobile`: `feat/map-continents-and-tier-enhancements` (PR #11: https://github.com/FORHU/cheapest-go-mobile/pull/11, CI green)
 - **Issues:** `cheapest-go-mobile#10` (https://github.com/FORHU/cheapest-go-mobile/issues/10), board status `In progress`
 - **Blockers and open questions:** None
 - **Last verified:** 2026-10-30
@@ -109,5 +111,5 @@ Replace the custom vector canvas math renderer in `cheapest-go-mobile` with the 
 
 ## Permanent documentation updated
 
-- [CheapestGo Project README](../../../README.md)
-- [cheapest-go-mobile Repository README](../README.md)
+- [CheapestGo Project README](../../../../README.md)
+- [cheapest-go-mobile Repository README](../../README.md)
