@@ -2,7 +2,7 @@
 
 Holds clones in `active_workspace/`. Run clone commands with `git -C active_workspace/<repo> ...`.
 
-Shared files change only in template via PR to `staging`, then `main`. Never edit shared files in a copy.
+Shared files (rules, skills, templates) change first in the maintainer's `development_library`, whoever makes the change and from whichever clone: a PR to its `staging` (or, without access, a request to the maintainer). It is then ported to the template (PR to `staging`, then `main`), and other libraries merge `template/main`. Never commit shared-file edits in a project copy or another library.
 
 `<project>-library` isolates `workspace_knowledge/` via sparse-checkout. In a full library, confirm scope first.
 

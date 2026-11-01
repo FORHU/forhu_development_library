@@ -42,8 +42,10 @@ Never discard, reset, stash, or commit existing work while resuming.
 4. **Find open tasks** in the developer's own folders, `workspace_knowledge/<group>/<project>/tasks/<github-username>/`
    and each repository folder's `<project>/repositories/<repo-name>/tasks/<github-username>/`
    (the developer is `gh api user --jq .login`): files whose State is `in progress` or
-   `blocked`. Read only each one's top **Status and resume point** section. List teammates'
-   open tasks (other `tasks/<login>/` folders) by title and owner without loading them; take
+   `blocked`. Also check task files directly in each `tasks/` (shared tasks, and ones written
+   before per-developer folders): resume those whose `owner` is the developer, or that list the
+   developer in `updated_by` and have no single owner. Read only each one's top **Status and resume point** section. List teammates'
+   open tasks (other `tasks/<login>/` folders, and the rest directly in `tasks/`) by title and owner without loading them; take
    one over only if the developer asks: move it into the developer's folder only with its
    creator's agreement (`AGENTS.md` step 10), otherwise set its `owner` and leave it in place.
    For the developer's tasks, close any linked issue whose pull request has been merged into
