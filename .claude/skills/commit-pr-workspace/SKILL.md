@@ -66,7 +66,7 @@ Usage:
      ```bash
      gh pr checks <number> --repo <owner>/<repo>
      ```
-   - Record CI status: `pass`, `failed`, `in progress`, or `N/A (no CI configured)`.
+   - Record CI status: `pass`, `failed`, `in progress`, `N/A (no CI configured)` when the repository has no `.github/workflows/`, or `BLOCKED (expected checks missing)` when workflows exist but no checks are reported.
 
 8. **Update Task & Report:**
    - In the active task record (`workspace_knowledge/<group>/<project>/tasks/<github-username>/<task>.md` (or `<project>/repositories/<repo-name>/tasks/<github-username>/<task>.md`)), update the **Status and resume point** with:

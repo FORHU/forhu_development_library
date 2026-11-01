@@ -79,12 +79,11 @@ no AI attribution: no `Co-Authored-By`, no "Generated with" lines.
 4. **Code clones.** For each clone in `active_workspace/` with changes, report its branch and
    uncommitted work. Commit, push, or open a pull request there only if the user named that
    repository or a task touching it completed, following its own rules (branch from and target
-   the branch its `AGENTS.md` says, such as `staging`). For a completed task, in each repository
-   it touched: commit on the task branch, `git push -u origin <task-branch>`, then, if
-   `gh pr list --repo <owner>/<repo> --head <task-branch> --state open` shows none,
-   `gh pr create --repo <owner>/<repo> --base staging --head <task-branch> --title "<title>" --body "<summary>\n\nCloses #<issue>"`,
-   and run `gh pr checks` (same CI gate as step 8, Step 7). Never merge a code pull request.
-   Record the branch, and the pull request link, on the task either way.
+   the branch its `AGENTS.md` says, such as `staging`). For a completed task, run the
+   [commit-pr-workspace](../commit-pr-workspace/SKILL.md) procedure for each repository it
+   touched (checks, commit, push, pull request to `staging` with `Closes #<issue>`, CI, never
+   merged); if that procedure stops on a failing check, the task isn't `done`. Record the
+   branch, and the pull request link, on the task either way.
 5. **Review the library diff** (`git status`, `git diff`, including untracked files) for
    secrets, credentials, and sensitive data. If any are found, stop and report.
    - **Deleted, moved, or renamed documents:** `git diff -M --name-status --diff-filter=DR HEAD`
@@ -153,17 +152,8 @@ no AI attribution: no `Co-Authored-By`, no "Generated with" lines.
    each check run as passed, failed, skipped (with the reason), or blocked, and where each task resumes.
 
 ## Important Safeguards & Enforcement
-- **Action vs. Behavior Separation:**
-  | Action | Behavior |
-  |---|---|
-  | Regular commit | Commit only |
-  | Git push | Push developer branch only |
-  | PR creation | Create PR targeting `staging`, but do not merge |
-  | PR update | Update PR, but do not merge |
-  | Conflict detection | Check and report |
-  | `/checkpoint` (mid-task) | Commit and push the developer branch only |
-  | `/checkpoint` (task completed) | Open code PRs (never merged); run library integration: fetch staging, resolve safe conflicts, validate, and auto-merge (project copies only; core library PRs merged manually) |
-  | Manual PR merge | Governed by repository permissions and policy (e.g. human delivery to `main`) |
+- **Action vs. behavior:** commits, pushes, and PR creation never merge; only this skill's
+  step 8 merges into `staging` (table in [architecture.md](../../../architecture.md) section 15.2).
 - **Sole Integration Trigger:** `/checkpoint` is the sole authorized automation that merges into `staging`. Disable external bots or workflows that auto-merge PRs independently.
 - **Never force-push:** (`git push --force` or `--force-with-lease`).
 - **Never discard another developer's commits.**
