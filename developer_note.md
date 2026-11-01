@@ -31,6 +31,8 @@ branch.
 | `/create-issue <title>` | Same as **create issue**. `/start-task` also offers to link or create the task's issue, and a checkpoint moves linked issues on the board to match their task's state. Once an issue's pull request is merged into `staging`, the agent closes the issue (delivered to `staging` = closed). |
 | `/add-project [name]` | Onboard a project or set up a fresh clone: infers name from `<project>-library` if omitted. For a new project, asks for group and repository URLs, registers and clones them, writes README. For an existing project (fresh clone), automatically applies sparse-checkout, switches to its branch, and clones its repositories into `active_workspace/`. |
 | `/code-reviewer [repo]` | Audit task branch diffs for logic bugs, error handling, edge cases, and minimal changes before checkpoints. |
+| `/commit-pr-workspace [repo]` | Commit code in `active_workspace/`, push task branch to origin, and open a PR targeting `staging` WITHOUT merging (leaves PR open for review). |
+| `/commit-merge-library` | Commit library documentation changes, push branch, create a PR targeting `staging`, and automatically merge it into `staging`. |
 | `/sync-library` | Fetch and merge latest `origin/staging` into the current library workspace branch (and optionally sync code clones in `active_workspace/`). |
 
 ## Using the terminal

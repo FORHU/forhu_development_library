@@ -26,8 +26,10 @@ local workspace where project code repositories are cloned. Their code is never 
   docs are in `<project>/repositories/<repo-name>/`.
 - **Who works on a project:** the Team table in its README. Every document also records who
   created it and who changed it (`created_by`, `updated_by`).
-- **What happened each day:** `<project>/report_summary/YYYY-MM-DD-<github-username>.md`, one
+- **What happened each day:** `<project>/report_summary/<github-username>/YYYY-MM-DD.md`, one
   per person per day, starting with a plain-language summary anyone can read.
+- **Who is working on what:** each developer's tasks are in their own
+  `tasks/<github-username>/` folder.
 - **A project's GitHub Project board:** the Issue tracking section in its README. Say
   **create issue** (`/create-issue`) to add an issue to it.
 - **A repository's code:** `active_workspace/<repo-name>/`, once cloned.
