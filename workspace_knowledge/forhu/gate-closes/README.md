@@ -103,11 +103,11 @@ testing, and branch rules.
 ## Related references
 
 - Daily reports: [2026-10-29](report_summary/rmValdez/2026-10-29.md)
-- Tasks: [Open items and operational readiness](tasks/open-items.md)
+- Tasks: [Open items and operational readiness](tasks/rmValdez/open-items.md)
 - Shared knowledge: None yet.
 
 ## Current status
 
 - **Status:** active
 - **Blockers:** GCP access for Android OAuth package name configuration (`com.reeethepuffer.gateclosesapp`).
-- **Current priorities:** Admin Terminal / On-map browser verification, cold-start render guard verification (GC-64), and step 5 API echoes. See [open items](tasks/open-items.md).
+- **Current priorities:** Admin Terminal / On-map browser verification, cold-start render guard verification (GC-64), and step 5 API echoes. See [open items](tasks/rmValdez/open-items.md).

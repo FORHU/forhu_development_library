@@ -1,9 +1,9 @@
 ---
 title: Gate Closes open items and operational readiness
 status: active
-updated: 2026-10-29
+updated: 2026-11-02
 created_by: rmValdez
-updated_by: []
+updated_by: [rmValdez]
 owner: rmValdez
 ---
 
@@ -62,8 +62,8 @@ Consolidate operational readiness, ongoing issues, and verification rules across
 
 ## Permanent documentation updated
 
-- [`workspace_knowledge/forhu/gate-closes/README.md`](../README.md)
-- [`repositories/gate-closes-app-v2/README.md`](../repositories/gate-closes-app-v2/README.md)
-- [`repositories/gate-closes-api-v2/README.md`](../repositories/gate-closes-api-v2/README.md)
-- [`repositories/gate-closes-landing/README.md`](../repositories/gate-closes-landing/README.md)
+- [`workspace_knowledge/forhu/gate-closes/README.md`](../../README.md)
+- [`repositories/gate-closes-app-v2/README.md`](../../repositories/gate-closes-app-v2/README.md)
+- [`repositories/gate-closes-api-v2/README.md`](../../repositories/gate-closes-api-v2/README.md)
+- [`repositories/gate-closes-landing/README.md`](../../repositories/gate-closes-landing/README.md)
 
