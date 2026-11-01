@@ -61,6 +61,11 @@ no AI attribution: no `Co-Authored-By`, no "Generated with" lines.
    close it with `gh issue close <number> --repo <owner>/<repo> --reason completed`,
    move it to the option mapped to `done`, and record `closed (merged to staging)` on the
    Issues line. Close nothing whose pull request isn't merged into `staging`.
+
+   **Library updates:** if the developer finished a [library update](../../../library_updates/README.md)'s
+   steps this session, add their login to its `applied_by` (never remove anyone). If they
+   created an update and every developer in this library's project Team tables is now listed,
+   move it to `library_updates/applied/`.
 2. **Report summaries**, from `templates/report-summary-template.md`, one per developer
    (`<github-username>` is `gh api user --jq .login`), in two parts: a **Summary** in plain
    language for anyone, including non-technical readers (three to five short sentences: what
