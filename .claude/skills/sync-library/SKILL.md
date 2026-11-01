@@ -1,6 +1,6 @@
 ---
 name: sync-library
-description: Synchronizes this library copy with origin/staging - fetches origin, merges origin/staging into the project's docs/<project>-workspace branch (or fast-forwards staging in a full copy), detects any conflicts, and optionally syncs active code clones in active_workspace/. Use when the user runs /sync-library, or asks to pull, sync, or update from staging.
+description: Synchronizes this library copy with origin/staging - fetches origin, merges origin/staging into the project's docs/<developer>-<project>-workspace branch (or fast-forwards staging in a full copy), detects any conflicts, and optionally syncs active code clones in active_workspace/. Use when the user runs /sync-library, or asks to pull, sync, or update from staging.
 ---
 
 # Sync Library
@@ -20,7 +20,7 @@ Synchronizes the local library copy with the latest changes merged into `origin/
 
 3. **Merge `origin/staging` into the working branch:**
    - **In a project copy (`<project>-library`):**
-     Ensure you are on `docs/<project>-workspace`:
+     Ensure you are on `docs/<developer>-<project>-workspace`:
      ```bash
      git merge origin/staging
      ```

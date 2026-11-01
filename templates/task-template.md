@@ -9,8 +9,9 @@ owner: <github-username>        # who is working on it now; change it when someo
 
 # <Task title>
 
-Saved as `workspace_knowledge/<group>/<project>/tasks/<task>.md` when the task spans two or
-more repositories, or `workspace_knowledge/<group>/<project>/repositories/<repo-name>/tasks/<task>.md`
+Saved in the owner's own folder: `workspace_knowledge/<group>/<project>/tasks/<github-username>/<task>.md`
+when the task spans two or more repositories, or
+`workspace_knowledge/<group>/<project>/repositories/<repo-name>/tasks/<github-username>/<task>.md`
 when it involves one repository only.
 
 ## Status and resume point

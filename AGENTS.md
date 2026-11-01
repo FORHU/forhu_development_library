@@ -27,6 +27,7 @@ Shared files change only in template via PR to `staging`, then `main`. Never edi
 
 6. **Canonical docs:** Search first; update canonical files rather than duplicating.
 7. **Layout:** Specs/tasks/reports in `workspace_knowledge/<group>/<project>/` (multi-repo at project root, single-repo in `repositories/<repo>/`); reusable knowledge in `knowledge/`. No docs in clones.
+   - *Per developer:* Tasks in `tasks/<github-username>/<task>.md`; reports in `report_summary/<github-username>/YYYY-MM-DD.md` (project level only). `requirements/`, `decisions/`, and READMEs stay shared. Never write in a teammate's folder.
 8. **Tasks:** Track substantial work with `templates/task-template.md`. Mark `done` only when verified.
 9. **Knowledge:** Record verified facts in project docs; mark unverified as `Pending`.
 10. **Attribution:** No secrets. Track author in front matter (`created_by`, `updated_by`). Add new devs to **Team** table. Never delete others' docs (mark `deprecated`).
@@ -35,14 +36,15 @@ Shared files change only in template via PR to `staging`, then `main`. Never edi
 
 11. **Safety:**
     - Never commit, push, or open PR without authorization. Checkpoint requires user request.
-    - **Integration trigger:** PRs indicate readiness; [`/checkpoint`](.claude/skills/checkpoint/SKILL.md) integrates, resolves safe conflicts, verifies CI, and auto-merges project copies to `staging`. Core library PRs and `main` delivery are manual.
+    - **Task done = PR authorized:** When a task is verified `done` (step 8), don't ask: commit, push, and open the PR to `staging` (`Closes #<num>`) in each code repo it touched, never merging, then run the library integration ([`/checkpoint`](.claude/skills/checkpoint/SKILL.md) step 8). Not verified (failing/skipped checks) → report and stop.
+    - **Integration trigger:** PRs indicate readiness. A mid-task checkpoint commits and pushes the library branch only (no PR). At task completion (or on explicit request), `/checkpoint` opens the library PR, resolves safe conflicts, verifies CI, and auto-merges project copies to `staging`. Code PRs, core library PRs, and `main` delivery are merged manually.
     - **Never delete branches:** Preserve for audit/recovery.
     - **Protected branches:** `staging`, `main`, `master`. Never push/commit to them (see [hooks](knowledge/antigravity/hooks.md)).
     - **Staging-first:** Task PRs target `staging`.
     - **CI gate:** Run `gh pr checks <num>` on `staging` PRs. If `.github/workflows/` is missing, log `N/A (no CI)`. If workflows exist with no checks, treat as `BLOCKED (missing checks)`. Active checks must pass.
     - **Branches:** Project copies use `docs/<dev>-<project>-workspace` (`--no-track`). Full copies use `docs/<desc>`.
-    - **Shortcuts** (`developer_note.md`): `commit library`; `commit project [repo]`.
-12. **Checkpoints:** Run [`/checkpoint`](.claude/skills/checkpoint/SKILL.md) to commit, push, resolve safe conflicts, verify CI, auto-merge project copies (or open PR for core review), and sync.
+    - **Shortcuts** (`developer_note.md`): `commit library`; `commit project [repo]`; `/commit-pr-workspace [repo]` (commit, push, and open PR without merging); `/commit-merge-library` (checkpoint with full integration now, before the task is done).
+12. **Checkpoints:** Run [`/checkpoint`](.claude/skills/checkpoint/SKILL.md) to save resume points, commit, and push. When a task completed, it also opens the PRs, resolves safe conflicts, verifies CI, auto-merges project copies (or leaves the PR for core review), and syncs.
 13. **Resuming:** Run [`/resume`](.claude/skills/resume/SKILL.md) to fetch, sync `staging`, inspect resume points, and continue.
 14. **Human author:** Commits/PRs show human user as author. No AI attribution or co-author trailers.
 

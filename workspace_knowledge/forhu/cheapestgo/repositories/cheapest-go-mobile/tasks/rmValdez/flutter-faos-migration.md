@@ -4,7 +4,7 @@ status: done
 owner: rmValdez
 created_by: rmValdez
 updated_by: [rmValdez]
-updated: 2026-10-29
+updated: 2026-11-02
 ---
 
 # Migrate cheapest-go-mobile to Flutter with 3-Tier FAOS Architecture
@@ -110,5 +110,5 @@ Replace the Expo / React Native codebase in `cheapest-go-mobile` with a producti
 
 ## Permanent documentation updated
 
-- [CheapestGo Project README](../../../README.md)
-- [cheapest-go-mobile Repository README](../README.md)
+- [CheapestGo Project README](../../../../README.md)
+- [cheapest-go-mobile Repository README](../../README.md)

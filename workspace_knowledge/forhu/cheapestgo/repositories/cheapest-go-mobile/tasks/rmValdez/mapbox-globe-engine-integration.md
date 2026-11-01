@@ -1,7 +1,7 @@
 ---
 title: Native Mapbox 3D Globe and 2D Engine Integration
 status: active
-updated: 2026-10-30
+updated: 2026-11-02
 created_by: rmValdez
 updated_by:
   - rmValdez
@@ -111,5 +111,5 @@ Replace the custom vector canvas math renderer in `cheapest-go-mobile` with the 
 
 ## Permanent documentation updated
 
-- [CheapestGo Project README](../../../README.md)
-- [cheapest-go-mobile Repository README](../README.md)
+- [CheapestGo Project README](../../../../README.md)
+- [cheapest-go-mobile Repository README](../../README.md)

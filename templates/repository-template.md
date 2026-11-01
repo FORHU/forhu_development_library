@@ -46,5 +46,5 @@ Updated when it materially changes.
 
 ## Tasks
 
-- Open tasks in this repository's `tasks/`; tasks spanning several repositories are in the
-  project's `tasks/`.
+- Open tasks in this repository's `tasks/<github-username>/`; tasks spanning several
+  repositories are in the project's `tasks/<github-username>/`.

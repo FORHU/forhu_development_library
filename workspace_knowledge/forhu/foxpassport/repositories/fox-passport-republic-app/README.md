@@ -1,7 +1,7 @@
 ---
 title: fox-passport-republic-app
 status: active
-updated: 2026-10-28
+updated: 2026-11-02
 ---
 
 # fox-passport-republic-app
@@ -74,4 +74,4 @@ the auth section of `docs/ARCHITECTURE.md` (describes the `fox_token` cookies re
 
 - None of its own yet. The app fix and cross-repository work are in
   [open items](../../tasks/open-items.md).
-- Daily reports: in the project's [report_summary/](../../report_summary/2026-10-28.md) (reports are kept at the project level).
+- Daily reports: in the project's [report_summary/](../../report_summary/rmValdez/2026-10-28.md) (reports are kept at the project level).
