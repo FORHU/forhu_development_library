@@ -5,8 +5,8 @@ Keywords I use with agents. Agents add to this list whenever a new shortcut is c
 | Keyword | Use |
 |---|---|
 | **checkpoint** / **turning point** | Stop for now: save where each task is (next step, branches), write report summary, commit workspace branch, push it, open/update PR to `staging`, resolve safe conflicts, verify CI, and auto-merge into `staging` (in project copies). In core library copies, I review and merge the PR myself on GitHub. Delivering `staging` to `main` is manual on GitHub. |
-| **continue** / **resume** | Pick up from the last checkpoint's next step, on the project's `docs/<project>-workspace` branch. Only my own open tasks; teammates' are listed by owner. |
-| **commit library** | Commit only the library's changes, on the project's `docs/<project>-workspace` branch (never `staging` or `main`). No push. |
+| **continue** / **resume** | Pick up from the last checkpoint's next step, on the project's `docs/<developer>-<project>-workspace` branch. Only my own open tasks; teammates' are listed by owner. |
+| **commit library** | Commit only the library's changes, on the project's `docs/<developer>-<project>-workspace` branch (never `staging` or `main`). No push. |
 | **commit project** | Commit only this project's code repositories: one commit per changed repository, each on its own task branch following that repository's rules (for example, a branch from `staging`). No push. **commit project api** (or another repository) limits it to one. |
 | **... and open a PR** | Add to either commit shortcut to also push the branch, open its pull request targeting `staging`, and verify that all CI checks pass (`gh pr checks`). |
 | **deliver to main** | Only when I decide: open a pull request from `staging` to `main` (library or a named code repository). I merge it myself on GitHub. |
@@ -17,7 +17,7 @@ Keywords I use with agents. Agents add to this list whenever a new shortcut is c
 Agents never delete branches, even after a merge; I delete one myself if I ever want to.
 Everything goes to `staging` first, in the library, the template, and the code repositories;
 I deliver `staging` to `main` by hand when I decide. Agents never commit to or push either one.
-One project, one branch: each project copy keeps all its library work on `docs/<project>-workspace`
+One project, one branch: each project copy keeps all its library work on `docs/<developer>-<project>-workspace`
 and stays on it; after I merge its pull request, the next checkpoint opens a new one from the same
 branch.
 
@@ -32,7 +32,7 @@ branch.
 | `/add-project [name]` | Onboard a project or set up a fresh clone: infers name from `<project>-library` if omitted. For a new project, asks for group and repository URLs, registers and clones them, writes README. For an existing project (fresh clone), automatically applies sparse-checkout, switches to its branch, and clones its repositories into `active_workspace/`. |
 | `/code-reviewer [repo]` | Audit task branch diffs for logic bugs, error handling, edge cases, and minimal changes before checkpoints. |
 | `/commit-pr-workspace [repo]` | Commit code in `active_workspace/`, push task branch to origin, and open a PR targeting `staging` WITHOUT merging (leaves PR open for review). |
-| `/commit-merge-library` | Commit library documentation changes, push branch, create a PR targeting `staging`, and automatically merge it into `staging`. |
+| `/commit-merge-library` | Put library docs on `staging` now, before the task is done: runs **checkpoint** with its full integration (PR, conflict check, CI, auto-merge in project copies; core library PRs stay manual). |
 | `/sync-library` | Fetch and merge latest `origin/staging` into the current library workspace branch (and optionally sync code clones in `active_workspace/`). |
 
 ## Using the terminal
@@ -98,7 +98,7 @@ claude
 
 Then run `/add-project`. It infers the project name from the folder `<project>-library` automatically (or pass `/add-project <project>` explicitly):
 - If it's a **new project**: asks for group and repository URLs, registers them, and writes documentation.
-- If it's an **existing project** (fresh clone): detects the group, configures sparse-checkout, switches to `docs/<project>-workspace`, and offers to clone its code repositories.
+- If it's an **existing project** (fresh clone): detects the group, configures sparse-checkout, switches to `docs/<developer>-<project>-workspace`, and offers to clone its code repositories.
 
 Step by step, for example a project called Storefront (the same commands work in PowerShell and Git Bash).
 
@@ -178,7 +178,7 @@ clean on `main`.
 A project that already has an empty placeholder page in `workspace_knowledge/` uses the same
 command: `/add-project` fills that page in instead of creating a new one.
 
-Setting up a fresh clone of a project that is already registered also uses `/add-project`: it recognizes the existing project, configures sparse-checkout, switches to `docs/<project>-workspace`, and clones its repositories into `active_workspace/`.
+Setting up a fresh clone of a project that is already registered also uses `/add-project`: it recognizes the existing project, configures sparse-checkout, switches to `docs/<developer>-<project>-workspace`, and clones its repositories into `active_workspace/`.
 
 **Add another repository to an existing project:**
 
@@ -188,7 +188,7 @@ claude
 ```
 
 Then say **add repository `<URL>` to this project**. The agent inspects it, registers it, and
-clones it with my OK, on the project's `docs/<project>-workspace` branch. Say **checkpoint** to open its pull request.
+clones it with my OK, on the project's `docs/<developer>-<project>-workspace` branch. Say **checkpoint** to open its pull request.
 
 **Stop for the day:** say **checkpoint**, then close Claude Code. Next time, start it in the same
 folder and say **continue**.
