@@ -7,7 +7,7 @@ created_by: <github-username>   # the developer whose day this is
 
 # <Project> report summary, YYYY-MM-DD, <github-username>
 
-Saved as `workspace_knowledge/<group>/<project>/report_summary/YYYY-MM-DD-<github-username>.md`:
+Saved as `workspace_knowledge/<group>/<project>/report_summary/<github-username>/YYYY-MM-DD.md`:
 the developer's whole day across every repository and the library, at the project level only
 (repository folders get no reports). Written at every checkpoint (turning point): one file per
 developer per day, so teammates never edit the same file, updated in place by that

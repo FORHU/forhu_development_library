@@ -3,7 +3,7 @@ title: CheapestGo
 status: draft
 created_by: rmValdez
 updated_by: [rmValdez]
-updated: 2026-10-29
+updated: 2026-11-02
 ---
 
 # CheapestGo
@@ -86,9 +86,9 @@ repo's own `CONTEXT.md` for specifics — not duplicated here).
 - Requirements:
 - Decisions:
 - Tasks:
-  - [cheapest-go-mobile: Flutter FAOS Migration](repositories/cheapest-go-mobile/tasks/flutter-faos-migration.md)
-  - [cheapest-go-mobile: Interactive 2D/3D Map with Airport Hubs and In-Flight Tracker](repositories/cheapest-go-mobile/tasks/map-hub-and-flight-tracker.md)
-  - [cheapest-go-mobile: Native Mapbox 3D Globe and 2D Engine Integration](repositories/cheapest-go-mobile/tasks/mapbox-globe-engine-integration.md)
+  - [cheapest-go-mobile: Flutter FAOS Migration](repositories/cheapest-go-mobile/tasks/rmValdez/flutter-faos-migration.md)
+  - [cheapest-go-mobile: Interactive 2D/3D Map with Airport Hubs and In-Flight Tracker](repositories/cheapest-go-mobile/tasks/rmValdez/map-hub-and-flight-tracker.md)
+  - [cheapest-go-mobile: Native Mapbox 3D Globe and 2D Engine Integration](repositories/cheapest-go-mobile/tasks/rmValdez/mapbox-globe-engine-integration.md)
 
 ## Current status
 
