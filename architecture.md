@@ -473,10 +473,16 @@ shares is the **template repository**, `development_library_template`:
 - **Creating a library** (once per developer): clone the template, point `origin` at a new
   private repository on the developer's account, keep the template as a second remote named
   `template`, and push. The steps are in `developer_note.md` ("New developer setup").
-- **Changing shared files:** in a clone of the template, on a `docs/` branch, through a pull
-  request to the template's `staging`; a developer then delivers it to the template's `main`
-  by hand. Changing them only in one library makes it drift from the template and from other
-  libraries.
+- **Changing shared files:** first in the template maintainer's own full copy,
+  `development_library`, on a `docs/` branch, through a pull request to its `staging`, so the
+  change is tried against real projects. This holds for everyone: a teammate, or a change
+  first noticed while working in a project copy or a team library, is uploaded to
+  `development_library` the same way (a developer without access sends it to the maintainer
+  instead), never committed only where it was found. Then the same files are ported, without any project
+  data, to the template on a `docs/` branch with a pull request to the template's `staging`;
+  a developer then delivers it to the template's `main` by hand, and every other library picks
+  it up from `template/main` (below). Changing shared files in a project copy or in any other
+  library makes it drift from the template and from other libraries.
 - **Getting updates:** in a library, on its library branch (`docs/<developer>-<project>-workspace` in a
   project copy, a `docs/` branch in a full copy), `git fetch template` and
   `git merge template/main` (the delivered version), then a pull request to the library's own
@@ -1104,7 +1110,8 @@ The canonical procedure is the [resume skill](.claude/skills/resume/SKILL.md) (`
 summary: fetch the library, switch to the developer's `docs/<developer>-<project>-workspace`
 branch, pull it, and merge `origin/staging` into it (resume points from an unmerged checkpoint
 exist only there); read only the Status and resume point of the developer's own open tasks in
-`tasks/<github-username>/` (teammates' are listed by title and owner, not loaded); check each
+`tasks/<github-username>/`, plus tasks directly in `tasks/` (shared, or written before per-developer
+folders) that they own (teammates' are listed by title and owner, not loaded); check each
 clone's branch against the resume point, offering to clone or check out only with the user's
 authorization; then continue from the next step. `/sync-library` is the sync step on its own.
 
