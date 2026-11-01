@@ -40,13 +40,14 @@ nothing changes on GitHub unless the user says yes in step 2.
    It gets its own upstream on its first push (`git push -u origin <branch>`), which happens
    only when the user asks.
 6. **Task record** (for substantial, multi-step, or ongoing work; `AGENTS.md` step 8): from
-   `templates/task-template.md`, at the project level (`<project>/tasks/<task>.md`) when it
-   touches two or more repositories, or in the repository's folder
-   (`<project>/repositories/<repo-name>/tasks/<task>.md`) when it touches one. Set `created_by` and
+   `templates/task-template.md`, in the developer's own folder: at the project level
+   (`<project>/tasks/<github-username>/<task>.md`) when it touches two or more repositories, or
+   in the repository's folder (`<project>/repositories/<repo-name>/tasks/<github-username>/<task>.md`)
+   when it touches one. Set `created_by` and
    `owner` to the developer's GitHub login (`gh api user --jq .login`), with `updated_by: []`.
    Fill the objective, the affected repositories, and the **Status and resume point**:
    state `in progress`, the next step, each repository's branch, and the linked issue. The
-   library side stays on `docs/<project>-workspace`.
+   library side stays on `docs/<developer>-<project>-workspace`.
 7. **Report** each repository's base, branch, and starting state, the linked issue and its
    board status, and where the task record is. Then begin the work, following each
    repository's own rules and checks.

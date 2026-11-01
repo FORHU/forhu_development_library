@@ -1,6 +1,6 @@
 ---
 name: add-project
-description: Onboards a new project or sets up an existing project in this library copy - infers the project name from the folder (<name>-library) if omitted, configures sparse-checkout, switches to docs/<name>-workspace, and either clones registered repositories (for an existing project) or registers and writes documentation for a new project. Use when the user runs /add-project [name], or asks to add or set up a project.
+description: Onboards a new project or sets up an existing project in this library copy - infers the project name from the folder (<name>-library) if omitted, configures sparse-checkout, switches to docs/<developer>-<name>-workspace, and either clones registered repositories (for an existing project) or registers and writes documentation for a new project. Use when the user runs /add-project [name], or asks to add or set up a project.
 ---
 
 # Add a project
