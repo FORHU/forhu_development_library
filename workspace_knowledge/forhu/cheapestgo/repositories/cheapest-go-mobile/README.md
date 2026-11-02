@@ -61,12 +61,13 @@ updated: 2026-11-02
 
 ## Current state
 
-- **Checked-out branch:** `feat/map-continents-and-tier-enhancements` (branched from `staging`)
-- **Open pull requests:** None
-- **Current focus:** Native Mapbox GL 3D Globe and 2D Mercator map engine integration with dusk atmospheric lighting, CheapestGo travel hubs, and live flight tracking.
+- **Checked-out branch:** `feat/v2-airport-golf-redesign` (branched from `staging`)
+- **Open pull requests:** None yet
+- **Current focus:** v2 redesign: airport hubs, golf, and hotel booking on mock data, with the v1 theme in light and dark (issue #12).
 
 ## Tasks
 
-- [Flutter FAOS Migration](tasks/rmValdez/flutter-faos-migration.md) (`in progress`)
-- [Interactive 2D/3D Map with Airport Hubs and In-Flight Tracker](tasks/rmValdez/map-hub-and-flight-tracker.md) (`completed`)
-- [Native Mapbox 3D Globe and 2D Engine Integration](tasks/rmValdez/mapbox-globe-engine-integration.md) (`in progress`)
+- [Flutter FAOS Migration](tasks/rmValdez/flutter-faos-migration.md) (`done`)
+- [Interactive 2D/3D Map with Airport Hubs and In-Flight Tracker](tasks/rmValdez/map-hub-and-flight-tracker.md) (`done`)
+- [Native Mapbox 3D Globe and 2D Engine Integration](tasks/rmValdez/mapbox-globe-engine-integration.md) (`done`)
+- [Mobile v2 redesign: airport hubs, golf and hotel booking](tasks/rmValdez/v2-airport-golf-redesign.md) (`in progress`)

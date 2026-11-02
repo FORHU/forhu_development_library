@@ -94,4 +94,4 @@ repo's own `CONTEXT.md` for specifics — not duplicated here).
 
 - **Status:** active
 - **Blockers:** None known.
-- **Current priorities:** Mapbox 3D globe / 2D map integration delivered to mobile `staging` (2026-11-02); next feature not yet chosen (candidate: native Stripe payment sheet).
+- **Current priorities:** Mobile v2 redesign (cheapest-go-mobile#12, in progress): stays, golf and flights near the arrival airport on mock data, styled to match app_v2.
