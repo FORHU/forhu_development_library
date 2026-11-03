@@ -16,7 +16,7 @@ Saved in `workspace_knowledge/forhu/cheapestgo/repositories/cheapest-go-mobile/t
 - **State:** done
 - **Done so far:**
   - Evaluated Mapbox clustering vs individual markers and spiderfying; aligned on zoom-adaptive pin sizing and radial spiderfying on collision tap (rmValdez, 2026-11-03)
-  - Created GitHub issue [cheapest-go-mobile#28](https://github.com/FORHU/cheapest-go-mobile/issues/28) on Project Board 17 with status `In progress` (rmValdez, 2026-11-03)
+  - Created GitHub issue [cheapest-go-mobile#28](https://github.com/FORHU/cheapest-go-mobile/issues/28) on Project Board 17 (rmValdez, 2026-11-03)
   - Created task branch `feat/map-spiderfy-and-zoom-markers` from `origin/staging` in `active_workspace/cheapest-go-mobile` (rmValdez, 2026-11-03)
   - Implemented pure Dart trigonometry spiderfying model and collision detection in `lib/features/map/models/map_models.dart` (`SpiderGroup`, `SpiderfiedPlace`, `findOverlappingPlaces`, `createSpiderGroup`) keeping underlying catalog coordinates strictly pure (rmValdez, 2026-11-03)
   - Implemented zoom-adaptive hierarchy and on-tap spiderfying in `lib/features/map/views/map_view.dart`:
@@ -28,9 +28,11 @@ Saved in `workspace_knowledge/forhu/cheapestgo/repositories/cheapest-go-mobile/t
   - Added unit and widget tests in `test/features/map/map_feature_test.dart` verifying overlap detection, radial distribution, coordinate preservation, and spider fan interaction (rmValdez, 2026-11-03)
   - Built debug APK and verified live on Realme RMX3231 physical phone (rmValdez, 2026-11-03)
   - Verified: `validate_architecture.dart` (0 violations), `flutter analyze` (0 issues), `flutter test` (all 77 tests pass) (rmValdez, 2026-11-03)
-- **Next steps:** Open PR targeting `staging` linking `Closes #28`.
-- **Working branches:** library: `docs/rmValdez-cheapestgo-workspace`; `cheapest-go-mobile`: `feat/map-spiderfy-and-zoom-markers`
-- **Issues:** `cheapest-go-mobile#28` (https://github.com/FORHU/cheapest-go-mobile/issues/28), board status `In progress`
+  - Opened [PR #29](https://github.com/FORHU/cheapest-go-mobile/pull/29) (`Closes #28`), CI `Validate` passed (rmValdez, 2026-11-03)
+  - Updated issue #28 to `Done` on Project Board 17 (rmValdez, 2026-11-03)
+- **Next steps:** Review and merge [PR #29](https://github.com/FORHU/cheapest-go-mobile/pull/29) on GitHub into `staging`.
+- **Working branches:** library: `docs/rmValdez-cheapestgo-workspace` (integrated into `staging` via PR #90); `cheapest-go-mobile`: `feat/map-spiderfy-and-zoom-markers` ([PR #29](https://github.com/FORHU/cheapest-go-mobile/pull/29))
+- **Issues:** `cheapest-go-mobile#28` (https://github.com/FORHU/cheapest-go-mobile/issues/28), board status `Done`
 - **Blockers and open questions:** None
 - **Last verified:** 2026-11-03
 
