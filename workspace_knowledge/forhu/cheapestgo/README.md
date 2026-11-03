@@ -94,4 +94,4 @@ repo's own `CONTEXT.md` for specifics — not duplicated here).
 
 - **Status:** active
 - **Blockers:** None known.
-- **Current priorities:** Mobile v2 redesign (cheapest-go-mobile#12) done and merged into `staging` ([PR #13](https://github.com/FORHU/cheapest-go-mobile/pull/13)): stays, golf and flights near the arrival airport on mock data, styled to match app_v2. Next: connect the mobile catalogue to `cheapestgo-api-v2`.
+- **Current priorities:** Mobile v2 redesign (cheapest-go-mobile#12) done and merged into `staging` ([PR #13](https://github.com/FORHU/cheapest-go-mobile/pull/13)): stays, golf and flights near the arrival airport on mock data, styled to match app_v2. Map v2 (#14) and Track my flight (#16) merged; GPS pause (#18) and shared header + pull to refresh (#19) merged. Presentation polish (#23) merged; it fixes a crash on opening the map in 32-bit release builds. The live API (#22) is paused: the app stays on sample data for the presentation.
