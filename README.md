@@ -14,7 +14,8 @@ local workspace where project code repositories are cloned. Their code is never 
 | [active_workspace/](active_workspace/README.md) | Local clones of code repositories (never committed) |
 | [workspace_knowledge/](workspace_knowledge/README.md) | Permanent project documentation: `workspace_knowledge/<group>/<project>/` |
 | [knowledge/](knowledge/README.md) | Optional technical knowledge reusable across projects |
-| [templates/](templates/) | Document formats: project, repository, decision, requirement, task, report summary |
+| [library_updates/](library_updates/README.md) | Manual steps each developer must do after a library change, until everyone has applied them |
+| [templates/](templates/) | Document formats: project, repository, decision, requirement, task, report summary, library update |
 | [developer_note.md](developer_note.md) | My note: the keywords I use with agents |
 | [complete_cloning_guide.md](complete_cloning_guide.md) | Step-by-step cloning: libraries, project copies, code repositories |
 
@@ -26,8 +27,10 @@ local workspace where project code repositories are cloned. Their code is never 
   docs are in `<project>/repositories/<repo-name>/`.
 - **Who works on a project:** the Team table in its README. Every document also records who
   created it and who changed it (`created_by`, `updated_by`).
-- **What happened each day:** `<project>/report_summary/YYYY-MM-DD-<github-username>.md`, one
+- **What happened each day:** `<project>/report_summary/<github-username>/YYYY-MM-DD.md`, one
   per person per day, starting with a plain-language summary anyone can read.
+- **Who is working on what:** each developer's tasks are in their own
+  `tasks/<github-username>/` folder.
 - **A project's GitHub Project board:** the Issue tracking section in its README. Say
   **create issue** (`/create-issue`) to add an issue to it.
 - **A repository's code:** `active_workspace/<repo-name>/`, once cloned.
@@ -64,7 +67,7 @@ template and pulled into each library. Setup steps: [developer_note.md](develope
    [complete_cloning_guide.md](complete_cloning_guide.md).
 2. Run `/add-project <project>`. It asks whether the project joins an existing group or a new
    one, hides other projects' documents in this copy (sparse checkout), creates the
-   `docs/<project>-workspace` branch (the copy's one long-lived library branch), and creates
+   `docs/<developer>-<project>-workspace` branch (the copy's one long-lived library branch), and creates
    `workspace_knowledge/<group>/<project>/README.md` from
    [templates/project-template.md](templates/project-template.md), with verified facts only
    and everything else marked Pending.
