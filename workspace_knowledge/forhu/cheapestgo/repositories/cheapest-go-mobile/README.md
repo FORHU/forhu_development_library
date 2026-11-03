@@ -3,7 +3,7 @@ title: cheapest-go-mobile
 status: active
 created_by: rmValdez
 updated_by: [rmValdez]
-updated: 2026-11-02
+updated: 2026-11-03
 ---
 
 # cheapest-go-mobile
@@ -62,12 +62,12 @@ updated: 2026-11-02
 ## Current state
 
 - **Checked-out branch:** `feat/v2-airport-golf-redesign` (branched from `staging`)
-- **Open pull requests:** None yet
-- **Current focus:** v2 redesign: airport hubs, golf, and hotel booking on mock data, with the v1 theme in light and dark (issue #12).
+- **Open pull requests:** [#13](https://github.com/FORHU/cheapest-go-mobile/pull/13) `feat/v2-airport-golf-redesign` → `staging` (awaiting review, CI passed)
+- **Current focus:** v2 redesign (issue #12) done and in review: airport hubs, Stay & Play (hotels + golf) and flights on mock data, styled to match app_v2 in light and dark. Next: wire `TravelCatalog` to `cheapestgo-api-v2`.
 
 ## Tasks
 
 - [Flutter FAOS Migration](tasks/rmValdez/flutter-faos-migration.md) (`done`)
 - [Interactive 2D/3D Map with Airport Hubs and In-Flight Tracker](tasks/rmValdez/map-hub-and-flight-tracker.md) (`done`)
 - [Native Mapbox 3D Globe and 2D Engine Integration](tasks/rmValdez/mapbox-globe-engine-integration.md) (`done`)
-- [Mobile v2 redesign: airport hubs, golf and hotel booking](tasks/rmValdez/v2-airport-golf-redesign.md) (`in progress`)
+- [Mobile v2 redesign: airport hubs, golf and hotel booking](tasks/rmValdez/v2-airport-golf-redesign.md) (`done`)
