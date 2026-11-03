@@ -22,7 +22,7 @@ Saved as `workspace_knowledge/forhu/foxpassport/repositories/fox-passport-republ
   1. Organizer next, on its own branch from `origin/staging`, built natively like Venue and Event: the API requires a bio, a location, experience 0 to 100, specializations from event or venue categories, and valid ID, background clearance and selfie documents (read from `validateOrganizerApplication`). Read the web form first for what it enforces.
   2. Then Investor (its API model and proof-of-funds upload have not been read) and resubmission (the route and the mobile call have not been read), each in its own pull request into `staging`.
   3. When the issue's checklist is updated by hand: Venue and Event are done (the issue body is not ticked yet).
-- **Working branches:** library: `docs/eyyannnn-foxpassport-workspace`; `fox-passport-republic-mobile`: `feat/role-applications-venue-foxer` and `feat/role-applications-event-foxer` are merged into `staging`; the next role gets a new branch from `origin/staging`.
+- **Working branches:** library: `docs/eyyannnn-foxpassport-workspace` (pull request #81, merged into `staging`); `fox-passport-republic-mobile`: `feat/role-applications-venue-foxer` and `feat/role-applications-event-foxer` are merged into `staging`; the next role gets a new branch from `origin/staging`.
 - **Issues:** `fox-passport-republic-mobile#281` (https://github.com/FORHU/fox-passport-republic-mobile/issues/281), board FORHU project 29, status `In progress`
 - **Blockers and open questions:** the issue was put on project 29, because project 28 ("Foxpassport-Mobile") is closed on GitHub; the owner's handoff names 28.
 - **Last verified:** 2026-11-03 (#283 and #292 merged)

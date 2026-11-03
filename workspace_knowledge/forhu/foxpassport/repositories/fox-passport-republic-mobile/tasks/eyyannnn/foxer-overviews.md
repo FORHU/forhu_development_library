@@ -28,7 +28,7 @@ Saved as `workspace_knowledge/forhu/foxpassport/repositories/fox-passport-republ
   1. QA checks the five overviews on a phone with the QA build.
   2. Collapse the first-steps card for a Foxer who already has a listing, because on the Event home it sits above the event list.
   3. Count-up number tiles; a photo-led layout for the Listings tabs; the "happening now" ring on the Event home once check-in counts exist; an Organizer overview (needs a space in the app).
-- **Working branches:** library: `docs/eyyannnn-foxpassport-workspace`; `fox-passport-republic-mobile`: `feat/foxer-overviews`, `feat/foxer-overviews-providers` and `feat/foxer-overviews-event`, all merged into `staging` (pull requests #291, #293, #294).
+- **Working branches:** library: `docs/eyyannnn-foxpassport-workspace` (pull request #81, merged into `staging`); `fox-passport-republic-mobile`: `feat/foxer-overviews`, `feat/foxer-overviews-providers` and `feat/foxer-overviews-event`, all merged into `staging` (pull requests #291, #293, #294).
 - **Issues:** `fox-passport-republic-mobile#290` (https://github.com/FORHU/fox-passport-republic-mobile/issues/290), closed (merged to staging), board status `Dev - Done`.
 - **Blockers and open questions:** where the numbers for the rings and tiles come from in the existing data (check-ins, payouts, jobs); the app has no Organizer space (out of scope here); photos are placeholders until real images exist.
 - **Last verified:** 2026-11-03 (pull requests merged; checks run before each push: gen-l10n, format, analyze, isolation scan, flutter test, 1176 tests passed)
