@@ -7,6 +7,8 @@ description: Resumes work in this development library from the last checkpoint -
 
 Never discard, reset, stash, or commit existing work while resuming.
 
+Follow **Progressive Context Loading** throughout: load only the minimal recovery context required to resume.
+
 ## Steps
 
 1. **Scope.** The library root's folder name, minus `-library`, is this copy's project (for
@@ -28,19 +30,22 @@ Never discard, reset, stash, or commit existing work while resuming.
    `applied_by` doesn't include the developer's login, and show each one's title and steps
    before any task. Offer to do the steps; once they're done, add the login to that file's
    `applied_by` (never remove anyone). The next checkpoint commits it.
-5. **Find open tasks** in the developer's own folders, `workspace_knowledge/<group>/<project>/tasks/<github-username>/`
+5. **Find open tasks (Metadata-first inspection)** in the developer's own folders, `workspace_knowledge/<group>/<project>/tasks/<github-username>/`
    and each repository folder's `<project>/repositories/<repo-name>/tasks/<github-username>/`
-   (the developer is `gh api user --jq .login`): files whose State is `in progress` or
-   `blocked`. Also check task files directly in each `tasks/` (shared tasks, and ones written
-   before per-developer folders): resume those whose `owner` is the developer, or that list the
-   developer in `updated_by` and have no single owner. Read only each one's top **Status and resume point** section. List teammates'
-   open tasks (other `tasks/<login>/` folders, and the rest directly in `tasks/`) by title and owner without loading them; take
-   one over only if the developer asks: move it into the developer's folder only with its
-   creator's agreement (`AGENTS.md` step 10), otherwise set its `owner` and leave it in place.
-   For the developer's tasks, close any linked issue whose pull request has been merged into
-   `staging` since the last checkpoint, as in the checkpoint skill's step 1.
+   (the developer is `gh api user --jq .login`):
+   - **Inspect metadata first:** Check each task file's YAML front matter first (read lines 1–10 only or inspect `status:`). Filter for states `in progress` or `blocked`.
+   - **Skip completed tasks:** Completely skip reading the body or resume points of tasks marked `status: done`. Never load completed task histories unless explicitly requested.
+   - **Read active resume point only:** For each open task (`in progress` or `blocked`), read only its top **Status and resume point** section (status, latest progress, blockers, and next concrete action). Load the full task history only when strictly necessary.
+   - Also check task files directly in each `tasks/` (shared tasks, and ones written
+     before per-developer folders): resume those whose `owner` is the developer, or that list the
+     developer in `updated_by` and have no single owner.
+   - List teammates' open tasks (other `tasks/<login>/` folders, and the rest directly in `tasks/`) by title and owner without loading them; take
+     one over only if the developer asks: move it into the developer's folder only with its
+     creator's agreement (`AGENTS.md` step 10), otherwise set its `owner` and leave it in place.
+   - For the developer's tasks, close any linked issue whose pull request has been merged into
+     `staging` since the last checkpoint, as in the checkpoint skill's step 1.
 6. **Check the code clones** listed in each resume point against what it recorded: branch and
-   working-tree status (`git -C active_workspace/<repo> status -sb`). Report any difference.
+     working-tree status (`git -C active_workspace/<repo> status -sb`). Report any difference.
    - Repository not cloned on this machine: offer to clone it (URL from the project
      README's **Repositories** table) and check out the recorded branch, only with the
      user's authorization.
