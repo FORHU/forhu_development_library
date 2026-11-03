@@ -10,14 +10,19 @@ Shared files (rules, skills, templates) change first in the maintainer's `develo
 
 1. **Registry:** Check project `README.md` Repositories table. Use [`/add-project`](.claude/skills/add-project/SKILL.md) for new projects.
 2. **Cloning:** Clone to `active_workspace/<repo>/` only with user consent. Never overwrite.
-3. **Progressive loading:**
-   - *Layer 1 (Global):* This file (500–1,000 tokens).
-   - *Layer 2 (Routing):* Project/repo READMEs (300–800 tokens).
-   - *Layer 3 (Task):* Active requirements/ADRs only.
-   - *Layer 4 (Recovery):* Top **Status and resume point** on resume (300–800 tokens).
-   - *Unrelated docs:* 0 tokens.
-4. **Context:** Load no unrelated projects, templates, or knowledge by default. Never read `developer_note.md` for task context.
-5. **Code repos:** Read repo instructions (`AGENTS.md`, `CLAUDE.md`) before editing.
+3. **Progressive loading standard:** Spend tokens executing tasks, not rereading instructions.
+   - *Rule 1 (Minimal Global):* Load only essential global rules initially (`AGENTS.md`, 500–1,000 tokens).
+   - *Rule 2 (Scope First):* Identify the active task and affected repositories before reading additional documentation.
+   - *Rule 3 (Repo Instructions):* Prefer `AGENTS.md` in code repositories; use `CLAUDE.md` only if `AGENTS.md` is absent. Never load both.
+   - *Rule 4 (Targeted Routing):* Read project/repo README and architecture only when necessary for repository mapping, setup, or test commands (300–800 tokens).
+   - *Rule 5 (Task Context):* Load only active requirements, ADRs, and references directly relevant to the current task (Layer 3).
+   - *Rule 6 (Status Before History):* Inspect task front matter `status:` first. Read top **Status and resume point** only for active tasks (`in progress`, `blocked`). Never load completed task histories (`status: done`) unless explicitly requested.
+   - *Rule 7 (Issue Summaries):* Summarize external issue discussions, objectives, and acceptance criteria instead of loading unnecessary histories or raw output.
+   - *Rule 8 (Never Reread):* Never reread information or instructions already available in the current session context.
+   - *Rule 9 (On-Demand Expansion):* Load additional documentation progressively when a concrete technical need arises.
+   - *Unrelated docs:* 0 tokens. Never read `developer_note.md` for task context. Do not remove essential safety, development, or quality requirements to reduce token consumption.
+4. **Context:** Load no unrelated projects, templates, or knowledge by default.
+5. **Code repos:** Read primary repo instructions before editing: prefer `AGENTS.md` if present; fallback to `CLAUDE.md` only if `AGENTS.md` is absent. Never read both. Read repo README only if instructions lack build/test scripts.
    - *Precedence:* Repo rules govern code/tests; this file governs Git/safety (stricter rule wins).
    - *Branches:* Use [`/start-task`](.claude/skills/start-task/SKILL.md) from base. Never edit protected branches. No skills in clones.
    - *Issues:* Run [`/create-issue`](.claude/skills/create-issue/SKILL.md) on request. Link PRs (`Closes #<num>`). Merge to `staging` closes issue and marks done.
