@@ -31,11 +31,11 @@ Saved in `workspace_knowledge/forhu/cheapestgo/repositories/cheapest-go-mobile/t
   - User reviewed the app on the Realme C21Y (RMX3231), light and dark, and signed off (rmValdez, 2026-11-03)
   - Re-ran checks: `flutter analyze` no issues, `validate_architecture` 0 violations, `flutter test` 49/49 passed (rmValdez, 2026-11-03)
   - Fixed issue #12's body (backticks had been turned into control characters) and opened [PR #13](https://github.com/FORHU/cheapest-go-mobile/pull/13) to `staging` with `Closes #12`; CI `Validate` passed (rmValdez, 2026-11-03)
+  - PR #13 merged into `staging` (`2c6c2df`); issue #12 closed as completed (rmValdez, 2026-11-03)
 - **Next steps:**
-  1. A reviewer merges [PR #13](https://github.com/FORHU/cheapest-go-mobile/pull/13) into `staging` (manual); then close #12 at the next `/resume` or checkpoint if GitHub hasn't.
-  2. Follow-up (not this task): implement `TravelCatalog` against `cheapestgo-api-v2` and decide the golf API shape.
-- **Working branches:** library: `docs/rmValdez-cheapestgo-workspace` ([PR #75](https://github.com/FORHU/forhu_development_library/pull/75) merged into `staging`, CI N/A (no CI configured)); `cheapest-go-mobile`: `feat/v2-airport-golf-redesign` (pushed, HEAD `2396a2d`), working tree clean, PR #13 open (awaiting review), CI passed
-- **Issues:** `cheapest-go-mobile#12` (https://github.com/FORHU/cheapest-go-mobile/issues/12), board status `Done`; closes when PR #13 merges
+  1. Follow-up (not this task): implement `TravelCatalog` against `cheapestgo-api-v2` and decide the golf API shape.
+- **Working branches:** library: `docs/rmValdez-cheapestgo-workspace` ([PR #75](https://github.com/FORHU/forhu_development_library/pull/75) merged into `staging`, CI N/A (no CI configured)); `cheapest-go-mobile`: `feat/v2-airport-golf-redesign` (pushed, HEAD `2396a2d`), working tree clean, [PR #13](https://github.com/FORHU/cheapest-go-mobile/pull/13) merged into `staging`
+- **Issues:** `cheapest-go-mobile#12` (https://github.com/FORHU/cheapest-go-mobile/issues/12), board status `Done`; closed (merged to staging)
 - **Blockers and open questions:** None.
 - **Last verified:** 2026-11-03
 
