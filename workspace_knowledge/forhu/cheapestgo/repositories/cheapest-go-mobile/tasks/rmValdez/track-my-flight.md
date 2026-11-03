@@ -24,10 +24,10 @@ Saved in `workspace_knowledge/forhu/cheapestgo/repositories/cheapest-go-mobile/t
   - Per the user, removed the route lines between airports (and the "Flights in" legend); only the tracked flight's route is drawn. Flights tab keeps its list and the stay/golf pins; the zoomed-out view now frames every arrival airport incl. ICN above the airport cards. Checks 62/62, analyze clean; checked on the Realme (rmValdez, 2026-11-03)
   - User signed off on the Realme. Final checks: `flutter analyze` no issues, `validate_architecture` 0 violations, `flutter test` 62/62. Committed `f00b178`, pushed, opened [PR #17](https://github.com/FORHU/cheapest-go-mobile/pull/17) to `staging` with `Closes #16`; CI `Validate` passed; #16 moved to `Done` on board 17 (rmValdez, 2026-11-03)
 - **Next steps:**
-  1. A reviewer merges [PR #17](https://github.com/FORHU/cheapest-go-mobile/pull/17) (manual); confirm #16 closes.
+  1. Done: PR #17 merged into `staging`; #16 closed (2026-11-03). GPS pause off-tab followed in #18 / PR #20.
   2. Follow-up ideas (not this task): a real flight-data provider through `cheapestgo-api-v2`; stop GPS when the Map tab is hidden.
 - **Working branches:** library: `docs/rmValdez-cheapestgo-workspace`; `cheapest-go-mobile`: `feat/track-my-flight` (pushed, HEAD `f00b178`), working tree clean, PR #17 open (awaiting review), CI passed
-- **Issues:** `cheapest-go-mobile#16` (https://github.com/FORHU/cheapest-go-mobile/issues/16), board status `Done`; closes when PR #17 merges
+- **Issues:** `cheapest-go-mobile#16` (https://github.com/FORHU/cheapest-go-mobile/issues/16), board status `Done`; closed (merged to staging)
 - **Blockers and open questions:** None. Known limits: status comes from the schedule (no delays) until a real provider exists; in a debug replay GPS is ignored on purpose; GPS keeps running while the tracker is open even on another tab.
 - **Last verified:** 2026-11-03
 
