@@ -62,7 +62,7 @@ updated: 2026-11-03
 ## Current state
 
 - **Checked-out branch:** `feat/map-v2` (branched from `staging`)
-- **Open pull requests:** [#20](https://github.com/FORHU/cheapest-go-mobile/pull/20) `feat/pause-gps-off-tab` (#18) and [#21](https://github.com/FORHU/cheapest-go-mobile/pull/21) `feat/shared-header-refresh` (#19) → `staging` (awaiting review, CI passed). #17 (Track my flight) merged.
+- **Open pull requests:** [#24](https://github.com/FORHU/cheapest-go-mobile/pull/24) `feat/presentation-polish` (#23) → `staging` (awaiting review, CI passed). #17, #20, #21 merged.
 - **Current focus:** v2 redesign (issue #12) merged into `staging`: airport hubs, Stay & Play (hotels + golf) and flights on mock data, styled to match app_v2 in light and dark. Next: wire `TravelCatalog` to `cheapestgo-api-v2`.
 
 ## Tasks
@@ -73,3 +73,5 @@ updated: 2026-11-03
 - [Mobile v2 redesign: airport hubs, golf and hotel booking](tasks/rmValdez/v2-airport-golf-redesign.md) (`done`)
 - [Map v2: app_v2 look, stays & golf pins, airport → hub](tasks/rmValdez/map-v2.md) (`done`)
 - [Track my flight: live position of your booked flight, offline in the air](tasks/rmValdez/track-my-flight.md) (`done`)
+- [Hotels and flights from cheapestgo-api-v2 (phase 1)](tasks/rmValdez/api-catalog-phase1.md) (`planned`, paused: app stays on sample data)
+- [Presentation polish: release map crash, pickers, pins on land, demo tools](tasks/rmValdez/presentation-polish.md) (`done`)
