@@ -62,7 +62,7 @@ updated: 2026-11-03
 ## Current state
 
 - **Checked-out branch:** `feat/map-v2` (branched from `staging`)
-- **Open pull requests:** [#15](https://github.com/FORHU/cheapest-go-mobile/pull/15) `feat/map-v2` → `staging` (map v2, awaiting review, CI passed)
+- **Open pull requests:** [#17](https://github.com/FORHU/cheapest-go-mobile/pull/17) `feat/track-my-flight` → `staging` (Track my flight, awaiting review, CI passed)
 - **Current focus:** v2 redesign (issue #12) merged into `staging`: airport hubs, Stay & Play (hotels + golf) and flights on mock data, styled to match app_v2 in light and dark. Next: wire `TravelCatalog` to `cheapestgo-api-v2`.
 
 ## Tasks
@@ -72,4 +72,4 @@ updated: 2026-11-03
 - [Native Mapbox 3D Globe and 2D Engine Integration](tasks/rmValdez/mapbox-globe-engine-integration.md) (`done`)
 - [Mobile v2 redesign: airport hubs, golf and hotel booking](tasks/rmValdez/v2-airport-golf-redesign.md) (`done`)
 - [Map v2: app_v2 look, stays & golf pins, airport → hub](tasks/rmValdez/map-v2.md) (`done`)
-- [Track my flight: live position of your booked flight, offline in the air](tasks/rmValdez/track-my-flight.md) (`planned`)
+- [Track my flight: live position of your booked flight, offline in the air](tasks/rmValdez/track-my-flight.md) (`done`)

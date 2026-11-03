@@ -25,11 +25,11 @@ Saved in `workspace_knowledge/forhu/cheapestgo/repositories/cheapest-go-mobile/t
   - Per the user, flights, hotels and golf show on the map at every level: zoomed out, every airport's stay/golf pins, the two cheapest routes from abroad into each, and a swipeable card per airport (stays, golf, lowest rate); the airport Overview tab also draws its routes in. Sample Live flights hidden in release builds (`SHOW_DEMO_FLIGHTS`) (rmValdez, 2026-11-03)
   - User signed off on the Realme C21Y. Final checks: `flutter analyze` no issues, `validate_architecture` 0 violations, `flutter test` 52/52 passed. Committed `4ea22d8`, pushed, opened [PR #15](https://github.com/FORHU/cheapest-go-mobile/pull/15) to `staging` with `Closes #14`; CI `Validate` passed (rmValdez, 2026-11-03)
 - **Next steps:**
-  1. A reviewer merges [PR #15](https://github.com/FORHU/cheapest-go-mobile/pull/15) (manual); confirm #14 closes.
+  1. Done: PR #15 merged into `staging`; #14 closed (2026-11-03).
   2. Open question from the user: the route lines have no legend. Add a "Flights in" legend, or draw routes only on the Flights in tab (decide in the follow-up).
   3. Follow-up: [Track my flight](track-my-flight.md) (`cheapest-go-mobile#16`).
 - **Working branches:** library: `docs/rmValdez-cheapestgo-workspace`; `cheapest-go-mobile`: `feat/map-v2` (pushed, HEAD `4ea22d8`), working tree clean, PR #15 open (awaiting review), CI passed
-- **Issues:** `cheapest-go-mobile#14` (https://github.com/FORHU/cheapest-go-mobile/issues/14), board status `Done`; closes when PR #15 merges
+- **Issues:** `cheapest-go-mobile#14` (https://github.com/FORHU/cheapest-go-mobile/issues/14), board status `Done`; closed (merged to staging)
 - **Blockers and open questions:** None. Known limits: stay/golf pins sit on a mock bearing, so some land in water until the catalogue has real coordinates; Mapbox fonts have no ₱ glyph, so the selected pin's label shows the bare number.
 - **Last verified:** 2026-11-03
 
