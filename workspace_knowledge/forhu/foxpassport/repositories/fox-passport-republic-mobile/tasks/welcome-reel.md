@@ -1,7 +1,7 @@
 ---
 title: Welcome reel (auto-playing first-launch carousel)
-status: active
-updated: 2026-10-30
+status: archived
+updated: 2026-11-03
 created_by: eyyannnn
 updated_by: [eyyannnn]
 owner: eyyannnn
@@ -13,7 +13,7 @@ Saved as `workspace_knowledge/forhu/foxpassport/repositories/fox-passport-republ
 
 ## Status and resume point
 
-- **State:** in review (version 10 built, checks pass, pushed, pull request #288 open; not run on a phone). The reel now loops and has no pause button (`1bfc7ff`, 30 Oct).
+- **State:** done (pull request #288 merged into `staging` on 3 Nov 2026, issue #282 closed). The checks on the phone and the copy claims below are QA and product items, not code work.
 - **Design (latest):** "Onboarding UX Pass", version 10: https://claude.ai/artifact/752WM4bDEZCkZtKQGNpFoK. It is private, so share it from the page's Share menu before teammates can open it. The earlier "Onboarding Energy" pass, kept for comparison: https://claude.ai/artifact/WXjUfgv6HtQp5jNyhN4hxB. The FoxPassport Mobile design system: https://claude.ai/artifact/DeQDqLyJXL2Q92eUMiEGrw.
 - **Done so far:**
   - Issue #282 created and put on project 29 as In progress; branch `feat/welcome-reel` created from `origin/staging` (`97f4301`) (eyyannnn, 2026-10-29).
@@ -40,16 +40,14 @@ Saved as `workspace_knowledge/forhu/foxpassport/repositories/fox-passport-republ
     - New colours in `reel_palette.dart`; `AppTypography.script` (Cormorant Garamond italic) for the invitation names; scene 2's body now says "Tokyo, Paris, New York or your own city: events this week and venues free on your date, wherever you are."; old scene strings removed and the board, invitation, badge, stamp and ticket labels added to `app_en.arb`.
     - Welcome tests rewritten for the new art, with unit tests of the board's flip order and timing and a test that it holds still when paused. `docs/mobile-design.md` section 4 rewritten.
 - **Next steps:**
-  1. Look at it on a phone or emulator (nothing has been run on a device, and the new scenes have not been screenshotted from Flutter yet, only in the artifact). Check that the board's flips are smooth, that the paper grain and worn stamps do not slow a mid-range phone, and that nothing is cropped on a small phone.
-  2. Check these claims against the product, and change the copy if one is wrong: tickets work offline at the door; venues can be found by the date they are free; the board's cities and events (Tokyo, Paris, New York and others), the invitation and the sample ticket ("Garden Wedding", Sun 15 Nov, 16:00, Lisbon) are sample content. Once the team decides what stamps unlock (open decision, spec section 9), say it in scene 3's line.
-  3. Decide whether the design spec should name the welcome as the one place with soft glows and gradients (section 2 says none; section 4 now notes the exception).
-  4. Optional, not built: count how many people reach scene 3, how many sign up or log in, where they pause or leave, and how long until the first tap (the design asks for these four numbers once it ships); and test it with about five people.
-  5. Pull request #288 into `staging` is open CI passed on 30 Oct. Wait for the owner's review; do not merge it. Move the card to Done when it merges.
-  6. Share the linked design with the team, since the artifact is private. Optionally save its HTML into `docs/mockups/` if the team wants it in the repository. Issue #282's title and checklist were updated to the 3-scene version on 30 Oct (done).
-- **Working branches:** library: `docs/foxpassport-workspace` (pushed; pull request: https://github.com/FORHU/forhu_development_library/pull/59); `fox-passport-republic-mobile`: `feat/welcome-reel` (from `origin/staging`, three commits `8eeabc1`, `1e541b1`, `1bfc7ff`, clean, pushed, pull request https://github.com/FORHU/fox-passport-republic-mobile/pull/288)
-- **Issues:** `fox-passport-republic-mobile#282` (https://github.com/FORHU/fox-passport-republic-mobile/issues/282), board FORHU project 29, status `In progress`.
+  1. QA looks at the reel on a phone (board's smooth flips, grain and stamps on a mid-range phone, nothing cropped on a small phone) with the QA build; nothing has run on a device yet.
+  2. Confirm these claims against the product, and change the copy if one is wrong: tickets work offline at the door; venues can be found by the date they are free; the sample content (cities, invitation, "Garden Wedding" ticket) is illustration.
+  3. Decide whether the design spec names the welcome as the one place with soft glows and gradients (section 2 says none; section 4 notes the exception).
+  4. Optional, not built: count how many people reach scene 3, sign up or log in, and pause or leave; test with about five people.
+- **Working branches:** library: `docs/eyyannnn-foxpassport-workspace`; `fox-passport-republic-mobile`: `feat/welcome-reel` merged into `staging` through pull request #288 (clean, nothing uncommitted).
+- **Issues:** `fox-passport-republic-mobile#282` (https://github.com/FORHU/fox-passport-republic-mobile/issues/282), closed (merged to staging), board status `Dev - Done`.
 - **Blockers and open questions:** the phone check (next step 1), the product claims (step 2) and the spec exception (step 3). The board is project 29 because project 28 is closed.
-- **Last verified:** 2026-10-30
+- **Last verified:** 2026-11-03 (pull request state and issue closed; the code checks were last run on 30 Oct)
 
 ## Objective
 
