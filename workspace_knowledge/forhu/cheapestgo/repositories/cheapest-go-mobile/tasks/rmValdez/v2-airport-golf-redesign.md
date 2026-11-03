@@ -34,7 +34,7 @@ Saved in `workspace_knowledge/forhu/cheapestgo/repositories/cheapest-go-mobile/t
 - **Next steps:**
   1. A reviewer merges [PR #13](https://github.com/FORHU/cheapest-go-mobile/pull/13) into `staging` (manual); then close #12 at the next `/resume` or checkpoint if GitHub hasn't.
   2. Follow-up (not this task): implement `TravelCatalog` against `cheapestgo-api-v2` and decide the golf API shape.
-- **Working branches:** library: `docs/rmValdez-cheapestgo-workspace`; `cheapest-go-mobile`: `feat/v2-airport-golf-redesign` (pushed, HEAD `2396a2d`), working tree clean, PR #13 open (awaiting review), CI passed
+- **Working branches:** library: `docs/rmValdez-cheapestgo-workspace` ([PR #75](https://github.com/FORHU/forhu_development_library/pull/75) merged into `staging`, CI N/A (no CI configured)); `cheapest-go-mobile`: `feat/v2-airport-golf-redesign` (pushed, HEAD `2396a2d`), working tree clean, PR #13 open (awaiting review), CI passed
 - **Issues:** `cheapest-go-mobile#12` (https://github.com/FORHU/cheapest-go-mobile/issues/12), board status `Done`; closes when PR #13 merges
 - **Blockers and open questions:** None.
 - **Last verified:** 2026-11-03
