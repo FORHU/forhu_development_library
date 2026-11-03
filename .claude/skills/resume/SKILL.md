@@ -24,7 +24,11 @@ Never discard, reset, stash, or commit existing work while resuming.
 3. **Sync the library** with the [sync-library](../sync-library/SKILL.md) procedure, steps 1–4:
    fetch, get on `docs/<developer>-<project>-workspace` (or this work's branch in a full copy),
    and merge `origin/staging` into it. On conflicts, stop and report.
-4. **Find open tasks** in the developer's own folders, `workspace_knowledge/<group>/<project>/tasks/<github-username>/`
+4. **Library updates.** List the files directly in `library_updates/` (not `applied/`) whose
+   `applied_by` doesn't include the developer's login, and show each one's title and steps
+   before any task. Offer to do the steps; once they're done, add the login to that file's
+   `applied_by` (never remove anyone). The next checkpoint commits it.
+5. **Find open tasks** in the developer's own folders, `workspace_knowledge/<group>/<project>/tasks/<github-username>/`
    and each repository folder's `<project>/repositories/<repo-name>/tasks/<github-username>/`
    (the developer is `gh api user --jq .login`): files whose State is `in progress` or
    `blocked`. Also check task files directly in each `tasks/` (shared tasks, and ones written
@@ -35,13 +39,13 @@ Never discard, reset, stash, or commit existing work while resuming.
    creator's agreement (`AGENTS.md` step 10), otherwise set its `owner` and leave it in place.
    For the developer's tasks, close any linked issue whose pull request has been merged into
    `staging` since the last checkpoint, as in the checkpoint skill's step 1.
-5. **Check the code clones** listed in each resume point against what it recorded: branch and
+6. **Check the code clones** listed in each resume point against what it recorded: branch and
    working-tree status (`git -C active_workspace/<repo> status -sb`). Report any difference.
    - Repository not cloned on this machine: offer to clone it (URL from the project
      README's **Repositories** table) and check out the recorded branch, only with the
      user's authorization.
    - Work that was uncommitted at the checkpoint stayed on the other machine; say so.
-6. **Report and continue.** Summarize each task's state and the very next step, then continue
+7. **Report and continue.** Summarize each task's state and the very next step, then continue
    from it. Don't repeat discovery or registration.
 
 If no task is open, say so and ask what to work on.

@@ -94,4 +94,4 @@ repo's own `CONTEXT.md` for specifics — not duplicated here).
 
 - **Status:** active
 - **Blockers:** None known.
-- **Current priorities:** Native Mapbox 3D Globe styling and viewport integration on Android physical device.
+- **Current priorities:** Mapbox 3D globe / 2D map integration delivered to mobile `staging` (2026-11-02); next feature not yet chosen (candidate: native Stripe payment sheet).

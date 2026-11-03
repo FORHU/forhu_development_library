@@ -101,12 +101,17 @@ development_library/
 │               └── <repo-name>/README.md  # one per registered repository (section 4.3)
 ├── knowledge/
 │   └── README.md           # index of cross-project reusable knowledge; documents added as needed
+├── library_updates/
+│   ├── README.md           # how updates work (section 6.6)
+│   ├── YYYY-MM-DD-<title>.md  # a manual step every developer must do, until all have applied it
+│   └── applied/            # updates everyone has applied, kept as a record
 └── templates/
     ├── project-template.md
     ├── repository-template.md
     ├── decision-template.md
     ├── requirement-template.md
     ├── report-summary-template.md
+    ├── library-update-template.md
     └── task-template.md
 ```
 
@@ -129,6 +134,7 @@ document exists only once it has real content.
 | `active_workspace/` | Code clones as subfolders; `README.md` and other Markdown as files directly in the folder | Documentation in subfolders, project knowledge, task records, absolute paths, secrets | Agents (clones with authorization) | Clones only for the repositories a task involves | Section 6 |
 | `workspace_knowledge/` | One folder per project under its group: README, architecture, requirements, tasks, decisions, references | Code, cross-project lessons, unverified claims | Agents and user | The target project's README, then only the documents the task touches | Sections 4–5 |
 | `knowledge/` | Explanations and lessons that genuinely apply to several projects | Project-specific facts, confidential details, content created just to fill the folder | Agents and user, only for genuinely reusable knowledge | Only the documents relevant to a task | Section 7 |
+| `library_updates/` | One file per library change that needs a manual step from each developer, with who has applied it | Project content, steps that syncing already does | Whoever makes the shared change; each developer adds their login to `applied_by` | Your pending updates on `/resume`; `applied/` never | Section 6.6 |
 | `templates/` | One template per recurring document type | Filled-in documents, project data | User; a new template only when a workflow repeats | Only when creating that type of document | Section 8 |
 
 ## 3. Root files
@@ -489,6 +495,15 @@ shares is the **template repository**, `development_library_template`:
   `staging` as usual. A library
   that started before the template existed shares no history with it, so its first merge
   needs `--allow-unrelated-histories`; after that, merges are normal.
+- **Manual steps (library updates):** syncing brings changed rules and skills automatically,
+  but not steps each developer must do themselves (moving their own files, switching branches).
+  A shared change that needs one also adds `library_updates/YYYY-MM-DD-<title>.md` from the
+  [library update template](templates/library-update-template.md), in the same pull request,
+  ported to the template like any shared file. Each copy tracks its own progress: `/resume`
+  shows a developer the updates whose `applied_by` lacks their login, they do the steps and
+  add their login, and once every developer in that library's project Team tables is listed,
+  the update's creator moves it to `library_updates/applied/`. Updates are never deleted, so
+  a teammate who hasn't synced yet still sees them.
 - **Isolation:** the template's history starts fresh, without any project documents, so nothing
   from one developer's library can reach another through it. Never copy project documents into
   the template.
@@ -540,6 +555,7 @@ Topics in real use:
 | [decision-template.md](templates/decision-template.md) | `workspace_knowledge/<group>/<project>/decisions/NNNN-<short-title>.md` | Context and problem, options, decision, rationale, consequences, related documents |
 | [requirement-template.md](templates/requirement-template.md) | `workspace_knowledge/<group>/<project>/requirements/<area>.md` | Summary, users and permissions, behavior and business rules, edge cases, acceptance criteria, affected repositories, related documents |
 | [report-summary-template.md](templates/report-summary-template.md) | `workspace_knowledge/<group>/<project>/report_summary/<github-username>/YYYY-MM-DD.md` | A plain-language summary for anyone, then details: what we've done today, current tasks, next tasks, completed, blockers |
+| [library-update-template.md](templates/library-update-template.md) | `library_updates/YYYY-MM-DD-<title>.md` | What changed, steps for each developer, done when; `applied_by` in front matter |
 | [task-template.md](templates/task-template.md) | `workspace_knowledge/<group>/<project>/tasks/<github-username>/<task>.md` | Status and resume point (first, so resuming reads only it), objective, affected repositories, requirements with scope, acceptance criteria, testing requirements, dependencies and open questions, implementation notes, QA outcomes, known limitations, permanent documentation updated |
 
 Rules:
@@ -692,6 +708,7 @@ repository's own instructions while working in it.
 | Other projects' documents | Only if the task requires them |
 | `knowledge/` | Only the relevant documents |
 | Templates | Only when creating a document |
+| `library_updates/` | On `/resume`, only the updates whose `applied_by` lacks your login; `applied/` never |
 | `developer_note.md` | Never as task context; only to update it when a user shortcut is added or changed |
 | Clones in `active_workspace/` | Only the repositories the task involves |
 | A code repository's instruction files | Always, before working in that repository (section 12) |
