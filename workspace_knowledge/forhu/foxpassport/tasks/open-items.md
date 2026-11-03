@@ -28,7 +28,7 @@ Saved as `workspace_knowledge/forhu/foxpassport/tasks/open-items.md`. Carries fo
      - Next mobile features, in order: (1) the role applications still on the web (Venue Foxer, Event Foxer, Organizer, Investor, resubmission), checking the API's `POST /role-requests/apply` fields for each role first; (2) play videos inside a post (`video_player`, after the phone test); (3) photos on a saved service or gear listing (needs an API change: the update call has no `imgIds`); (4) smaller ideas: link previews in posts, promotions for gear and services, push notifications, Stripe onboarding and `/creator-dashboard` (web-only).
      - Loose ends: API `pnpm lint` fails on five older files (asset-booking, booking-edit-request, calendar, event-template, service-booking), not from recent work; the NBI clearance is a phone photo (not a PDF as on the web) and it isn't confirmed that the API's private storage accepts it.
 - **Working branches:**
-  - Library: `docs/rmValdez-foxpassport-workspace` (targets `staging`).
+  - Library: `docs/rmValdez-foxpassport-workspace` (targets `staging`; open pull request FORHU/forhu_development_library#85).
   - App: clean on `main` in this copy (was `fix/remove-stale-nav-and-routes`, PR #197 merged).
   - API: clean on `main` in this copy (dependencies installed).
   - Mobile: clean on `main` in this copy.
