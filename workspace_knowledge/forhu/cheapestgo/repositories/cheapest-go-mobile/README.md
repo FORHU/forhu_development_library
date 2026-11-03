@@ -73,3 +73,4 @@ updated: 2026-11-03
 - [Mobile v2 redesign: airport hubs, golf and hotel booking](tasks/rmValdez/v2-airport-golf-redesign.md) (`done`)
 - [Map v2: app_v2 look, stays & golf pins, airport → hub](tasks/rmValdez/map-v2.md) (`done`)
 - [Track my flight: live position of your booked flight, offline in the air](tasks/rmValdez/track-my-flight.md) (`done`)
+- [Hotels and flights from cheapestgo-api-v2 (phase 1)](tasks/rmValdez/api-catalog-phase1.md) (`in progress`)
