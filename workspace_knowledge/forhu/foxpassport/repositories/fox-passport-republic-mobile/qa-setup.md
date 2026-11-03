@@ -13,7 +13,7 @@ Written for the QA tester. The QA APK talks to the live dev API at `https://dev.
 ## What you need
 
 - An Android phone with internet access.
-- The APK `foxpassport-qa-2026-10-30.apk` (from the developer).
+- The APK `foxpassport-qa-2026-11-03.apk` (from the developer).
 
 ## Install
 
@@ -21,7 +21,7 @@ Written for the QA tester. The QA APK talks to the live dev API at `https://dev.
 2. Open it and allow "install unknown apps" for the app you opened it from.
 3. Install and open **Fox Passport (Dev)**.
 
-If you prefer a cable: `adb install -r foxpassport-qa-2026-10-30.apk`.
+If you prefer a cable: `adb install -r foxpassport-qa-2026-11-03.apk`.
 
 ## What to know before testing
 
@@ -31,11 +31,13 @@ If you prefer a cable: `adb install -r foxpassport-qa-2026-10-30.apk`.
 
 ## What to test
 
-1. **Welcome reel** (first launch): three scenes (a pile of party props, a flipping departures board of cities and events, a passport with stamps and a ticket); the reel loops by itself; tap left and right, swipe, hold a finger to pause (there is no pause button); small and tall phones for cropping; the board flips smoothly; reduced motion on shows still frames; the "Create a free account" and "Log in" buttons work from every scene; the welcome shows only on the first launch. The QA APK dated 2026-10-30 was built before the redesign and shows the older scenes; ask the developer for a new build.
+1. **Welcome reel** (first launch): three scenes (a pile of party props, a flipping departures board of cities and events, a passport with stamps and a ticket); the reel loops by itself; tap left and right, swipe, hold a finger to pause (there is no pause button); small and tall phones for cropping; the board flips smoothly; reduced motion on shows still frames; the "Create a free account" and "Log in" buttons work from every scene; the welcome shows only on the first launch.
 2. **Copy** (with a product person): offline tickets, venues free on a date, the named cities, "Garden Wedding" as an illustration, "Apply as a Foxer".
 3. **Venue Foxer application** (Roles page, or onboarding): name, contact, address, TIN (1 to 9 digits), optional description, at most 3 venue categories, five documents (pick and remove); the Send button stays off until everything required is filled; submit; error messages; the request shows in the person's role requests.
-4. **Other roles still work:** Service, Performer and Gear Foxer applications.
-5. **Fresh install:** first launch, then relaunch (uninstall to see the welcome again).
+4. **Event Foxer application** (Roles page, or onboarding): a bio, city and country are required, plus all five documents; years of experience, state and up to 3 event categories are optional, and so is a portfolio or resume file; the Send button stays off until the required parts are in.
+5. **Foxer overviews** (switch to a Foxer space from More): the Overview of each role (Venue, Gear, Talent, Performer) and the Event home show a greeting, the role label (with +N for other roles), and a Getting started card with a ring while setup is unfinished; the card goes away when every step is done; the next booking or job shows a photo (grey box when there is none). This build includes work still in review (the Event Foxer form, and the overviews for all five roles), so some of it is not in the main app yet.
+6. **Other roles still work:** Service, Performer and Gear Foxer applications.
+7. **Fresh install:** first launch, then relaunch (uninstall to see the welcome again).
 
 Write down: the phone model and Android version, the steps, what you expected, what happened, and a screenshot.
 
