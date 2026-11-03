@@ -2,7 +2,7 @@
 
 Holds clones in `active_workspace/`. Run clone commands with `git -C active_workspace/<repo> ...`.
 
-Shared files change only in template via PR to `staging`, then `main`. Never edit shared files in a copy.
+Shared files (rules, skills, templates) change first in the maintainer's `development_library`, whoever makes the change and from whichever clone: a PR to its `staging` (or, without access, a request to the maintainer). It is then ported to the template (PR to `staging`, then `main`), and other libraries merge `template/main`. Never commit shared-file edits in a project copy or another library.
 
 `<project>-library` isolates `workspace_knowledge/` via sparse-checkout. In a full library, confirm scope first.
 
@@ -10,14 +10,19 @@ Shared files change only in template via PR to `staging`, then `main`. Never edi
 
 1. **Registry:** Check project `README.md` Repositories table. Use [`/add-project`](.claude/skills/add-project/SKILL.md) for new projects.
 2. **Cloning:** Clone to `active_workspace/<repo>/` only with user consent. Never overwrite.
-3. **Progressive loading:**
-   - *Layer 1 (Global):* This file (500–1,000 tokens).
-   - *Layer 2 (Routing):* Project/repo READMEs (300–800 tokens).
-   - *Layer 3 (Task):* Active requirements/ADRs only.
-   - *Layer 4 (Recovery):* Top **Status and resume point** on resume (300–800 tokens).
-   - *Unrelated docs:* 0 tokens.
-4. **Context:** Load no unrelated projects, templates, or knowledge by default. Never read `developer_note.md` for task context.
-5. **Code repos:** Read repo instructions (`AGENTS.md`, `CLAUDE.md`) before editing.
+3. **Progressive loading standard:** Spend tokens executing tasks, not rereading instructions.
+   - *Rule 1 (Minimal Global):* Load only essential global rules initially (`AGENTS.md`, 500–1,000 tokens).
+   - *Rule 2 (Scope First):* Identify the active task and affected repositories before reading additional documentation.
+   - *Rule 3 (Repo Instructions):* Prefer `AGENTS.md` in code repositories; use `CLAUDE.md` only if `AGENTS.md` is absent. Never load both.
+   - *Rule 4 (Targeted Routing):* Read project/repo README and architecture only when necessary for repository mapping, setup, or test commands (300–800 tokens).
+   - *Rule 5 (Task Context):* Load only active requirements, ADRs, and references directly relevant to the current task (Layer 3).
+   - *Rule 6 (Status Before History):* Inspect task front matter `status:` first. Read top **Status and resume point** only for active tasks (`in progress`, `blocked`). Never load completed task histories (`status: done`) unless explicitly requested.
+   - *Rule 7 (Issue Summaries):* Summarize external issue discussions, objectives, and acceptance criteria instead of loading unnecessary histories or raw output.
+   - *Rule 8 (Never Reread):* Never reread information or instructions already available in the current session context.
+   - *Rule 9 (On-Demand Expansion):* Load additional documentation progressively when a concrete technical need arises.
+   - *Unrelated docs:* 0 tokens. Never read `developer_note.md` for task context. Do not remove essential safety, development, or quality requirements to reduce token consumption.
+4. **Context:** Load no unrelated projects, templates, or knowledge by default.
+5. **Code repos:** Read primary repo instructions before editing: prefer `AGENTS.md` if present; fallback to `CLAUDE.md` only if `AGENTS.md` is absent. Never read both. Read repo README only if instructions lack build/test scripts.
    - *Precedence:* Repo rules govern code/tests; this file governs Git/safety (stricter rule wins).
    - *Branches:* Use [`/start-task`](.claude/skills/start-task/SKILL.md) from base. Never edit protected branches. No skills in clones.
    - *Issues:* Run [`/create-issue`](.claude/skills/create-issue/SKILL.md) on request. Link PRs (`Closes #<num>`). Merge to `staging` closes issue and marks done.
@@ -27,6 +32,8 @@ Shared files change only in template via PR to `staging`, then `main`. Never edi
 
 6. **Canonical docs:** Search first; update canonical files rather than duplicating.
 7. **Layout:** Specs/tasks/reports in `workspace_knowledge/<group>/<project>/` (multi-repo at project root, single-repo in `repositories/<repo>/`); reusable knowledge in `knowledge/`. No docs in clones.
+   - *Per developer:* Tasks in `tasks/<github-username>/<task>.md`; reports in `report_summary/<github-username>/YYYY-MM-DD.md` (project level only). `requirements/`, `decisions/`, and READMEs stay shared. Never write in a teammate's folder.
+7b. **Library updates:** A shared change that needs a manual step from each developer also adds `library_updates/YYYY-MM-DD-<title>.md` ([format](library_updates/README.md)). `/resume` shows yours; applying one adds your login to its `applied_by`.
 8. **Tasks:** Track substantial work with `templates/task-template.md`. Mark `done` only when verified.
 9. **Knowledge:** Record verified facts in project docs; mark unverified as `Pending`.
 10. **Attribution:** No secrets. Track author in front matter (`created_by`, `updated_by`). Add new devs to **Team** table. Never delete others' docs (mark `deprecated`).
@@ -35,14 +42,15 @@ Shared files change only in template via PR to `staging`, then `main`. Never edi
 
 11. **Safety:**
     - Never commit, push, or open PR without authorization. Checkpoint requires user request.
-    - **Integration trigger:** PRs indicate readiness; [`/checkpoint`](.claude/skills/checkpoint/SKILL.md) integrates, resolves safe conflicts, verifies CI, and auto-merges project copies to `staging`. Core library PRs and `main` delivery are manual.
+    - **Task done = PR authorized:** When a task is verified `done` (step 8), don't ask: commit, push, and open the PR to `staging` (`Closes #<num>`) in each code repo it touched, never merging, then run the library integration ([`/checkpoint`](.claude/skills/checkpoint/SKILL.md) step 8). Not verified (failing/skipped checks) → report and stop.
+    - **Integration trigger:** PRs indicate readiness. A mid-task checkpoint commits and pushes the library branch only (no PR). At task completion (or on explicit request), `/checkpoint` opens the library PR, resolves safe conflicts, verifies CI, and auto-merges project copies to `staging`. Code PRs, core library PRs, and `main` delivery are merged manually.
     - **Never delete branches:** Preserve for audit/recovery.
     - **Protected branches:** `staging`, `main`, `master`. Never push/commit to them (see [hooks](knowledge/antigravity/hooks.md)).
     - **Staging-first:** Task PRs target `staging`.
     - **CI gate:** Run `gh pr checks <num>` on `staging` PRs. If `.github/workflows/` is missing, log `N/A (no CI)`. If workflows exist with no checks, treat as `BLOCKED (missing checks)`. Active checks must pass.
     - **Branches:** Project copies use `docs/<dev>-<project>-workspace` (`--no-track`). Full copies use `docs/<desc>`.
-    - **Shortcuts** (`developer_note.md`): `commit library`; `commit project [repo]`.
-12. **Checkpoints:** Run [`/checkpoint`](.claude/skills/checkpoint/SKILL.md) to commit, push, resolve safe conflicts, verify CI, auto-merge project copies (or open PR for core review), and sync.
+    - **Shortcuts** (`developer_note.md`): `commit library`; `commit project [repo]`; `/commit-pr-workspace [repo]` (commit, push, and open PR without merging); `/commit-merge-library` (checkpoint with full integration now, before the task is done).
+12. **Checkpoints:** Run [`/checkpoint`](.claude/skills/checkpoint/SKILL.md) to save resume points, commit, and push. When a task completed, it also opens the PRs, resolves safe conflicts, verifies CI, auto-merges project copies (or leaves the PR for core review), and syncs.
 13. **Resuming:** Run [`/resume`](.claude/skills/resume/SKILL.md) to fetch, sync `staging`, inspect resume points, and continue.
 14. **Human author:** Commits/PRs show human user as author. No AI attribution or co-author trailers.
 
