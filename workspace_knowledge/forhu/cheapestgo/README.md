@@ -3,7 +3,7 @@ title: CheapestGo
 status: draft
 created_by: rmValdez
 updated_by: [rmValdez]
-updated: 2026-11-02
+updated: 2026-11-03
 ---
 
 # CheapestGo
@@ -94,4 +94,4 @@ repo's own `CONTEXT.md` for specifics — not duplicated here).
 
 - **Status:** active
 - **Blockers:** None known.
-- **Current priorities:** Mapbox 3D globe / 2D map integration delivered to mobile `staging` (2026-11-02); next feature not yet chosen (candidate: native Stripe payment sheet).
+- **Current priorities:** Mobile v2 redesign (cheapest-go-mobile#12) done and merged into `staging` ([PR #13](https://github.com/FORHU/cheapest-go-mobile/pull/13)): stays, golf and flights near the arrival airport on mock data, styled to match app_v2. Map v2 (#14) and Track my flight (#16) merged; GPS pause (#18, PR #20) and shared header + pull to refresh (#19, PR #21) awaiting review. Next: connect the mobile catalogue (and later a flight-data provider) to `cheapestgo-api-v2`.
