@@ -62,8 +62,8 @@ updated: 2026-11-03
 ## Current state
 
 - **Checked-out branch:** `feat/v2-airport-golf-redesign` (branched from `staging`)
-- **Open pull requests:** [#13](https://github.com/FORHU/cheapest-go-mobile/pull/13) `feat/v2-airport-golf-redesign` → `staging` (awaiting review, CI passed)
-- **Current focus:** v2 redesign (issue #12) done and in review: airport hubs, Stay & Play (hotels + golf) and flights on mock data, styled to match app_v2 in light and dark. Next: wire `TravelCatalog` to `cheapestgo-api-v2`.
+- **Open pull requests:** None ([#13](https://github.com/FORHU/cheapest-go-mobile/pull/13), the v2 redesign, merged into `staging` 2026-11-03)
+- **Current focus:** v2 redesign (issue #12) merged into `staging`: airport hubs, Stay & Play (hotels + golf) and flights on mock data, styled to match app_v2 in light and dark. Next: wire `TravelCatalog` to `cheapestgo-api-v2`.
 
 ## Tasks
 
