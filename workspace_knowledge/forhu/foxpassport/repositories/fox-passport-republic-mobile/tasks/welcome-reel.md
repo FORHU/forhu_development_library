@@ -44,7 +44,7 @@ Saved as `workspace_knowledge/forhu/foxpassport/repositories/fox-passport-republ
   2. Confirm these claims against the product, and change the copy if one is wrong: tickets work offline at the door; venues can be found by the date they are free; the sample content (cities, invitation, "Garden Wedding" ticket) is illustration.
   3. Decide whether the design spec names the welcome as the one place with soft glows and gradients (section 2 says none; section 4 notes the exception).
   4. Optional, not built: count how many people reach scene 3, sign up or log in, and pause or leave; test with about five people.
-- **Working branches:** library: `docs/eyyannnn-foxpassport-workspace`; `fox-passport-republic-mobile`: `feat/welcome-reel` merged into `staging` through pull request #288 (clean, nothing uncommitted).
+- **Working branches:** library: `docs/eyyannnn-foxpassport-workspace` (pull request #81, merged into `staging`); `fox-passport-republic-mobile`: `feat/welcome-reel` merged into `staging` through pull request #288 (clean, nothing uncommitted).
 - **Issues:** `fox-passport-republic-mobile#282` (https://github.com/FORHU/fox-passport-republic-mobile/issues/282), closed (merged to staging), board status `Dev - Done`.
 - **Blockers and open questions:** the phone check (next step 1), the product claims (step 2) and the spec exception (step 3). The board is project 29 because project 28 is closed.
 - **Last verified:** 2026-11-03 (pull request state and issue closed; the code checks were last run on 30 Oct)

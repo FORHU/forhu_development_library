@@ -13,16 +13,17 @@ Saved as `workspace_knowledge/forhu/foxpassport/repositories/fox-passport-republ
 
 ## Status and resume point
 
-- **State:** in progress. Venue Foxer (#283) and Event Foxer (#292) are merged into `staging`; Organizer, Investor and resubmission remain.
+- **State:** in progress. Venue (#283) and Event (#292) are merged into `staging`; Organizer is in pull request #295; resubmission is built on a branch (uncommitted). The Investor application stays on the web by decision (3 Nov 2026).
 - **Done so far:**
   - Issue created and put on the board as In progress; task branch created from `origin/staging` (`97f4301`) (eyyannnn, 2026-10-29).
   - Venue Foxer built (eyyannnn, 2026-10-30): the draft gained contact number, address and description; the form shows venue name, contact, address, TIN (required), description, up to 3 venue categories and the five documents, and hides services, experience, portfolio and NBI; `venueFoxer` now applies in the app (Roles page, route guard, onboarding); l10n and tests added. Checks: gen-l10n, format, analyze, isolation scan, `flutter test` (1136) passed. Not run against a live API or on a phone.
   - Pull request opened into `staging`: https://github.com/FORHU/fox-passport-republic-mobile/pull/283 (CI `build_and_test` passed on 30 Oct; waiting for the owner's review, not merged) (eyyannnn, 2026-10-30).
 - **Next steps:**
-  1. Organizer next, on its own branch from `origin/staging`, built natively like Venue and Event: the API requires a bio, a location, experience 0 to 100, specializations from event or venue categories, and valid ID, background clearance and selfie documents (read from `validateOrganizerApplication`). Read the web form first for what it enforces.
-  2. Then Investor (its API model and proof-of-funds upload have not been read) and resubmission (the route and the mobile call have not been read), each in its own pull request into `staging`.
-  3. When the issue's checklist is updated by hand: Venue and Event are done (the issue body is not ticked yet).
-- **Working branches:** library: `docs/eyyannnn-foxpassport-workspace`; `fox-passport-republic-mobile`: `feat/role-applications-venue-foxer` and `feat/role-applications-event-foxer` are merged into `staging`; the next role gets a new branch from `origin/staging`.
+  1. Commit, push and open the resubmission pull request into `staging` (only on the owner's say-so; do not merge). It is stacked on the Organizer branch, so it also shows that commit until #295 merges.
+  2. Review and merge of #295 (not by me).
+  3. Update the issue #281 checklist by hand: Venue, Event, Organizer and resubmission done; Investor stays on the web. Then #281 can be closed.
+  4. Resubmission (done in code): `PATCH /role-requests/<id>/resubmit-documents` with `{documents: {field: fileId}}`; each flagged document is first stored through `POST /files/upload-private`, which answers with its file id. `RoleRequestSummary` now reads `flaggedDocuments` and `revisionNote`; new `RoleResubmitPage` at `/roles/resubmit/<id>`; the Roles page and onboarding open it for an application sent back instead of the web. Checks: gen-l10n, format, analyze, isolation scan, `flutter test` (1190) passed; not run against the API or on a phone.
+- **Working branches:** library: `docs/eyyannnn-foxpassport-workspace` (pull request #81, merged into `staging`); `fox-passport-republic-mobile`: `feat/role-applications-organizer` (pull request #295); `feat/role-resubmission` (stacked on it, uncommitted changes, not pushed).
 - **Issues:** `fox-passport-republic-mobile#281` (https://github.com/FORHU/fox-passport-republic-mobile/issues/281), board FORHU project 29, status `In progress`
 - **Blockers and open questions:** the issue was put on project 29, because project 28 ("Foxpassport-Mobile") is closed on GitHub; the owner's handoff names 28.
 - **Last verified:** 2026-11-03 (#283 and #292 merged)
