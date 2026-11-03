@@ -22,11 +22,11 @@ Saved in `workspace_knowledge/forhu/cheapestgo/repositories/cheapest-go-mobile/t
   - Fixed: sheets on the root navigator; hotel photo scrim + light status bar; Passengers label; Profile without currency, "Map" title; Log out outline; pins within per-airport land directions (`_landBearings`); demo tools `kDemoTools` (debug or `DEMO=true`): simulator and Profile › Reset demo data; README presentation build command (rmValdez, 2026-11-03)
   - Checks: `flutter analyze` no issues, `validate_architecture` 0 violations, `flutter test` 73/73. Realme **release `DEMO=true`** build: no crash across all 11 airports, overview, Stays/Golf, full simulated MNL→ICN flight to landing and ICN hand-over, Reset dialog. Committed `9c33dac`, [PR #24](https://github.com/FORHU/cheapest-go-mobile/pull/24) to `staging` with `Closes #23`; CI passed; #23 `Done` on board 17 (rmValdez, 2026-11-03)
 - **Next steps:**
-  1. A reviewer merges [PR #24](https://github.com/FORHU/cheapest-go-mobile/pull/24) (manual); confirm #23 closes.
+  1. Done: PR #24 merged, #23 closed; follow-up [PR #25](https://github.com/FORHU/cheapest-go-mobile/pull/25) (footer shows the version only, no "(development)") merged (2026-11-03).
   2. Before presenting: install the `DEMO=true` release APK, run Profile › Reset demo data, book a flight and use "Simulate this flight (demo)"; open the map once on good Wi-Fi.
-- **Working branches:** library: `docs/rmValdez-cheapestgo-workspace`; `cheapest-go-mobile`: `feat/presentation-polish` (pushed, HEAD `9c33dac`), working tree clean, PR #24 open (awaiting review), CI passed. The phone has the release `DEMO=true` build installed (built from this branch).
-- **Issues:** `cheapest-go-mobile#23` (https://github.com/FORHU/cheapest-go-mobile/issues/23), board status `Done`; closes when PR #24 merges
-- **Blockers and open questions:** None. Profile footer says "(development)" because `APP_ENV` isn't set in the build; harmless.
+- **Working branches:** library: `docs/rmValdez-cheapestgo-workspace`; `cheapest-go-mobile`: `staging` at `658751a` (PRs #24 and #25 merged), working tree clean. The phone has the release `DEMO=true` build installed (built from this branch).
+- **Issues:** `cheapest-go-mobile#23` (https://github.com/FORHU/cheapest-go-mobile/issues/23), board status `Done`; closed (merged to staging)
+- **Blockers and open questions:** None.
 - **Last verified:** 2026-11-03
 
 ## Objective

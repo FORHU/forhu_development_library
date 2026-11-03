@@ -61,8 +61,8 @@ updated: 2026-11-03
 
 ## Current state
 
-- **Checked-out branch:** `feat/map-v2` (branched from `staging`)
-- **Open pull requests:** [#24](https://github.com/FORHU/cheapest-go-mobile/pull/24) `feat/presentation-polish` (#23) → `staging` (awaiting review, CI passed). #17, #20, #21 merged.
+- **Checked-out branch:** `staging`
+- **Open pull requests:** None (#24 presentation polish and #25 footer merged 2026-11-03).
 - **Current focus:** v2 redesign (issue #12) merged into `staging`: airport hubs, Stay & Play (hotels + golf) and flights on mock data, styled to match app_v2 in light and dark. Next: wire `TravelCatalog` to `cheapestgo-api-v2`.
 
 ## Tasks
