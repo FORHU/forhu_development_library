@@ -62,7 +62,7 @@ updated: 2026-11-03
 ## Current state
 
 - **Checked-out branch:** `feat/map-v2` (branched from `staging`)
-- **Open pull requests:** [#17](https://github.com/FORHU/cheapest-go-mobile/pull/17) `feat/track-my-flight` → `staging` (Track my flight, awaiting review, CI passed)
+- **Open pull requests:** [#20](https://github.com/FORHU/cheapest-go-mobile/pull/20) `feat/pause-gps-off-tab` (#18) and [#21](https://github.com/FORHU/cheapest-go-mobile/pull/21) `feat/shared-header-refresh` (#19) → `staging` (awaiting review, CI passed). #17 (Track my flight) merged.
 - **Current focus:** v2 redesign (issue #12) merged into `staging`: airport hubs, Stay & Play (hotels + golf) and flights on mock data, styled to match app_v2 in light and dark. Next: wire `TravelCatalog` to `cheapestgo-api-v2`.
 
 ## Tasks
