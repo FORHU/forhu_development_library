@@ -1,6 +1,6 @@
 ---
 title: Native Mapbox 3D Globe and 2D Engine Integration
-status: active
+status: done
 updated: 2026-11-02
 created_by: rmValdez
 updated_by:
@@ -14,7 +14,7 @@ Saved as `workspace_knowledge/forhu/cheapestgo/repositories/cheapest-go-mobile/t
 
 ## Status and resume point
 
-- **State:** in progress
+- **State:** done
 - **Done so far:**
   - Added `mapbox_maps_flutter: ^2.31.0` dependency to `active_workspace/cheapest-go-mobile/pubspec.yaml` (rmValdez, 2026-10-29)
   - Configured Mapbox Maven repository in `android/build.gradle.kts` using `MAPBOX_DOWNLOADS_TOKEN` and subproject Kotlin plugin resolution (rmValdez, 2026-10-29)
@@ -38,13 +38,12 @@ Saved as `workspace_knowledge/forhu/cheapestgo/repositories/cheapest-go-mobile/t
   - Verified live on physical Realme C21Y (`0151312S28102753`): clean map rendering, hardware 32-bit detection notification, theme mode switching, and 0 layout overflow errors (rmValdez, 2026-10-30)
   - Committed and pushed `feat/map-continents-and-tier-enhancements` to `FORHU/cheapest-go-mobile` and opened Pull Request #11 targeting `staging` linking `Closes #10` (rmValdez, 2026-10-30)
   - GitHub Actions CI check run #41031557763 on PR #11 passed 100% green (Validate job in 1m14s) (rmValdez, 2026-10-30)
-- **Next steps:**
-  1. Review and merge mobile PR #11 into `staging`.
-  2. Once merged, close issue #10 and update Project Board 17 status to `Done`.
-- **Working branches:** library: `docs/rmValdez-cheapestgo-workspace`; `cheapest-go-mobile`: `feat/map-continents-and-tier-enhancements` (PR #11: https://github.com/FORHU/cheapest-go-mobile/pull/11, CI green)
-- **Issues:** `cheapest-go-mobile#10` (https://github.com/FORHU/cheapest-go-mobile/issues/10), board status `In progress`
+  - PR #11 merged into `staging` (2026-10-30); closed issue #10 as completed, board 17 status `Done` (rmValdez, 2026-11-02)
+- **Next steps:** None (task completed and delivered).
+- **Working branches:** library: `docs/rmValdez-cheapestgo-workspace` (PR #73 https://github.com/FORHU/forhu_development_library/pull/73, merged to `staging` 2026-11-02, CI N/A); `cheapest-go-mobile`: `staging` (in sync with `origin/staging`; PR #11 merged)
+- **Issues:** `cheapest-go-mobile#10` (https://github.com/FORHU/cheapest-go-mobile/issues/10), closed, board status `Done`
 - **Blockers and open questions:** None
-- **Last verified:** 2026-10-30
+- **Last verified:** 2026-11-02
 
 ## Objective
 
