@@ -37,6 +37,7 @@ use; the name and role come from the developer, never guessed from the login.
 |---|---|---|---|
 | As3l | Jahz | Developer | 2026-10-29 |
 | eyyannnn | Ian Julius Visperas | Developer | 2026-10-29 |
+| rmValdez | Reign Mark Valdez | Developer | 2026-10-28 |
 
 ## Architecture & stack summary
 
