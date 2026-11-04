@@ -24,8 +24,10 @@ Saved in `workspace_knowledge/forhu/cheapestgo/repositories/cheapest-go-mobile/t
   - Wired deep query parameters (`shift`) into `app_router.dart` for deep linking and testing (rmValdez, 2026-11-04)
   - Added 11 new automated unit and widget tests in `test/features/checkout_mock_test.dart` (rmValdez, 2026-11-04)
   - Verified with `validate_architecture.dart` (0 violations), `flutter analyze` (0 issues), and full test suite (95/95 tests passing) (rmValdez, 2026-11-04)
-- **Working branches:** library: `docs/rmValdez-cheapestgo-workspace`; `cheapest-go-mobile`: `feat/booking-checkout-phase2` (from `origin/staging`)
-- **Issues:** `cheapest-go-mobile#31` (https://github.com/FORHU/cheapest-go-mobile/issues/31), board status `Done`
+  - Opened [PR #32](https://github.com/FORHU/cheapest-go-mobile/pull/32) targeting `staging` (`Closes #31`), verified CI pass (rmValdez, 2026-11-04)
+  - Merged PR #32 into `staging`, closed issue #31 (`completed`), and moved status to `Done` on Board 17 (rmValdez, 2026-11-04)
+- **Working branches:** library: `docs/rmValdez-cheapestgo-workspace`; `cheapest-go-mobile`: `staging` (synced with `origin/staging` `ff5ff7c`)
+- **Issues:** `cheapest-go-mobile#31` (https://github.com/FORHU/cheapest-go-mobile/issues/31), board status `Done`, closed (merged to staging)
 - **Blockers and open questions:** None.
 - **Last verified:** 2026-11-04
 
