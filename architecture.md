@@ -216,7 +216,7 @@ Rules:
 | Substantial, multi-step, or ongoing tasks: requirements, implementation notes, QA outcomes, known limitations (outcomes also go into the permanent documents above) | `tasks/<github-username>/<task>.md` (section 4.4) |
 | Engineering and architecture decisions | `decisions/NNNN-<short-title>.md` (section 5) |
 | Long lists of links and external references | `references.md` |
-| A daily summary for people, written at every checkpoint: a plain-language summary anyone can read, then details for the team (what we've done today, current tasks, next tasks, completed, blockers) | `report_summary/<github-username>/YYYY-MM-DD.md`, from [templates/report-summary-template.md](templates/report-summary-template.md), one per developer per day, at the project level only, with a section per repository worked on (section 15.1) |
+| A daily summary for people, written at every checkpoint: a report anyone can read and share (summary, what was accomplished, current status, next tasks, blockers, overall status), then technical details for the team (what we've done today, current tasks, next tasks, completed, blockers) | `report_summary/<github-username>/YYYY-MM-DD.md`, from [templates/report-summary-template.md](templates/report-summary-template.md), one per developer per day, at the project level only, with a section per repository worked on (section 15.1) |
 
 Existing canonical documents are updated whenever possible. A separate document is created
 only when content becomes too large for its current home.
@@ -554,7 +554,7 @@ Topics in real use:
 | [repository-template.md](templates/repository-template.md) | `workspace_knowledge/<group>/<project>/repositories/<repo-name>/README.md` | Role, setup and commands, branch and pull request rules, quirks, where its own docs live, current state |
 | [decision-template.md](templates/decision-template.md) | `workspace_knowledge/<group>/<project>/decisions/NNNN-<short-title>.md` | Context and problem, options, decision, rationale, consequences, related documents |
 | [requirement-template.md](templates/requirement-template.md) | `workspace_knowledge/<group>/<project>/requirements/<area>.md` | Summary, users and permissions, behavior and business rules, edge cases, acceptance criteria, affected repositories, related documents |
-| [report-summary-template.md](templates/report-summary-template.md) | `workspace_knowledge/<group>/<project>/report_summary/<github-username>/YYYY-MM-DD.md` | A plain-language summary for anyone, then details: what we've done today, current tasks, next tasks, completed, blockers |
+| [report-summary-template.md](templates/report-summary-template.md) | `workspace_knowledge/<group>/<project>/report_summary/<github-username>/YYYY-MM-DD.md` | A report anyone can read and share, then technical details: what we've done today, current tasks, next tasks, completed, blockers |
 | [library-update-template.md](templates/library-update-template.md) | `library_updates/YYYY-MM-DD-<title>.md` | What changed, steps for each developer, done when; `applied_by` in front matter |
 | [task-template.md](templates/task-template.md) | `workspace_knowledge/<group>/<project>/tasks/<github-username>/<task>.md` | Status and resume point (first, so resuming reads only it), objective, affected repositories, requirements with scope, acceptance criteria, testing requirements, dependencies and open questions, implementation notes, QA outcomes, known limitations, permanent documentation updated |
 
