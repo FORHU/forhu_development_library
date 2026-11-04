@@ -3,7 +3,7 @@ title: CheapestGo
 status: draft
 created_by: rmValdez
 updated_by: [rmValdez]
-updated: 2026-11-03
+updated: 2026-11-04
 ---
 
 # CheapestGo
@@ -94,4 +94,4 @@ repo's own `CONTEXT.md` for specifics — not duplicated here).
 
 - **Status:** active
 - **Blockers:** None known.
-- **Current priorities:** Mobile v2 redesign (cheapest-go-mobile#12) done and merged into `staging` ([PR #13](https://github.com/FORHU/cheapest-go-mobile/pull/13)): stays, golf and flights near the arrival airport on mock data, styled to match app_v2. Map v2 (#14) and Track my flight (#16) merged; GPS pause (#18) and shared header + pull to refresh (#19) merged. Presentation polish (#23) merged; it fixes a crash on opening the map in 32-bit release builds. The live API (#22) is paused: the app stays on sample data for the presentation.
+- **Current priorities:** Mobile v2 redesign, Map v2, Track my flight, and Presentation polish done and merged into `staging`. Phase 1 live catalog browsing (cheapest-go-mobile#22 / [PR #30](https://github.com/FORHU/cheapest-go-mobile/pull/30)) and Phase 2 checkout rate lock & revalidation (cheapest-go-mobile#31 / [PR #32](https://github.com/FORHU/cheapest-go-mobile/pull/32)) completed and merged into `staging`. Standalone production presentation APK verified on hardware. Next priority is Phase 3 booking confirmation lifecycle and payment synchronization.
