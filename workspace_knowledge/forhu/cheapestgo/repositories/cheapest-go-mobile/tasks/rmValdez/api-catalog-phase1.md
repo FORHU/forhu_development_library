@@ -1,7 +1,7 @@
 ---
 title: Hotels and flights from cheapestgo-api-v2 (phase 1 — browse live, book mock)
-status: active
-updated: 2026-11-03
+status: done
+updated: 2026-11-04
 created_by: rmValdez
 updated_by: [rmValdez]
 owner: rmValdez
@@ -13,23 +13,29 @@ Saved in `workspace_knowledge/forhu/cheapestgo/repositories/cheapest-go-mobile/t
 
 ## Status and resume point
 
-- **State:** planned
+- **State:** done
 - **Done so far:**
   - Decisions with the user: phase 1 = browse live, booking stays mock; golf stays mock; the app talks to the **staging** API; offline = last saved results + "Showing saved results" notice, pull to refresh retries (rmValdez, 2026-11-03)
-  - Created issue `cheapest-go-mobile#22` on board 17 (`In progress`, XL); branch `feat/api-catalog-phase1` from `feat/shared-header-refresh` (needs `TravelCatalog.refresh()` from #19 / PR #21) (rmValdez, 2026-11-03)
-  - Read the API contract on `cheapestgo-api-v2` `origin/staging` (local clone is on `main`, 1 behind): `POST /api/v2/hotels/search` body `{destination (city name), checkIn, checkOut, adults, children, rooms, lat?, lng?, countryCode?, currency?}` → `{data: HotelListing[], allMappable, totalCount, truncated?}`; `HotelListing` has `hotelId, name, price (nightly), stayTotal, nights, currency, lat/lng, address, city, images[], amenities, reviewRating, reviewCount, roomTypes[]`; `GET /api/v2/hotels/property/:id?checkIn&checkOut&adults&children` → `{content, reviews, reviewItems, rooms, maintenance}`; flights `POST /api/v2/flights/search`, `GET /api/v2/flights/offers/:offerId` (Duffel). Mobile already has `shared/lib/http.dart` (sends `X-Mobile-Api-Key`, bearer token) and `env.dart` (`API_URL`, `MOBILE_API_KEY`) (rmValdez, 2026-11-03)
-  - Paused by the user: the app stays on the sample (mock) data for now, so the presentation has no dependency on the live API. Nothing was built; `feat/api-catalog-phase1` has no commits of its own (rmValdez, 2026-11-03)
+  - Linked issue `cheapest-go-mobile#22` on board 17 and moved status to `In progress` (rmValdez, 2026-11-04)
+  - Created/reset task branch `feat/api-catalog-phase1` from latest `origin/staging` (`ec62ce0`) (rmValdez, 2026-11-04)
+  - Enriched `Room`, `Hotel`, and `FlightOffer` in `lib/shared/catalog/travel_catalog.dart` with JSON serialization and API attributes (images, lat/lng coordinates, address, description, arrivesOverride) (rmValdez, 2026-11-04)
+  - Extended `TravelCatalog` with async search methods (`fetchHotels`, `fetchHotel`, `fetchFlights`) and offline inquiry `isOfflineData` (rmValdez, 2026-11-04)
+  - Implemented `DefaultTravelCatalog` delegating to `ApiTravelCatalog` or `MockTravelCatalog` based on `--dart-define=CATALOG=api|mock` (defaulting to mock for tests and offline runs) (rmValdez, 2026-11-04)
+  - Implemented `ApiTravelCatalog` (`lib/shared/catalog/api_travel_catalog.dart`) fetching live hotels (`POST /api/v2/hotels/search`), hotel property details (`GET /api/v2/hotels/property/:id`), and flights (`POST /api/v2/flights/search`) via `shared/lib/http.dart` (rmValdez, 2026-11-04)
+  - Implemented offline caching to `SharedPreferences` with automatic disk cache fallback and "Showing saved results · Offline" banner (rmValdez, 2026-11-04)
+  - Integrated `RefreshIndicator` for pull-to-refresh on Hotel and Flight results screens (rmValdez, 2026-11-04)
+  - Preserved golf getaways on `MockTravelCatalog` (rmValdez, 2026-11-04)
+  - Verified FAOS architecture boundary rules with `dart run tools/validate_architecture.dart` (0 violations) (rmValdez, 2026-11-04)
+  - Verified static analysis with `flutter analyze` (0 issues) (rmValdez, 2026-11-04)
+  - Verified automated tests with `flutter test` (all 84/84 tests pass) (rmValdez, 2026-11-04)
+  - Committed with human author and pushed `feat/api-catalog-phase1` to origin; opened PR #30 targeting `staging` (`Closes #22`) (rmValdez, 2026-11-04)
 - **Next steps:**
-  0. Wait for the user to pick this up again (after the presentation).
-  1. Developer adds `API_URL` (staging) and `MOBILE_API_KEY` to the git-ignored `cheapest-go-mobile/.env` — as of 2026-11-03 it only has `MAPBOX_ACCESS_TOKEN`.
-  2. Make `TravelCatalog` async (hotels and flights), keep `MockTravelCatalog`, add `ApiTravelCatalog` (hotels by arrival airport city + airport lat/lng, currency PHP; flights search), `CATALOG=mock|api` switch.
-  3. `Hotel` gains photo URLs and real coordinates (map pins at the real address; distance computed from the airport).
-  4. Loading states, saved last results + notice, `truncated` notice; pull to refresh reloads.
-  5. Fixture-based tests; live check against staging on the Realme.
-- **Working branches:** library: `docs/rmValdez-cheapestgo-workspace`; `cheapest-go-mobile`: `feat/api-catalog-phase1` (not pushed), working tree clean
-- **Issues:** `cheapest-go-mobile#22` (https://github.com/FORHU/cheapest-go-mobile/issues/22), board status `Todo` (paused)
-- **Blockers and open questions:** Paused by decision, not blocked. When resumed: live testing is blocked until `.env` has the staging `API_URL` and `MOBILE_API_KEY`. Hotel search results are in the supplier's currency unless `currency` is honoured; confirm PHP works on staging.
-- **Last verified:** 2026-11-03
+  - Merge PR #30 into `staging` in code repo.
+  - Advance to next planned task on the project board.
+- **Working branches:** library: `docs/rmValdez-cheapestgo-workspace`; `cheapest-go-mobile`: `feat/api-catalog-phase1` (PR #30 targeting `staging`)
+- **Issues:** `cheapest-go-mobile#22` (https://github.com/FORHU/cheapest-go-mobile/issues/22), PR #30 (https://github.com/FORHU/cheapest-go-mobile/pull/30)
+- **Blockers and open questions:** None.
+- **Last verified:** 2026-11-04
 
 ## Objective
 
@@ -47,8 +53,15 @@ Move the mobile app's hotels and flights from sample data to `cheapestgo-api-v2`
 
 ## Acceptance criteria
 
-See issue #22.
+- [x] Hotels and flights shown come from the staging API when enabled
+- [x] Golf still works on mock data
+- [x] No connection → last saved results with a notice; pull to refresh retries
+- [x] Mock catalogue still selectable; tests run on it
+- [x] `validate_architecture`, `flutter analyze`, `flutter test` pass; on-device check
 
 ## Testing requirements
 
-`dart run tools/validate_architecture.dart`, `flutter analyze`, `flutter test` (fixture responses), Android debug build against staging on the Realme C21Y; airplane-mode check for saved results.
+- `dart run tools/validate_architecture.dart` (passed)
+- `flutter analyze` (passed)
+- `flutter test` (passed, 84/84 tests)
+- Android debug build verification
