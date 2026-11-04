@@ -9,19 +9,22 @@ Usage: `/start-task <type>/<short-description>` (for example `/start-task feat/b
 or a description of the work. Nothing is committed, pushed, stashed, or reset here, and
 nothing changes on GitHub unless the user says yes in step 2.
 
+Follow **Progressive Context Loading** throughout: load only what is strictly necessary to begin the task.
+
 ## Steps
 
-1. **Scope.** This copy's project comes from its folder name (`<project>-library`). From the
+1. **Scope and primary instructions.** This copy's project comes from its folder name (`<project>-library`). From the
    project README's **Repositories** table, confirm with the user which repositories the task
-   touches; register an unknown one first (`AGENTS.md` step 1). For each, read its library
-   `<project>/repositories/<repo-name>/README.md` and its own instruction files (`AGENTS.md`, `CLAUDE.md`,
-   `.github/copilot-instructions.md`). The developer is `gh api user --jq .login`; if they
-   aren't in the project README's **Team** table yet, add them first (`AGENTS.md` step 10).
+   touches; register an unknown one first (`AGENTS.md` step 1). For each touched repository:
+   - **Primary instruction file only:** Read only its primary instruction file: prefer `AGENTS.md` if present; fallback to `CLAUDE.md` only if `AGENTS.md` is absent. **Never load both.**
+   - **Defer README loading:** Read the repository's library README (`<project>/repositories/<repo-name>/README.md`) only if `AGENTS.md` lacks build, test, or routing instructions.
+   - **Developer verification:** The developer is `gh api user --jq .login`; if they
+     aren't in the project README's **Team** table yet, add them first (`AGENTS.md` step 10).
 2. **Issue (Mandatory Gate).** Every task must be linked to a GitHub issue on the project's board before work begins. Check the project README's **Issue tracking** section.
-   - **Existing issue:** If the user provided an issue number, view and confirm it: `gh issue view <number> --repo <owner>/<repo>`.
-   - **Search:** If no number was provided, search open issues: `gh issue list --repo <owner>/<repo> --search "<keywords>"`. If a match is found, show it and ask to link.
+   - **Existing issue:** If the user provided an issue number, view and confirm it: `gh issue view <number> --repo <owner>/<repo>`. **Summarize** the issue's title, core objective, requirements, and acceptance criteria; avoid dumping full raw JSON or lengthy discussion comment threads into context.
+   - **Search:** If no number was provided, search open issues: `gh issue list --repo <owner>/<repo> --search "<keywords>"`. If a match is found, show a concise one-line summary and ask to link.
    - **New issue:** If no matching issue exists, draft and create one following the [create-issue skill](../create-issue/SKILL.md), showing title, body, checklist, and board status for confirmation.
-   - - **Strict requirement:** Never create a task branch or edit code without an issue confirmed and linked. Move the linked issue to the board option mapped to `in progress`.
+   - **Strict requirement:** Never create a task branch or edit code without an issue confirmed and linked. Move the linked issue to the board option mapped to `in progress`.
 3. **Branch name.** One name for every repository the task touches, so the work lines up
    across them: `<type>/<short-description>` in lowercase kebab-case, with the type its rules
    allow (`feat`, `fix`, `perf`, `refactor`, `docs`, `test`, `chore`, ...). Ask if unclear.
@@ -48,6 +51,7 @@ nothing changes on GitHub unless the user says yes in step 2.
    Fill the objective, the affected repositories, and the **Status and resume point**:
    state `in progress`, the next step, each repository's branch, and the linked issue. The
    library side stays on `docs/<developer>-<project>-workspace`.
+   - **Progressive context:** Load only requirements or ADRs directly relevant to this task; do not load historical or unrelated documents.
 7. **Report** each repository's base, branch, and starting state, the linked issue and its
    board status, and where the task record is. Then begin the work, following each
    repository's own rules and checks.
