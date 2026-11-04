@@ -67,11 +67,13 @@ no AI attribution: no `Co-Authored-By`, no "Generated with" lines.
    created an update and every developer in this library's project Team tables is now listed,
    move it to `library_updates/applied/`.
 2. **Report summaries**, from `templates/report-summary-template.md`, one per developer
-   (`<github-username>` is `gh api user --jq .login`), in two parts: a **Summary** in plain
-   language for anyone, including non-technical readers (three to five short sentences: what
-   got done and why it matters, what's next, what's blocked; no branches, commands, paths, or
-   pull request numbers), then the **Details** for the team: **What we've done today**,
-   **Current tasks**, **Next tasks**, **Completed**, and **Blockers**. It is saved as
+   (`<github-username>` is `gh api user --jq .login`), in two parts: a report for
+   non-technical readers, which they copy and paste, so it stands alone (**Summary**, **What Was
+   Accomplished**, **Current Status**, **Next Tasks**, **Blockers**, **Overall Status**, in
+   everyday words: what people can now do, what's next, what's blocked, and what wasn't tested;
+   no branches, commands, paths, or pull request numbers), then **Technical Details** for the
+   team: **What we've done today**, **Current tasks**, **Next tasks**, **Completed**, and
+   **Blockers**. It is saved as
    `workspace_knowledge/<group>/<project>/report_summary/<github-username>/YYYY-MM-DD.md`:
    the developer's whole day across every repository and the library, with a section per
    repository worked on. Reports live only at the project level, never in repository
