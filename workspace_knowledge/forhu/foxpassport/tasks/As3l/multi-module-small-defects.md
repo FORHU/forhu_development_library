@@ -23,9 +23,9 @@ owner: As3l
      - older `salt:hash` hashes failing the bcrypt-only verify
      - the mobile reset rule
 - **Working branches:**
-  - library: `docs/foxpassport-workspace` (pull request: see the library integration)
-  - `fox-passport-republic-app`: `fix/multi-module-small-defects`, PR https://github.com/FORHU/fox-passport-republic-app/pull/229, Open (Awaiting review)
-  - `fox-passport-republic-api`: `fix/multi-module-small-defects`, PR https://github.com/FORHU/fox-passport-republic-api/pull/248, Open (Awaiting review)
+  - library: `docs/foxpassport-workspace`, PR https://github.com/FORHU/forhu_development_library/pull/109, merged into `staging`
+  - `fox-passport-republic-app`: `fix/multi-module-small-defects`, PR https://github.com/FORHU/fox-passport-republic-app/pull/229, Open (Awaiting review), CI pass (Lint, Build & Test)
+  - `fox-passport-republic-api`: `fix/multi-module-small-defects`, PR https://github.com/FORHU/fox-passport-republic-api/pull/248, Open (Awaiting review), CI pass (Lint, Build & Test; Vercel)
   - Working trees clean.
 - **Issues:** `fox-passport-republic-api#172` (https://github.com/FORHU/fox-passport-republic-api/issues/172) and `fox-passport-republic-app#141` (https://github.com/FORHU/fox-passport-republic-app/issues/141), both board status `Dev - Done`. Both close when their PRs merge into `staging`.
 - **Blockers and open questions:** none.
