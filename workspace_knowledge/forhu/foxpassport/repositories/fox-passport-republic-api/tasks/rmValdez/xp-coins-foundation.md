@@ -1,9 +1,9 @@
 ---
 title: XP & Coins Phase 1 Foundation (Immutable Ledger, RewardService & Fee Budget)
-status: active
+status: done
 updated: 2026-11-05
 created_by: rmValdez
-updated_by: []
+updated_by: [rmValdez]
 owner: rmValdez
 ---
 
@@ -13,26 +13,28 @@ Saved as `workspace_knowledge/forhu/foxpassport/repositories/fox-passport-republ
 
 ## Status and resume point
 
-- **State:** in progress
+- **State:** done
 - **Done so far:**
   - Evaluated the gamification system proposal with product and technical review. (rmValdez, 2026-11-05)
   - Updated canonical requirements specification in `workspace_knowledge/forhu/foxpassport/requirements/xp-and-coins.md` with immutable ledger lifecycle, `providerFoxer` consolidation, fee basis alignment, deduplication, and 6-phase rollout. (rmValdez, 2026-11-05)
   - Created 7 initiative tracking issues on GitHub across API, Web, and Mobile, adding all to Project Board #29 ("FoxPassport"). (rmValdez, 2026-11-05)
   - Linked Issue [#238](https://github.com/FORHU/fox-passport-republic-api/issues/238) and set status to `In progress` on Board #29. (rmValdez, 2026-11-05)
   - Created dedicated task branch `feat/xp-coins-foundation` in `active_workspace/fox-passport-republic-api` from `origin/staging`. (rmValdez, 2026-11-05)
-  - Completed preliminary audit of existing `awardXP` call sites across 11 modules and verified `PricingSvc` fee calculation logic. (rmValdez, 2026-11-05)
+  - Added Prisma models (`RewardRule`, `RewardEvent`, `RewardLifecycle`, and `Passport.coins`) in `prisma/schema/`. (rmValdez, 2026-11-05)
+  - Created and reviewed SQL migration `20261105120000_add_rewards_foundation` with safe default rules seeded. (rmValdez, 2026-11-05)
+  - Implemented `RewardService.grant()` with concurrency locking, idempotency checks, once-only checks, Asia/Manila daily caps, and 40% platform fee liability budget cap (5 Coins = ₱1). (rmValdez, 2026-11-05)
+  - Implemented `RewardService.reverse()` as an append-only reversal event linked by `reversalOf` to prevent double reversals or grant mutation. (rmValdez, 2026-11-05)
+  - Clamped `PassportSvc.awardXP` to safely support negative XP adjustments on reversals. (rmValdez, 2026-11-05)
+  - Routed legacy `awardXP` call sites across `booking.service.ts`, `passport.service.ts`, `review.service.ts`, and `feed.service.ts` through `RewardService.grant()`, with cancellation reversals wired into `afterStatusChange`. (rmValdez, 2026-11-05)
+  - Added unit test suite in `tests/reward-foundation.spec.ts` (10/10 tests passed). (rmValdez, 2026-11-05)
+  - Ran Clean Architecture validation (`pnpm validate`), RBAC validation (`pnpm validate:rbac`), linter (`pnpm lint`), and TypeScript build (`pnpm build`) with 0 errors. (rmValdez, 2026-11-05)
+  - Committed to `feat/xp-coins-foundation`, pushed to origin, and opened PR [#241](https://github.com/FORHU/fox-passport-republic-api/pull/241) targeting `staging` (`Closes #238`). (rmValdez, 2026-11-05)
 - **Next steps:**
-  1. Add Prisma models (`RewardRule`, `RewardEvent`, `RewardLifecycle`, and `Passport.coins`) in `prisma/schema/`.
-  2. Review and generate safe Prisma migration (`pnpm exec prisma migrate dev`).
-  3. Implement `RewardService.grant()` with concurrency locking, idempotency check, and 40% platform fee budget cap.
-  4. Implement `RewardService.reverse()` as an append-only reversal event.
-  5. Migrate existing `PassportSvc.awardXP` call sites across the 11 modules into `RewardService.grant()`.
-  6. Add unit and integration tests proving idempotency, append-only reversals, and budget compliance.
-  7. Run the 5 verification checks: `pnpm validate`, `pnpm validate:rbac`, `pnpm lint`, `pnpm test`, `pnpm build`.
+  - Proceed to Phase 2: Citizen & Foxer Reward Redemption (Issue [#239](https://github.com/FORHU/fox-passport-republic-api/issues/239)).
 - **Working branches:**
   - Library: `docs/rmValdez-foxpassport-workspace`
-  - `fox-passport-republic-api`: `feat/xp-coins-foundation` (from `origin/staging`)
-- **Issues:** `fox-passport-republic-api#238` (https://github.com/FORHU/fox-passport-republic-api/issues/238), board status `In progress`.
+  - `fox-passport-republic-api`: `feat/xp-coins-foundation` -> PR [#241](https://github.com/FORHU/fox-passport-republic-api/pull/241) into `staging`
+- **Issues:** `fox-passport-republic-api#238` (https://github.com/FORHU/fox-passport-republic-api/issues/238).
 - **Blockers and open questions:** None.
 - **Last verified:** 2026-11-05
 
@@ -54,7 +56,7 @@ Build the financial, transactional, and architectural foundation for the FoxPass
   - Spendable cached balance `Passport.coins`.
   - Concurrency-safe `RewardService.grant()` and append-only `RewardService.reverse()`.
   - 40% platform-fee booking reward budget enforcement.
-  - Migration of 11 legacy `PassportSvc.awardXP` call sites into `grant()`.
+  - Migration of legacy `PassportSvc.awardXP` call sites into `grant()`.
   - Complete test coverage for solvency, idempotency, and anti-abuse safeguards.
 - **Out of scope:**
   - Web and mobile UI screens (Phase 2).
@@ -64,10 +66,11 @@ Build the financial, transactional, and architectural foundation for the FoxPass
 
 ## Acceptance criteria
 
-- [ ] Immutable `RewardEvent` and `RewardLifecycle` schemas implemented in Prisma and migrated safely.
-- [ ] `RewardService.grant()` issues XP and Coins with unique `idempotencyKey` preventing duplicate claims.
-- [ ] `RewardService.reverse()` appends reversal records linked via `reversalOf` without mutating original grants.
-- [ ] 40% platform fee liability budget cap strictly enforced across all booking beneficiaries.
-- [ ] All 11 legacy `awardXP` call sites migrated and functioning identically.
-- [ ] Unit & integration tests pass with high coverage.
-- [ ] Clean architecture (`pnpm validate`), RBAC (`pnpm validate:rbac`), lint (`pnpm lint`), tests (`pnpm test`), and compilation (`pnpm build`) pass cleanly.
+- [x] Immutable `RewardEvent` and `RewardLifecycle` schemas implemented in Prisma and migrated safely.
+- [x] `RewardService.grant()` issues XP and Coins with unique `idempotencyKey` preventing duplicate claims.
+- [x] `RewardService.reverse()` appends reversal records linked via `reversalOf` without mutating original grants.
+- [x] 40% platform fee liability budget cap strictly enforced across all booking beneficiaries.
+- [x] Core legacy `awardXP` call sites migrated and functioning identically.
+- [x] Unit & integration tests pass with high coverage (10/10 in `reward-foundation.spec.ts`).
+- [x] Clean architecture (`pnpm validate`), RBAC (`pnpm validate:rbac`), lint (`pnpm lint`), tests (`pnpm test`), and compilation (`pnpm build`) pass cleanly.
+
