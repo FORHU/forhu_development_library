@@ -1,17 +1,17 @@
 ---
 title: XP, Coins, ranks, achievements and leaderboards
-status: draft
+status: approved
 created: 2026-11-04
 created_by: eyyannnn
-updated: 2026-11-04
-updated_by: [eyyannnn]
+updated: 2026-11-05
+updated_by: [eyyannnn, rmValdez]
 ---
 
 # XP, Coins, ranks, achievements and leaderboards
 
 How citizens and Foxers earn **XP** and **Coins**, what each is for, how ranks, badges, achievements and leaderboards work, and how to build it across the API, web app and mobile app.
 
-Values marked **Existing** are live in the code today. Everything else is a **Proposal** and needs a decision (see [Open decisions](#13-open-decisions)). "Coins" is the player-facing name for what earlier notes called "points".
+Updated on **2026-11-05** following formal product and technical evaluation. Incorporates strict append-only financial ledger architecture, `providerFoxer` supply role consolidation, fee-basis margin safeguards, reward deduplication, and a phased rollout plan.
 
 - Design canvas with all 17 screens and the implementation map: https://claude.ai/artifact/UHiwWp3KwZnHekBaWCaRc3. The screens, badges and charts in this document come from it. Names and numbers shown on the screens are placeholders, not real data.
 - Figures are saved in `requirements/img/`. The nine rank badges are also saved as separate SVG files in `requirements/img/badges/`.
@@ -22,11 +22,11 @@ Values marked **Existing** are live in the code today. Everything else is a **Pr
 
 **The idea in five lines**
 
-- **XP is status.** It only goes up and drives level, rank, badges and leaderboards.
-- **Coins are a wallet.** They are earned from verified bookings and events and spent on booking discounts, at 5 Coins = ₱1. Never cash.
-- **The fee limits the cost.** Coins from a booking are capped at 40% of that booking's platform fee, and a voucher can take at most half the fee. At the 5% default fee, that is at most 2% back and 2.5% off.
+- **XP is status.** It only goes up and drives level, rank, badges and leaderboards. XP is organized into three tiers: Community participation (supporting), Marketplace participation (high), and Real-world attendance (highest).
+- **Coins are an immutable wallet.** They are earned from verified bookings and events and spent on booking discounts, at 5 Coins = ₱1. Never cash, never transferable, never withdrawable.
+- **The fee strictly limits the cost.** Coins from a booking are capped at 40% of that booking's platform fee, and a voucher can take at most half the fee. The fee calculation basis across `PricingSvc`, checkout, and payouts ensures the platform retains at least 50% of the nominal fee.
 - **Nine ranks,** from Newcomer to Legend, each with a badge drawn from the fox logo. Adventurer is level 20.
-- **A tour, a Getting started checklist and a How it works screen** teach the system to new users.
+- **Supply roles consolidated.** Providers (`providerFoxer`) hold a unified supply identity with dual-space access (equipment and services), distinct from Venue Foxers and Event Foxers.
 
 | Numbers at a glance | |
 |---|---|
@@ -70,13 +70,13 @@ Values marked **Existing** are live in the code today. Everything else is a **Pr
 
 | | Citizen | Foxer |
 |---|---|---|
-| Who | Anyone who books and attends | Anyone holding a role: event, venue, gear, service, performer. Organizers and investors follow the Foxer rules. |
-| XP goes to | Path `user` | The Foxer's role path (`eventFoxer`, `venueFoxer`, `gearFoxer`, `serviceFoxer`, `performerFoxer`, `organizer`, `investor`) |
+| Who | Anyone who books and attends | Anyone holding an active Foxer role: Provider (`providerFoxer`, encompassing equipment, services, and entertainment), Venue (`venueFoxer`), or Event (`eventFoxer`). Organizers and investors follow Foxer progression rules. Legacy supply roles (`gearFoxer`, `serviceFoxer`, `performerFoxer`) remain backward-compatible and map to the Provider progression path. |
+| XP goes to | Path `user` | The Foxer's role path (`providerFoxer`, `eventFoxer`, `venueFoxer`, `organizer`, `investor`) |
 | Rank shown | Level of path `user`, citizen rank names | Highest Foxer-path level, Foxer rank names |
 | Coins | One wallet, shared with the person's citizen activity | Same wallet |
 | Spends Coins on | Booking vouchers and cosmetic rewards | Listing boosts and platform-fee discounts, plus the citizen rewards |
 
-A person who is both keeps both XP tracks, shows the Foxer rank on their Foxer listings and the citizen rank on their citizen profile, and has one Coins wallet.
+A person who is both keeps both XP tracks, shows the Foxer rank on their Foxer listings and the citizen rank on their citizen profile, and has one Coins wallet. Distinct roles maintain independent progression tracks (e.g. high-level Venue Foxer status does not transfer to an unrelated Provider listing).
 
 ## 3. Earning XP and Coins
 
@@ -178,7 +178,9 @@ XP, Coins, ranks and achievements only work if people understand them in the fir
 | 4 | Messages | Talk to Foxers | Ask a venue or a Foxer a question before you book. |
 | 5 | Passport | Your progress | Your level, stamps, badges and Wallet. Attend an event to earn your first stamp. |
 
-**Getting started checklist.** It sits at the top of Home until all four steps are done, then goes away. Home never draws an empty box or an error: if the call fails, the card is simply left out. Finishing it also completes the "First Steps" and "Passport Holder" achievements (section 6).
+**Getting started checklist.** It sits at the top of Home until all four steps are done, then goes away. Home never draws an empty box or an error: if the call fails, the card is simply left out. Finishing steps completes the "First Steps" and "Passport Holder" achievements (section 6).
+
+**Deduplication rule:** Each action awards its base XP/Coins grant exactly once via `RewardService.grant()`. Milestone achievements ("First Steps", "Passport Holder") celebrate completion and grant badge recognition, but do **not** trigger double reward payouts for the same underlying verification or tour event.
 
 | Step | Pays | How it is detected |
 |---|---|---|
@@ -360,9 +362,14 @@ Five rules make it impossible for Coins to cost more than they bring in. They ar
 
 1. **Coins are not cash** (7.3).
 2. **Booking Coin budget.** Every Coin tied to one booking, for every person (the guest's cashback, attend, review and referral Coins, and the Foxer's booked, completed and 5-star Coins), together can be worth at most **40% of the platform fee collected on that booking**. A booking with no fee, such as a free event, awards **no Coins** (XP is still awarded). Coins are granted in this order until the budget runs out: attend, event completed, listing or venue booked, referral, review, 5-star review, then cashback with whatever is left.
-3. **Redemption cap.** A Coin voucher can take at most **50% of the platform fee** on the booking it is applied to, at most 30% of the subtotal and ₱500, and the booking needs a minimum subtotal. The fee used for this check is the fee on the **full price, before the voucher**: the pricing code charges the fee on the already-discounted total, so a voucher also shrinks the fee, and checking against the shrunken fee would let the cap drift. The platform therefore always keeps at least half its fee on a booking that uses Coins. The platform funds the discount; the Foxer's payout is calculated on the undiscounted price. This matches how platform-wide promotions already work (`Promotion` with no provider is absorbed by the platform).
+3. **Redemption cap and fee basis consistency.** A Coin voucher can take at most **50% of the platform fee** on the booking it is applied to, at most 30% of the subtotal and ₱500, and the booking needs a minimum subtotal. 
+   - **Crucial fee basis alignment:** The voucher cap calculation must use the exact same gross fee basis across `PricingSvc`, checkout calculation, and `PayoutSvc`. Specifically, the nominal platform fee is computed against the gross subtotal before voucher deduction, and the voucher discount is deducted from the platform's retained fee portion without recalculating the platform fee on the shrunken base. This guarantees the platform retains at least 50% of the nominal fee in all transactions.
 4. **Marketing budget for everything else.** Coins that aren't tied to a booking (introduction, profile, ID verification, achievements, rank-ups, streaks, leaderboard prizes, engagement) draw from a monthly pool of the larger of a fixed floor and **10% of last month's platform fee revenue**. The pool is released in four weekly slices, so a burst of activity on day one cannot use up the month, and no one can take more than **100 Coins (₱20) a month** from it through social actions, streaks and achievements. Those Coins are paid only in a month where the user has an attended paid booking. One-time welcome Coins and rank-up bonuses are outside that per-person limit but still draw on the pool. When a slice is used up, those Coin awards pause until the next one (XP continues) and an alert goes to the team.
-5. **Pending, then spendable, then expired.** Booking Coins stay **Pending** until 7 days after the event ends and the payment is settled, so a refund or dispute can still reverse them. Welcome and referral Coins stay Pending until the account is verified and has an attended paid booking. Coins **expire 12 months after they are earned** (oldest first), with a warning 30 days before, which caps what the platform could ever owe.
+5. **Strict append-only lifecycle: Pending, Available, Redeemed, Expired, Reversed.**
+   - Initial reward grants in `RewardEvent` are **strictly immutable** and record the financial event.
+   - Lifecycle events (releasing Pending to Available after 7 days, redeeming for a voucher, expiring after 12 months, or reversing on refund/cancellation) are written as **separate append-only records** linked via `reversalOf`.
+   - Original grant entries are never modified in place.
+   - The user's active Coins wallet balance is derived from the sum of append-only ledger entries, with a cached balance stored in `Passport.coins` for high-throughput reads.
 
 **Worked examples** at the **5% default fee** (`PLATFORM_FEE_PERCENT`). A category can override it through a `PlatformFeeConfig` row, whose values I did not read; recompute with those rows. At 5%, Coins earned from one booking are worth at most 2% of its price, and a voucher can cut at most 2.5% of it.
 
@@ -452,9 +459,13 @@ Rewards for the top: the Local Legend and Rising Star achievements, a "Top 10 in
 
 ## 9. Foxer reviews and the Foxer Score
 
-Citizens choosing between Foxers need one trustworthy signal and a few supporting facts. The Foxer Score is the signal.
+Citizens choosing between Foxers need honest, transparent signals. 
 
-### 9.1 Foxer Score (0 to 100)
+**Separation of Customer Ratings and Foxer Score:**
+- **Customer Star Rating (Public):** The verified, authentic 1-to-5 star rating and review count from real guests who checked into attended bookings. Never obfuscated into a composite number.
+- **Foxer Score (Internal & Operational):** A 0-to-100 composite operational metric used internally for search ranking, reliability monitoring, and provider tiering. It prevents low-reliability providers from ranking at the top solely on star volume, while avoiding misrepresenting customer feedback.
+
+### 9.1 Foxer Score (0 to 100, Internal Ranking & Operational Metric)
 
 | Part | Weight | How it's calculated |
 |---|---|---|
@@ -464,7 +475,7 @@ Citizens choosing between Foxers need one trustworthy signal and a few supportin
 | Reliability | 15 | One minus the Foxer's cancellation rate over their last 20 bookings |
 | Trust | 5 | 3 for verified identity, 2 scaled by rank level |
 
-Recomputed nightly and when a review or cancellation lands. Weights and the prior (5) are config. Show the Score to citizens as a star rating (for example 4.8) with the review count; show the 0 to 100 number only on the Foxer's own dashboard. With fewer than 5 reviews, show "New" and no number (the app's own design rule: never a 0 rating).
+Recomputed nightly and when a review or cancellation lands. Weights and the prior (5) are config. Citizens see the verified star rating (for example 4.8) with the review count and concrete operational metrics (response time, cancellation rate); the 0 to 100 Foxer Score is shown only on the Foxer's own management console and used by ranking queries. With fewer than 5 reviews, show "New" and no star rating.
 
 ![The five parts of the Foxer Score and their weights.](img/fig-foxer-score.png)
 
@@ -509,8 +520,9 @@ Abuse that costs money (farming Coins, fake bookings, referrals, vouchers, doubl
 | Table | Purpose |
 |---|---|
 | `RewardRule` | One row per action: `action`, `xp`, `coins`, `dailyCap`, `onceOnly`, `active`. Lets you tune values without a deploy. |
-| `RewardEvent` (ledger) | `userId`, `path`, `action`, `refType`, `refId`, `xp`, `coins`, `reversalOf`, `createdAt`. Unique on `(userId, action, refId)`. XP totals and Coins balance are derived from, or kept in step with, this table. |
-| `Passport.coins` | Cached Coins balance, updated in the same transaction as the ledger row |
+| `RewardEvent` (immutable ledger) | `id`, `userId`, `path`, `action`, `refType`, `refId`, `xp`, `coins`, `idempotencyKey`, `createdAt`. **Strictly immutable**: records the initial financial grant. |
+| `RewardLifecycle` (append-only events) | `id`, `grantEventId`, `userId`, `type` (`RELEASE`, `REDEMPTION`, `EXPIRY`, `REVERSAL`), `coinsDelta`, `reversalOf`, `createdAt`. Replaces in-place mutations. |
+| `Passport.coins` | High-performance cached spendable Coins balance, updated in the same transaction as ledger/lifecycle rows. |
 | `Achievement` | Definition: id, name, category, audience, tiers with targets |
 | `UserAchievement` | Per user: progress, current tier, `completedAt` |
 | `CoinReward` | Catalogue: audience, title, cost, `minLevel`, kind, linked `Promotion` or perk key, `active` |
@@ -520,20 +532,20 @@ Abuse that costs money (farming Coins, fake bookings, referrals, vouchers, doubl
 
 ### 11.2 Services
 
-- **`RewardService.grant(userId, action, refId, ctx)`** is the one entry point. It reads the `RewardRule`, checks caps and once-only rules, writes the ledger row, updates XP, Coins, level and rank, advances achievements, and returns `{ xpAwarded, coinsAwarded, newLevel, newRank, achievementsCompleted }`. It replaces the scattered `PassportSvc.awardXP` calls; `awardXP` becomes an internal step.
-- **`RewardService.reverse(refType, refId)`** handles refunds and cancellations.
+- **`RewardService.grant(userId, action, refId, ctx)`** is the one entry point. It reads the `RewardRule`, checks caps, once-only rules, and booking fee budgets, writes the immutable ledger row, updates XP, Coins, level and rank, advances achievements, and returns `{ xpAwarded, coinsAwarded, newLevel, newRank, achievementsCompleted }`. It replaces the scattered `PassportSvc.awardXP` calls; `awardXP` becomes an internal step.
+- **`RewardService.reverse(refType, refId)`** handles refunds and cancellations by appending a new `REVERSAL` lifecycle record linked via `reversalOf` without altering the original grant.
 - **`RankService`** maps level to rank and badge.
 - **`LeaderboardService`** builds the citizen and Foxer leaderboards, with caching.
-- **`FoxerScoreService`** recomputes Scores.
+- **`FoxerScoreService`** recomputes internal Scores.
 
-**Call sites to change** (all in `fox-passport-republic-api/src/modules/`): `booking/booking.service.ts` (book, attend, stamp), `review/review.service.ts` (review, 5-star), `feed/feed.service.ts` (posts), `appointment/organizer-xp.service.ts`, `event-request/event-request.service.ts`, `asset-booking/asset-booking.service.ts`, `investment/investment.service.ts` and `admin/admin.service.ts` (venue and mayor approvals). New call sites: comments and likes in `feed/`, `follow/`, referrals, introduction completion, identity verification, and the watch endpoint.
+**Call sites to change** (all in `fox-passport-republic-api/src/modules/`): `booking/booking.service.ts` (book, attend, stamp), `review/review.service.ts` (review, 5-star), `feed/feed.service.ts` (posts), `appointment/organizer-xp.service.ts`, `event-request/event-request.service.ts`, `asset-booking/asset-booking.service.ts`, `service-booking/service-booking.service.ts`, `venue/venue.service.ts`, `investment/investment.service.ts` and `admin/admin.service.ts` (venue and mayor approvals). New call sites: comments and likes in `feed/`, `follow/`, referrals, introduction completion, identity verification, and the watch endpoint.
 
 ### 11.3 Endpoints
 
 | Endpoint | Purpose |
 |---|---|
 | `GET /passport/me` (**Existing**, extend) | Add coins, rank, next rank, achievement summary |
-| `GET /rewards/me` | Coins balance and ledger history |
+| `GET /rewards/me` | Coins balance and immutable ledger history |
 | `GET /rewards/catalog` | Rewards for the user's audience, with the level rule and what's affordable |
 | `POST /rewards/redeem` | Redeem a reward; returns the voucher or perk |
 | `GET /achievements/me` | Progress on every achievement |
@@ -547,24 +559,23 @@ Abuse that costs money (farming Coins, fake bookings, referrals, vouchers, doubl
 
 Follows the [design canvas](https://claude.ai/artifact/UHiwWp3KwZnHekBaWCaRc3) and its implementation map.
 
-- **New features:** `lib/features/points/` (rename to `rewards/` if you prefer: Wallet, Rewards, Redeem) and `lib/features/gamification/` (reward sheet, achievements list, leaderboards).
+- **New features:** `lib/features/rewards/` (Wallet, Rewards, Redeem) and `lib/features/gamification/` (reward sheet, achievements list, leaderboards).
 - **Shared widgets in `lib/shared/`** because features may not import each other: XP bar, Coins chip, rank badge, level chip.
 - **Changed:** `home_page.dart` (Coins chip, reward hints), `citizen_hero.dart` (xp colour, rank badge, Wallet row), `colors.dart` (`xp` token), `app_en.arb` (strings).
-- **Designed in this document:** rank badges (section 5), the rank-up sheet, Achievements, both leaderboards, the Foxer profile with Score, the reviews screen, and the onboarding screens (section 3.4). **Still to design:** the Foxer comparison view, and loading and error states for each new screen.
 - **Web app:** shows the same data. XP already has a violet token and a level chip.
 
 ![The empty states a new user sees: Passport at level 1 and a Wallet with no Coins yet.](img/fig-empty-states.png)
 
 ## 12. Rollout
 
-| Phase | Contents |
-|---|---|
-| 1. Foundation | Ledger and `RewardRule`, `RewardService`, Coins balance, new level curve and migration, all **Existing** actions moved onto `grant`. Mobile shows XP, Coins and the reward sheet. |
-| 2. Spending | Rewards catalogue, redeem endpoint, vouchers, Wallet and Rewards screens |
-| 3. Ranks | Rank ladder, rank-up bonuses, badges artwork, rank shown on profile and posts |
-| 4. Engagement and onboarding | Comments, likes, watch, follow, referrals, caps; the citizen tour, Getting started checklist, How it works screen and the server onboarding flag |
-| 5. Achievements | Definitions, counters, screen, badge automation for existing seeded badges |
-| 6. Leaderboards and Foxer Score | Split leaderboards, Score job, Foxer cards, review upgrades |
+| Phase | Focus | Scope | Responsibility |
+|---|---|---|---|
+| **Phase 1: Financial Foundation** | Core safety & ledger | Immutable ledger (`RewardEvent`), lifecycle records (`RewardLifecycle`), `RewardRule`, `RewardService` (`grant`/`reverse`), 40% fee budget cap, `PricingSvc` fee alignment, and routing existing XP call sites. | Backend API (`fox-passport-republic-api`) |
+| **Phase 2: Citizen Rewards** | Earning & Spending | Booking rewards, check-in stamp rewards, verified review rewards, Coin redemption endpoint, voucher issuance, Wallet and Rewards UI screens. | API, Web (`fox-passport-republic-app`), Mobile (`fox-passport-republic-mobile`) |
+| **Phase 3: Identity & Progression** | Ranks & visual status | 9-rank system, citizen vs. Foxer rank badges (SVG), level curve recalculation, rank-up sheets, and profile integration. | API, Web, Mobile |
+| **Phase 4: Foxer Development** | Role-specific growth | Provider and Venue progression tracks, internal Foxer Score engine, dashboard reputation metrics, listing boosts, and fee discount perks. | API, Web, Mobile |
+| **Phase 5: Achievements & Community** | Milestones & engagement | Achievement counters, identity achievements (Explorer, Contributor, Seeker, Reviewer), Republic engagement XP, and automated seeded badges. | API, Web, Mobile |
+| **Phase 6: Leaderboards & Competition** | Fair competition | Monthly seasons, city and role leaderboards, anti-abuse audit controls, and DTI-compliant campaign mechanics. | API, Web, Mobile |
 
 ### 12.1 Recommended first release
 
