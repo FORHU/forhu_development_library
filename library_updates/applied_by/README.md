@@ -33,3 +33,4 @@ updated: YYYY-MM-DD
 3. **Explicit Confirmation:** The developer confirms they have reviewed the specification and instructions.
 4. **Recording:** The agent appends the record to `library_updates/applied_by/<github-username>.md` and adds the developer's login to `applied_by` in the update file.
 5. **Archiving:** Once every developer in all active project **Team** tables is listed in `applied_by`, the update creator moves the file to `library_updates/applied/`.
+
