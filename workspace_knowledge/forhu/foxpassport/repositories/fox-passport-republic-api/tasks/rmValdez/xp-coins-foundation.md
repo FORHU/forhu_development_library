@@ -71,3 +71,4 @@ Build the financial, transactional, and architectural foundation for the FoxPass
 - [ ] All 11 legacy `awardXP` call sites migrated and functioning identically.
 - [ ] Unit & integration tests pass with high coverage.
 - [ ] Clean architecture (`pnpm validate`), RBAC (`pnpm validate:rbac`), lint (`pnpm lint`), tests (`pnpm test`), and compilation (`pnpm build`) pass cleanly.
+
