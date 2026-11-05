@@ -48,7 +48,36 @@ existing work, and never pull into or commit on a protected branch (`staging`, `
      git -C active_workspace/<repo-name> merge --ff-only origin/staging
      ```
 
-6. **Report Readiness:**
+6. **Mandatory Developer Awareness & Library Update Detection:**
+   Check whether newly fetched/merged changes introduce or modify files in `library_updates/`, project specifications (`requirements/`), or task plans.
+   - Inspect active updates in `library_updates/` against the developer's acknowledgment records in `library_updates/applied_by/<developer>.md` and `applied_by` front matter (`<developer>` is `gh api user --jq .login`).
+   - If unacknowledged updates exist, **NEVER SILENTLY SKIP**. Display the standardized notification banner:
+     ```
+     ================================================================================
+     📢 NEW PROJECT UPDATE — <PROJECT NAME> <UPDATE TITLE>
+     ================================================================================
+     A new approved development initiative has been published.
+
+     - Project: <Affected project>
+     - What changed: <Key architectural/functional changes>
+     - Canonical specification: <file-path-link>
+     - Relevant development tasks:
+       - API: <Issue numbers / links>
+       - Web: <Issue numbers / links>
+       - Mobile: <Issue numbers / links>
+     - Affected Repositories: <List of repos>
+     - Dependencies: <Immediate vs waiting on backend/contracts>
+     - Required action:
+       1. Review the updated specification.
+       2. Review the relevant GitHub issues.
+       3. Understand dependencies and implementation requirements.
+       4. Confirm your assigned work or coordinate with the project owner.
+       5. Begin implementation when dependencies permit.
+     ================================================================================
+     ```
+   - Remind the developer that synchronization does not constitute acknowledgment; explicit confirmation is required to record acknowledgment.
+
+7. **Report Readiness:**
    Output the sync status banner:
    ```
    ================================================================================
@@ -57,5 +86,6 @@ existing work, and never pull into or commit on a protected branch (`staging`, `
    - Library Branch: <current-branch>
    - Upstream Target: origin/staging (commit <short-hash>)
    - New Updates Applied: <number of commits or "Already up to date">
+   - Pending Acknowledgment: <None / "X unacknowledged update(s)">
    ================================================================================
    ```
