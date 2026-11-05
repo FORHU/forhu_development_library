@@ -44,3 +44,10 @@ Let a citizen see their Coins, see what they can buy, and redeem a discount vouc
 
 - Clean feature isolation, `flutter gen-l10n`, `dart format`, `flutter analyze` clean, widget and unit tests passing (met).
 - The flow works against the real API and on a phone (pending).
+
+## Progress log (eyyannnn, 2026-11-05, later)
+
+- **Pull requests (all to `staging`, CI `build_and_test` passing on the first two):** #328 Rewards (closes #326); #331 How XP and Coins work (closes #330, merge after #328); #334 Citizen first-run tour (closes #333, independent). Branch `feat/rank-name` (#332, rank name on the Wallet and Passport row) is pushed but has no pull request until #328 merges, because it builds on that branch.
+- **Verified against the real API (local database migrated, seeded citizen):** `GET /rewards/me`, `GET /rewards/catalog` match the models field for field; `POST /rewards/redeem` without Coins answers 400 `{message: "Insufficient coins. Required: 100, Available: 0."}`, shown as the message. Not verified: a successful redemption (the account has 0 Coins), and any screen on a phone.
+- **Found:** the API has reward rules for `finish_intro`, `complete_profile` and `verify_identity`, but nothing in `src/` grants them, so the Getting started checklist cannot honestly show those rewards yet. Also still missing in the API: `POST /onboarding/:step` (server flag and the tour reward), action endpoints returning `xpAwarded`/`coinsAwarded` (for the reward sheet), ranks and the level curve (#240), achievements, leaderboards, streaks, referrals.
+- **Housekeeping:** closed delivered issues API #225, #229, #232 and mobile #320 (their pull requests are merged into `staging`) and set them to Dev - Done on the board.
