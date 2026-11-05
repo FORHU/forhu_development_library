@@ -1,7 +1,7 @@
 ---
 title: FoxPassport
 status: active
-updated: 2026-11-04
+updated: 2026-11-05
 updated_by: [As3l, eyyannnn, rmValdez]
 ---
 
@@ -57,6 +57,6 @@ use; the name and role come from the developer, never guessed from the login.
 
 - **Status:** active (live on dev environment).
 - **Current priorities:** Developer verification (§2 in web `docs/NEXT.md`), product decisions, test migrations.
-- **Active tasks:** [open items](tasks/open-items.md); [role-based navigation and dashboard access](repositories/fox-passport-republic-app/tasks/role-based-navigation.md) (app issue #199, in progress); [role applications in the app](repositories/fox-passport-republic-mobile/tasks/role-applications.md) (mobile issue #281, in progress: Venue and Event merged, Organizer next); [Foxer actions check](repositories/fox-passport-republic-mobile/tasks/eyyannnn/foxer-actions-check.md) (multi-role seed account, venue barangay fix; API pull requests #226 and #231 open); [Videos, 30 seconds and a TikTok-style page](tasks/eyyannnn/videos-reel.md) (API #233 and mobile #322 in review).
+- **Active tasks:** [open items](tasks/open-items.md); [role-based navigation and dashboard access](repositories/fox-passport-republic-app/tasks/role-based-navigation.md) (app issue #199, in progress); [role applications in the app](repositories/fox-passport-republic-mobile/tasks/role-applications.md) (mobile issue #281, in progress: Venue and Event merged, Organizer next); [Foxer actions check](repositories/fox-passport-republic-mobile/tasks/eyyannnn/foxer-actions-check.md) (multi-role seed account, venue barangay fix; API pull requests #226 and #231 open); [Videos, 30 seconds and a TikTok-style page](tasks/eyyannnn/videos-reel.md) (API #233 and mobile #322 in review). [Multi-module small defects, BUG-27](tasks/As3l/multi-module-small-defects.md) (done; API #248 and app #229 in review).
 - **Requirements:** [XP, Coins, ranks, achievements and leaderboards](requirements/xp-and-coins.md) (draft; [PDF copy](requirements/xp-and-coins.pdf)).
-- **Recent reports:** [2026-11-04, eyyannnn](report_summary/eyyannnn/2026-11-04.md); [2026-11-03, As3l](report_summary/As3l/2026-11-03.md); [2026-11-03, eyyannnn](report_summary/eyyannnn/2026-11-03.md); [2026-10-30, eyyannnn](report_summary/2026-10-30-eyyannnn.md); [2026-10-29, eyyannnn](report_summary/2026-10-29-eyyannnn.md); [2026-10-29, As3l](report_summary/2026-10-29-As3l.md); [2026-10-28 summary](report_summary/rmValdez/2026-10-28.md).
+- **Recent reports:** [2026-11-05, As3l](report_summary/As3l/2026-11-05.md); [2026-11-04, eyyannnn](report_summary/eyyannnn/2026-11-04.md); [2026-11-03, As3l](report_summary/As3l/2026-11-03.md); [2026-11-03, eyyannnn](report_summary/eyyannnn/2026-11-03.md); [2026-10-30, eyyannnn](report_summary/2026-10-30-eyyannnn.md); [2026-10-29, eyyannnn](report_summary/2026-10-29-eyyannnn.md); [2026-10-29, As3l](report_summary/2026-10-29-As3l.md); [2026-10-28 summary](report_summary/rmValdez/2026-10-28.md).
