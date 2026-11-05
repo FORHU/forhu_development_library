@@ -20,6 +20,39 @@ Follow **Progressive Context Loading** throughout: load only what is strictly ne
    - **Defer README loading:** Read the repository's library README (`<project>/repositories/<repo-name>/README.md`) only if `AGENTS.md` lacks build, test, or routing instructions.
    - **Developer verification:** The developer is `gh api user --jq .login`; if they
      aren't in the project README's **Team** table yet, add them first (`AGENTS.md` step 10).
+
+1b. **Mandatory Developer Awareness & Library Update Gate.**
+   - Inspect active updates in `library_updates/` against the developer's acknowledgment records in `library_updates/applied_by/<developer>.md` and the update file's `applied_by` front matter (`<developer>` is `gh api user --jq .login`).
+   - Check whether there are unacknowledged updates affecting this project or the touched repositories.
+   - If unacknowledged updates exist:
+     - **HALT** task initialization. Do NOT create branches or edit code.
+     - Display the standardized notification banner:
+       ```
+       ================================================================================
+       📢 NEW PROJECT UPDATE — <PROJECT NAME> <UPDATE TITLE>
+       ================================================================================
+       A new approved development initiative has been published.
+
+       - Project: <Affected project>
+       - What changed: <Key architectural/functional changes>
+       - Canonical specification: <file-path-link>
+       - Relevant development tasks:
+         - API: <Issue numbers / links>
+         - Web: <Issue numbers / links>
+         - Mobile: <Issue numbers / links>
+       - Affected Repositories: <List of repos>
+       - Dependencies: <Immediate vs waiting on backend/contracts>
+       - Required action:
+         1. Review the updated specification.
+         2. Review the relevant GitHub issues.
+         3. Understand dependencies and implementation requirements.
+         4. Confirm your assigned work or coordinate with the project owner.
+         5. Begin implementation when dependencies permit.
+       ================================================================================
+       ```
+     - Explain the specific impact of the update on the requested task (e.g. schema changes, financial ledger constraints, consolidated provider models, or fee calculations).
+     - Require explicit acknowledgment before allowing the developer to proceed with `/start-task`.
+
 2. **Issue (Mandatory Gate).** Every task must be linked to a GitHub issue on the project's board before work begins. Check the project README's **Issue tracking** section.
    - **Existing issue:** If the user provided an issue number, view and confirm it: `gh issue view <number> --repo <owner>/<repo>`. **Summarize** the issue's title, core objective, requirements, and acceptance criteria; avoid dumping full raw JSON or lengthy discussion comment threads into context.
    - **Search:** If no number was provided, search open issues: `gh issue list --repo <owner>/<repo> --search "<keywords>"`. If a match is found, show a concise one-line summary and ask to link.
