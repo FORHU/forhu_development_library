@@ -27,7 +27,7 @@ owner: As3l
   - `fox-passport-republic-api`: `fix/republic-feed-count-sync`, PR [#249](https://github.com/FORHU/fox-passport-republic-api/pull/249), Open (Awaiting review)
   - Working trees: clean
   - CI: app #230 `Lint, Build & Test` pass; API #249 `Lint, Build & Test`, `Vercel` and `Vercel Preview Comments` pass
-- **Issues:** `fox-passport-republic-app#139` (https://github.com/FORHU/fox-passport-republic-app/issues/139), board status `In progress`
+- **Issues:** `fox-passport-republic-app#139` (https://github.com/FORHU/fox-passport-republic-app/issues/139), board status `In progress` (FoxPassport #29) and `In Progress` (Foxpassport-app #18)
 - **Blockers and open questions:** None. The PRs await review and must not be merged by an agent.
 - **Last verified:** 2026-11-05
 
