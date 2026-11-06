@@ -22,11 +22,11 @@ Saved in: `workspace_knowledge/forhu/foxpassport/repositories/fox-passport-repub
     - Foxer tabs: `top_rated` (Foxer Score, min 3 bookings), `most_booked` (monthly completed bookings), `rising` (30-day Foxer Score delta, accounts under 6 months). Filterable by `role` and `city`. Returns position, name, rank badge, star rating, review count, and role.
     - Pinned authenticated user position in responses.
 - **Next steps:**
-  1. Await CI checks completion on PR #262.
-  2. Implement Phase 6 Web App Leaderboard UI in `fox-passport-republic-app`.
+  - Merge PR #262 into `staging`.
+  - Build Phase 6 Web App Leaderboard UI in `fox-passport-republic-app`.
 - **Working branches:**
   - Library: `docs/rmValdez-foxpassport-workspace`
-  - API: `feat/leaderboards-engine` (PR #262: https://github.com/FORHU/fox-passport-republic-api/pull/262)
+  - API: `feat/leaderboards-engine` (PR #262: https://github.com/FORHU/fox-passport-republic-api/pull/262 — CI All Pass)
 - **Issues:** Pending issue link
 - **Blockers and open questions:** None
 - **Last verified:** 2026-11-06
