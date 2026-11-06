@@ -15,7 +15,7 @@ owner: As3l
 - **Done so far:**
   - Audited the auth popup, the other forms, the homepage buttons and the lint impact. Created issue app#237 and branch `fix/form-button-a11y` from `staging` (`54e88f4e`). (As3l, 2026-11-06)
   - Implemented the fix (details in Implementation notes). All checks pass, plus the browser checks, axe and Lighthouse. `/code-reviewer` passed. (As3l, 2026-11-06)
-  - **The code is uncommitted on `fix/form-button-a11y`.** By the developer's choice, it waits for the NVDA pass. (As3l, 2026-11-06)
+  - At the developer's request, committed `a436b642`, pushed, and opened PR #238 to `staging` (https://github.com/FORHU/fox-passport-republic-app/pull/238, Closes #237) before the NVDA pass. Checks before commit: lint, type-check, validate and tests (98 files, 708 tests) all passed. CI `Lint, Build & Test` passed. (As3l, 2026-11-06)
 - **Next steps:**
   1. **Developer:** run NVDA (or VoiceOver) on the branch, for example with `pnpm build && npx next start`, then:
      - Open the sign-up popup from the header.
@@ -25,7 +25,7 @@ owner: As3l
      - Check the venue card hearts on `/?location=Manila`.
   2. If it passes, the task is `done`. Run the full test suite, commit, push, and open the PR to `staging` (`Closes #237`). Never merge it.
   3. PR #236 (alt text) also edits `eslint.config.mjs`. Whichever PR merges second needs a small merge in that file.
-- **Working branches:** library: `docs/As3l-foxpassport-workspace`; `fox-passport-republic-app`: `fix/form-button-a11y`, uncommitted changes (27 files modified, 6 new, 1 deleted)
+- **Working branches:** library: `docs/As3l-foxpassport-workspace`; `fox-passport-republic-app`: `fix/form-button-a11y`, pushed, clean. PR #238 is open and awaiting review; CI passed. The NVDA pass is still pending, and the task becomes `done` after it.
 - **Issues:** `fox-passport-republic-app#237` (https://github.com/FORHU/fox-passport-republic-app/issues/237), board status `In progress`
 - **Blockers and open questions:** The NVDA/VoiceOver pass can't be run by the agent and is waiting on the developer.
 - **Last verified:** 2026-11-06
