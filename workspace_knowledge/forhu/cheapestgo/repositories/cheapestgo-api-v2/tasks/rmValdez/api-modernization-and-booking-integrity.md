@@ -31,12 +31,15 @@ Saved in `workspace_knowledge/forhu/cheapestgo/repositories/cheapestgo-api-v2/ta
   - Respected live safety constraint: zero test bookings executed against live hotel endpoints (rmValdez, 2026-11-06)
   - Verified 100% build & test pass: `tsc --noEmit` clean, 123/123 test files passed, 1742/1742 tests passed (rmValdez, 2026-11-06)
   - **Phase 3 Completed:** Enhanced Stripe webhook resilience in `src/routes/webhooks.route.ts` to propagate `payment_intent.payment_failed` and `charge.refunded` across `hotel_bookings` (via state machine transition to `REFUNDED` / `FAILED`), `flight_bookings`, `golf_bookings` (with refund amounts), and legacy `bookings` (commit `800c1bc`) (rmValdez, 2026-11-06)
+  - Enhanced session reader in `src/lib/auth/cookie.ts` with case-insensitive regex Bearer token parsing (commit `769782a`) (rmValdez, 2026-11-06)
   - Verified 100% build & test pass: `tsc --noEmit` clean, 123/123 test files passed, 1742/1742 tests passed (rmValdez, 2026-11-06)
 - **Next steps:**
-  1. Begin Phase 4: Better Auth Integration (`plugins: [bearer()]`)
-  2. Begin Phase 5: Background Worker offloading (`worker.ts`)
-  3. Begin Phase 6: Mobile Client live wiring in `cheapest-go-mobile`
-- **Working branches:** library: `docs/rmValdez-cheapestgo-workspace`; `cheapestgo-api-v2`: `feat/prisma-db-sync` (pushed to origin `800c1bc`)
+  1. Resume at Phase 4: Better Auth Integration (`plugins: [bearer()]`) in `cheapestgo-api-v2`
+  2. Implement Better Auth router at `/api/auth/*` with Prisma adapter and Bearer plugin
+  3. Wire unified auth middleware servicing both Next.js session cookies and mobile Bearer tokens
+  4. Proceed to Phase 5: Background Worker offloading (`worker.ts`)
+  5. Proceed to Phase 6: Mobile Client live wiring in `cheapest-go-mobile`
+- **Working branches:** library: `docs/rmValdez-cheapestgo-workspace`; `cheapestgo-api-v2`: `feat/prisma-db-sync` (pushed to origin `769782a`)
 - **Issues:** none
 - **Blockers and open questions:** None
 - **Last verified:** 2026-11-06
