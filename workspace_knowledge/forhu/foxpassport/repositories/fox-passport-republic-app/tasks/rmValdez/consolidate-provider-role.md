@@ -1,7 +1,7 @@
 ---
 title: Integrate Unified Provider Role in Web App
-status: active
-updated: 2026-11-04
+status: done
+updated: 2026-11-05
 created_by: rmValdez
 updated_by: [rmValdez]
 owner: rmValdez
@@ -13,7 +13,7 @@ Saved as `workspace_knowledge/forhu/foxpassport/repositories/fox-passport-republ
 
 ## Status and resume point
 
-- **State:** in progress (PR opened, awaiting CI / review)
+- **State:** done
 - **Done so far:**
   - Issue [#215](https://github.com/FORHU/fox-passport-republic-app/issues/215) created and moved to `In progress` on Board #29. (rmValdez, 2026-11-04)
   - Task branch `feat/consolidate-provider-role` created from `origin/staging`. (rmValdez, 2026-11-04)
@@ -26,15 +26,14 @@ Saved as `workspace_knowledge/forhu/foxpassport/repositories/fox-passport-republ
   - Added test coverage in `src/__tests__/auth/dashboardAccess.test.ts`.
   - Ran all 5 verification suites cleanly: `pnpm validate`, `pnpm type-check`, `pnpm lint`, `pnpm test` (84 files, 602 tests passing), and `pnpm build` (`next build --webpack`).
   - Pushed branch and opened PR [#216](https://github.com/FORHU/fox-passport-republic-app/pull/216) targeting `staging` (`Closes #215`).
-- **Next steps:**
-  1. Await CI checks and review on PR #216.
-  2. Proceed to Item 2: Mobile Flutter app (`fox-passport-republic-mobile`) integration.
+  - PR #216 merged into `staging`; issue #215 closed and moved to `Dev - Done` on Board #29. (2026-11-05)
+- **Next steps:** None (task completed).
 - **Working branches:**
   - Library: `docs/rmValdez-foxpassport-workspace`
-  - `fox-passport-republic-app`: `feat/consolidate-provider-role` (PR #216 targeting `staging`)
-- **Issues:** `fox-passport-republic-app#215` (https://github.com/FORHU/fox-passport-republic-app/issues/215), PR [#216](https://github.com/FORHU/fox-passport-republic-app/pull/216).
+  - `fox-passport-republic-app`: `staging` (PR #216 merged)
+- **Issues:** `fox-passport-republic-app#215` (closed, merged to staging), PR [#216](https://github.com/FORHU/fox-passport-republic-app/pull/216) (merged).
 - **Blockers and open questions:** None.
-- **Last verified:** 2026-11-04
+- **Last verified:** 2026-11-05
 
 `done` means acceptance criteria are met and required verification was performed.
 

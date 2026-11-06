@@ -23,13 +23,37 @@ Follow **Progressive Context Loading** throughout: load only the minimal recover
      row is written on the project branch, never on `staging`.
 2. **Working tree.** Run `git status` and note the current branch; report uncommitted changes
    before pulling anything.
-3. **Sync the library** with the [sync-library](../sync-library/SKILL.md) procedure, steps 1–4:
+3. **Sync the library** with the [sync-workspace](../sync-workspace/SKILL.md) procedure, steps 1–4:
    fetch, get on `docs/<developer>-<project>-workspace` (or this work's branch in a full copy),
    and merge `origin/staging` into it. On conflicts, stop and report.
-4. **Library updates.** List the files directly in `library_updates/` (not `applied/`) whose
-   `applied_by` doesn't include the developer's login, and show each one's title and steps
-   before any task. Offer to do the steps; once they're done, add the login to that file's
-   `applied_by` (never remove anyone). The next checkpoint commits it.
+4. **Mandatory Developer Awareness & Library Update Gate.**
+   - Inspect all active updates in `library_updates/` (excluding `applied/`) against the developer's acknowledged records in `library_updates/applied_by/<developer>.md` and the update file's `applied_by` front matter (`<developer>` is `gh api user --jq .login`).
+   - If there are unacknowledged updates affecting the developer's project or role, **HALT** before reading open tasks or inspecting code repositories.
+   - Display the standardized notification banner:
+     ```
+     ================================================================================
+     📢 NEW PROJECT UPDATE — <PROJECT NAME> <UPDATE TITLE>
+     ================================================================================
+     A new approved development initiative has been published.
+
+     - Project: <Affected project>
+     - What changed: <Key architectural/functional changes>
+     - Canonical specification: <file-path-link>
+     - Relevant development tasks:
+       - API: <Issue numbers / links>
+       - Web: <Issue numbers / links>
+       - Mobile: <Issue numbers / links>
+     - Affected Repositories: <List of repos>
+     - Dependencies: <Immediate vs waiting on backend/contracts>
+     - Required action:
+       1. Review the updated specification.
+       2. Review the relevant GitHub issues.
+       3. Understand dependencies and implementation requirements.
+       4. Confirm your assigned work or coordinate with the project owner.
+       5. Begin implementation when dependencies permit.
+     ================================================================================
+     ```
+   - **Explicit Developer Acknowledgment:** Prompt the developer to confirm they have reviewed the update. Once confirmed, append the acknowledgment record to `library_updates/applied_by/<developer>.md` and add their login to `applied_by` in the update file. Never proceed silently or treat file synchronization as acknowledgment.
 5. **Find open tasks (Metadata-first inspection)** in the developer's own folders, `workspace_knowledge/<group>/<project>/tasks/<github-username>/`
    and each repository folder's `<project>/repositories/<repo-name>/tasks/<github-username>/`
    (the developer is `gh api user --jq .login`):
