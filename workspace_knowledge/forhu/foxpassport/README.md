@@ -2,7 +2,7 @@
 title: FoxPassport
 status: active
 updated: 2026-11-06
-updated_by: [As3l, eyyannnn, rmValdez]
+updated_by: [As3l, averie-gaspar, eyyannnn, rmValdez]
 ---
 
 # FoxPassport
@@ -36,6 +36,7 @@ use; the name and role come from the developer, never guessed from the login.
 | GitHub login | Name | Role | Since |
 |---|---|---|---|
 | As3l | Jahz | Developer | 2026-10-29 |
+| averie-gaspar | Averie Gaspar | Developer | 2026-11-05 |
 | eyyannnn | Ian Julius Visperas | Developer | 2026-10-29 |
 | rmValdez | Reign Mark Valdez | Developer | 2026-10-28 |
 
