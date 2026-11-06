@@ -11,7 +11,7 @@ owner: eyyannnn
 
 ## Status and resume point
 
-- **State:** in progress. The Rewards slice is delivered to `staging` (#328 merged); four follow-up pull requests and branches are in flight. Everything was tested against a mocked API, and the wallet and catalogue were checked against the real API; nothing has been seen on a phone.
+- **State:** in progress. Everything is merged into `staging` (#328, #331, #334, #336, #337, #338; issues #326, #330, #332, #333, #335 closed 2026-11-06). What is left: a phone check, a real redemption, and the items waiting on the API.
 - **Issues:** mobile #326 Rewards (closed, merged to staging), #330 How XP and Coins work (in progress, PR #331), #333 Citizen tour (in progress, PR #334), #332 Rank name on the Wallet and Passport (in progress, branch pushed, no PR yet), #335 Foxer rank, level and Coins in every space (in progress, branch pushed, no PR yet); all on board 29. https://github.com/FORHU/fox-passport-republic-mobile/issues/326
 - **Done so far (eyyannnn, 2026-11-05):**
   - Read the requirements PDF (XP, Coins, ranks, achievements and leaderboards, draft 2026-11-04) and what already exists: API ledger and `RewardService` merged (#238, PR #241, rmValdez); redemption endpoints `GET /rewards/me`, `GET /rewards/catalog`, `POST /rewards/redeem` in API PR #243 (rmValdez), merged into `staging` on 2026-11-05. Its migration also seeds the catalogue: booking vouchers of 20, 50, 100, 250 and 500 pesos for citizens, and boosts and fee discounts for Foxers.
@@ -24,7 +24,7 @@ owner: eyyannnn
   - #335 Foxer rank, level and Coins chip on every space Overview, read through `GET /rewards/me?path=` (branch `feat/foxer-progress`). (eyyannnn, 2026-11-05)
   - Fixed the strings conflicts that #328 caused on #331 and #334 by merging `staging` into both (no force-push). (eyyannnn, 2026-11-05)
 - **Next steps:**
-  1. Merge order for the owner: #331 and #334 are independent and both mergeable (strings conflicts with `staging` fixed 2026-11-05).
+  1. Done: all pull requests merged into `staging` on 2026-11-05 and 2026-11-06.
   2. Done 2026-11-06: PRs opened, #332 → [#337](https://github.com/FORHU/fox-passport-republic-mobile/pull/337) (CI pass), #335 → [#338](https://github.com/FORHU/fox-passport-republic-mobile/pull/338) (stacked on #337, merge it first). #331 and #334 are already in `staging`. A Settings test that failed on `staging` (tour row not scrolled to) is fixed in [#336](https://github.com/FORHU/fox-passport-republic-mobile/pull/336) (CI pass); both branches carry that fix.
   3. Give a test account some Coins and try a real redemption and the voucher at booking; try the screens on a phone (the Wallet needs the API with the reward migrations, applied on the local database 2026-11-05).
   4. Not built, waiting on the API: Getting started checklist and tour reward (no `POST /onboarding/:step`; the one-time rules are never granted), reward sheet after an action, ranks and badges (#240), Foxer Score, leaderboards, achievements, Foxer Coins rules, and the Foxer rewards catalogue (redeeming a boost or fee discount only returns a voucher today).
