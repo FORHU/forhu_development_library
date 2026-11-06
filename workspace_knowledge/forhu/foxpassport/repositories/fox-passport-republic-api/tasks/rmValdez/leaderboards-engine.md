@@ -22,15 +22,11 @@ Saved in: `workspace_knowledge/forhu/foxpassport/repositories/fox-passport-repub
     - Foxer tabs: `top_rated` (Foxer Score, min 3 bookings), `most_booked` (monthly completed bookings), `rising` (30-day Foxer Score delta, accounts under 6 months). Filterable by `role` and `city`. Returns position, name, rank badge, star rating, review count, and role.
     - Pinned authenticated user position in responses.
 - **Next steps:**
-  1. Define types in `src/modules/leaderboard/leaderboard.types.ts`.
-  2. Implement `LeaderboardRepo` in `src/modules/leaderboard/leaderboard.repository.ts` querying seasonal XP (`RewardEvent`), Foxer Scores, and completed bookings.
-  3. Implement `LeaderboardService` with Redis caching (`leaderboard:citizens:...`, `leaderboard:foxers:...`).
-  4. Expose `GET /v1/leaderboard/citizens` and `GET /v1/leaderboard/foxers`.
-  5. Add unit tests in `tests/leaderboards.spec.ts`.
-  6. Run validations (`pnpm validate`, `pnpm validate:rbac`, `pnpm lint`, `pnpm test`, `pnpm build`).
+  1. Await CI checks completion on PR #262.
+  2. Implement Phase 6 Web App Leaderboard UI in `fox-passport-republic-app`.
 - **Working branches:**
   - Library: `docs/rmValdez-foxpassport-workspace`
-  - API: `feat/leaderboards-engine`
+  - API: `feat/leaderboards-engine` (PR #262: https://github.com/FORHU/fox-passport-republic-api/pull/262)
 - **Issues:** Pending issue link
 - **Blockers and open questions:** None
 - **Last verified:** 2026-11-06
@@ -41,3 +37,4 @@ Deliver Phase 6 Leaderboard Engine as specified in `requirements/xp-and-coins.md
 - Citizen leaderboards partitioned by season (monthly), all-time, and city, keeping XP counts strictly private.
 - Foxer leaderboards partitioned by operational Foxer Score, monthly booking volume, and rising stars, filtered by role and city.
 - High-performance caching with pinned user position.
+
