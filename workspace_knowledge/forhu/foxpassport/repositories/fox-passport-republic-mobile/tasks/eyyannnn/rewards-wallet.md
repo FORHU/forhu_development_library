@@ -25,12 +25,12 @@ owner: eyyannnn
   - Fixed the strings conflicts that #328 caused on #331 and #334 by merging `staging` into both (no force-push). (eyyannnn, 2026-11-05)
 - **Next steps:**
   1. Merge order for the owner: #331 and #334 are independent and both mergeable (strings conflicts with `staging` fixed 2026-11-05).
-  2. Open the pull request for `feat/rank-name` (#332), then `feat/foxer-progress` (#335, stacked on it): merge `origin/staging` into each first.
+  2. Done 2026-11-06: PRs opened, #332 → [#337](https://github.com/FORHU/fox-passport-republic-mobile/pull/337) (CI pass), #335 → [#338](https://github.com/FORHU/fox-passport-republic-mobile/pull/338) (stacked on #337, merge it first). #331 and #334 are already in `staging`. A Settings test that failed on `staging` (tour row not scrolled to) is fixed in [#336](https://github.com/FORHU/fox-passport-republic-mobile/pull/336) (CI pass); both branches carry that fix.
   3. Give a test account some Coins and try a real redemption and the voucher at booking; try the screens on a phone (the Wallet needs the API with the reward migrations, applied on the local database 2026-11-05).
   4. Not built, waiting on the API: Getting started checklist and tour reward (no `POST /onboarding/:step`; the one-time rules are never granted), reward sheet after an action, ranks and badges (#240), Foxer Score, leaderboards, achievements, Foxer Coins rules, and the Foxer rewards catalogue (redeeming a boost or fee discount only returns a voucher today).
 - **Working branches:** library: `docs/eyyannnn-foxpassport-workspace`; mobile: `feat/how-coins-work` (#331), `feat/citizen-tour` (#334), `feat/rank-name` (pushed), `feat/foxer-progress` (pushed, on top of rank-name); all pushed and clean. The rewards branch `feat/rewards-wallet` is merged.
 - **Blockers and open questions:** none for the pull requests. A successful redemption is not verified (the test account has 0 Coins; giving it Coins needs a go-ahead for a throwaway script). Foxer-path levels can look low for accounts with the merged `providerFoxer` role, because some XP is still granted on the old per-role paths (API data, not the app).
-- **Last verified:** 2026-11-05 (mobile full test run: 1306 on #331, 1314 on #334, 1316 on the Foxer branch; analyze and format clean; wallet and catalogue checked against the real API, including the Foxer ladder by path).
+- **Last verified:** 2026-11-06 (full mobile run: 1320 on #337, 1332 on #338; format and analyze clean; not seen on a phone).
 
 ## Objective
 
