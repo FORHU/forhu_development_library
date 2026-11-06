@@ -11,17 +11,17 @@ owner: eyyannnn
 
 ## Status and resume point
 
-- **State:** in progress. Built and run on the local database; committed on its branch, not pushed, no pull request yet.
+- **State:** in review. Pull request [#250](https://github.com/FORHU/fox-passport-republic-api/pull/250) open to `staging` (`Closes #242`); phone check left.
 - **Issue:** `fox-passport-republic-api#242` (https://github.com/FORHU/fox-passport-republic-api/issues/242), board status `In progress`.
 - **Done so far (eyyannnn, 2026-11-05):**
   - `pnpm seed:reels` (`prisma/seeder/reels.seeder.ts`): generates 8 vertical clips (720x1280, H.264/AAC, 10 seconds, about 250 to 300 KB) with ffmpeg and a poster beside each, uploads both to the local MinIO bucket, and adds a feed post for each across several seeded citizens and sections. Re-running replaces its own `seed-reel-*` posts and leaves other posts alone. It refuses to run unless `S3_ENDPOINT` is set, so it never writes to real S3 (the API keeps videos in real S3 on purpose). It does not run the migration check, because it only reads users and writes posts.
   - Ran it twice against the local database: 8 posts both times; the files answer from MinIO with the right content types. API checks (`validate`, `validate:rbac`, `lint`, `test` 1580, `build`) passed before the merge of `staging`.
 - **Next steps:**
-  1. Push `feat/seed-reels` and open the pull request to `staging` (`Closes #242`); re-run the five API checks after the merge of `staging`.
+  1. Done: pushed and opened PR #250 on 2026-11-06 after merging `origin/staging`; all five API checks pass (test 1654/1654; the `_test` database needed the four 2026-11-05 migrations applied first, `prisma migrate deploy`). CI: Vercel pending at the time.
   2. Make local storage reachable from the phone (`adb reverse tcp:9000 tcp:9000`) and look at the reels in the app.
 - **Working branches:** library: `docs/eyyannnn-foxpassport-workspace`; API: `feat/seed-reels` (commit `f10160f`, then `origin/staging` merged as `6c21e61`; clean, not pushed).
 - **Blockers and open questions:** none.
-- **Last verified:** 2026-11-05 (see Done so far; the checks were not run again after merging `staging`).
+- **Last verified:** 2026-11-06 (validate, validate:rbac, lint, build, test 1654 pass after merging staging; not seen on a phone).
 
 ## Objective
 
