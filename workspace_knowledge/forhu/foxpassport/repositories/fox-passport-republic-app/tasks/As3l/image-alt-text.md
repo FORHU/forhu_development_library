@@ -25,7 +25,7 @@ owner: As3l
 - **Next steps:**
   1. Ask the team lead to review PR #236; never merge it yourself.
   2. Once it is merged into `staging`, close #235.
-- **Working branches:** library: `docs/As3l-foxpassport-workspace`; `fox-passport-republic-app`: `fix/image-alt-text`, pushed, clean. PR #236 is open and awaiting review.
+- **Working branches:** library: `docs/As3l-foxpassport-workspace` (pull request: https://github.com/FORHU/forhu_development_library/pull/110, merged to `staging`); `fox-passport-republic-app`: `fix/image-alt-text`, pushed, clean. PR #236 is open and awaiting review; CI `Lint, Build & Test` passed.
 - **Issues:** `fox-passport-republic-app#235` (https://github.com/FORHU/fox-passport-republic-app/issues/235), board status `Dev - Done`
 - **Blockers and open questions:** none
 - **Last verified:** 2026-11-06
