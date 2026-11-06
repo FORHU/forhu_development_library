@@ -11,7 +11,7 @@ owner: eyyannnn
 
 ## Status and resume point
 
-- **State:** in review. Pull request [#250](https://github.com/FORHU/fox-passport-republic-api/pull/250) open to `staging` (`Closes #242`); phone check left.
+- **State:** merged into `staging` (PR #250, issue #242 closed 2026-11-06). Left: look at the reels on a phone (`adb reverse tcp:9000 tcp:9000`).
 - **Issue:** `fox-passport-republic-api#242` (https://github.com/FORHU/fox-passport-republic-api/issues/242), board status `In progress`.
 - **Done so far (eyyannnn, 2026-11-05):**
   - `pnpm seed:reels` (`prisma/seeder/reels.seeder.ts`): generates 8 vertical clips (720x1280, H.264/AAC, 10 seconds, about 250 to 300 KB) with ffmpeg and a poster beside each, uploads both to the local MinIO bucket, and adds a feed post for each across several seeded citizens and sections. Re-running replaces its own `seed-reel-*` posts and leaves other posts alone. It refuses to run unless `S3_ENDPOINT` is set, so it never writes to real S3 (the API keeps videos in real S3 on purpose). It does not run the migration check, because it only reads users and writes posts.
