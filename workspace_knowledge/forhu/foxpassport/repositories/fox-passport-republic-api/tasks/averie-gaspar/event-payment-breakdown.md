@@ -25,7 +25,8 @@ Saved as `workspace_knowledge/forhu/foxpassport/repositories/fox-passport-republ
   2. Apply the migration locally (`prisma migrate deploy`) and run the backfill with `--dry-run`.
   3. Add #264 to board 29 as `In progress` (needs `gh auth refresh -s project`).
   4. T2–T4: config, fee rules, pricing function.
-- **Working branches:** library: `docs/averie-gaspar-foxpassport-workspace` (pull request: none);
+- **Working branches:** library: `docs/averie-gaspar-foxpassport-workspace`, pushed at the 2026-11-06 mid-task
+  checkpoint (`f646607`; pull request: none, opened when the task completes or on request);
   `fox-passport-republic-api`: `feat/event-payment-breakdown` (from `staging` `a1ee281`; uncommitted T1 changes, not pushed)
 - **Issues:** `fox-passport-republic-api#264` (https://github.com/FORHU/fox-passport-republic-api/issues/264), not on the board yet (gh lacks the `project` scope)
 - **Blockers and open questions:** Q1, Q4, Q5, Q6, Q7, Q9, Q11, Q12 (plan §6). `pnpm test` is blocked locally: no Postgres or Redis running.
