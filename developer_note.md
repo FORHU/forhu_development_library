@@ -33,7 +33,7 @@ branch.
 | `/code-reviewer [repo]` | Audit task branch diffs for logic bugs, error handling, edge cases, and minimal changes before checkpoints. |
 | `/commit-pr-workspace [repo]` | Commit code in `active_workspace/`, push task branch to origin, and open a PR targeting `staging` WITHOUT merging (leaves PR open for review). |
 | `/commit-merge-library` | Put library docs on `staging` now, before the task is done: runs **checkpoint** with its full integration (PR, conflict check, CI, auto-merge in project copies; core library PRs stay manual). |
-| `/sync-library` | Fetch and merge latest `origin/staging` into the current library workspace branch (and optionally sync code clones in `active_workspace/`). |
+| `/sync-workspace` (or `/sync-library`) | Fetch and merge latest `origin/staging` into the current library workspace branch, and pull/fast-forward code repositories in `active_workspace/`. |
 
 ## Using the terminal
 

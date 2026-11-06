@@ -23,7 +23,7 @@ Follow **Progressive Context Loading** throughout: load only the minimal recover
      row is written on the project branch, never on `staging`.
 2. **Working tree.** Run `git status` and note the current branch; report uncommitted changes
    before pulling anything.
-3. **Sync the library** with the [sync-library](../sync-library/SKILL.md) procedure, steps 1–4:
+3. **Sync the library** with the [sync-workspace](../sync-workspace/SKILL.md) procedure, steps 1–4:
    fetch, get on `docs/<developer>-<project>-workspace` (or this work's branch in a full copy),
    and merge `origin/staging` into it. On conflicts, stop and report.
 4. **Library updates.** List the files directly in `library_updates/` (not `applied/`) whose
