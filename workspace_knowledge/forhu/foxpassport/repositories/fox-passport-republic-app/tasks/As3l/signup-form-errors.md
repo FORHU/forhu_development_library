@@ -20,7 +20,7 @@ owner: As3l
 - **Next steps:**
   1. Review and merge PR #243 (manual); merging closes #242.
   2. Ask QA to update the password test case to 12 characters (BUG-27).
-- **Working branches:** library: `docs/As3l-foxpassport-workspace` (pull request: none); `fox-passport-republic-app`: `fix/signup-form-errors`, pushed, clean
+- **Working branches:** library: `docs/As3l-foxpassport-workspace` (pull request: [#114](https://github.com/FORHU/forhu_development_library/pull/114), merged to `staging` 2026-11-06); `fox-passport-republic-app`: `fix/signup-form-errors`, pushed, clean
 - **Issues:** `fox-passport-republic-app#242` (https://github.com/FORHU/fox-passport-republic-app/issues/242), board status `Dev - Done` (open until PR #243 merges to `staging`)
 - **Blockers and open questions:** none. Decided: keep the 12-character rule (BUG-27); QA's "16" is the old rule.
 - **Last verified:** 2026-11-06
