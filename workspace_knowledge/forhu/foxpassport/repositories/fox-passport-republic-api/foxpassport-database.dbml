@@ -1,0 +1,2244 @@
+// FoxPassport Republic database ERD for dbdiagram.io (paste this whole file at https://dbdiagram.io/d).
+// Source: fox-passport-republic-api prisma/schema/*.prisma on origin/staging, 2026-11-05. Read-only snapshot, not used by the code.
+
+Project foxpassport_republic {
+  database_type: 'PostgreSQL'
+  Note: 'Generated from prisma/schema/*.prisma (fox-passport-republic-api). Table and column names are the real database names (@@map/@map); each table note gives its Prisma model.'
+}
+
+// ================================================================ enums
+Enum AppointmentEndReason {
+  removed
+  left
+  role_revoked
+  owner_role_revoked
+}
+
+Enum AppointmentKind {
+  organizer
+  check_in_helper
+}
+
+Enum AppointmentStatus {
+  invited
+  requested
+  active
+  declined
+  ended
+}
+
+Enum BookingEditRequestStatus {
+  pending
+  approved
+  declined
+  withdrawn
+  expired
+}
+
+Enum BookingStatus {
+  pending
+  confirmed
+  active
+  cancelled
+  completed
+  disputed
+}
+
+Enum InviteStatus {
+  pending
+  accepted
+  declined
+}
+
+Enum ItemBookingStatus {
+  pending
+  confirmed
+  active
+  completed
+  cancelled
+  disputed
+}
+
+Enum AssetCondition {
+  new
+  good
+  fair
+  refurbished
+}
+
+Enum AssetStatus {
+  draft
+  pending
+  available
+  reserved
+  archived
+  rejected
+}
+
+Enum BillingRate {
+  hourly
+  daily
+  weekly
+  monthly
+  yearly
+  one_time
+}
+
+Enum ServiceCategory {
+  design
+  catering
+  entertainment
+  service_staff
+  other
+  photography
+  videography
+  dj
+  live_band
+  mc
+}
+
+Enum ServiceStatus {
+  draft
+  pending
+  available
+  paused
+  archived
+  rejected
+}
+
+Enum VenueStatus {
+  draft
+  pending
+  available
+  archived
+  rejected
+}
+
+Enum AssetCategory {
+  furnitures
+  sound_system
+  decorations
+  equipment
+  other
+}
+
+Enum ComponentType {
+  asset
+  service
+  venue
+}
+
+Enum PaymentStatus {
+  pending
+  processing
+  paid
+  failed
+  cancelled
+  refunded
+  partially_refunded
+}
+
+Enum RequestStatus {
+  pending
+  approved
+  rejected
+  revision_requested
+}
+
+Enum RoleType {
+  venueFoxer
+  eventFoxer
+  gearFoxer
+  serviceFoxer
+  performerFoxer
+  investor
+  organizer
+  providerFoxer
+}
+
+Enum VenueCategory {
+  indoor
+  outdoor
+  hotel
+  beach_resort
+  garden
+  mix
+  other
+}
+
+Enum BidStatus {
+  pending
+  accepted
+  rejected
+  withdrawn
+}
+
+Enum EventCategory {
+  corporate
+  birthday
+  wedding
+  social
+  other
+}
+
+Enum EventStatus {
+  draft
+  pending
+  ongoing
+  completed
+  cancelled
+}
+
+Enum EventTemplateStatus {
+  draft
+  pending
+  published
+  rejected
+  archived
+}
+
+Enum MatchConstraint {
+  SAME_STATE
+  BROADER
+  MANUAL_OVERRIDE
+  NONE
+}
+
+Enum MatchRequestStatus {
+  pending
+  accepted
+  declined
+  secured
+}
+
+Enum TransactionStatus {
+  pending
+  pending_provider_confirmation
+  approved
+  rejected
+  cancelled
+}
+
+Enum FeedTab {
+  community
+  marketplace
+  partners
+}
+
+Enum PostType {
+  citizen_experience
+  review_share
+  venue_spotlight
+  gear_offering
+  service_offering
+  event_announcement
+  partner_announcement
+  poll
+}
+
+Enum PostVisibility {
+  public
+  followers
+  only_me
+}
+
+Enum ReactionType {
+  like
+  love
+  haha
+  wow
+  sad
+  angry
+}
+
+Enum ReportStatus {
+  open
+  dismissed
+  actioned
+}
+
+Enum ReportTargetType {
+  post
+  user
+  venue
+}
+
+Enum FollowStatus {
+  pending
+  accepted
+}
+
+Enum SystemRole {
+  user
+  admin_secretary
+  admin
+}
+
+Enum InventoryCategory {
+  furniture_seating
+  tables_staging
+  audio_visual
+  lighting_rigging
+  power_climate
+  decor_props
+  other
+}
+
+Enum InvestmentType {
+  physical_inventory
+  financial_capital
+  venue_equity
+  event_sponsorship
+}
+
+Enum PartnershipProposalStatus {
+  pending
+  accepted
+  rejected
+  withdrawn
+}
+
+Enum PartnershipType {
+  investment
+  sponsorship
+  resource_contribution
+  business_partnership
+}
+
+Enum TransportPolicy {
+  self_pickup
+  partner_delivers_free
+  partner_delivers_fee
+}
+
+Enum ConversationStatus {
+  pending
+  accepted
+}
+
+Enum InboxCounterpart {
+  guest
+  supplier
+}
+
+Enum MessageType {
+  text
+  system
+}
+
+Enum CheckoutStatus {
+  active
+  completed
+  expired
+  failed
+}
+
+Enum InvoiceSourceType {
+  booking
+  event_asset_transaction
+  event_service_transaction
+  event_venue_transaction
+  sponsorship
+}
+
+Enum InvoiceStatus {
+  pending
+  processing
+  paid
+  failed
+  cancelled
+  refunded
+  partially_refunded
+}
+
+Enum PayoutSourceType {
+  event_asset_transaction
+  event_service_transaction
+  event_venue_transaction
+  event_host_markup
+  sponsorship
+  investor_revenue_share
+}
+
+Enum PayoutStatus {
+  pending
+  paid
+  failed
+}
+
+Enum RefundStatus {
+  pending
+  succeeded
+  failed
+}
+
+Enum BadgeRarity {
+  Common
+  Uncommon
+  Rare
+  Epic
+  Legendary
+}
+
+Enum UserPath {
+  user
+  gearFoxer
+  serviceFoxer
+  eventFoxer
+  venueFoxer
+  performerFoxer
+  investor
+  organizer
+  providerFoxer
+}
+
+Enum AffiliationInitiator {
+  eventFoxer
+  venueFoxer
+}
+
+Enum AffiliationStatus {
+  pending
+  approved
+  rejected
+  revoked
+}
+
+// ================================================================ tables
+Table appointments [note: 'Prisma model: Appointment (file: appointment.prisma)'] {
+  id varchar [pk, default: `uuid()`]
+  kind AppointmentKind [not null]
+  status AppointmentStatus [not null]
+  eventId varchar
+  venueId varchar
+  userId varchar [not null]
+  appointedById varchar [not null]
+  permissions "varchar[]"
+  expiresAt timestamp
+  respondedAt timestamp
+  endedAt timestamp
+  endedById varchar
+  endReason AppointmentEndReason
+  createdAt timestamp [default: `now()`, not null]
+  updatedAt timestamp [note: '@updatedAt', not null]
+
+  indexes {
+    (userId, status)
+    (eventId, status)
+    (venueId, status)
+  }
+}
+
+Table organizer_event_xp [note: 'Prisma model: OrganizerEventXp (file: appointment.prisma)'] {
+  userId varchar [not null]
+  eventId varchar [not null]
+  checkInXp int [default: 0, not null]
+  completedAt timestamp
+  createdAt timestamp [default: `now()`, not null]
+  updatedAt timestamp [note: '@updatedAt', not null]
+
+  indexes {
+    (userId, eventId) [pk]
+  }
+}
+
+Table bookings [note: 'Prisma model: Booking (file: booking.prisma)'] {
+  id varchar [pk, default: `uuid()`]
+  eventId varchar [not null]
+  userId varchar [not null]
+  guestCount int [not null]
+  totalAmount decimal(12,2) [not null]
+  hostMarkup decimal(12,2) [default: 0, not null]
+  platformFee decimal(12,2) [default: 0, not null]
+  stripePaymentId varchar [unique]
+  status BookingStatus [default: 'pending', not null]
+  startAt timestamp [not null]
+  endAt timestamp [not null]
+  expiresAt timestamp
+  createdAt timestamp [default: `now()`, not null]
+  updatedAt timestamp [note: '@updatedAt', not null]
+  isGuestListLocked boolean [default: false, not null]
+  hasReview boolean [default: false, not null]
+  ticketCode varchar [unique]
+  checkedIn boolean [default: false, not null]
+  reminderSentAt timestamp
+  paymentReminderSentAt timestamp
+}
+
+Table booking_attendees [note: 'Prisma model: BookingAttendee (file: booking.prisma)'] {
+  id varchar [pk, default: `uuid()`]
+  bookingId varchar [not null]
+  userId varchar
+  invitedById varchar
+  firstName varchar [not null]
+  lastName varchar [not null]
+  email varchar
+  phone varchar
+  inviteStatus InviteStatus [default: 'pending', not null]
+  isDraft boolean [default: true, not null]
+  reasonForRejection varchar
+  ticketCode varchar [unique]
+  checkedIn boolean [default: false, not null]
+  createdAt timestamp [default: `now()`, not null]
+  updatedAt timestamp [note: '@updatedAt', not null]
+}
+
+Table service_bookings [note: 'Prisma model: ServiceBooking (file: booking.prisma)'] {
+  id varchar [pk, default: `uuid()`]
+  serviceId varchar [not null]
+  userId varchar [not null]
+  scheduledDate timestamp [not null]
+  endDate timestamp
+  guestCount int [default: 1, not null]
+  location varchar [not null]
+  notes varchar
+  totalAmount decimal(12,2) [not null]
+  platformFee decimal(12,2) [default: 0, not null]
+  platformFeeAmount decimal(12,2) [default: 0, not null]
+  discountAmount decimal(12,2) [default: 0, not null]
+  voucherId varchar
+  status ItemBookingStatus [default: 'pending', not null]
+  paymentStatus PaymentStatus [default: 'pending', not null]
+  paymentTransactionId varchar
+  stripePaymentId varchar [unique]
+  paymentMethod varchar
+  disputeReason varchar
+  disputeAt timestamp
+  providerCancelledAt timestamp
+  providerCancelReason varchar
+  createdAt timestamp [default: `now()`, not null]
+  updatedAt timestamp [note: '@updatedAt', not null]
+}
+
+Table asset_bookings [note: 'Prisma model: AssetBooking (file: booking.prisma)'] {
+  id varchar [pk, default: `uuid()`]
+  assetId varchar [not null]
+  userId varchar [not null]
+  startDate timestamp [not null]
+  endDate timestamp [not null]
+  quantity int [default: 1, not null]
+  fulfillmentType varchar [default: 'pickup', not null]
+  deliveryAddress varchar
+  notes varchar
+  totalAmount decimal(12,2) [not null]
+  platformFee decimal(12,2) [default: 0, not null]
+  platformFeeAmount decimal(12,2) [default: 0, not null]
+  discountAmount decimal(12,2) [default: 0, not null]
+  voucherId varchar
+  status ItemBookingStatus [default: 'pending', not null]
+  paymentStatus PaymentStatus [default: 'pending', not null]
+  paymentTransactionId varchar
+  stripePaymentId varchar [unique]
+  paymentMethod varchar
+  disputeReason varchar
+  disputeAt timestamp
+  providerCancelledAt timestamp
+  providerCancelReason varchar
+  createdAt timestamp [default: `now()`, not null]
+  updatedAt timestamp [note: '@updatedAt', not null]
+}
+
+Table booking_edit_requests [note: 'Prisma model: BookingEditRequest (file: booking.prisma)'] {
+  id varchar [pk, default: `uuid()`]
+  assetBookingId varchar
+  serviceBookingId varchar
+  bookingId varchar
+  requestedById varchar [not null]
+  status BookingEditRequestStatus [default: 'pending', not null]
+  proposedQuantity int
+  proposedGuestCount int
+  proposedStartDate timestamp
+  proposedEndDate timestamp
+  currentTotalAmount decimal(12,2) [not null]
+  proposedTotalAmount decimal(12,2) [not null]
+  priceDelta decimal(12,2) [not null]
+  reason varchar
+  declineReason varchar
+  respondedById varchar
+  respondedAt timestamp
+  expiresAt timestamp [not null]
+  appliedAt timestamp
+  deltaPaymentIntentId varchar
+  deltaRefundId varchar
+  createdAt timestamp [default: `now()`, not null]
+  updatedAt timestamp [note: '@updatedAt', not null]
+}
+
+Table waitlist [note: 'Prisma model: Waitlist (file: booking.prisma)'] {
+  id varchar [pk, default: `uuid()`]
+  templateId varchar [not null]
+  userId varchar [not null]
+  createdAt timestamp [default: `now()`, not null]
+
+  indexes {
+    (templateId, userId) [unique]
+  }
+}
+
+Table assets [note: 'Prisma model: Asset (file: catalog.prisma)'] {
+  id varchar [pk, default: `uuid()`]
+  ownerId varchar [not null]
+  category varchar [not null]
+  name varchar [not null]
+  description varchar [not null]
+  quantity int [default: 1, not null]
+  price decimal(12,2) [not null]
+  currency varchar [default: 'USD', not null]
+  billingRate BillingRate [not null]
+  condition AssetCondition [default: 'good', not null]
+  status AssetStatus [default: 'available', not null]
+  rejectionReason varchar
+  city varchar
+  state varchar
+  country varchar [default: 'Philippines']
+  lat float
+  lng float
+  createdAt timestamp [default: `now()`, not null]
+  updatedAt timestamp [note: '@updatedAt', not null]
+  deletedAt timestamp
+  cancellationPolicyId varchar
+}
+
+Table services [note: 'Prisma model: Service (file: catalog.prisma)'] {
+  id varchar [pk, default: `uuid()`]
+  ownerId varchar [not null]
+  category ServiceCategory [not null]
+  name varchar [not null]
+  description varchar [not null]
+  city varchar [default: 'Unknown City', not null]
+  state varchar
+  country varchar [default: 'Unknown Country', not null]
+  lat float
+  lng float
+  isWillingToTravel boolean [default: false, not null]
+  tags "varchar[]"
+  price decimal(12,2) [not null]
+  currency varchar [default: 'USD', not null]
+  billingRate BillingRate [not null]
+  status ServiceStatus [default: 'draft', not null]
+  rejectionReason varchar
+  createdAt timestamp [default: `now()`, not null]
+  updatedAt timestamp [note: '@updatedAt', not null]
+  deletedAt timestamp
+  cancellationPolicyId varchar
+}
+
+Table venues [note: 'Prisma model: Venue (file: catalog.prisma)'] {
+  id varchar [pk, default: `uuid()`]
+  mayorId varchar [not null]
+  category varchar [not null]
+  name varchar [not null]
+  description varchar [not null]
+  capacity int [not null]
+  price decimal(12,2) [not null]
+  extraGuestRate decimal(12,2)
+  billingRate BillingRate [not null]
+  address varchar [not null]
+  city varchar [not null]
+  state varchar
+  district varchar
+  country varchar [not null]
+  lat float
+  lng float
+  boundary jsonb
+  status VenueStatus [default: 'draft', not null]
+  rejectionReason varchar
+  spaceType "varchar[]"
+  amenities "varchar[]"
+  techAv "varchar[]"
+  staffing "varchar[]"
+  policies "varchar[]"
+  createdAt timestamp [default: `now()`, not null]
+  updatedAt timestamp [note: '@updatedAt', not null]
+  cancellationPolicyId varchar
+  stampIconUrl varchar
+  facilities "varchar[]"
+  recommendedCapacity int
+  seatingArrangements "varchar[]"
+  stageConfig varchar
+  setupOptions "varchar[]"
+  operatingHours jsonb
+  blockedDates "timestamp[]"
+  minBookingTime int
+  depositRequirements varchar
+  floorPlanUrls "varchar[]"
+  seatingLayoutUrls "varchar[]"
+  parkingInformation varchar
+  accessibilityInformation varchar
+  entranceInstructions varchar
+  acceptsOrganizerRequests boolean [default: false, not null]
+}
+
+Table venue_packages [note: 'Prisma model: VenuePackage (file: catalog.prisma)'] {
+  id varchar [pk, default: `uuid()`]
+  venueId varchar [not null]
+  name varchar [not null]
+  description varchar [not null]
+  durationHours int [not null]
+  price decimal(12,2) [not null]
+  includedItems "varchar[]"
+  createdAt timestamp [default: `now()`, not null]
+  updatedAt timestamp [note: '@updatedAt', not null]
+}
+
+Table event_templates [note: 'Prisma model: EventTemplate (file: event.prisma)'] {
+  id varchar [pk, default: `uuid()`]
+  ownerId varchar [not null]
+  name varchar [not null]
+  description varchar [not null]
+  category EventCategory [not null]
+  status EventTemplateStatus [default: 'draft', not null]
+  rejectionReason varchar
+  isPublic boolean [default: false, not null]
+  targetCity varchar
+  targetState varchar
+  targetCountry varchar [default: 'Philippines']
+  lat float
+  lng float
+  hostMarkupPct float [default: 0, not null]
+  platformFeePct float [default: 0.05, not null]
+  maxAttendees int
+  publicOpenAt timestamp
+  createdAt timestamp [default: `now()`, not null]
+  updatedAt timestamp [note: '@updatedAt', not null]
+  cancellationPolicyId varchar
+}
+
+Table event_template_assets [note: 'Prisma model: EventTemplateAsset (file: event.prisma)'] {
+  id varchar [pk, default: `uuid()`]
+  templateId varchar [not null]
+  assetId varchar
+  description varchar
+  quantity int [default: 1, not null]
+  currency varchar [default: 'PHP', not null]
+  agreedPrice decimal(12,2) [default: 0, not null]
+  isOptional boolean [default: false, not null]
+  date timestamp
+  createdAt timestamp [default: `now()`, not null]
+  updatedAt timestamp [note: '@updatedAt', not null]
+  matched boolean [default: false, not null]
+  matchedAt timestamp
+  matchConstraint MatchConstraint [default: 'NONE', not null]
+  matchRequestStatus MatchRequestStatus [default: 'pending', not null]
+}
+
+Table event_template_services [note: 'Prisma model: EventTemplateService (file: event.prisma)'] {
+  id varchar [pk, default: `uuid()`]
+  templateId varchar [not null]
+  serviceId varchar
+  description varchar
+  currency varchar [default: 'PHP', not null]
+  agreedPrice decimal(12,2) [default: 0, not null]
+  isOptional boolean [default: false, not null]
+  date timestamp
+  createdAt timestamp [default: `now()`, not null]
+  updatedAt timestamp [note: '@updatedAt', not null]
+  matched boolean [default: false, not null]
+  matchedAt timestamp
+  matchConstraint MatchConstraint [default: 'NONE', not null]
+  matchRequestStatus MatchRequestStatus [default: 'pending', not null]
+}
+
+Table event_template_venues [note: 'Prisma model: EventTemplateVenue (file: event.prisma)'] {
+  id varchar [pk, default: `uuid()`]
+  templateId varchar [not null]
+  venueId varchar
+  description varchar
+  currency varchar [default: 'PHP', not null]
+  agreedPrice decimal(12,2) [default: 0, not null]
+  isOptional boolean [default: false, not null]
+  date timestamp
+  createdAt timestamp [default: `now()`, not null]
+  updatedAt timestamp [note: '@updatedAt', not null]
+  matched boolean [default: false, not null]
+  matchedAt timestamp
+  matchConstraint MatchConstraint [default: 'NONE', not null]
+  matchRequestStatus MatchRequestStatus [default: 'pending', not null]
+}
+
+Table events [note: 'Prisma model: Event (file: event.prisma)'] {
+  id varchar [pk, default: `uuid()`]
+  clientId varchar [not null]
+  organizerId varchar [not null]
+  templateId varchar
+  name varchar [not null]
+  description varchar [not null]
+  eventCategory EventCategory [not null]
+  startAt timestamp [not null]
+  endAt timestamp [not null]
+  guestCount int [not null]
+  totalAmount decimal(12,2) [not null]
+  itemsTotal decimal(12,2) [default: 0, not null]
+  hostMarkupAmount decimal(12,2) [default: 0, not null]
+  platformFeeAmount decimal(12,2) [default: 0, not null]
+  discountAmount decimal(12,2) [default: 0, not null]
+  voucherId varchar
+  eventStatus EventStatus [default: 'pending', not null]
+  requestStatus RequestStatus [default: 'pending', not null]
+  rejectionReason varchar
+  targetCity varchar
+  targetState varchar
+  targetCountry varchar [default: 'Philippines']
+  createdAt timestamp [default: `now()`, not null]
+  updatedAt timestamp [note: '@updatedAt', not null]
+  acceptsOrganizerRequests boolean [default: false, not null]
+  reviewFlaggedAt timestamp
+}
+
+Table event_asset_transactions [note: 'Prisma model: EventAssetTransaction (file: event.prisma)'] {
+  id varchar [pk, default: `uuid()`]
+  eventId varchar [not null]
+  bookingId varchar
+  assetId varchar [not null]
+  providerId varchar [not null]
+  quantity int [default: 1, not null]
+  status TransactionStatus [default: 'pending', not null]
+  agreedPrice decimal(12,2) [not null]
+  included boolean [default: true, not null]
+  currency varchar [default: 'PHP', not null]
+  stripeTransferId varchar [unique]
+  disputeReason varchar
+  disputeAt timestamp
+  lockedAt timestamp
+  releasedAt timestamp
+  confirmationDeadline timestamp
+  rejectionReason varchar
+  createdAt timestamp [default: `now()`, not null]
+  updatedAt timestamp [note: '@updatedAt', not null]
+}
+
+Table event_service_transactions [note: 'Prisma model: EventServiceTransaction (file: event.prisma)'] {
+  id varchar [pk, default: `uuid()`]
+  eventId varchar [not null]
+  bookingId varchar
+  serviceId varchar [not null]
+  providerId varchar [not null]
+  status TransactionStatus [default: 'pending', not null]
+  agreedPrice decimal(12,2) [not null]
+  included boolean [default: true, not null]
+  currency varchar [default: 'PHP', not null]
+  stripeTransferId varchar [unique]
+  disputeReason varchar
+  disputeAt timestamp
+  lockedAt timestamp
+  releasedAt timestamp
+  confirmationDeadline timestamp
+  rejectionReason varchar
+  createdAt timestamp [default: `now()`, not null]
+  updatedAt timestamp [note: '@updatedAt', not null]
+}
+
+Table event_venue_transactions [note: 'Prisma model: EventVenueTransaction (file: event.prisma)'] {
+  id varchar [pk, default: `uuid()`]
+  eventId varchar [not null]
+  bookingId varchar
+  venueId varchar [not null]
+  providerId varchar [not null]
+  status TransactionStatus [default: 'pending', not null]
+  agreedPrice decimal(12,2) [not null]
+  included boolean [default: true, not null]
+  currency varchar [default: 'PHP', not null]
+  stripeTransferId varchar [unique]
+  disputeReason varchar
+  disputeAt timestamp
+  lockedAt timestamp
+  releasedAt timestamp
+  confirmationDeadline timestamp
+  rejectionReason varchar
+  createdAt timestamp [default: `now()`, not null]
+  updatedAt timestamp [note: '@updatedAt', not null]
+}
+
+Table event_service_bids [note: 'Prisma model: EventServiceBid (file: event.prisma)'] {
+  id varchar [pk, default: `uuid()`]
+  eventId varchar [not null]
+  eventTemplateServiceId varchar [not null]
+  providerId varchar [not null]
+  proposedServiceId varchar [not null]
+  message varchar
+  proposedPrice decimal(12,2) [not null]
+  status BidStatus [default: 'pending', not null]
+  createdAt timestamp [default: `now()`, not null]
+  updatedAt timestamp [note: '@updatedAt', not null]
+}
+
+Table event_asset_bids [note: 'Prisma model: EventAssetBid (file: event.prisma)'] {
+  id varchar [pk, default: `uuid()`]
+  eventId varchar [not null]
+  eventTemplateAssetId varchar [not null]
+  providerId varchar [not null]
+  proposedAssetId varchar [not null]
+  message varchar
+  proposedPrice decimal(12,2) [not null]
+  proposedQuantity int [default: 1, not null]
+  status BidStatus [default: 'pending', not null]
+  createdAt timestamp [default: `now()`, not null]
+  updatedAt timestamp [note: '@updatedAt', not null]
+}
+
+Table feed_posts [note: 'Prisma model: Post (file: feed.prisma)'] {
+  id varchar [pk, default: `uuid()`]
+  authorId varchar [not null]
+  type PostType [not null]
+  tab FeedTab [not null]
+  content text [not null]
+  mediaUrls "varchar[]" [default: `'{}'`]
+  visibility PostVisibility [default: 'public', not null]
+  venueId varchar
+  assetId varchar
+  serviceId varchar
+  eventId varchar
+  reviewId varchar
+  stampId varchar
+  likesCount int [default: 0, not null]
+  commentsCount int [default: 0, not null]
+  sharesCount int [default: 0, not null]
+  isPinned boolean [default: false, not null]
+  isArchived boolean [default: false, not null]
+  createdAt timestamp [default: `now()`, not null]
+  updatedAt timestamp [note: '@updatedAt', not null]
+  editedAt timestamp
+  originalPostId varchar
+
+  indexes {
+    (tab, createdAt)
+    (authorId, createdAt)
+    type
+  }
+}
+
+Table feed_polls [note: 'Prisma model: Poll (file: feed.prisma)'] {
+  id varchar [pk, default: `uuid()`]
+  postId varchar [unique, not null]
+  createdAt timestamp [default: `now()`, not null]
+}
+
+Table feed_poll_options [note: 'Prisma model: PollOption (file: feed.prisma)'] {
+  id varchar [pk, default: `uuid()`]
+  pollId varchar [not null]
+  label varchar [not null]
+  position int [default: 0, not null]
+  votesCount int [default: 0, not null]
+
+  indexes {
+    pollId
+  }
+}
+
+Table feed_poll_votes [note: 'Prisma model: PollVote (file: feed.prisma)'] {
+  pollOptionId varchar [not null]
+  userId varchar [not null]
+  createdAt timestamp [default: `now()`, not null]
+
+  indexes {
+    (pollOptionId, userId) [pk]
+  }
+}
+
+Table feed_post_media_tags [note: 'Prisma model: PostMediaTag (file: feed.prisma)'] {
+  id varchar [pk, default: `uuid()`]
+  postId varchar [not null]
+  mediaUrl varchar [not null]
+  userId varchar [not null]
+  x float [not null]
+  y float [not null]
+  createdAt timestamp [default: `now()`, not null]
+
+  indexes {
+    postId
+    userId
+  }
+}
+
+Table feed_post_comments [note: 'Prisma model: PostComment (file: feed.prisma)'] {
+  id varchar [pk, default: `uuid()`]
+  postId varchar [not null]
+  authorId varchar [not null]
+  content text [not null]
+  createdAt timestamp [default: `now()`, not null]
+  updatedAt timestamp [note: '@updatedAt', not null]
+  parentId varchar
+  likesCount int [default: 0, not null]
+
+  indexes {
+    (postId, createdAt)
+    parentId
+  }
+}
+
+Table feed_post_likes [note: 'Prisma model: PostLike (file: feed.prisma)'] {
+  postId varchar [not null]
+  userId varchar [not null]
+  type ReactionType [default: 'like', not null]
+  createdAt timestamp [default: `now()`, not null]
+
+  indexes {
+    (postId, userId) [pk]
+  }
+}
+
+Table feed_post_comment_likes [note: 'Prisma model: CommentLike (file: feed.prisma)'] {
+  commentId varchar [not null]
+  userId varchar [not null]
+  createdAt timestamp [default: `now()`, not null]
+
+  indexes {
+    (commentId, userId) [pk]
+  }
+}
+
+Table feed_saved_posts [note: 'Prisma model: SavedPost (file: feed.prisma)'] {
+  postId varchar [not null]
+  userId varchar [not null]
+  createdAt timestamp [default: `now()`, not null]
+
+  indexes {
+    (postId, userId) [pk]
+  }
+}
+
+Table feed_hidden_posts [note: 'Prisma model: HiddenPost (file: feed.prisma)'] {
+  postId varchar [not null]
+  userId varchar [not null]
+  createdAt timestamp [default: `now()`, not null]
+
+  indexes {
+    (postId, userId) [pk]
+  }
+}
+
+Table reports [note: 'Prisma model: Report (file: feed.prisma)'] {
+  id varchar [pk, default: `uuid()`]
+  reporterId varchar [not null]
+  targetType ReportTargetType [not null]
+  targetId varchar [not null]
+  reason varchar [not null]
+  details varchar
+  createdAt timestamp [default: `now()`, not null]
+  status ReportStatus [default: 'open', not null]
+  resolvedById varchar
+  resolvedAt timestamp
+  resolutionNote varchar
+
+  indexes {
+    (targetType, targetId)
+    status
+  }
+}
+
+Table request_idempotency_keys [note: 'Prisma model: RequestIdempotencyKey (file: idempotency.prisma)'] {
+  id varchar [pk, default: `uuid()`]
+  endpoint varchar [not null]
+  idempotencyKey varchar [not null]
+  requesterId varchar [not null]
+  bookingId varchar
+  requestHash varchar [not null]
+  status varchar [not null]
+  executionToken varchar [not null]
+  leaseExpiresAt timestamp [not null]
+  responseBody jsonb
+  createdAt timestamp [default: `now()`, not null]
+  updatedAt timestamp [note: '@updatedAt', not null]
+
+  indexes {
+    (endpoint, idempotencyKey) [unique]
+  }
+}
+
+Table users [note: 'Prisma model: User (file: identity.prisma)'] {
+  id varchar [pk, default: `uuid()`]
+  email varchar [unique, not null]
+  password varchar
+  passwordHash varchar
+  name varchar [not null]
+  username varchar [unique]
+  systemRole SystemRole [default: 'user', not null]
+  roleType "RoleType[]"
+  isEmailVerified boolean [default: false, not null]
+  createdAt timestamp [default: `now()`, not null]
+  updatedAt timestamp [note: '@updatedAt', not null]
+  address varchar
+  city varchar
+  state varchar
+  district varchar
+  country varchar [default: 'Philippines']
+  googleId varchar [unique]
+  phone varchar
+  imgId varchar
+  stripeCustomerId varchar [unique]
+  stripeChargesEnabled boolean [default: false, not null]
+  stripePayoutsEnabled boolean [default: false, not null]
+  preferredCurrency varchar [default: 'PHP', not null]
+  stripeAccountId varchar [unique]
+  stripeOnboardingComplete boolean [default: false, not null]
+  isPrivate boolean [default: false, not null]
+  lastActiveAt timestamp
+  bio varchar
+  socialLinks jsonb
+  image varchar
+  identityVerifiedAt timestamp
+}
+
+Table user_profiles [note: 'Prisma model: UserProfile (file: identity.prisma)'] {
+  id varchar [pk, default: `uuid()`]
+  userId varchar [unique, not null]
+  phone varchar
+  imgId varchar
+  address varchar
+  city varchar
+  state varchar
+  country varchar [default: 'Philippines']
+  isPrivate boolean [default: false, not null]
+  createdAt timestamp [default: `now()`, not null]
+  updatedAt timestamp [default: `now()`, note: '@updatedAt', not null]
+}
+
+Table user_settings [note: 'Prisma model: UserSettings (file: identity.prisma)'] {
+  id varchar [pk, default: `uuid()`]
+  userId varchar [unique, not null]
+  preferredCurrency varchar [default: 'PHP', not null]
+  createdAt timestamp [default: `now()`, not null]
+  updatedAt timestamp [default: `now()`, note: '@updatedAt', not null]
+}
+
+Table payment_accounts [note: 'Prisma model: PaymentAccount (file: identity.prisma)'] {
+  id varchar [pk, default: `uuid()`]
+  userId varchar [unique, not null]
+  stripeCustomerId varchar [unique]
+  stripeChargesEnabled boolean [default: false, not null]
+  stripePayoutsEnabled boolean [default: false, not null]
+  stripeAccountId varchar [unique]
+  stripeOnboardingComplete boolean [default: false, not null]
+  createdAt timestamp [default: `now()`, not null]
+  updatedAt timestamp [default: `now()`, note: '@updatedAt', not null]
+}
+
+Table user_activity [note: 'Prisma model: UserActivity (file: identity.prisma)'] {
+  id varchar [pk, default: `uuid()`]
+  userId varchar [unique, not null]
+  lastActiveAt timestamp
+  lastSeenAt timestamp
+  createdAt timestamp [default: `now()`, not null]
+  updatedAt timestamp [default: `now()`, note: '@updatedAt', not null]
+}
+
+Table role_requests [note: 'Prisma model: RoleRequest (file: identity.prisma)'] {
+  id varchar [pk, default: `uuid()`]
+  userId varchar [not null]
+  roleType RoleType [not null]
+  status RequestStatus [default: 'pending', not null]
+  reviewedBy varchar
+  reviewedAt timestamp
+  rejectionReason varchar
+  flaggedDocuments "varchar[]" [default: `'{}'`]
+  revisionNote varchar
+  createdAt timestamp [default: `now()`, not null]
+  updatedAt timestamp [note: '@updatedAt', not null]
+
+  indexes {
+    (userId, roleType)
+  }
+}
+
+Table foxer_specializations [note: 'Prisma model: FoxerSpecialization (file: identity.prisma)'] {
+  id varchar [pk, default: `uuid()`]
+  userId varchar [not null]
+  roleType RoleType [not null]
+  category varchar [not null]
+  source varchar [not null]
+  createdAt timestamp [default: `now()`, not null]
+
+  indexes {
+    (userId, roleType, category) [unique]
+    (roleType, category)
+  }
+}
+
+Table venue_foxer_applications [note: 'Prisma model: VenueFoxerApplication (file: identity.prisma)'] {
+  id varchar [pk, default: `uuid()`]
+  requestId varchar [unique, not null]
+  businessName varchar [not null]
+  contactNumber varchar [not null]
+  address varchar [not null]
+  tinNumber varchar [not null]
+  description varchar
+  specializations "varchar[]"
+  validId1FileId varchar
+  nbiFileId varchar
+  tinIdFileId varchar
+  birPermitFileId varchar
+  selfieFileId varchar
+  createdAt timestamp [default: `now()`, not null]
+  updatedAt timestamp [note: '@updatedAt', not null]
+}
+
+Table gear_foxer_applications [note: 'Prisma model: GearFoxerApplication (file: identity.prisma)'] {
+  id varchar [pk, default: `uuid()`]
+  requestId varchar [unique, not null]
+  businessName varchar [not null]
+  assetTypes "varchar[]"
+  specializations "varchar[]"
+  tinNumber varchar [not null]
+  validId1FileId varchar
+  nbiFileId varchar
+  tinIdFileId varchar
+  birPermitFileId varchar
+  selfieFileId varchar
+  createdAt timestamp [default: `now()`, not null]
+  updatedAt timestamp [note: '@updatedAt', not null]
+}
+
+Table service_foxer_applications [note: 'Prisma model: ServiceFoxerApplication (file: identity.prisma)'] {
+  id varchar [pk, default: `uuid()`]
+  requestId varchar [unique, not null]
+  serviceTypes "varchar[]"
+  specializations "varchar[]"
+  portfolioUrls "varchar[]"
+  experience int [not null]
+  nbiClearanceIdNumber varchar [not null]
+  tinNumber varchar
+  validId1FileId varchar
+  nbiFileId varchar
+  tinIdFileId varchar
+  birPermitFileId varchar
+  selfieFileId varchar
+  createdAt timestamp [default: `now()`, not null]
+  updatedAt timestamp [note: '@updatedAt', not null]
+}
+
+Table performer_foxer_applications [note: 'Prisma model: PerformerFoxerApplication (file: identity.prisma)'] {
+  id varchar [pk, default: `uuid()`]
+  requestId varchar [unique, not null]
+  performerTypes "varchar[]"
+  specializations "varchar[]"
+  portfolioUrls "varchar[]"
+  experience int [not null]
+  nbiClearanceIdNumber varchar [not null]
+  tinNumber varchar
+  validId1FileId varchar
+  nbiFileId varchar
+  tinIdFileId varchar
+  birPermitFileId varchar
+  selfieFileId varchar
+  createdAt timestamp [default: `now()`, not null]
+  updatedAt timestamp [note: '@updatedAt', not null]
+}
+
+Table provider_foxer_applications [note: 'Prisma model: ProviderFoxerApplication (file: identity.prisma)'] {
+  id varchar [pk, default: `uuid()`]
+  requestId varchar [unique, not null]
+  businessName varchar
+  assetTypes "varchar[]" [default: `'{}'`]
+  serviceTypes "varchar[]" [default: `'{}'`]
+  specializations "varchar[]" [default: `'{}'`]
+  portfolioUrls "varchar[]" [default: `'{}'`]
+  experience int
+  nbiClearanceIdNumber varchar
+  tinNumber varchar
+  validId1FileId varchar
+  nbiFileId varchar
+  tinIdFileId varchar
+  birPermitFileId varchar
+  selfieFileId varchar
+  createdAt timestamp [default: `now()`, not null]
+  updatedAt timestamp [note: '@updatedAt', not null]
+}
+
+Table investor_applications [note: 'Prisma model: InvestorApplication (file: identity.prisma)'] {
+  id varchar [pk, default: `uuid()`]
+  requestId varchar [unique, not null]
+  companyName varchar
+  investmentRange decimal(12,2) [not null]
+  interests "varchar[]"
+  createdAt timestamp [default: `now()`, not null]
+  updatedAt timestamp [note: '@updatedAt', not null]
+  proofFileId varchar
+}
+
+Table event_foxer_applications [note: 'Prisma model: EventFoxerApplication (file: identity.prisma)'] {
+  id varchar [pk, default: `uuid()`]
+  requestId varchar [unique, not null]
+  bio varchar
+  experience varchar
+  location varchar
+  specializations "varchar[]"
+  validId1FileId varchar
+  nbiFileId varchar
+  tinIdFileId varchar
+  birPermitFileId varchar
+  selfieFileId varchar
+  portfolioFileId varchar
+  createdAt timestamp [default: `now()`, not null]
+  updatedAt timestamp [note: '@updatedAt', not null]
+}
+
+Table sessions [note: 'Prisma model: Session (file: identity.prisma)'] {
+  id varchar [pk, default: `uuid()`]
+  expiresAt timestamp [not null]
+  token varchar [unique, not null]
+  createdAt timestamp [default: `now()`, not null]
+  updatedAt timestamp [note: '@updatedAt', not null]
+  ipAddress varchar
+  userAgent varchar
+  userId varchar [not null]
+
+  indexes {
+    userId
+  }
+}
+
+Table accounts [note: 'Prisma model: Account (file: identity.prisma)'] {
+  id varchar [pk, default: `uuid()`]
+  accountId varchar [not null]
+  providerId varchar [not null]
+  userId varchar [not null]
+  accessToken varchar
+  refreshToken varchar
+  idToken varchar
+  accessTokenExpiresAt timestamp
+  refreshTokenExpiresAt timestamp
+  scope varchar
+  password varchar
+  createdAt timestamp [default: `now()`, not null]
+  updatedAt timestamp [note: '@updatedAt', not null]
+
+  indexes {
+    userId
+  }
+}
+
+Table verifications [note: 'Prisma model: Verification (file: identity.prisma)'] {
+  id varchar [pk, default: `uuid()`]
+  identifier varchar [not null]
+  value varchar [not null]
+  expiresAt timestamp [not null]
+  createdAt timestamp [default: `now()`]
+  updatedAt timestamp [note: '@updatedAt']
+
+  indexes {
+    identifier
+  }
+}
+
+Table follows [note: 'Prisma model: Follow (file: identity.prisma)'] {
+  followerId varchar [not null]
+  followingId varchar [not null]
+  status FollowStatus [default: 'accepted', not null]
+  createdAt timestamp [default: `now()`, not null]
+
+  indexes {
+    (followerId, followingId) [pk]
+    (followingId, status)
+  }
+}
+
+Table blocks [note: 'Prisma model: Block (file: identity.prisma)'] {
+  blockerId varchar [not null]
+  blockedId varchar [not null]
+  createdAt timestamp [default: `now()`, not null]
+
+  indexes {
+    (blockerId, blockedId) [pk]
+    blockedId
+  }
+}
+
+Table partner_profiles [note: 'Prisma model: PartnerProfile (file: identity.prisma)'] {
+  id varchar [pk, default: `uuid()`]
+  userId varchar [unique, not null]
+  businessName varchar
+  description text
+  industry varchar
+  location varchar
+  partnershipInterests "varchar[]" [default: `'{}'`]
+  contributionTypes "varchar[]" [default: `'{}'`]
+  verificationStatus varchar [default: 'unverified', not null]
+  createdAt timestamp [default: `now()`, not null]
+  updatedAt timestamp [note: '@updatedAt', not null]
+}
+
+Table organizer_applications [note: 'Prisma model: OrganizerApplication (file: identity.prisma)'] {
+  id varchar [pk, default: `uuid()`]
+  requestId varchar [unique, not null]
+  bio varchar [not null]
+  experience int [not null]
+  location varchar [not null]
+  specializations "varchar[]"
+  validId1FileId varchar
+  backgroundClearanceFileId varchar
+  selfieFileId varchar
+  createdAt timestamp [default: `now()`, not null]
+  updatedAt timestamp [note: '@updatedAt', not null]
+}
+
+Table identity_verifications [note: 'Prisma model: IdentityVerification (file: identity.prisma)'] {
+  id varchar [pk, default: `uuid()`]
+  userId varchar [not null]
+  idType varchar [not null]
+  idFileId varchar [not null]
+  selfieFileId varchar
+  status RequestStatus [default: 'pending', not null]
+  reviewedBy varchar
+  reviewedAt timestamp
+  rejectionReason varchar
+  createdAt timestamp [default: `now()`, not null]
+  updatedAt timestamp [note: '@updatedAt', not null]
+
+  indexes {
+    (userId, createdAt)
+    (status, createdAt)
+  }
+}
+
+Table partner_investments [note: 'Prisma model: PartnerInvestment (file: investment.prisma)'] {
+  id varchar [pk, default: `uuid()`]
+  partnerId varchar [not null]
+  type InvestmentType [not null]
+  title varchar [not null]
+  description text [not null]
+  inventoryCategory InventoryCategory
+  quantityTotal int [default: 1]
+  quantityAvailable int [default: 1]
+  itemCondition varchar
+  monetaryValue decimal(12,2) [not null]
+  usageTerms varchar
+  dailyRentalRate decimal(12,2)
+  revenueSharePercent float
+  address varchar
+  city varchar
+  state varchar
+  country varchar [default: 'Philippines']
+  lat float
+  lng float
+  deliveryRadiusKm float [default: 25.0]
+  transportPolicy TransportPolicy [default: 'self_pickup']
+  targetVenueId varchar
+  targetEventId varchar
+  status varchar [default: 'active', not null]
+  mediaUrls "varchar[]" [default: `'{}'`]
+  createdAt timestamp [default: `now()`, not null]
+  updatedAt timestamp [note: '@updatedAt', not null]
+
+  indexes {
+    partnerId
+    (lat, lng)
+    (type, status)
+  }
+}
+
+Table partnership_proposals [note: 'Prisma model: PartnershipProposal (file: investment.prisma)'] {
+  id varchar [pk, default: `uuid()`]
+  partnerId varchar [not null]
+  targetEventId varchar
+  targetVenueId varchar
+  partnershipType PartnershipType [not null]
+  title varchar [not null]
+  description text [not null]
+  proposedAmount decimal(12,2)
+  proposedContribution text
+  proposedBenefits text
+  status PartnershipProposalStatus [default: 'pending', not null]
+  createdAt timestamp [default: `now()`, not null]
+  updatedAt timestamp [note: '@updatedAt', not null]
+
+  indexes {
+    partnerId
+    targetEventId
+    targetVenueId
+  }
+}
+
+Table conversations [note: 'Prisma model: Conversation (file: messaging.prisma)'] {
+  id varchar [pk, default: `uuid()`]
+  userAId varchar
+  userBId varchar
+  isGroup boolean [default: false, not null]
+  name varchar
+  imgId varchar
+  initiatorId varchar [not null]
+  status ConversationStatus [default: 'accepted', not null]
+  contextType varchar
+  contextId varchar
+  contextLabel varchar
+  lastMessageAt timestamp
+  createdAt timestamp [default: `now()`, not null]
+  hiddenForA boolean [default: false, not null]
+  hiddenForB boolean [default: false, not null]
+  inboxVenueId varchar
+  inboxEventId varchar
+  guestId varchar
+  inboxWith InboxCounterpart
+
+  indexes {
+    (userAId, userBId) [unique]
+    (userBId, status)
+    (userAId, status)
+    inboxVenueId
+    inboxEventId
+    guestId
+  }
+}
+
+Table conversation_participants [note: 'Prisma model: ConversationParticipant (file: messaging.prisma)'] {
+  conversationId varchar [not null]
+  userId varchar [not null]
+  joinedAt timestamp [default: `now()`, not null]
+
+  indexes {
+    (conversationId, userId) [pk]
+  }
+}
+
+Table conversation_reads [note: 'Prisma model: ConversationRead (file: messaging.prisma)'] {
+  conversationId varchar [not null]
+  userId varchar [not null]
+  lastReadAt timestamp [default: `now()`, not null]
+
+  indexes {
+    (conversationId, userId) [pk]
+  }
+}
+
+Table conversation_settings [note: 'Prisma model: ConversationSettings (file: messaging.prisma)'] {
+  conversationId varchar [not null]
+  userId varchar [not null]
+  muted boolean [default: false, not null]
+  pinnedAt timestamp
+
+  indexes {
+    (conversationId, userId) [pk]
+  }
+}
+
+Table messages [note: 'Prisma model: Message (file: messaging.prisma)'] {
+  id varchar [pk, default: `uuid()`]
+  conversationId varchar [not null]
+  senderId varchar [not null]
+  content varchar [not null]
+  type MessageType [default: 'text', not null]
+  sharedPostId varchar
+  attachmentUrls "varchar[]" [default: `'{}'`]
+  replyToId varchar
+  isForwarded boolean [default: false, not null]
+  readAt timestamp
+  createdAt timestamp [default: `now()`, not null]
+  editedAt timestamp
+  pinnedAt timestamp
+}
+
+Table message_reactions [note: 'Prisma model: MessageReaction (file: messaging.prisma)'] {
+  messageId varchar [not null]
+  userId varchar [not null]
+  emoji varchar [not null]
+  createdAt timestamp [default: `now()`, not null]
+
+  indexes {
+    (messageId, userId) [pk]
+  }
+}
+
+Table platform_fee_configs [note: 'Prisma model: PlatformFeeConfig (file: money.prisma)'] {
+  id varchar [pk, default: `uuid()`]
+  name varchar [not null]
+  transactionType varchar
+  category varchar
+  subcategory varchar
+  percentage decimal(5,2)
+  fixedAmount decimal(12,2)
+  currency varchar [default: 'PHP', not null]
+  priority int [default: 0, not null]
+  active boolean [default: true, not null]
+  effectiveFrom timestamp [default: `now()`, not null]
+  effectiveUntil timestamp
+  createdAt timestamp [default: `now()`, not null]
+  updatedAt timestamp [note: '@updatedAt', not null]
+
+  indexes {
+    transactionType
+    category
+    active
+  }
+}
+
+Table promotions [note: 'Prisma model: Promotion (file: money.prisma)'] {
+  id varchar [pk, default: `uuid()`]
+  name varchar [not null]
+  description varchar
+  transactionType varchar
+  category varchar
+  subcategory varchar
+  providerId varchar
+  assetId varchar
+  serviceId varchar
+  venueId varchar
+  discountType varchar [not null]
+  discountValue decimal(12,2) [not null]
+  minSubtotal decimal(12,2)
+  maxDiscount decimal(12,2)
+  active boolean [default: true, not null]
+  startDate timestamp
+  endDate timestamp
+  autoApply boolean [default: false, not null]
+  usageLimit int
+  perUserLimit int
+  createdAt timestamp [default: `now()`, not null]
+  updatedAt timestamp [note: '@updatedAt', not null]
+
+  indexes {
+    providerId
+  }
+}
+
+Table vouchers [note: 'Prisma model: Voucher (file: money.prisma)'] {
+  id varchar [pk, default: `uuid()`]
+  code varchar [unique, not null]
+  promotionId varchar [not null]
+  active boolean [default: true, not null]
+  createdAt timestamp [default: `now()`, not null]
+  updatedAt timestamp [note: '@updatedAt', not null]
+}
+
+Table voucher_redemptions [note: 'Prisma model: VoucherRedemption (file: money.prisma)'] {
+  id varchar [pk, default: `uuid()`]
+  voucherId varchar [not null]
+  userId varchar [not null]
+  discountAmount decimal(12,2) [not null]
+  invoiceId varchar
+  invoiceItemId varchar [unique]
+  assetBookingId varchar [unique]
+  serviceBookingId varchar [unique]
+  eventId varchar [unique]
+  redeemedAt timestamp [default: `now()`, not null]
+}
+
+Table invoices [note: 'Prisma model: Invoice (file: money.prisma)'] {
+  id varchar [pk, default: `uuid()`]
+  payerId varchar [not null]
+  subtotalAmount decimal(12,2) [not null]
+  discountAmount decimal(12,2) [default: 0, not null]
+  discountSnapshot jsonb
+  discountedSubtotal decimal(12,2) [default: 0, not null]
+  platformFeeAmount decimal(12,2) [default: 0, not null]
+  platformFeeSnapshot jsonb
+  grossAmount decimal(12,2) [not null]
+  currency varchar [default: 'PHP', not null]
+  status InvoiceStatus [default: 'pending', not null]
+  dueDate timestamp
+  createdAt timestamp [default: `now()`, not null]
+  updatedAt timestamp [note: '@updatedAt', not null]
+}
+
+Table invoice_items [note: 'Prisma model: InvoiceItem (file: money.prisma)'] {
+  id varchar [pk, default: `uuid()`]
+  invoiceId varchar [not null]
+  amount decimal(12,2) [not null]
+  description varchar [not null]
+  sourceType InvoiceSourceType [not null]
+  sourceId varchar [not null]
+  discountAmount decimal(12,2) [default: 0, not null]
+  voucherId varchar
+}
+
+Table checkouts [note: 'Prisma model: Checkout (file: money.prisma)'] {
+  id varchar [pk, default: `uuid()`]
+  invoiceId varchar [not null]
+  provider varchar [not null]
+  providerSessionId varchar [unique]
+  status CheckoutStatus [default: 'active', not null]
+  createdAt timestamp [default: `now()`, not null]
+  updatedAt timestamp [note: '@updatedAt', not null]
+}
+
+Table payments [note: 'Prisma model: Payment (file: money.prisma)'] {
+  id varchar [pk, default: `uuid()`]
+  invoiceId varchar
+  assetBookingId varchar
+  serviceBookingId varchar
+  amount decimal(12,2) [not null]
+  method varchar [not null]
+  provider varchar [default: 'stripe', not null]
+  providerReference varchar [unique]
+  status PaymentStatus [default: 'pending', not null]
+  paidAt timestamp
+  createdAt timestamp [default: `now()`, not null]
+  updatedAt timestamp [note: '@updatedAt', not null]
+
+  indexes {
+    assetBookingId
+    serviceBookingId
+  }
+}
+
+Table payouts [note: 'Prisma model: Payout (file: money.prisma)'] {
+  id varchar [pk, default: `uuid()`]
+  providerId varchar [not null]
+  sourceType PayoutSourceType [not null]
+  sourceId varchar [not null]
+  allocationAmount decimal(12,2) [not null]
+  platformFeeAmount decimal(12,2) [default: 0, not null]
+  gatewayFeeAmount decimal(12,2) [default: 0, not null]
+  payoutAmount decimal(12,2) [not null]
+  status PayoutStatus [default: 'pending', not null]
+  providerReference varchar
+  paidAt timestamp
+  createdAt timestamp [default: `now()`, not null]
+  updatedAt timestamp [note: '@updatedAt', not null]
+
+  indexes {
+    (sourceType, sourceId, providerId) [unique]
+  }
+}
+
+Table refunds [note: 'Prisma model: Refund (file: money.prisma)'] {
+  id varchar [pk, default: `uuid()`]
+  paymentId varchar
+  amount decimal(12,2) [not null]
+  reason varchar
+  providerReference varchar [unique]
+  status RefundStatus [default: 'pending', not null]
+  createdAt timestamp [default: `now()`, not null]
+  updatedAt timestamp [note: '@updatedAt', not null]
+  bookingId varchar
+  assetBookingId varchar
+  serviceBookingId varchar
+  invoiceItemId varchar
+  assetTransactionId varchar
+  serviceTransactionId varchar
+  initiatedByAdminId varchar
+}
+
+Table payment_provider_events [note: 'Prisma model: PaymentProviderEvent (file: money.prisma)'] {
+  id varchar [pk, default: `uuid()`]
+  provider varchar [not null]
+  providerEventId varchar [not null]
+  eventType varchar [not null]
+  payload jsonb [not null]
+  processed boolean [default: false, not null]
+  processedAt timestamp
+  createdAt timestamp [default: `now()`, not null]
+
+  indexes {
+    (provider, providerEventId) [unique]
+  }
+}
+
+Table cancellation_policies [note: 'Prisma model: CancellationPolicy (file: money.prisma)'] {
+  id varchar [pk, default: `uuid()`]
+  name varchar [not null]
+  description varchar
+  isActive boolean [default: true, not null]
+  createdAt timestamp [default: `now()`, not null]
+  updatedAt timestamp [note: '@updatedAt', not null]
+}
+
+Table cancellation_rules [note: 'Prisma model: CancellationRule (file: money.prisma)'] {
+  id varchar [pk, default: `uuid()`]
+  policyId varchar [not null]
+  hoursBeforeEvent int [not null]
+  refundPercent int [not null]
+}
+
+Table passports [note: 'Prisma model: Passport (file: passport.prisma)'] {
+  id varchar [pk, default: `uuid()`]
+  userId varchar [unique, not null]
+  perks "varchar[]" [default: `'{}'`]
+  createdAt timestamp [default: `now()`, not null]
+  updatedAt timestamp [note: '@updatedAt', not null]
+}
+
+Table passport_paths [note: 'Prisma model: PassportPath (file: passport.prisma)'] {
+  id varchar [pk, default: `uuid()`]
+  passportId varchar [not null]
+  path UserPath [not null]
+  level int [default: 1, not null]
+  currentXP int [default: 0, not null]
+  totalXP int [default: 0, not null]
+  createdAt timestamp [default: `now()`, not null]
+  updatedAt timestamp [note: '@updatedAt', not null]
+
+  indexes {
+    (passportId, path) [unique]
+  }
+}
+
+Table badges [note: 'Prisma model: Badge (file: passport.prisma)'] {
+  id varchar [pk, default: `uuid()`]
+  name varchar [unique, not null]
+  description varchar [not null]
+  icon varchar [not null]
+  color varchar
+  rarity BadgeRarity [not null]
+  path UserPath
+  criteria varchar
+  createdAt timestamp [default: `now()`, not null]
+  updatedAt timestamp [note: '@updatedAt', not null]
+}
+
+Table user_badges [note: 'Prisma model: UserBadge (file: passport.prisma)'] {
+  id varchar [pk, default: `uuid()`]
+  passportId varchar [not null]
+  badgeId varchar [not null]
+  earnedAt timestamp [default: `now()`, not null]
+
+  indexes {
+    (passportId, badgeId) [unique]
+  }
+}
+
+Table passport_stamps [note: 'Prisma model: PassportStamp (file: passport.prisma)'] {
+  id varchar [pk, default: `uuid()`]
+  passportId varchar [not null]
+  bookingId varchar [unique, not null]
+  eventName varchar [not null]
+  eventDate timestamp [not null]
+  location varchar
+  venueId varchar
+  xpEarned int [not null]
+  imageUrl varchar
+  createdAt timestamp [default: `now()`, not null]
+}
+
+Table favorites [note: 'Prisma model: Favorite (file: passport.prisma)'] {
+  id varchar [pk, default: `uuid()`]
+  userId varchar [not null]
+  entityId varchar [not null]
+  entityType varchar [not null]
+  createdAt timestamp [default: `now()`, not null]
+}
+
+Table reviews [note: 'Prisma model: Review (file: passport.prisma)'] {
+  id varchar [pk, default: `uuid()`]
+  userId varchar [not null]
+  bookingId varchar
+  entityId varchar [not null]
+  entityType varchar [not null]
+  rating int [not null]
+  comment varchar
+  createdAt timestamp [default: `now()`, not null]
+  updatedAt timestamp [note: '@updatedAt', not null]
+
+  indexes {
+    bookingId [unique]
+    (userId, entityId, entityType)
+  }
+}
+
+Table review_replies [note: 'Prisma model: ReviewReply (file: passport.prisma)'] {
+  id varchar [pk, default: `uuid()`]
+  reviewId varchar [not null]
+  userId varchar [not null]
+  text varchar [not null]
+  createdAt timestamp [default: `now()`, not null]
+}
+
+Table files [note: 'Prisma model: File (file: platform.prisma)'] {
+  id varchar [pk, default: `uuid()`]
+  url varchar [not null]
+  isPrivate boolean [default: false, not null]
+  storageKey varchar
+  name varchar [not null]
+  type varchar [not null]
+  uploadedBy varchar
+  venueId varchar
+  assetId varchar
+  serviceId varchar
+  templateId varchar
+  createdAt timestamp [default: `now()`, not null]
+  updatedAt timestamp [note: '@updatedAt', not null]
+  deletedAt timestamp
+}
+
+Table audit_logs [note: 'Prisma model: AuditLog (file: platform.prisma)'] {
+  id varchar [pk, default: `uuid()`]
+  actorId varchar [not null]
+  actorEmail varchar [not null]
+  action varchar [not null]
+  targetId varchar [not null]
+  targetEmail varchar
+  metadata jsonb
+  outcome varchar [not null]
+  createdAt timestamp [default: `now()`, not null]
+
+  indexes {
+    (targetId, createdAt)
+    (actorId, createdAt)
+  }
+}
+
+Table notifications [note: 'Prisma model: Notification (file: platform.prisma)'] {
+  id varchar [pk, default: `uuid()`]
+  userId varchar [not null]
+  type varchar [not null]
+  title varchar [not null]
+  message varchar [not null]
+  isRead boolean [default: false, not null]
+  metadata jsonb
+  createdAt timestamp [default: `now()`, not null]
+}
+
+Table venue_event_foxer_affiliations [note: 'Prisma model: VenueEventFoxerAffiliation (file: venue-affiliation.prisma)'] {
+  id varchar [pk, default: `uuid()`]
+  venueId varchar [not null]
+  eventFoxerId varchar [not null]
+  initiatedBy AffiliationInitiator [not null]
+  status AffiliationStatus [default: 'pending', not null]
+  permissions "varchar[]" [default: `'{template:attach, calendar:block}'`]
+  agreedPrice decimal(12,2)
+  reviewedById varchar
+  reviewedAt timestamp
+  rejectionReason varchar
+  createdAt timestamp [default: `now()`, not null]
+  updatedAt timestamp [note: '@updatedAt', not null]
+
+  indexes {
+    (venueId, eventFoxerId) [unique]
+    (eventFoxerId, status)
+    (venueId, status)
+  }
+}
+
+// ================================================================ relationships
+Ref: appointments.eventId > events.id [delete: cascade]
+Ref: appointments.venueId > venues.id [delete: cascade]
+Ref: appointments.userId > users.id [delete: cascade]
+Ref: appointments.appointedById > users.id
+Ref: appointments.endedById > users.id
+Ref: organizer_event_xp.userId > users.id [delete: cascade]
+Ref: organizer_event_xp.eventId > events.id [delete: cascade]
+Ref: bookings.eventId > events.id
+Ref: bookings.userId > users.id
+Ref: booking_attendees.bookingId > bookings.id [delete: cascade]
+Ref: booking_attendees.userId > users.id [delete: cascade]
+Ref: booking_attendees.invitedById > users.id
+Ref: service_bookings.serviceId > services.id
+Ref: service_bookings.userId > users.id
+Ref: asset_bookings.assetId > assets.id
+Ref: asset_bookings.userId > users.id
+Ref: booking_edit_requests.assetBookingId > asset_bookings.id
+Ref: booking_edit_requests.serviceBookingId > service_bookings.id
+Ref: booking_edit_requests.bookingId > bookings.id
+Ref: booking_edit_requests.requestedById > users.id
+Ref: waitlist.templateId > event_templates.id [delete: cascade]
+Ref: waitlist.userId > users.id [delete: cascade]
+Ref: assets.ownerId > users.id [delete: cascade]
+Ref: assets.cancellationPolicyId > cancellation_policies.id
+Ref: services.ownerId > users.id [delete: cascade]
+Ref: services.cancellationPolicyId > cancellation_policies.id
+Ref: venues.mayorId > users.id [delete: cascade]
+Ref: venues.cancellationPolicyId > cancellation_policies.id
+Ref: venue_packages.venueId > venues.id [delete: cascade]
+Ref: event_templates.ownerId > users.id [delete: cascade]
+Ref: event_templates.cancellationPolicyId > cancellation_policies.id
+Ref: event_template_assets.assetId > assets.id
+Ref: event_template_assets.templateId > event_templates.id [delete: cascade]
+Ref: event_template_services.serviceId > services.id
+Ref: event_template_services.templateId > event_templates.id [delete: cascade]
+Ref: event_template_venues.templateId > event_templates.id [delete: cascade]
+Ref: event_template_venues.venueId > venues.id
+Ref: events.clientId > users.id
+Ref: events.organizerId > users.id
+Ref: events.templateId > event_templates.id
+Ref: event_asset_transactions.assetId > assets.id
+Ref: event_asset_transactions.eventId > events.id [delete: cascade]
+Ref: event_asset_transactions.bookingId > bookings.id
+Ref: event_asset_transactions.providerId > users.id
+Ref: event_service_transactions.eventId > events.id [delete: cascade]
+Ref: event_service_transactions.bookingId > bookings.id
+Ref: event_service_transactions.providerId > users.id
+Ref: event_service_transactions.serviceId > services.id
+Ref: event_venue_transactions.eventId > events.id [delete: cascade]
+Ref: event_venue_transactions.bookingId > bookings.id
+Ref: event_venue_transactions.providerId > users.id
+Ref: event_venue_transactions.venueId > venues.id
+Ref: event_service_bids.eventId > events.id [delete: cascade]
+Ref: event_service_bids.providerId > users.id
+Ref: event_service_bids.proposedServiceId > services.id
+Ref: event_service_bids.eventTemplateServiceId > event_template_services.id
+Ref: event_asset_bids.eventId > events.id [delete: cascade]
+Ref: event_asset_bids.providerId > users.id
+Ref: event_asset_bids.proposedAssetId > assets.id
+Ref: event_asset_bids.eventTemplateAssetId > event_template_assets.id
+Ref: feed_posts.authorId > users.id [delete: cascade]
+Ref: feed_posts.venueId > venues.id [delete: set null]
+Ref: feed_posts.assetId > assets.id [delete: set null]
+Ref: feed_posts.serviceId > services.id [delete: set null]
+Ref: feed_posts.eventId > events.id [delete: set null]
+Ref: feed_posts.reviewId > reviews.id [delete: set null]
+Ref: feed_posts.stampId > passport_stamps.id [delete: set null]
+Ref: feed_posts.originalPostId > feed_posts.id [delete: set null]
+Ref: feed_polls.postId - feed_posts.id [delete: cascade]
+Ref: feed_poll_options.pollId > feed_polls.id [delete: cascade]
+Ref: feed_poll_votes.pollOptionId > feed_poll_options.id [delete: cascade]
+Ref: feed_poll_votes.userId > users.id [delete: cascade]
+Ref: feed_post_media_tags.postId > feed_posts.id [delete: cascade]
+Ref: feed_post_media_tags.userId > users.id [delete: cascade]
+Ref: feed_post_comments.postId > feed_posts.id [delete: cascade]
+Ref: feed_post_comments.authorId > users.id [delete: cascade]
+Ref: feed_post_comments.parentId > feed_post_comments.id [delete: cascade]
+Ref: feed_post_likes.postId > feed_posts.id [delete: cascade]
+Ref: feed_post_likes.userId > users.id [delete: cascade]
+Ref: feed_post_comment_likes.commentId > feed_post_comments.id [delete: cascade]
+Ref: feed_post_comment_likes.userId > users.id [delete: cascade]
+Ref: feed_saved_posts.postId > feed_posts.id [delete: cascade]
+Ref: feed_saved_posts.userId > users.id [delete: cascade]
+Ref: feed_hidden_posts.postId > feed_posts.id [delete: cascade]
+Ref: feed_hidden_posts.userId > users.id [delete: cascade]
+Ref: reports.reporterId > users.id [delete: cascade]
+Ref: reports.resolvedById > users.id
+Ref: user_profiles.userId - users.id [delete: cascade]
+Ref: user_settings.userId - users.id [delete: cascade]
+Ref: payment_accounts.userId - users.id [delete: cascade]
+Ref: user_activity.userId - users.id [delete: cascade]
+Ref: role_requests.reviewedBy > users.id
+Ref: role_requests.userId > users.id [delete: cascade]
+Ref: foxer_specializations.userId > users.id [delete: cascade]
+Ref: venue_foxer_applications.birPermitFileId > files.id
+Ref: venue_foxer_applications.nbiFileId > files.id
+Ref: venue_foxer_applications.requestId - role_requests.id [delete: cascade]
+Ref: venue_foxer_applications.selfieFileId > files.id
+Ref: venue_foxer_applications.tinIdFileId > files.id
+Ref: venue_foxer_applications.validId1FileId > files.id
+Ref: gear_foxer_applications.birPermitFileId > files.id
+Ref: gear_foxer_applications.nbiFileId > files.id
+Ref: gear_foxer_applications.requestId - role_requests.id [delete: cascade]
+Ref: gear_foxer_applications.selfieFileId > files.id
+Ref: gear_foxer_applications.tinIdFileId > files.id
+Ref: gear_foxer_applications.validId1FileId > files.id
+Ref: service_foxer_applications.birPermitFileId > files.id
+Ref: service_foxer_applications.nbiFileId > files.id
+Ref: service_foxer_applications.requestId - role_requests.id [delete: cascade]
+Ref: service_foxer_applications.selfieFileId > files.id
+Ref: service_foxer_applications.tinIdFileId > files.id
+Ref: service_foxer_applications.validId1FileId > files.id
+Ref: performer_foxer_applications.birPermitFileId > files.id
+Ref: performer_foxer_applications.nbiFileId > files.id
+Ref: performer_foxer_applications.requestId - role_requests.id [delete: cascade]
+Ref: performer_foxer_applications.selfieFileId > files.id
+Ref: performer_foxer_applications.tinIdFileId > files.id
+Ref: performer_foxer_applications.validId1FileId > files.id
+Ref: provider_foxer_applications.birPermitFileId > files.id
+Ref: provider_foxer_applications.nbiFileId > files.id
+Ref: provider_foxer_applications.requestId - role_requests.id [delete: cascade]
+Ref: provider_foxer_applications.selfieFileId > files.id
+Ref: provider_foxer_applications.tinIdFileId > files.id
+Ref: provider_foxer_applications.validId1FileId > files.id
+Ref: investor_applications.proofFileId > files.id
+Ref: investor_applications.requestId - role_requests.id [delete: cascade]
+Ref: event_foxer_applications.birPermitFileId > files.id
+Ref: event_foxer_applications.nbiFileId > files.id
+Ref: event_foxer_applications.portfolioFileId > files.id
+Ref: event_foxer_applications.requestId - role_requests.id [delete: cascade]
+Ref: event_foxer_applications.selfieFileId > files.id
+Ref: event_foxer_applications.tinIdFileId > files.id
+Ref: event_foxer_applications.validId1FileId > files.id
+Ref: sessions.userId > users.id [delete: cascade]
+Ref: accounts.userId > users.id [delete: cascade]
+Ref: follows.followerId > users.id [delete: cascade]
+Ref: follows.followingId > users.id [delete: cascade]
+Ref: blocks.blockerId > users.id [delete: cascade]
+Ref: blocks.blockedId > users.id [delete: cascade]
+Ref: partner_profiles.userId - users.id [delete: cascade]
+Ref: organizer_applications.requestId - role_requests.id [delete: cascade]
+Ref: organizer_applications.validId1FileId > files.id
+Ref: organizer_applications.backgroundClearanceFileId > files.id
+Ref: organizer_applications.selfieFileId > files.id
+Ref: identity_verifications.userId > users.id [delete: cascade]
+Ref: identity_verifications.reviewedBy > users.id
+Ref: identity_verifications.idFileId > files.id
+Ref: identity_verifications.selfieFileId > files.id
+Ref: partner_investments.partnerId > users.id [delete: cascade]
+Ref: partner_investments.targetVenueId > venues.id [delete: set null]
+Ref: partner_investments.targetEventId > events.id [delete: set null]
+Ref: partnership_proposals.partnerId > users.id [delete: cascade]
+Ref: partnership_proposals.targetEventId > events.id [delete: set null]
+Ref: partnership_proposals.targetVenueId > venues.id [delete: set null]
+Ref: conversations.userAId > users.id [delete: cascade]
+Ref: conversations.userBId > users.id [delete: cascade]
+Ref: conversations.inboxVenueId > venues.id [delete: cascade]
+Ref: conversations.inboxEventId > events.id [delete: cascade]
+Ref: conversations.guestId > users.id [delete: cascade]
+Ref: conversation_participants.conversationId > conversations.id [delete: cascade]
+Ref: conversation_participants.userId > users.id [delete: cascade]
+Ref: conversation_reads.conversationId > conversations.id [delete: cascade]
+Ref: conversation_reads.userId > users.id [delete: cascade]
+Ref: conversation_settings.conversationId > conversations.id [delete: cascade]
+Ref: conversation_settings.userId > users.id [delete: cascade]
+Ref: messages.conversationId > conversations.id [delete: cascade]
+Ref: messages.senderId > users.id [delete: cascade]
+Ref: messages.sharedPostId > feed_posts.id [delete: set null]
+Ref: messages.replyToId > messages.id [delete: set null]
+Ref: message_reactions.messageId > messages.id [delete: cascade]
+Ref: message_reactions.userId > users.id [delete: cascade]
+Ref: promotions.providerId > users.id
+Ref: vouchers.promotionId > promotions.id [delete: cascade]
+Ref: voucher_redemptions.voucherId > vouchers.id
+Ref: voucher_redemptions.userId > users.id
+Ref: voucher_redemptions.invoiceId > invoices.id
+Ref: voucher_redemptions.invoiceItemId - invoice_items.id
+Ref: voucher_redemptions.assetBookingId - asset_bookings.id
+Ref: voucher_redemptions.serviceBookingId - service_bookings.id
+Ref: voucher_redemptions.eventId - events.id
+Ref: invoices.payerId > users.id
+Ref: invoice_items.invoiceId > invoices.id [delete: cascade]
+Ref: invoice_items.voucherId > vouchers.id
+Ref: checkouts.invoiceId > invoices.id [delete: cascade]
+Ref: payments.invoiceId > invoices.id [delete: restrict]
+Ref: payments.assetBookingId > asset_bookings.id
+Ref: payments.serviceBookingId > service_bookings.id
+Ref: payouts.providerId > users.id
+Ref: refunds.paymentId > payments.id
+Ref: refunds.bookingId > bookings.id
+Ref: refunds.assetBookingId > asset_bookings.id
+Ref: refunds.serviceBookingId > service_bookings.id
+Ref: refunds.invoiceItemId > invoice_items.id
+Ref: cancellation_rules.policyId > cancellation_policies.id [delete: cascade]
+Ref: passports.userId - users.id [delete: cascade]
+Ref: passport_paths.passportId > passports.id [delete: cascade]
+Ref: user_badges.passportId > passports.id [delete: cascade]
+Ref: user_badges.badgeId > badges.id [delete: cascade]
+Ref: passport_stamps.passportId > passports.id [delete: cascade]
+Ref: passport_stamps.bookingId - bookings.id [delete: cascade]
+Ref: passport_stamps.venueId > venues.id [delete: set null]
+Ref: favorites.userId > users.id [delete: cascade]
+Ref: reviews.userId > users.id [delete: cascade]
+Ref: reviews.bookingId - bookings.id [delete: cascade]
+Ref: review_replies.reviewId > reviews.id [delete: cascade]
+Ref: review_replies.userId > users.id [delete: cascade]
+Ref: files.assetId > assets.id
+Ref: files.serviceId > services.id
+Ref: files.templateId > event_templates.id
+Ref: files.uploadedBy > users.id
+Ref: files.venueId > venues.id
+Ref: notifications.userId > users.id [delete: cascade]
+Ref: venue_event_foxer_affiliations.venueId > venues.id [delete: cascade]
+Ref: venue_event_foxer_affiliations.eventFoxerId > users.id [delete: cascade]
+Ref: venue_event_foxer_affiliations.reviewedById > users.id
+
+// ================================================================ groups (one per schema file)
+TableGroup appointment {
+  appointments
+  organizer_event_xp
+}
+
+TableGroup booking {
+  bookings
+  booking_attendees
+  service_bookings
+  asset_bookings
+  booking_edit_requests
+  waitlist
+}
+
+TableGroup catalog {
+  assets
+  services
+  venues
+  venue_packages
+}
+
+TableGroup event {
+  event_templates
+  event_template_assets
+  event_template_services
+  event_template_venues
+  events
+  event_asset_transactions
+  event_service_transactions
+  event_venue_transactions
+  event_service_bids
+  event_asset_bids
+}
+
+TableGroup feed {
+  feed_posts
+  feed_polls
+  feed_poll_options
+  feed_poll_votes
+  feed_post_media_tags
+  feed_post_comments
+  feed_post_likes
+  feed_post_comment_likes
+  feed_saved_posts
+  feed_hidden_posts
+  reports
+}
+
+TableGroup idempotency {
+  request_idempotency_keys
+}
+
+TableGroup identity {
+  users
+  user_profiles
+  user_settings
+  payment_accounts
+  user_activity
+  role_requests
+  foxer_specializations
+  venue_foxer_applications
+  gear_foxer_applications
+  service_foxer_applications
+  performer_foxer_applications
+  provider_foxer_applications
+  investor_applications
+  event_foxer_applications
+  sessions
+  accounts
+  verifications
+  follows
+  blocks
+  partner_profiles
+  organizer_applications
+  identity_verifications
+}
+
+TableGroup investment {
+  partner_investments
+  partnership_proposals
+}
+
+TableGroup messaging {
+  conversations
+  conversation_participants
+  conversation_reads
+  conversation_settings
+  messages
+  message_reactions
+}
+
+TableGroup money {
+  platform_fee_configs
+  promotions
+  vouchers
+  voucher_redemptions
+  invoices
+  invoice_items
+  checkouts
+  payments
+  payouts
+  refunds
+  payment_provider_events
+  cancellation_policies
+  cancellation_rules
+}
+
+TableGroup passport {
+  passports
+  passport_paths
+  badges
+  user_badges
+  passport_stamps
+  favorites
+  reviews
+  review_replies
+}
+
+TableGroup platform {
+  files
+  audit_logs
+  notifications
+}
+
+TableGroup venue_affiliation {
+  venue_event_foxer_affiliations
+}
