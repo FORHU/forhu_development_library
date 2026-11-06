@@ -3,7 +3,7 @@ title: Gamification — Review Sub-Ratings, Helpful Votes & Reviewer XP (§9.3)
 status: done
 updated: 2026-11-06
 created_by: rmValdez
-updated_by: [rmValdez]
+updated_by: []
 owner: rmValdez
 ---
 
@@ -25,9 +25,9 @@ Saved in: `workspace_knowledge/forhu/foxpassport/tasks/rmValdez/review-subrating
 - **Next steps:** None — completed and merged into `staging`.
 - **Working branches:**
   - Library: `docs/rmValdez-foxpassport-workspace`
-  - API: `staging` (PR [#265](https://github.com/FORHU/fox-passport-republic-api/pull/265) merged)
-  - Web App: `staging` (PR [#245](https://github.com/FORHU/fox-passport-republic-app/pull/245) merged)
-- **Issues:** `fox-passport-republic-api#263` (https://github.com/FORHU/fox-passport-republic-api/issues/263), closed and board status `Done`
+  - API: `staging` (PR [#265](https://github.com/FORHU/fox-passport-republic-api/pull/265) merged, working tree clean)
+  - Web App: `staging` (PR [#245](https://github.com/FORHU/fox-passport-republic-app/pull/245) merged, working tree clean)
+- **Issues:** `fox-passport-republic-api#263` (https://github.com/FORHU/fox-passport-republic-api/issues/263), `closed (merged to staging)` — board status `Dev - Done`
 - **Blockers and open questions:** None
 - **Last verified:** 2026-11-06
 
