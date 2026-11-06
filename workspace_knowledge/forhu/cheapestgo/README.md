@@ -3,7 +3,7 @@ title: CheapestGo
 status: draft
 created_by: rmValdez
 updated_by: [rmValdez]
-updated: 2026-11-04
+updated: 2026-11-05
 ---
 
 # CheapestGo
@@ -40,7 +40,7 @@ verified names and URLs. Clones live in `active_workspace/<repository>/`.
 
 | Repository | URL | Responsibility | Depends on |
 |---|---|---|---|
-| cheapestgo-api-v2 | https://github.com/FORHU/cheapestgo-api-v2.git | API — Express/TypeScript/Prisma backend owning all V2 domain logic (auth, bookings, flights, hotels) | PostgreSQL |
+| [cheapestgo-api-v2](repositories/cheapestgo-api-v2/README.md) | https://github.com/FORHU/cheapestgo-api-v2.git | API — Express/TypeScript/Prisma backend owning all V2 domain logic (auth, bookings, flights, hotels, golf) | PostgreSQL |
 | cheapestgo-app-v2 | https://github.com/FORHU/cheapestgo-app-v2.git | Web — Next.js 15 frontend, feature-based structure, owns its own design | cheapestgo-api-v2 |
 | [cheapest-go-mobile](repositories/cheapest-go-mobile/README.md) | https://github.com/FORHU/cheapest-go-mobile.git | Mobile — Flutter 3-Tier FAOS app on `staging` | Web API (`cheapestgo-api-v2`) |
 | [cheapest-go-app](repositories/cheapest-go-app/README.md) | https://github.com/FORHU/cheapest-go-app.git | Reference — Live V1 Next.js web application (read-only reference for UI, workflows, and schemas) | PostgreSQL, TravelgateX, Stripe |
@@ -60,10 +60,9 @@ The GitHub Project board where this project's issues are tracked, used by `/crea
 
 ## Architecture summary
 
-Pending detailed write-up. `cheapestgo-api-v2` follows a layered contract
-(`Route → Controller → Service → Repository → Provider Client`), currently honoured for
-auth, bookings, flights, and hotels, with acknowledged layer debt elsewhere (see that
-repo's own `CONTEXT.md` for specifics — not duplicated here).
+Documented in detail in [architecture.md](architecture.md). `cheapestgo-api-v2` serves as the centralized domain backend across web and mobile clients, following a strict 4-tier layer contract:
+$$\text{Route} \longrightarrow \text{Controller} \longrightarrow \text{Service} \longrightarrow \text{Repository} \longrightarrow \text{Provider Client}$$
+Currently implemented and verified for Hotels (TravelgateX), Flights (Duffel/Mystifly), Golf (Curated courses & tee-time holds), Unified Bookings, and Lucia/Redis authentication. Database access uses PostgreSQL with Prisma ORM, financial decimal precision, and atomic SQL concurrency locks.
 
 ## Constraints and conventions
 
@@ -84,8 +83,11 @@ repo's own `CONTEXT.md` for specifics — not duplicated here).
 - Shared knowledge:
 - Related projects:
 - Requirements:
+  - [API Modernization & Booking Integrity Implementation Plan](requirements/api-modernization-and-booking-integrity-plan.md)
 - Decisions:
+  - [0001 — Database architecture and booking integrity recommendation](decisions/0001-database-architecture-and-booking-integrity.md)
 - Tasks:
+  - [cheapestgo-api-v2: Database Architecture, Booking Ownership & API Modernization](repositories/cheapestgo-api-v2/tasks/rmValdez/api-modernization-and-booking-integrity.md)
   - [cheapest-go-mobile: Flutter FAOS Migration](repositories/cheapest-go-mobile/tasks/rmValdez/flutter-faos-migration.md)
   - [cheapest-go-mobile: Interactive 2D/3D Map with Airport Hubs and In-Flight Tracker](repositories/cheapest-go-mobile/tasks/rmValdez/map-hub-and-flight-tracker.md)
   - [cheapest-go-mobile: Native Mapbox 3D Globe and 2D Engine Integration](repositories/cheapest-go-mobile/tasks/rmValdez/mapbox-globe-engine-integration.md)
