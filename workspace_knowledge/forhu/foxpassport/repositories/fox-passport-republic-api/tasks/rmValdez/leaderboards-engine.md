@@ -13,7 +13,7 @@ Saved in: `workspace_knowledge/forhu/foxpassport/repositories/fox-passport-repub
 
 ## Status and resume point
 
-- **State:** in progress
+- **State:** done
 - **Done so far:**
   - Fast-forwarded local `fox-passport-republic-api` to latest `origin/staging` and created task branch `feat/leaderboards-engine`. (rmValdez, 2026-11-06)
   - Reviewed specification requirements in `requirements/xp-and-coins.md` §8:
@@ -21,9 +21,13 @@ Saved in: `workspace_knowledge/forhu/foxpassport/repositories/fox-passport-repub
     - Citizen tabs: `this_month` (season XP), `all_time` (level + total XP), `my_city` (season XP scoped to city). XP values remain private (§8.1); returns position, avatar, name, rank badge, and level.
     - Foxer tabs: `top_rated` (Foxer Score, min 3 bookings), `most_booked` (monthly completed bookings), `rising` (30-day Foxer Score delta, accounts under 6 months). Filterable by `role` and `city`. Returns position, name, rank badge, star rating, review count, and role.
     - Pinned authenticated user position in responses.
+  - Implemented repository queries (`leaderboard.repository.ts`), service layer with Redis caching (`leaderboard.service.ts`), controller (`leaderboard.controller.ts`), and route handlers (`leaderboard.routes.ts`). (rmValdez, 2026-11-06)
+  - Added unit test suite `tests/leaderboards.spec.ts` (3/3 passing). (rmValdez, 2026-11-06)
+  - Verified `pnpm validate`, `pnpm validate:rbac`, `pnpm format`, `pnpm build`. (rmValdez, 2026-11-06)
+  - Opened PR #262 targeting `staging` — CI passed (Lint, Build & Test in 3m 5s, Vercel). (rmValdez, 2026-11-06)
 - **Next steps:**
   - Merge PR #262 into `staging`.
-  - Build Phase 6 Web App Leaderboard UI in `fox-passport-republic-app`.
+  - Proceed to next task.
 - **Working branches:**
   - Library: `docs/rmValdez-foxpassport-workspace`
   - API: `feat/leaderboards-engine` (PR #262: https://github.com/FORHU/fox-passport-republic-api/pull/262 — CI All Pass)
