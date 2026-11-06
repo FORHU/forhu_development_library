@@ -25,11 +25,10 @@ Saved in: `workspace_knowledge/forhu/foxpassport/repositories/fox-passport-repub
   - Added unit test suite `src/__tests__/gamification/achievements.test.tsx` (4/4 tests passing). (rmValdez, 2026-11-06)
   - Verified architecture validation (`pnpm validate`), TypeScript check (`pnpm type-check`), and all gamification tests pass. (rmValdez, 2026-11-06)
 - **Next steps:**
-  1. Await CI checks completion on PR #240.
-  2. Merge PR #240 into staging.
+  - Merge PR #240 into `staging`.
 - **Working branches:**
   - Library: `docs/rmValdez-foxpassport-workspace`
-  - Web App: `feat/achievements-ui` (PR #240: https://github.com/FORHU/fox-passport-republic-app/pull/240)
+  - Web App: `feat/achievements-ui` (PR #240: https://github.com/FORHU/fox-passport-republic-app/pull/240 — CI All Pass)
 - **Issues:** Pending issue link
 - **Blockers and open questions:** None
 - **Last verified:** 2026-11-06
