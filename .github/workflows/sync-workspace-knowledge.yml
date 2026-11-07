@@ -2,9 +2,10 @@ name: Sync workspace knowledge
 
 # Developers' documentation reaches staging and main without a pull request.
 # Only adds and edits inside workspace_knowledge/ are synced; see the script.
+# Once changes reach staging, workspace_knowledge/forhu/ is copied up to rmValdez/development_library.
 on:
   push:
-    branches: ["docs/**-workspace"]
+    branches: [staging, "docs/**-workspace"]
   pull_request:
     branches: [staging]
   schedule:
@@ -29,12 +30,20 @@ jobs:
           fetch-depth: 0
       - name: Sync branches
         env:
-          SYNC_BRANCH: ${{ github.event_name == 'push' && github.ref_name || '' }}
+          SYNC_BRANCH: ${{ github.event_name == 'push' && github.ref_name != 'staging' && github.ref_name || '' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git fetch -q origin "+refs/heads/*:refs/remotes/origin/*"
-          bash .github/scripts/sync-workspace-knowledge.sh
+          if [ "${{ github.ref_name }}" != "staging" ]; then
+            bash .github/scripts/sync-workspace-knowledge.sh
+          fi
+      - name: Copy workspace_knowledge/forhu to rmValdez/development_library
+        env:
+          MAIN_LIBRARY_DEPLOY_KEY: ${{ secrets.MAIN_LIBRARY_DEPLOY_KEY }}
+        run: |
+          git fetch -q origin staging
+          bash .github/scripts/copy-to-main-library.sh
 
   # Reports a check on pull requests, which the checkpoint's CI gate expects
   pull-request-check:
