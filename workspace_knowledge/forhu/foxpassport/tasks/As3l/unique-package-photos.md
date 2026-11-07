@@ -23,7 +23,7 @@ owner: As3l
   2. After the dev deploy applies the migration, ask QA to retest "Package cards use their own photos". The browse cache can hold old results for up to 2 minutes.
   3. Close #266 and #247 once their PRs are merged into `staging`.
 - **Working branches:**
-  - library: `docs/As3l-foxpassport-workspace`. Library PR: CI_PENDING.
+  - library: `docs/As3l-foxpassport-workspace`. [Library PR #117](https://github.com/FORHU/forhu_development_library/pull/117) to `staging`.
   - `fox-passport-republic-api`: `fix/unique-package-photos`, pushed, clean. [PR #267](https://github.com/FORHU/fox-passport-republic-api/pull/267).
   - `fox-passport-republic-app`: `fix/unique-package-photos`, pushed, clean. [PR #248](https://github.com/FORHU/fox-passport-republic-app/pull/248).
 - **Issues:**
