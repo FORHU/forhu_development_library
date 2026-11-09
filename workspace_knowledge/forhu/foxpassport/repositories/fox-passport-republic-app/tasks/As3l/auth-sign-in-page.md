@@ -14,11 +14,12 @@ owner: As3l
 - **State:** in progress
 - **Done so far:** issue created and put on board #29 as In progress / S; branch created from `origin/staging` (As3l, 2026-11-09). Implemented: `/auth` shows the header, a title and the form right away at every width; tests added; all five checks pass; the server-rendered HTML checked (As3l, 2026-11-09)
   Committed `a32ff77b`, pushed, and opened PR #263 to `staging` at the developer's request (As3l, 2026-11-09)
+  Staging merged into the branch (`621a36b2`) brought in #259's phone "reset" screen, and CI failed in the build: the branch's exported `MobileAuthView` had no `"reset"`. Fixed in `795f9602`: `MobileAuthView` includes `"reset"`, and `AuthPageClient` maps the store's `reset-password` to it (was `forgot`). type-check, validate, lint (0 errors), 792 tests and build pass locally (As3l, 2026-11-09)
 - **Next steps:**
-  1. Browser check at desktop and phone width: footer "Sign in" on `/earn/venue`, then login ↔ sign up ↔ forgot on the page, the header's Sign in / Sign up, and the popup elsewhere (e.g. `/`)
+  1. Browser check at desktop and phone width: footer "Sign in" on `/earn/venue`, then login ↔ sign up ↔ forgot ↔ reset on the page, the header's Sign in / Sign up, and the popup elsewhere (e.g. `/`)
   2. PR review and merge by the lead (manual)
 - **Working branches:** library: `docs/As3l-foxpassport-workspace` (pull request: none); `fox-passport-republic-app`: `fix/auth-sign-in-page`, clean
-- **Pull request:** https://github.com/FORHU/fox-passport-republic-app/pull/263, Open (Awaiting review); CI `Lint, Build & Test`: pass (3m28s)
+- **Pull request:** https://github.com/FORHU/fox-passport-republic-app/pull/263, Open (Awaiting review), mergeable (clean against `staging` and against open PRs #265 and #267); CI `Lint, Build & Test`: pass (4m8s, on `795f9602` after the staging-merge fix)
 - **Issues:** `fox-passport-republic-app#262` (https://github.com/FORHU/fox-passport-republic-app/issues/262), board status `In progress`
 - **Blockers and open questions:** none
 - **Last verified:** 2026-11-09
