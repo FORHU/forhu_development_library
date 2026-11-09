@@ -10,7 +10,7 @@ updated_by: [rmValdez]
 ## Overview
 
 - **Purpose:** Hyperlocal, pickup-only marketplace for the Philippines. Buyers find stores on a live map, reserve stock, and pay through a gateway or in cash at pickup (API `README.md`).
-- **Main features:** Live store map (Mapbox) with distance and sponsored pins, single-store reservation & checkout, multi-gateway payments (Stripe, Xendit, PayMongo, cash), tri-domain economic ledger (seller settlements, buyer loyalty rewards, seller incentive campaigns, agent recruiter commissions), analytics with view deduplication and daily rollups, and web admin/seller/agent portal. Detailed specs and the findings register (F-ids) live in the API's `docs/specs/`.
+- **Main features:** Live store map (Mapbox) with distance and sponsored pins, single-store reservation & checkout, multi-gateway payments (Stripe, Xendit, PayMongo, cash), buyer product/store reviews & wishlists, tri-domain economic ledger (seller settlements, buyer loyalty rewards, seller incentive campaigns, agent recruiter commissions), analytics with view deduplication and daily rollups, and web admin/seller/agent portal. Detailed specs and the findings register (F-ids) live in the API's `docs/specs/`.
 - **Intended users:** Buyers (Flutter app); sellers, admins, and agents (web portal, the only admin frontend).
 - **Goals and constraints:** Single source of financial truth (`PricingEngineService`), append-only immutable ledgers, no VAT charged by platform, 15-minute inventory reservation TTL, 7-day settlement/commission holding period.
 
@@ -40,7 +40,7 @@ Repository guides, commands, and quirks live in each repository's `README.md` ab
 - **Board:** `FORHU` project `32` ("MapAnytime"), https://github.com/orgs/FORHU/projects/32. Linked to all three repositories.
 - **Status mapping:** planned → `To-Do`; in progress → `In progress`; done → `Done`. `Backlog` is set by people, not agents.
 - **Default repository for new issues:** the repository the work belongs to; cross-repo work gets one issue per repository, each linking the others.
-- **Per-repository boards:** none open. The repos' `CLAUDE.md` still name projects #23/#24/#25, which are closed; use #32.
+- **Per-repository boards:** none open. All three repositories' `CLAUDE.md` files have been updated to reference Project #32 (`mapanytime-api` PR #187, `mapanytime-market-web` PR #105, `mapanytime-market-app` PR #85).
 
 ## Architecture summary
 
@@ -73,9 +73,10 @@ use; the name and role come from the developer, never guessed from the login.
 
 ## Current status
 
-- **Status:** active (Phases 1–4 / P0–P3 completed on `staging` across all 3 repositories).
+- **Status:** active (Phases 1–4 / P0–P3 completed on `staging`; product & store reviews `CAT-6`/`STO-6` and board #32 spec alignment PRs open and CI-verified on `staging`).
 - **Blockers:** Production AWS event-bus/SSM pre-deploy setup (`mapanytime-api` #115, #116, #134) and mail provider selection (#135).
 - **Current priorities:**
-  1. Physical device verification of runtime hardening and Map Pin → Storefront flow (`mapanytime-market-app` #71).
-  2. Production pre-deploy verification and rollout (`mapanytime-api` #115, #116, #134).
-  3. Phase 4 (P4) post-launch features: product/store reviews (`CAT-6`), buyer wishlist (`CAT-7`), push notifications (`NTF-4`), and admin audit/reconciliation dashboards.
+  1. Review and merge open `staging` pull requests (`mapanytime-api` #187, `mapanytime-market-web` #105, `mapanytime-market-app` #85).
+  2. Physical device verification of runtime hardening and Map Pin → Storefront flow (`mapanytime-market-app` #71).
+  3. Production pre-deploy verification and rollout (`mapanytime-api` #115, #116, #134).
+  4. Remaining Phase 4 (P4) post-launch features: web admin invite/financial/audit dashboards (`ID-5`, `ADM-4`, `FIN-1`–`FIN-3`) and push notifications (`NTF-4`).
