@@ -14,7 +14,7 @@ owner: As3l
 - **State:** done
 - **Done so far:** issue #260 created and set to In progress on the board; branch created from `origin/staging` (As3l, 2026-11-09). `EventCard` now renders a template: it links to `/event/<id>` and shows the template's own name, photo and city. `useEventsByCategory` is typed as templates. The heading reads "All". Added `src/__tests__/category/eventCard.test.tsx`. All checks pass, the browser check passes, and `/code-reviewer` passed (As3l, 2026-11-09)
 - **Next steps:** the reviewer merges app PR #261 into `staging`; then close #260 at the next checkpoint
-- **Working branches:** library: `docs/As3l-foxpassport-workspace` (pull request: see Status after integration); `fox-passport-republic-app`: `fix/categories-event-cards` (pushed, working tree clean). App PR: https://github.com/FORHU/fox-passport-republic-app/pull/261 to `staging`, CI "Lint, Build & Test" passed, not merged
+- **Working branches:** library: `docs/As3l-foxpassport-workspace` (pull request: https://github.com/FORHU/forhu_development_library/pull/120, merged into `staging` 2026-11-09, CI passed); `fox-passport-republic-app`: `fix/categories-event-cards` (pushed, working tree clean). App PR: https://github.com/FORHU/fox-passport-republic-app/pull/261 to `staging`, CI "Lint, Build & Test" passed, not merged
 - **Issues:** `fox-passport-republic-app#260` (https://github.com/FORHU/fox-passport-republic-app/issues/260), board status `Dev - Done`
 - **Blockers and open questions:** none
 - **Last verified:** 2026-11-09
