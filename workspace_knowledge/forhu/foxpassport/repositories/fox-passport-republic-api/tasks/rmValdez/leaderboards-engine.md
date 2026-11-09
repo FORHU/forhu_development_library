@@ -1,7 +1,7 @@
 ---
 title: BE — Gamification Leaderboards Engine: Citizen Seasons, Foxer Reputation Ranks & City Splits
-status: active
-updated: 2026-11-06
+status: done
+updated: 2026-11-09
 created_by: rmValdez
 updated_by: [rmValdez]
 owner: rmValdez
@@ -33,7 +33,7 @@ Saved in: `workspace_knowledge/forhu/foxpassport/repositories/fox-passport-repub
   - API: `feat/leaderboards-engine` (PR #262: https://github.com/FORHU/fox-passport-republic-api/pull/262 — CI All Pass)
 - **Issues:** Pending issue link
 - **Blockers and open questions:** None
-- **Last verified:** 2026-11-06
+- **Last verified:** 2026-11-09 (PR merged into `staging`)
 
 ## Objective
 

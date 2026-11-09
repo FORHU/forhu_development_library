@@ -1,7 +1,7 @@
 ---
 title: Consolidate Provider Role (gearFoxer, serviceFoxer, performerFoxer)
 status: done
-updated: 2026-11-04
+updated: 2026-11-09
 created_by: rmValdez
 updated_by: [rmValdez]
 owner: rmValdez
@@ -28,16 +28,13 @@ Saved as `workspace_knowledge/forhu/foxpassport/repositories/fox-passport-republ
   - Updated `bidding.service.ts` capability verification for both asset and service bids. (rmValdez, 2026-11-04)
   - Added test coverage in `tests/permissions.spec.ts` verifying unified provider permissions; all 110 tests passed. (rmValdez, 2026-11-04)
   - All 5 required verification commands passed (`pnpm validate`, `pnpm validate:rbac`, `pnpm lint`, `pnpm test`, `pnpm build`). (rmValdez, 2026-11-04)
-- **Next steps:**
-  1. Commit and push `feat/consolidate-provider-role` to `origin`.
-  2. Open PR into `staging` (Closes #228).
-  3. Run `/checkpoint` to synchronize library docs.
+- **Next steps:** None (task completed). Follow-up: new legacy applications are retired in `tasks/rmValdez/retire-legacy-supply-roles.md` (api #273).
 - **Working branches:**
   - Library: `docs/rmValdez-foxpassport-workspace`
   - `fox-passport-republic-api`: `feat/consolidate-provider-role` (from `origin/staging`)
-- **Issues:** `fox-passport-republic-api#228` (https://github.com/FORHU/fox-passport-republic-api/issues/228), board status `In progress` on Board #29.
+- **Issues:** `fox-passport-republic-api#228` (https://github.com/FORHU/fox-passport-republic-api/issues/228), closed and merged to `staging`; delivered to `main` in #237 and #246 (the missing migration came in #244, BUG-26).
 - **Blockers and open questions:** None.
-- **Last verified:** 2026-11-04
+- **Last verified:** 2026-11-09
 
 `done` means acceptance criteria are met and required verification was performed.
 
