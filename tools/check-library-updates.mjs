@@ -28,14 +28,17 @@ const DEVELOPER_ROLES = {
     repos: 'fox-passport-republic-api',
   },
   As3l: {
-    area: 'Web',
-    tasks: 'Issue #220 (Citizen Wallet & Voucher Checkout), Issue #221 (Ranks & Foxer Progression)',
-    repos: 'fox-passport-republic-app',
+    name: 'Jahzel (Jahz)',
+    area: 'Web & Mobile Frontend Lead',
+    tasks: 'Web: Issue #220 (Citizen Wallet & Checkout), Issue #221 (Ranks & Badges) | Mobile: Issue #326 (Rewards Wallet & Coins Chip), Issue #327 (9-Rank Badges)',
+    repos: 'fox-passport-republic-app, fox-passport-republic-mobile',
   },
   Jahzel: {
-    area: 'Mobile',
-    tasks: 'Issue #326 (Rewards Wallet & Coins Chip), Issue #327 (9-Rank Badges & Space Progression)',
-    repos: 'fox-passport-republic-mobile',
+    aliasOf: 'As3l',
+    name: 'Jahzel (Jahz)',
+    area: 'Web & Mobile Frontend Lead',
+    tasks: 'Web: Issue #220 (Citizen Wallet & Checkout), Issue #221 (Ranks & Badges) | Mobile: Issue #326 (Rewards Wallet & Coins Chip), Issue #327 (9-Rank Badges)',
+    repos: 'fox-passport-republic-app, fox-passport-republic-mobile',
   },
   eyyannnn: {
     area: 'Full-Stack / Core Support',
@@ -240,3 +243,4 @@ for (const update of pending) {
 }
 
 process.exit(1);
+
