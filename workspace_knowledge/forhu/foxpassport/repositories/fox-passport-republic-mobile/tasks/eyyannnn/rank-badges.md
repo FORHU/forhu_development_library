@@ -24,7 +24,7 @@ owner: eyyannnn
   3. Rank badge next to names on posts; provider space switcher and overview show role level and badges.
   4. Confirm with rmValdez the Pending hold's paid-attendance proxy (API #279).
   5. Needs decisions: Foxer score on list cards, Foxer Coins rules and spend catalogue, referral, streaks, Watch/Follow rewards, level recompute run, real redemption.
-- **Working branches:** library: `docs/eyyannnn-foxpassport-workspace`; mobile and API clones back on `staging` (task branches merged, kept on origin).
+- **Working branches:** library: `docs/eyyannnn-foxpassport-workspace`; API clone on `staging`; mobile clone is on `feat/space-header-cleanup` (see [mobile UX polish](mobile-ux-polish.md)); task branches here are merged, kept on origin.
 - **Issues:** `fox-passport-republic-mobile#327` (https://github.com/FORHU/fox-passport-republic-mobile/issues/327), board status `In progress`; API `fox-passport-republic-api#268` (https://github.com/FORHU/fox-passport-republic-api/issues/268), `In progress`.
 - **Blockers and open questions:** mobile only, web app out of scope by decision (2026-11-09). Badge format: `flutter_svg` with the spec's SVGs (default) or PNGs at 24, 64 and 160 px. The Getting started checklist needs API #268 on `staging`. The reward sheet needs endpoints that return what they paid.
 - **Last verified:** 2026-11-09 (all PRs merged with CI passing; gen-l10n, format, analyze, feature isolation and tests passed before merge; not seen on a phone).
