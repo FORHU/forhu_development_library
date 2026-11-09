@@ -1,7 +1,7 @@
 ---
 title: FE (Web) — Gamification Achievements UI: Milestones, Multi-Tier Badges & Trackers
-status: active
-updated: 2026-11-06
+status: done
+updated: 2026-11-09
 created_by: rmValdez
 updated_by: [rmValdez]
 owner: rmValdez
@@ -13,7 +13,7 @@ Saved in: `workspace_knowledge/forhu/foxpassport/repositories/fox-passport-repub
 
 ## Status and resume point
 
-- **State:** in progress
+- **State:** done
 - **Done so far:**
   - Fast-forwarded local `fox-passport-republic-app` to latest `origin/staging` and created task branch `feat/achievements-ui`. (rmValdez, 2026-11-06)
   - Created typed API client `src/shared/api/achievements.ts` connecting to `GET /api/v1/achievements/me`. (rmValdez, 2026-11-06)
@@ -31,7 +31,7 @@ Saved in: `workspace_knowledge/forhu/foxpassport/repositories/fox-passport-repub
   - Web App: `feat/achievements-ui` (PR #240: https://github.com/FORHU/fox-passport-republic-app/pull/240 — CI All Pass)
 - **Issues:** Pending issue link
 - **Blockers and open questions:** None
-- **Last verified:** 2026-11-06
+- **Last verified:** 2026-11-09 (PR merged into `staging`)
 
 ## Objective
 
