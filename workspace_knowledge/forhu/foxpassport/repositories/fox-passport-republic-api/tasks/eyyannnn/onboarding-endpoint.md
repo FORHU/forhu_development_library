@@ -11,21 +11,21 @@ owner: eyyannnn
 
 ## Status and resume point
 
-- **State:** merged into `staging` (PR #253, issue #251 closed 2026-11-06). Two decisions left (see Blockers); the mobile apps do not call the endpoint yet.
+- **State:** merged into `staging` (#253; server-detected steps #269 and #277, Pending hold #279). Left: the `foxer_tour` decision and a device check.
 - **Done so far:**
   - Issue created and put on board 29 as In progress. (eyyannnn, 2026-11-06)
   - Read the reward module. The `UserOnboarding` model, its migration and the `finish_intro` rule (50 XP, 20 Coins, once only) already exist from the foundation (#238), so no migration is needed. No code uses `UserOnboarding` yet. (eyyannnn, 2026-11-06)
 - **Next steps:**
   1. Done 2026-11-06: module, routes, RBAC allow-list entries and tests, merged into `staging` as PR #253.
-  2. Mobile: call `POST /onboarding/:step` from the citizen tour and the Foxer tour, and check the server on sign-in so a new device does not replay a finished tour (not started).
-  3. API: grant the server-detected checklist steps (profile complete, ID verified, first booking); only `finish_intro` is granted from code today (not started).
+  2. Done 2026-11-09: mobile calls the endpoint from the citizen tour and checks the server on sign-in (mobile #349).
+  3. Done 2026-11-09: profile, ID and first-booking steps are granted by the server (API #269, #277).
   4. Decide whether `foxer_tour` pays its own rule (50 XP, 20 Coins) and whether the one-time Coins are held Pending (see Blockers).
-- **Working branches:** library: `docs/eyyannnn-foxpassport-workspace`; API: `feat/onboarding-endpoint` (merged, clean).
-- **Issues:** `fox-passport-republic-api#251` (https://github.com/FORHU/fox-passport-republic-api/issues/251), closed (merged to staging).
+- **Working branches:** library: `docs/eyyannnn-foxpassport-workspace`; API clone on `staging`; task branches merged (#253, #269, #277, #279).
+- **Issues:** `fox-passport-republic-api#251` (https://github.com/FORHU/fox-passport-republic-api/issues/251), closed (merged to staging); `fox-passport-republic-api#268` (https://github.com/FORHU/fox-passport-republic-api/issues/268) profile and ID rewards, board 29 `In progress`, Size S.
 - **Blockers and open questions:**
-  - The spec says the one-time Coins are held Pending until the first attended paid booking, but `RewardService.grant()` never sets `isPending` (the repository supports it). Today the Coins would be released at once. Not part of this task; needs the owner of the foundation (rmValdez).
+  - Pending hold built in API #279 (merged): one-time Coins are held until a paid booking is attended; rmValdez should confirm "paid attendance" as the release trigger.
   - `finish_intro` is once only per user, not per path. Mapping both `intro` and `foxer_tour` to it pays once in total for someone with both. The spec table says each tour pays 50 XP and 20 Coins; a separate rule for `foxer_tour` would need its own seeded row. Decision needed; until then `foxer_tour` is recorded and pays nothing extra.
-- **Last verified:** 2026-11-06 (checked on `staging`: `foxer_tour` still pays nothing, `isPending` is still never set by a grant, and no code grants the profile, ID or first-booking steps).
+- **Last verified:** 2026-11-09 (PRs merged with CI passing; not checked against a running dev server).
 
 ## Objective
 
