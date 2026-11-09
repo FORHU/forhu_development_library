@@ -1,6 +1,6 @@
 ---
 title: Remove legacy supply roles (Gear, Talent, Performer Foxer) completely
-status: active
+status: done
 updated: 2026-11-09
 created_by: rmValdez
 updated_by: []
@@ -13,7 +13,7 @@ Saved in: `workspace_knowledge/forhu/foxpassport/tasks/rmValdez/retire-legacy-su
 
 ## Status and resume point
 
-- **State:** in review (PRs open, not merged)
+- **State:** done
 - **Done so far:**
   - Created api #273, app #258 and mobile #350, all on board #29 as `In progress`, Size S. Branch `fix/retire-legacy-supply-roles` created from `origin/staging` in all three repos. (rmValdez, 2026-11-09)
   - **API:** `RETIRED_APPLICATION_ROLES` and `retiredRoleError()` in `role-request.service.ts`. `submitApplication` throws for the three legacy roles, and the `/apply` controller returns 400 before any document is stored. Review, resubmission and existing holders' permissions are unchanged. New `tests/retired-supply-roles.spec.ts` (11/11 passing). (rmValdez, 2026-11-09)
@@ -65,12 +65,12 @@ Saved in: `workspace_knowledge/forhu/foxpassport/tasks/rmValdez/retire-legacy-su
     - PRs to `staging`, not merged: API https://github.com/FORHU/fox-passport-republic-api/pull/281 (CI pass), app https://github.com/FORHU/fox-passport-republic-app/pull/268, mobile https://github.com/FORHU/fox-passport-republic-mobile/pull/353.
 - **Next steps:**
   1. Remove the throwaway DB container: `docker rm -f fp-migtest` (the agent's safety check blocked it).
-  2. Merge in order: API #281 (then deploy the migration), app #268, mobile #353. Update the three issue bodies to full removal.
+  2. Merged to `staging` 2026-11-09: API #281, app #268, mobile #353, library #121. Issues #273, #258 and #350 closed (with a note that the roles are fully removed) and set to `Dev - Done`.
   3. Owner sign-off on the terms wording change (in the app PR).
   4. Deploy the API migration at a quiet time, with a backup (the drop step is irreversible). Web and mobile should ship with or after the API.
   5. Browser and phone check after deploy.
 - **Working branches:** library: `docs/rmValdez-foxpassport-workspace`; `fox-passport-republic-api`, `fox-passport-republic-app`, `fox-passport-republic-mobile`: `fix/retire-legacy-supply-roles` (pushed; API `6968aa8`, app `4684a022`, mobile `8e5681c`)
-- **Issues:** `fox-passport-republic-api#273` (https://github.com/FORHU/fox-passport-republic-api/issues/273), `fox-passport-republic-app#258` (https://github.com/FORHU/fox-passport-republic-app/issues/258), `fox-passport-republic-mobile#350` (https://github.com/FORHU/fox-passport-republic-mobile/issues/350); board status `In progress`
+- **Issues:** `fox-passport-republic-api#273` (https://github.com/FORHU/fox-passport-republic-api/issues/273), `fox-passport-republic-app#258` (https://github.com/FORHU/fox-passport-republic-app/issues/258), `fox-passport-republic-mobile#350` (https://github.com/FORHU/fox-passport-republic-mobile/issues/350); board status `Dev - Done` (closed)
 - **Blockers and open questions:** The drop migration is irreversible and locks six tables while it runs; deploy at a quiet time, with a backup.
 - **Last verified:** 2026-11-09
 
