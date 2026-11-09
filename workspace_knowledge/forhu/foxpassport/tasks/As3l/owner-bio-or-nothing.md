@@ -20,7 +20,7 @@ owner: As3l
 - **Next steps:**
   1. The owner reviews and merges #256 and #272.
   2. Browser check on the Tagaytay Villa page after the seeder runs on dev.
-- **Working branches:** library: `docs/As3l-foxpassport-workspace`; `fox-passport-republic-app`: `fix/owner-bio-or-nothing` (PR #256, open, awaiting review); `fox-passport-republic-api`: `fix/owner-bio-or-nothing` (PR #272, open, awaiting review); working trees clean
+- **Working branches:** library: `docs/As3l-foxpassport-workspace`, merged into `staging` by the `sync-workspace-knowledge` workflow (`2aed190`, no PR needed); `fox-passport-republic-app`: `fix/owner-bio-or-nothing` (PR #256, open, awaiting review); `fox-passport-republic-api`: `fix/owner-bio-or-nothing` (PR #272, open, awaiting review); working trees clean
 - **Issues:** `fox-passport-republic-app#255` (https://github.com/FORHU/fox-passport-republic-app/issues/255), board status `Dev - Done`. App PR #256 closes it; API PR #272 references it.
 - **Blockers and open questions:** none
 - **Last verified:** 2026-11-09
