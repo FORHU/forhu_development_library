@@ -64,11 +64,12 @@ Saved in: `workspace_knowledge/forhu/foxpassport/tasks/rmValdez/retire-legacy-su
     - Checks. API: 143 files, 1871 passed, 5 skipped, plus validate, rbac, lint and build. Mobile: gen-l10n, format, isolation pass; analyze 13 info notes, none in our files; 1419 tests pass.
     - PRs to `staging`, not merged: API https://github.com/FORHU/fox-passport-republic-api/pull/281 (CI pass), app https://github.com/FORHU/fox-passport-republic-app/pull/268, mobile https://github.com/FORHU/fox-passport-republic-mobile/pull/353.
 - **Next steps:**
-  1. Remove the throwaway DB container: `docker rm -f fp-migtest` (the agent's safety check blocked it).
-  2. Merged to `staging` 2026-11-09: API #281, app #268, mobile #353, library #121. Issues #273, #258 and #350 closed (with a note that the roles are fully removed) and set to `Dev - Done`.
-  3. Owner sign-off on the terms wording change (in the app PR).
-  4. Deploy the API migration at a quiet time, with a backup (the drop step is irreversible). Web and mobile should ship with or after the API.
-  5. Browser and phone check after deploy.
+  1. Find which database the Vercel `staging` API deployment uses (Vercel, Settings, Environment Variables, `DATABASE_URL`). No shared database has the migrations yet: CI only migrates its throwaway Postgres, and Deploy Dev (`prisma migrate deploy`) runs on pushes to `main`.
+  2. If only `staging` code uses that database: back it up, then run Actions, Deploy Dev with `ref=staging`. If `main` code also uses it, deliver `staging` to `main` first. Until then, holders of the old roles may fail to load on that database.
+  3. Browser and phone check after deploy: former Gear, Talent and Performer Foxers show as Providers; leaderboards look right.
+  4. Owner sign-off on the terms wording (app #268, merged).
+  - Done: PRs merged to `staging` 2026-11-09 (API #281, app #268, mobile #353, library #121 and #122); issues #273, #258, #350 closed and `Dev - Done`; test container `fp-migtest` removed.
+  - Also today: fixed Iyan's mobile PR #351 conflict (`app_en.arb`, merge `78ad354`, 1529 tests pass); he merged it. Worktree `active_workspace/_wt-reward-sheets` can be removed.
 - **Working branches:** library: `docs/rmValdez-foxpassport-workspace`; `fox-passport-republic-api`, `fox-passport-republic-app`, `fox-passport-republic-mobile`: `fix/retire-legacy-supply-roles` (pushed; API `6968aa8`, app `4684a022`, mobile `8e5681c`)
 - **Issues:** `fox-passport-republic-api#273` (https://github.com/FORHU/fox-passport-republic-api/issues/273), `fox-passport-republic-app#258` (https://github.com/FORHU/fox-passport-republic-app/issues/258), `fox-passport-republic-mobile#350` (https://github.com/FORHU/fox-passport-republic-mobile/issues/350); board status `Dev - Done` (closed)
 - **Blockers and open questions:** The drop migration is irreversible and locks six tables while it runs; deploy at a quiet time, with a backup.
