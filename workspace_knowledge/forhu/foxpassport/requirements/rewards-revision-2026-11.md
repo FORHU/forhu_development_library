@@ -90,7 +90,8 @@ Every Token is a promise of a discount, so it is a cost to the platform. These r
 | Value | 5 Tokens = ₱1 of discount | `xp-and-coins.md` 7.3 |
 | Booking-linked Tokens | At most 40% of that booking's platform fee | 7.4 (built) |
 | Biggest discount on one booking | Half of its platform fee | 7.4, 7.5 |
-| Tokens with no booking behind them (daily login, referral sign-up) | Monthly cap per person, default 100 Tokens (₱20), and only in a month with an attended paid booking | 3.1 |
+| Tokens with no booking behind them (daily login) | Monthly cap per person, default 100 Tokens (₱20), and only in a month with an attended paid booking | 3.1 |
+| Referral Tokens | **Booking-backed**: paid only when the friend's first paid booking is attended, from that booking's Token budget, so they don't count toward the ₱20 cap. A sign-up alone pays nothing. Monthly referral cap per person, set by admin | 3.1 |
 | Expiry | **None.** Tokens never expire (replaces the approved spec's 12 months) | This revision |
 | Held Tokens | One-time rewards stay Pending until the first attended paid booking | 3.1 (built) |
 | Cash-out, transfer | Never | 1 |
