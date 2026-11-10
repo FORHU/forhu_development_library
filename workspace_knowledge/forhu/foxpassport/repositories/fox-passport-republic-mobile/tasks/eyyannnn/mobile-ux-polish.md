@@ -1,9 +1,9 @@
 ---
 title: Mobile UX polish after the XP and Coins rollout (Home, Bookings, space More and top bar)
 status: active
-updated: 2026-11-09
+updated: 2026-11-10
 created_by: eyyannnn
-updated_by: []
+updated_by: [eyyannnn]
 owner: eyyannnn
 ---
 
@@ -11,7 +11,9 @@ owner: eyyannnn
 
 ## Status and resume point
 
-- **State:** in review. Five PRs are open against `staging` (#354 to #358); #354 to #357 have CI passing, #358 was just opened.
+- **State:** in progress. Everything submitted through 2026-11-10 is merged into `staging` (#354 to #364, #368, #370). A QA build is waiting on an API address (see Blockers).
+- **2026-11-10, merged since the list below:** ticket card gap above Request change, Review and Book again [#359](https://github.com/FORHU/fox-passport-republic-mobile/pull/359), ticket-card state tests; layout stress tests and 8 overflow fixes on Wallet, Rewards, Leaderboard [#360](https://github.com/FORHU/fox-passport-republic-mobile/pull/360), Home and Foxer Passport [#361](https://github.com/FORHU/fox-passport-republic-mobile/pull/361); Bookings Calendar as a List | Calendar toggle [#362](https://github.com/FORHU/fox-passport-republic-mobile/pull/362); calendar role chips only with 2+ roles [#363](https://github.com/FORHU/fox-passport-republic-mobile/pull/363); Directions opens the phone's maps app, exact spot when the ticket has coordinates, else name and town search [#364](https://github.com/FORHU/fox-passport-republic-mobile/pull/364); room under the Posts | Reels top bar [#368](https://github.com/FORHU/fox-passport-republic-mobile/pull/368); the "Add to wallet" placeholder removed [#370](https://github.com/FORHU/fox-passport-republic-mobile/pull/370). (eyyannnn, 2026-11-10)
+- **QA build:** built a release APK from `origin/staging` 544db14 in a separate checkout (`active_workspace/qa-build-mobile`, not committed); it needed the Stripe release lint step skipped locally (`stripe_android` wants `play-services-tapandpay`, not on public Maven). Not installed or run; `BASE_URL` is `http://localhost:6002`, which a phone cannot use. Analyze clean, 1608 tests pass on that commit. (eyyannnn, 2026-11-10)
 - **Done so far:**
   - Layout stress test (320 and 360 px, 1x to 2x text) found overflows in the reward sheet, rank-up sheet and leaderboard row; fixed. PR [#354](https://github.com/FORHU/fox-passport-republic-mobile/pull/354). (eyyannnn, 2026-11-09)
   - Home: search and chips first, Getting started collapsed to one short card, empty "+ Coins" chip removed. PR [#355](https://github.com/FORHU/fox-passport-republic-mobile/pull/355). (eyyannnn, 2026-11-09)
@@ -20,15 +22,15 @@ owner: eyyannnn
   - Local database was behind `staging` (six migrations, sign-in returned 500): dumped it first, then ran `prisma migrate deploy`; sign-in answers 401 for a wrong password again. (eyyannnn, 2026-11-09)
 - **Submitted** as PR [#358](https://github.com/FORHU/fox-passport-republic-mobile/pull/358) (branch `feat/space-header-cleanup`, stacked on #357, merge #357 first): Coins chip beside the photo in every space's top bar; the space switcher only on the More pages (Venue, Event, Provider, Organizer); rank and level moved from the Dashboard greeting to the Passport row in More; Leaderboard joins the Grow grid. Analyze clean, full test 1534 pass.
 - **Next steps:**
-  1. Watch CI on #358; merge #357 first (owner decides), then #358.
-  2. Check all five changes on a phone (none has been seen on one).
-  3. Request change, Review and Book again on the ticket card are still plain text buttons (same missing gap).
+  1. Get an `https` QA API address from the team, rebuild the APK with it, and hand QA a checklist (bookings, messaging, customization, listing an event, rewards, Calendar, Republic feed). QA runs it; none of it has been seen on a phone.
+  2. Rename Coins to Tokens in user-facing text (the whiteboard decision: Tokens for Citizens, Paws a separate Foxer reputation score). Reword "Coins are your wallet"; add a no-"coin" test.
+  3. Gap audit of the whiteboard list (referrals, cascading milestones, bookings per day/week/month, Big Spender, joined date on the Foxer card) against the API and app, then issues.
   4. Ask rmValdez or the spaces owner before changing the bottom bar (Check-in and Requests as tabs, Earnings into the Dashboard).
   5. Messages tile has no unread badge: the space screens have no unread count.
-- **Working branches:** library: `docs/eyyannnn-foxpassport-workspace`; mobile: `feat/space-header-cleanup` (pushed, PR #358, clean), PRs #354 `fix/reward-sheet-narrow-layout`, #355 `fix/home-layout-order`, #356 `fix/ticket-cancel-button`, #357 `feat/space-more-menu`.
+- **Working branches:** library: `docs/eyyannnn-foxpassport-workspace`; mobile: all task branches merged; clone is on `fix/remove-wallet-placeholder` (merged, clean); scratch checkout `active_workspace/qa-build-mobile` at staging 544db14 (detached, one uncommitted Gradle edit, delete when done).
 - **Issues:** none linked (small polish; no issue created).
-- **Blockers and open questions:** bottom bar change needs a product decision; Messages unread count needs API or provider work.
-- **Last verified:** 2026-11-09 (analyze clean; full `flutter test` 1531 pass on the four PR branches, 1534 on the uncommitted one; not seen on a phone). Local database dump from before the migration is in the session scratchpad only.
+- **Blockers and open questions:** a QA API address (`https`; both env files point to localhost); Google and Facebook sign-in cannot be tried on the test phone; bottom bar change needs a product decision; Messages unread count needs API or provider work; the Stripe lint failure affects anyone building a release APK from `staging` (small repo fix possible, not done).
+- **Last verified:** 2026-11-10 (analyze clean; full `flutter test` 1608 pass on `origin/staging` 544db14; release APK compiled; not seen or run on a phone).
 
 ## Objective
 
