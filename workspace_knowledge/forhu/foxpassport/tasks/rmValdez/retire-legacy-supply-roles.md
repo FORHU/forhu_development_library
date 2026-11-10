@@ -75,8 +75,15 @@ Saved in: `workspace_knowledge/forhu/foxpassport/tasks/rmValdez/retire-legacy-su
   - Smoke checks: `/api/health` is ok, `/earn/gear` redirects (308) to `/earn/provider`, and `/api/v1/leaderboard/foxers?role=providerFoxer&tab=most_booked` lists the seeded former Gear Foxer "Equipment Foxer Dela Rosa" as `providerFoxer`. `role=gear|services|performers` return without errors.
   - Closed api #285, #286, #287, #288 and #289, and app #275.
   - The API's Vercel check links to `clydeantoniowork-9415s-projects`, so Clyde Antonio's Vercel account makes the Preview builds.
+- **FP-6a API and data checks passed** (rmValdez, 2026-11-10, api #290 closed):
+  - A scan of all 147 public Foxers found no legacy roles (providerFoxer 129).
+  - The former Gear Foxer kept 7,300 Provider XP (level 14) and their listings.
+  - The old filter and board names map to Provider.
+  - Signed in as the seeded admin (read-only): `/role-requests/list` and `/my` return 200 with `providerFoxerApplication` details and no P2021. The admin's three legacy roles merged into one `providerFoxer`.
+  - The totals comparison with a backup was not possible, because none was taken.
+  - The three clones are back on `staging`, fast-forwarded.
 - **Next steps:**
-  1. FP-6: verify migrated Provider accounts at the API and data level (api #290), on the web (app #276) and on a physical phone (mobile #366). This needs the mobile test build first, FP-4c (mobile #365).
+  1. FP-6: verify on the web (app #276) and on a physical phone (mobile #366). The phone check needs the mobile test build first, FP-4c (mobile #365).
   2. FP-7 (api #291): fix anything the checks find, on a new task branch from `staging`.
   3. FP-8: owner sign-off on the Terms wording (api #292). The web wording is already in (app #277), and mobile opens the web Terms page (mobile #367).
   4. FP-9 (api #293): confirm the results and submit the weekly report on Friday.
