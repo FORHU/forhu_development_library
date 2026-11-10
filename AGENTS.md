@@ -42,14 +42,14 @@ Shared files (rules, skills, templates) change first in the maintainer's `develo
 
 11. **Safety:**
     - Never commit, push, or open PR without authorization. Checkpoint requires user request.
-    - **Task done = PR authorized:** When a task is verified `done` (step 8), don't ask: commit, push, and open the PR to `staging` (`Closes #<num>`) in each code repo it touched, never merging, then run the library integration ([`/checkpoint`](.claude/skills/checkpoint/SKILL.md) step 8). Not verified (failing/skipped checks) → report and stop.
+    - **Task done & PR mode (`auto` vs. `manual`):** Use [`/configure-pr`](.claude/skills/configure-pr/SKILL.md) (or `/add-project` setup) to set PR mode per project, repo, or feature/issue task (`auto` default). When a task is verified `done` (step 8): if `auto`, commit, push, and open the PR to `staging` (`Closes #<num>`) in each code repo it touched without asking (never merging); if `manual`, verify checks and wait for `/commit-pr-workspace` (or explicit PR request); then run library integration ([`/checkpoint`](.claude/skills/checkpoint/SKILL.md) step 8). Not verified (failing/skipped checks) → report and stop.
     - **Integration trigger:** PRs indicate readiness. A mid-task checkpoint commits and pushes the library branch only (no PR). At task completion (or on explicit request), `/checkpoint` opens the library PR, resolves safe conflicts, verifies CI, and auto-merges project copies to `staging`. Code PRs, core library PRs, and `main` delivery are merged manually.
     - **Never delete branches:** Preserve for audit/recovery.
     - **Protected branches:** `staging`, `main`, `master`. Never push/commit to them (see [hooks](knowledge/antigravity/hooks.md)).
     - **Staging-first:** Task PRs target `staging`.
     - **CI gate:** Run `gh pr checks <num>` on `staging` PRs. If `.github/workflows/` is missing, log `N/A (no CI)`. If workflows exist with no checks, treat as `BLOCKED (missing checks)`. Active checks must pass.
     - **Branches:** Project copies use `docs/<dev>-<project>-workspace` (`--no-track`). Full copies use `docs/<desc>`.
-    - **Shortcuts** (`developer_note.md`): `commit library`; `commit project [repo]`; `/commit-pr-workspace [repo]` (commit, push, and open PR without merging); `/commit-merge-library` (checkpoint with full integration now, before the task is done).
+    - **Shortcuts** (`developer_note.md`): `commit library`; `commit project [repo]`; `/commit-pr-workspace [repo]` (commit, push, and open PR without merging); `/commit-merge-library` (checkpoint with full integration now, before the task is done); `/configure-pr` (set `auto` or `manual` PR mode per project, repo, or feature/issue).
 12. **Checkpoints:** Run [`/checkpoint`](.claude/skills/checkpoint/SKILL.md) to save resume points, commit, and push. When a task completed, it also opens the PRs, resolves safe conflicts, verifies CI, auto-merges project copies (or leaves the PR for core review), and syncs.
 13. **Resuming:** Run [`/resume`](.claude/skills/resume/SKILL.md) to fetch, sync `staging`, inspect resume points, and continue.
 14. **Human author:** Commits/PRs show human user as author. No AI attribution or co-author trailers.
