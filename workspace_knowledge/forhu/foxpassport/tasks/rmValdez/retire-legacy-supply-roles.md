@@ -82,8 +82,14 @@ Saved in: `workspace_knowledge/forhu/foxpassport/tasks/rmValdez/retire-legacy-su
   - Signed in as the seeded admin (read-only): `/role-requests/list` and `/my` return 200 with `providerFoxerApplication` details and no P2021. The admin's three legacy roles merged into one `providerFoxer`.
   - The totals comparison with a backup was not possible, because none was taken.
   - The three clones are back on `staging`, fast-forwarded.
+- **FP-6b web checks passed** (rmValdez, 2026-11-10, app #276 closed):
+  - The seeded `gearfoxer@`, `servicefoxer@` and `performerfoxer@example.com` sign in as `providerFoxer` only. Gear kept 7,300 XP and Talent kept 5,200; Performer never had any XP in the seed.
+  - 0 badges everywhere, including on non-migrated seed users, so the seed badges are simply not on dev.
+  - The server-rendered HTML of 12 pages plus the sitemap has no legacy labels.
+  - New Provider flow: signed up `fp6b-test@example.com`, which is left on dev and safe to delete. A `gearFoxer` application gets a 400. A `providerFoxer` application gets 201, the admin approved it, and the session became `providerFoxer`.
+  - Low-priority finding: an API string `experience` causes a Prisma 500. The web form sends an integer, so users don't hit it.
 - **Next steps:**
-  1. FP-6: verify on the web (app #276) and on a physical phone (mobile #366). The phone check needs the mobile test build first, FP-4c (mobile #365).
+  1. FP-4c/FP-6c (mobile #365, #366): install the release APK built against `https://dev.foxpassport.com/api/v1` on the physical test phone. The build temporarily sets `BASE_URL` in the untracked `.env.dev`, then restores it. Smoke test: login, Provider onboarding, Provider profile.
   2. FP-7 (api #291): fix anything the checks find, on a new task branch from `staging`.
   3. FP-8: owner sign-off on the Terms wording (api #292). The web wording is already in (app #277), and mobile opens the web Terms page (mobile #367).
   4. FP-9 (api #293): confirm the results and submit the weekly report on Friday.
