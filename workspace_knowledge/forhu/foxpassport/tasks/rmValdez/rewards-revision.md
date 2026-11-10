@@ -26,15 +26,22 @@ owner: rmValdez
     - Every amount and limit is set by an admin.
     - The rollout has three stages.
   - Wrote the owner approval summary, with six decisions to approve. (rmValdez, 2026-11-10)
+  - Created the 8 issues RR-1 to RR-8 on board #29, assigned per the plan to Friday. (rmValdez, 2026-11-10)
 - **Next steps (2026-11-11, Wednesday):**
   1. Send the approval summary to the product owner. Use the version with the corrected daily-login cap line.
-  2. Show rmValdez the issue drafts in [Issue drafts](#issue-drafts-for-2026-11-11). Then create them on board #29 with the assignees and fields given there, and record the numbers on the Issues line.
-     - Paws and Provider specialties can be created and started before the owner's approval.
-     - "Retire XP" waits for approval.
+  2. Tell Averie (RR-2), Ian (RR-3, then RR-5) and Jahz (RR-4) to start. The issues are created and assigned (see Issues). RR-1 waits for the owner's approval.
   3. Once approved: set the spec to `approved` and rewrite `xp-and-coins.md` to match. Then mark the revision `deprecated` and add a `library_updates/` entry.
   4. On Friday (2026-11-13), add a "Rewards revision" section to the FP-9 report (api #293). It covers the approval, Stage 1 progress, and the Stage 2 and 3 plan.
 - **Working branches:** library: `docs/rmValdez-foxpassport-workspace` (synced to `staging` by the workflow, no PR); no code branches yet
-- **Issues:** none yet (drafts in spec section 10)
+- **Issues:** all on board #29, `To-Do`, label `enhancement` (created 2026-11-10):
+  - RR-1 `fox-passport-republic-api#298` (https://github.com/FORHU/fox-passport-republic-api/issues/298), rmValdez, L. Starts after approval.
+  - RR-2 `fox-passport-republic-api#299` (https://github.com/FORHU/fox-passport-republic-api/issues/299), averie-gaspar, M. Paws.
+  - RR-3 `fox-passport-republic-api#300` (https://github.com/FORHU/fox-passport-republic-api/issues/300), eyyannnn, M. Specialties.
+  - RR-4 `fox-passport-republic-app#279` (https://github.com/FORHU/fox-passport-republic-app/issues/279), As3l, L. Web Stage 1.
+  - RR-5 `fox-passport-republic-mobile#373` (https://github.com/FORHU/fox-passport-republic-mobile/issues/373), eyyannnn, L. Mobile Stage 1.
+  - RR-6 `fox-passport-republic-api#301` (https://github.com/FORHU/fox-passport-republic-api/issues/301), rmValdez, XL. Stage 2.
+  - RR-7 `fox-passport-republic-api#302` (https://github.com/FORHU/fox-passport-republic-api/issues/302), averie-gaspar, L. Stage 2.
+  - RR-8 `fox-passport-republic-api#303` (https://github.com/FORHU/fox-passport-republic-api/issues/303), averie-gaspar, L. Stage 3.
 - **Blockers and open questions:** waiting on the product owner's approval. Default amounts are placeholders that admins can change.
 - **Last verified:** 2026-11-10
 
@@ -77,7 +84,7 @@ Goal: **Stage 1 (Foundation)** delivered or in review by Friday 2026-11-13. Work
 
 Stage 2 (Engagement) and Stage 3 (Administration) start the week of 2026-11-16. Stage 2: rmValdez and Averie on the API, Jahz and Ian on screens. Stage 3: Jahz and Averie.
 
-## Issue drafts for 2026-11-11
+## Issue drafts (created 2026-11-10 as RR-1 to RR-8)
 
 Board #29 (FORHU). Status `To-Do` (`In progress` once someone starts). Size from `XS | S | M | L | XL`. Every body links the spec by name (`rewards-revision-2026-11.md`, private library), and lists its acceptance criteria as a checklist taken from the spec section given.
 
