@@ -29,6 +29,8 @@ assumed: install, run, test, lint, build, and validate.
 From the repository's own `AGENTS.md` or `CLAUDE.md`: where task branches start, which branch
 pull requests target, who approves, and what a merge deploys.
 
+- **PR mode:** `auto` | `manual` (visibility: `ready` | `draft`; inherits from project README unless overridden via `/configure-pr`)
+
 ## Quirks and gotchas
 
 Verified discoveries that prevent rediscovery or errors. Link to the repository's own docs
