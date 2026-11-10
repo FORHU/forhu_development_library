@@ -82,9 +82,11 @@ Follow **Progressive Context Loading** throughout: load only what is strictly ne
    when it touches one. Set `created_by` and
    `owner` to the developer's GitHub login (`gh api user --jq .login`), with `updated_by: []`.
    Fill the objective, the affected repositories, and the **Status and resume point**:
-   state `in progress`, the next step, each repository's branch, and the linked issue. The
-   library side stays on `docs/<developer>-<project>-workspace`.
+   state `in progress`, the next step, each repository's branch, the linked issue, and the
+   **PR mode** (`auto` or `manual`, inherited from the repository/project `README.md` or
+   overridden for this specific feature/issue via [configure-pr](../configure-pr/SKILL.md);
+   defaults to `auto` if not recorded). The library side stays on `docs/<developer>-<project>-workspace`.
    - **Progressive context:** Load only requirements or ADRs directly relevant to this task; do not load historical or unrelated documents.
-7. **Report** each repository's base, branch, and starting state, the linked issue and its
+7. **Report** each repository's base, branch, starting state, and PR mode (`auto` vs. `manual`), the linked issue and its
    board status, and where the task record is. Then begin the work, following each
    repository's own rules and checks.
