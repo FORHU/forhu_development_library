@@ -1,9 +1,9 @@
 ---
 title: Remove legacy supply roles (Gear, Talent, Performer Foxer) completely
 status: done
-updated: 2026-11-09
+updated: 2026-11-10
 created_by: rmValdez
-updated_by: []
+updated_by: [rmValdez]
 owner: rmValdez
 ---
 
@@ -63,9 +63,13 @@ Saved in: `workspace_knowledge/forhu/foxpassport/tasks/rmValdez/retire-legacy-su
   - **Second staging pull and PRs** (rmValdez, 2026-11-09): API to `27635d4` (event pricing, no overlap); mobile to `c4b56c2` (Iyan's leaderboard #348 and #352). `app_en.arb` rebuilt from staging (now LF) minus our 11 keys; l10n regenerated. Iyan's `LeaderboardRole` still sends the old role names, which the API maps to Provider boards, so it is left as is.
     - Checks. API: 143 files, 1871 passed, 5 skipped, plus validate, rbac, lint and build. Mobile: gen-l10n, format, isolation pass; analyze 13 info notes, none in our files; 1419 tests pass.
     - PRs to `staging`, not merged: API https://github.com/FORHU/fox-passport-republic-api/pull/281 (CI pass), app https://github.com/FORHU/fox-passport-republic-app/pull/268, mobile https://github.com/FORHU/fox-passport-republic-mobile/pull/353.
+- **Database check** (rmValdez, 2026-11-10):
+  - dev.foxpassport.com runs `main` (now `e00e861`, without the migrations) on the EC2 host's database, from `/opt/forhu-dev/credentials/foxpassport.env`. `deploy-dev.yml` deliberately leaves `DATABASE_URL` out of the repo, and Deploy Dev runs `prisma migrate deploy` on each push to `main`.
+  - Vercel has only `Preview` deployments of the API, including the `staging` head `5a93126`. Their `DATABASE_URL` is set in Vercel, and this machine has no Vercel CLI or access, so it is still unknown.
+  - Running Deploy Dev with `ref=staging` is unsafe: the next push to `main` would redeploy old code onto a database whose `RoleType` no longer has the legacy values. Migrate the dev database by delivering `staging` to `main`, after a backup.
 - **Next steps:**
-  1. Find which database the Vercel `staging` API deployment uses (Vercel, Settings, Environment Variables, `DATABASE_URL`). No shared database has the migrations yet: CI only migrates its throwaway Postgres, and Deploy Dev (`prisma migrate deploy`) runs on pushes to `main`.
-  2. If only `staging` code uses that database: back it up, then run Actions, Deploy Dev with `ref=staging`. If `main` code also uses it, deliver `staging` to `main` first. Until then, holders of the old roles may fail to load on that database.
+  1. Get the owner's or DevOps's approval to deliver `staging` to `main`, and a backup of the dev host database (`/opt/forhu-dev/credentials/foxpassport.env`). Ask who added the Vercel GitHub App on the API repo: it makes only Preview builds, and no project doc uses it, so it does not block this unless someone confirms its previews share a database. No shared database has the migrations yet: CI only migrates its throwaway Postgres.
+  2. After the backup, deliver `staging` to `main` (manual merge). The Deploy Dev run on that push applies `20261109140000` and `20261109140100` with `prisma migrate deploy`. Confirm the run succeeded and both migrations are applied. Do not dispatch Deploy Dev with `ref=staging` (see Database check).
   3. Browser and phone check after deploy: former Gear, Talent and Performer Foxers show as Providers; leaderboards look right.
   4. Owner sign-off on the terms wording (app #268, merged).
   - Done: PRs merged to `staging` 2026-11-09 (API #281, app #268, mobile #353, library #121 and #122); issues #273, #258, #350 closed and `Dev - Done`; test container `fp-migtest` removed.
@@ -73,7 +77,7 @@ Saved in: `workspace_knowledge/forhu/foxpassport/tasks/rmValdez/retire-legacy-su
 - **Working branches:** library: `docs/rmValdez-foxpassport-workspace`; `fox-passport-republic-api`, `fox-passport-republic-app`, `fox-passport-republic-mobile`: `fix/retire-legacy-supply-roles` (pushed; API `6968aa8`, app `4684a022`, mobile `8e5681c`)
 - **Issues:** `fox-passport-republic-api#273` (https://github.com/FORHU/fox-passport-republic-api/issues/273), `fox-passport-republic-app#258` (https://github.com/FORHU/fox-passport-republic-app/issues/258), `fox-passport-republic-mobile#350` (https://github.com/FORHU/fox-passport-republic-mobile/issues/350); board status `Dev - Done` (closed)
 - **Blockers and open questions:** The drop migration is irreversible and locks six tables while it runs; deploy at a quiet time, with a backup.
-- **Last verified:** 2026-11-09
+- **Last verified:** 2026-11-10
 
 `done` means the acceptance criteria are met and the required verification was performed.
 
