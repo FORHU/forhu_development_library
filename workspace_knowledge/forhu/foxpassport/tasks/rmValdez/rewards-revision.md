@@ -26,10 +26,13 @@ owner: rmValdez
     - Every amount and limit is set by an admin.
     - The rollout has three stages.
   - Wrote the owner approval summary, with six decisions to approve. (rmValdez, 2026-11-10)
-- **Next steps:**
+- **Next steps (2026-11-11, Wednesday):**
   1. Send the approval summary to the product owner. Use the version with the corrected daily-login cap line.
-  2. Once approved: set the spec to `approved` and rewrite `xp-and-coins.md` to match. Then mark the revision `deprecated` and add a `library_updates/` entry.
-  3. Draft the 8 issues in spec section 10 (6 api, 1 web, 1 mobile) and show them to rmValdez before creating them on board #29.
+  2. Show rmValdez the issue drafts in [Issue drafts](#issue-drafts-for-2026-11-11). Then create them on board #29 with the assignees and fields given there, and record the numbers on the Issues line.
+     - Paws and Provider specialties can be created and started before the owner's approval.
+     - "Retire XP" waits for approval.
+  3. Once approved: set the spec to `approved` and rewrite `xp-and-coins.md` to match. Then mark the revision `deprecated` and add a `library_updates/` entry.
+  4. On Friday (2026-11-13), add a "Rewards revision" section to the FP-9 report (api #293). It covers the approval, Stage 1 progress, and the Stage 2 and 3 plan.
 - **Working branches:** library: `docs/rmValdez-foxpassport-workspace` (synced to `staging` by the workflow, no PR); no code branches yet
 - **Issues:** none yet (drafts in spec section 10)
 - **Blockers and open questions:** waiting on the product owner's approval. Default amounts are placeholders that admins can change.
@@ -61,3 +64,37 @@ See [rewards-revision-2026-11.md](../../requirements/rewards-revision-2026-11.md
 ## Testing requirements
 
 Documentation only. Links resolve and `git diff --check` is clean.
+
+## Plan to Friday (agreed 2026-11-10)
+
+Goal: **Stage 1 (Foundation)** delivered or in review by Friday 2026-11-13. Work is split by who already works in each part of the code. Since 2026-10-27, the API has been mostly Ian and Jahz, then rmValdez and Averie; web almost all Jahz; mobile almost all Ian.
+
+| Day | Target |
+|---|---|
+| Wed 11 | Owner approval. Issues created and assigned. Averie and Ian start Paws and specialties (these don't depend on the XP decision) |
+| Wed 11–Thu 12 | API PRs to `staging`. Web and mobile build against the response fields named in each API issue, without waiting for the merge |
+| Fri 13 | API on `staging`/dev; web and mobile PRs open or merged. The FP-9 report includes the rewards revision |
+
+Stage 2 (Engagement) and Stage 3 (Administration) start the week of 2026-11-16. Stage 2: rmValdez and Averie on the API, Jahz and Ian on screens. Stage 3: Jahz and Averie.
+
+## Issue drafts for 2026-11-11
+
+Board #29 (FORHU). Status `To-Do` (`In progress` once someone starts). Size from `XS | S | M | L | XL`. Every body links the spec by name (`rewards-revision-2026-11.md`, private library), and lists its acceptance criteria as a checklist taken from the spec section given.
+
+| # | Repo | Title | Assignee | Size | Stage | Spec | Start |
+|---|---|---|---|---|---|---|---|
+| A | api | `[api] Retire XP, levels, ranks and the citizen leaderboard` | rmValdez | L | 1 | §2, §10 #1 | After approval |
+| B | api | `[api] Paws: rank Top rated by star rating and add Foxer card fields` | averie-gaspar | M | 1 | §6, §10 #4 | Now |
+| C | api | `[api] Provider specialties from the category catalog` | eyyannnn | M | 1 | §7, §10 #5 | Now |
+| D | app | `[app] Rewards revision Stage 1: Tokens, Paws, Foxer card, specialties, no XP` | As3l | L | 1 | §2, §6, §7, §10 #7 | Now (against B and C fields) |
+| E | mobile | `[mobile] Rewards revision Stage 1: Tokens, Paws, Foxer card, specialties, no XP` | eyyannnn | L | 1 | §2, §6, §7, §10 #8 | After C |
+| F | api | `[api] Milestones and challenges in the database, Big Spender` | rmValdez | XL | 2 | §3.2, §4, §5, §10 #2 | Week of 16 |
+| G | api | `[api] First Booking and Verified badges, daily login, referrals` | averie-gaspar | L | 2 | §3, §3.1, §10 #3 | Week of 16 |
+| H | api | `[api] Admin settings endpoints and audit log for rewards` | averie-gaspar | L | 3 | §8, §10 #6 | After G |
+
+**Response fields to name in B and C** (so D and E can build without waiting for the API):
+
+- B: the leaderboard and Foxer profile responses carry `paws` (number, 1 decimal, `null` under 5 reviews), `reviewCount`, `completedBookings`, `foxerSince` (ISO date) and `isVerified`.
+- C: Provider responses carry `specialties: [{ slug, name }]`; the apply and profile endpoints accept `specialties: string[]` (catalog slugs, at least one); search and the leaderboard accept `specialty=<slug>`.
+
+**Labels:** use only existing ones (check `gh label list` per repo, e.g. `enhancement`). Priority: the board has no Priority field, so leave it.
