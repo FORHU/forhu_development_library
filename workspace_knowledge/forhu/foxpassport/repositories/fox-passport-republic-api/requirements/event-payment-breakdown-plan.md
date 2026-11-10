@@ -3,7 +3,7 @@ title: Event payment breakdown — per-category commission, FoxPassport fee and 
 status: draft
 created: 2026-11-06
 created_by: averie-gaspar
-updated: 2026-11-06
+updated: 2026-11-10
 updated_by: []
 ---
 
@@ -143,12 +143,14 @@ totals. Every event path calls it:
 ```json
 {
   "lines": [
-    { "kind": "venue", "category": "beach_resort", "foxerId": "…", "price": 10000,
+    { "kind": "venue", "category": "beach_resort", "foxerId": "…", "quantity": 1,
+      "unitPrice": 10000, "price": 10000,
       "commissionPct": 10, "commission": 1000,
-      "platformFeePct": 5, "platformFee": 500, "processingFee": 300, "lineTotal": 11800 }
+      "platformFeePct": 5, "platformFee": 500,
+      "processingFeePct": 3, "processingFee": 300, "lineTotal": 11800 }
   ],
-  "itemsTotal": 15000, "commissionTotal": 1750,
-  "platformFee": 800, "processingFee": 450, "total": 18000, "currency": "PHP"
+  "itemsTotal": 15000, "commissionTotal": 1500,
+  "platformFee": 800, "processingFee": 450, "total": 17750, "estimatedTotal": 17750, "currency": "PHP"
 }
 ```
 
@@ -193,7 +195,7 @@ Then the five repo checks: `pnpm validate`, `pnpm validate:rbac`, `pnpm lint`, `
 
 | # | Question | Assumed until answered |
 |---|---|---|
-| Q1 | **What is a "category"** for the admin's FoxPassport fee? The item type (venue / gear / service / performer), or the listing's own category (e.g. `beach_resort`, `catering`, `dj`)? | The listing's own category slug, with the item type as the fallback. |
+| Q1 | **What is a "category"** for the admin's FoxPassport fee? The item type (venue / gear / service / performer), or the listing's own category (e.g. `beach_resort`, `catering`, `dj`)? | The listing's own category slug, with the item type as the fallback. **Handled in T3 (2026-11-09):** rules can name the item type (`category`), the listing category under it (`subcategory`), or neither (default); the most specific wins, so either answer works without a code change. |
 | Q2 | "The fee is set by the foxers per category": does a Foxer set anything besides their price, or is the fee rate admin-only? | Foxers set their price; only the admin sets the fee rate. |
 | Q3 | Stripe's real fee is not exactly 3% (it adds a fixed amount per charge, and international cards cost more), and Stripe keeps its fee when a payment is refunded. Who absorbs the difference? | FoxPassport absorbs it. |
 | Q4 | Is the 3% one fixed rate, or should the admin be able to change it (per category)? | A config value of 3%, the same for every category. |
