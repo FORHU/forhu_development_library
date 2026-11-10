@@ -21,7 +21,7 @@ owner: Luwijiiiiiiii
 - **Next steps:**
   1. Optional follow-up: `EXPLAIN ANALYZE` before/after for the chat-open, inbox and unread-count queries on a database with the migration (not run before merge; see Known limitations).
   2. Tier 2 indexes (Venue, File, Event, Booking) as a separate task if wanted.
-- **Working branches:** library: `docs/Luwijiiiiiiii-foxpassport-workspace` (pull request: see library PR below); `fox-passport-republic-api`: `perf/add-missing-db-indexes` (PR https://github.com/FORHU/fox-passport-republic-api/pull/294, merged to `staging`), working tree clean
+- **Working branches:** library: `docs/Luwijiiiiiiii-foxpassport-workspace` (PR https://github.com/FORHU/forhu_development_library/pull/128, merged to `staging`); `fox-passport-republic-api`: `perf/add-missing-db-indexes` (PR https://github.com/FORHU/fox-passport-republic-api/pull/294, merged to `staging`), working tree clean
 - **Issues:** `fox-passport-republic-api#284` (https://github.com/FORHU/fox-passport-republic-api/issues/284), board status `Dev - Done`, closed (merged to staging)
 - **Blockers and open questions:** none. API #238 (rmValdez) also adds Prisma migrations; it now merges after this one and should check migration order.
 - **Last verified:** 2026-11-10

@@ -15,7 +15,7 @@ owner: Luwijiiiiiiii
 - **State:** in progress
 - **Next step:** install `build/app/outputs/flutter-apk/app-release.apk` on a device and check that it launches; then mark done and open the PR to `staging`.
 - **Done so far:** release build fixed and verified locally (commit `159d373`); PR #372 opened to `staging`; CI `build_and_test` passed (Luwijiiiiiiii, 2026-11-10).
-- **Branches:** library: `docs/Luwijiiiiiiii-foxpassport-workspace`; `fox-passport-republic-mobile`: `fix/release-build-stripe-lint` (from `origin/staging`), working tree clean
+- **Branches:** library: `docs/Luwijiiiiiiii-foxpassport-workspace` (PR https://github.com/FORHU/forhu_development_library/pull/128, merged to `staging`); `fox-passport-republic-mobile`: `fix/release-build-stripe-lint` (from `origin/staging`), working tree clean
 - **PR:** https://github.com/FORHU/fox-passport-republic-mobile/pull/372 (to `staging`): Open, awaiting review. CI `build_and_test`: passed (4m59s).
 - **Blockers:** none; on-device check pending.
 - **Last verified:** 2026-11-10
