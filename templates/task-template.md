@@ -25,6 +25,7 @@ link to historical details rather than copying them.
 - **Next steps:** ordered actions, starting with the very next action
 - **Working branches:** library: `<branch>` (pull request: <link or none>); `<repo-name>`:
   `<branch>`; working tree clean or uncommitted changes
+- **PR mode:** `auto` | `manual` (visibility: `ready` | `draft`; inherits from repository/project README unless overridden for this feature/issue via `/configure-pr`)
 - **Issues:** `<repo-name>#<number>` (<issue URL>), board status `<option>`; or none
 - **Blockers and open questions:**
 - **Last verified:** YYYY-MM-DD
