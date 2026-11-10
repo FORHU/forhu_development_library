@@ -98,4 +98,3 @@ Board #29 (FORHU). Status `To-Do` (`In progress` once someone starts). Size from
 - C: Provider responses carry `specialties: [{ slug, name }]`; the apply and profile endpoints accept `specialties: string[]` (catalog slugs, at least one); search and the leaderboard accept `specialty=<slug>`.
 
 **Labels:** use only existing ones (check `gh label list` per repo, e.g. `enhancement`). Priority: the board has no Priority field, so leave it.
-
