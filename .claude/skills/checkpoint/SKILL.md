@@ -19,8 +19,9 @@ The user saying "checkpoint" or "turning point", or running `/checkpoint`, autho
 **Task completion** (a task's state became `done` this session, verified as in
 [AGENTS.md](../../../AGENTS.md) step 8) authorizes, without asking the developer:
 
-- In each code repository the task touched: commit on its task branch, push it, and open its
-  pull request to `staging` with `Closes #<issue>` (step 4). Never merge it.
+- In each code repository the task touched, governed by the task/repository/project **PR mode** (`auto` vs. `manual`, configured via [configure-pr](../configure-pr/SKILL.md); defaults to `auto` if not recorded):
+  - **`auto`:** commit on its task branch, push it, and open its pull request to `staging` with `Closes #<issue>` (step 4). Never merge it.
+  - **`manual`:** run all required verification checks and report that the feature/issue branch is verified and ready, but **do not auto-open the code repository PR** (wait until the developer explicitly runs `/commit-pr-workspace` or asks to open a PR).
 - The full library integration (step 8, Steps 1–10).
 
 If checks failed, were skipped, or are blocked, the task isn't `done`: report it and open no
@@ -86,11 +87,10 @@ no AI attribution: no `Co-Authored-By`, no "Generated with" lines.
 4. **Code clones.** For each clone in `active_workspace/` with changes, report its branch and
    uncommitted work. Commit, push, or open a pull request there only if the user named that
    repository or a task touching it completed, following its own rules (branch from and target
-   the branch its `AGENTS.md` says, such as `staging`). For a completed task, run the
-   [commit-pr-workspace](../commit-pr-workspace/SKILL.md) procedure for each repository it
-   touched (checks, commit, push, pull request to `staging` with `Closes #<issue>`, CI, never
-   merged); if that procedure stops on a failing check, the task isn't `done`. Record the
-   branch, and the pull request link, on the task either way.
+   the branch its `AGENTS.md` says, such as `staging`). For a completed task, check its **PR mode** (`auto` vs. `manual`, resolved from the task record $\rightarrow$ repository README $\rightarrow$ project README $\rightarrow$ `auto` default):
+   - **`auto`:** run the [commit-pr-workspace](../commit-pr-workspace/SKILL.md) procedure for each repository it touched (checks, commit, push, pull request to `staging` with `Closes #<issue>`, CI, never merged).
+   - **`manual`:** run all required verification checks (step 3 of `commit-pr-workspace`), leave the pull request unopened, and record `PR: Pending manual creation (/commit-pr-workspace)` on the task record unless the user explicitly asked to open a PR in this request.
+   If verification stops on a failing check, the task isn't `done`. Record the branch, and the pull request link (or manual-PR status), on the task either way.
 5. **Review the library diff** (`git status`, `git diff`, including untracked files) for
    secrets, credentials, and sensitive data. If any are found, stop and report.
    - **Deleted, moved, or renamed documents:** `git diff -M --name-status --diff-filter=DR HEAD`

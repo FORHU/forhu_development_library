@@ -37,8 +37,9 @@ Nothing is committed or pushed here; that happens at a checkpoint, and the user 
      2. Limit this copy to this project's documents via sparse-checkout (step 4) using that `<group>` and `<name>`, hiding all other projects.
      3. Inspect the project's repository registry in `workspace_knowledge/<group>/<name>/README.md` (the **Repositories** table).
      4. For each registered repository: check if `active_workspace/<repo-name>/` exists. If missing, ask authorization to clone it (`git clone <url> active_workspace/<repo-name>`). If already present, inspect it to verify its remote URL matches.
-     5. Run validation (step 7).
-     6. Report that the local copy of `<name>` is fully configured and ready to work on. Output a prominent CLI readiness banner informing the developer that everything is integrated and development can begin:
+     5. **PR Management Q&A (if not yet configured):** Check if `workspace_knowledge/<group>/<name>/README.md` already records a **PR mode** (`auto` or `manual`). If not recorded yet, ask the developer how they want to manage pull requests for features/issues in this project (or run the [configure-pr](../configure-pr/SKILL.md) Q&A: **`auto`** to automatically open a PR to `staging` when a feature/issue is verified `done` at `/checkpoint`, or **`manual`** to wait until `/commit-pr-workspace` is explicitly run; overridable per feature/issue).
+     6. Run validation (step 7).
+     7. Report that the local copy of `<name>` is fully configured and ready to work on. Output a prominent CLI readiness banner informing the developer that everything is integrated and development can begin:
         ```
         ================================================================================
         [OK] INITIAL SETUP COMPLETE - ALL SYSTEMS INTEGRATED
@@ -51,13 +52,14 @@ Nothing is committed or pushed here; that happens at a checkpoint, and the user 
               * <repo-1> (<url>)
               * <repo-2> (<url>)
           [v] Connection: Linked to GitHub Project board and issue tracker
+          [v] PR Mode: <auto | manual> (per feature/issue, configurable via /configure-pr)
 
         >>> IT IS NOW OK TO DEVELOP! <<<
         The library, repositories, and project connections are fully integrated.
         Next Step: Run `/start-task` to link a GitHub issue and begin coding.
         ================================================================================
         ```
-        Stop here (no new files or commits needed).
+        Stop here (no new files or commits needed unless PR mode was newly recorded).
 3. **Ask for the group.** (New projects only) List the existing groups
    (`git ls-tree -d --name-only HEAD:workspace_knowledge`) and ask whether the project joins
    one of them or a new one. For a new group, ask its name (lowercase kebab-case). Never guess
@@ -108,9 +110,14 @@ Nothing is committed or pushed here; that happens at a checkpoint, and the user 
      linked to, then confirm with the developer, or ask). Record the board and its status
      mapping; `None` if the developer says it has none (offer to create one in the standard
      layout only if they want one); `Pending` if the developer doesn't know yet.
+   - **PR Management Q&A** (see [configure-pr](../configure-pr/SKILL.md)): ask how pull requests should be created for features/issues in this project:
+     - **`auto` (Recommended):** Automatically commit, push, and open the PR to `staging` (`Closes #<issue>`) when a feature/issue task is verified `done` at `/checkpoint`.
+     - **`manual`:** Do not auto-open the PR when a task is `done`; wait until `/commit-pr-workspace` (or "open a PR") is explicitly requested.
+     - **Visibility:** `ready` (default) or `draft` (`--draft`).
+     Record `- **PR mode:** <auto | manual> (visibility: <ready | draft>)` under `## Constraints and conventions` in the project `README.md` (and under `## Branch and pull request rules` in each repository's `README.md` if overridden per repository).
    - For each registered repository, `workspace_knowledge/<group>/<name>/repositories/<repo-name>/README.md`
      from `templates/repository-template.md`, filled from what step 5 inspected (role, the
-     commands and branch rules its own instructions define, where its docs live), everything
+     commands and branch rules its own instructions define, PR mode, where its docs live), everything
      else `Pending`.
    - A row in `workspace_knowledge/<group>/README.md`. For a new group, create that README
      and add the group to `workspace_knowledge/README.md`.
@@ -122,7 +129,7 @@ Nothing is committed or pushed here; that happens at a checkpoint, and the user 
      `git add -A --dry-run` lists no file inside a clone.
    - Links resolve, no template placeholders remain, `git diff --check` is clean.
 8. **Report** the group, each repository's role and starting branch, the project's board,
-   what was cloned, the files changed on `docs/<dev>-<name>-workspace`, and validation results.
+   the configured PR mode (`auto` or `manual`), what was cloned, the files changed on `docs/<dev>-<name>-workspace`, and validation results.
    Output a prominent CLI readiness banner informing the developer:
    ```
    ================================================================================
@@ -136,6 +143,7 @@ Nothing is committed or pushed here; that happens at a checkpoint, and the user 
          * <repo-1> (<url>)
          * <repo-2> (<url>)
      [v] Connection: Linked to GitHub Project board and issue tracker
+     [v] PR Mode: <auto | manual> (per feature/issue, configurable via /configure-pr)
 
    >>> IT IS NOW OK TO DEVELOP! <<<
    The library, repositories, and project connections are fully integrated.

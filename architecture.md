@@ -716,17 +716,25 @@ repository's own instructions while working in it.
 
 The library is never loaded in full by default.
 
-### 11.3 Progressive loading strategy
+### 11.3 Progressive Context Loading Standard (Engineering Principle)
 
-To keep token usage lean and prevent cognitive overload, agents follow a 4-layer progressive loading model:
+To maximize tokens spent doing actual development rather than rereading instructions, the library establishes **Progressive Context Loading** as a permanent engineering standard across all workflows, commands, and skills.
 
-- **Layer 1 — Always Loaded (Global Instructions):** Minimal, stable rules in `AGENTS.md` and safety boundaries. Loaded automatically by the tool. (Target budget: 500–1,200 tokens).
-- **Layer 2 — Task Routing:** The target project `README.md` and the specific `repositories/<repo-name>/README.md` for repositories touched by the task. Loaded to understand repository roles, conventions, and test commands. (Target budget: 300–800 tokens).
-- **Layer 3 — Task-Specific Context:** Only the specific requirements (`requirements/<area>.md`), architectural decisions (`decisions/NNNN-<name>.md`), and source code files directly relevant to the task. (Target budget: 1,000–3,000 tokens).
-- **Layer 4 — Recovery Context:** When resuming work, load only the top **Status and resume point** section of the task record. (Target budget: 300–800 tokens).
-- **Unrelated documentation:** Never loaded (0 tokens).
+The standard defines 9 core rules:
 
-**Core Rule:** Being referenced or linked by a document does *not* mean that file must be loaded immediately. Retrieve referenced files only when their specific contents are required to solve the task.
+1. **Essential Global Instructions Only:** Initially load only minimal baseline rules (`AGENTS.md`, budget: 500–1,000 tokens).
+2. **Scope Before Reading:** Identify the actual task and affected repositories before retrieving additional documentation.
+3. **Repository Instruction Deduplication:** In code repositories, prefer `AGENTS.md`; fallback to `CLAUDE.md` only if `AGENTS.md` is absent. **Never load both.**
+4. **Targeted Routing:** Read repository and project README files only when necessary for setup, commands, or architectural mapping (budget: 300–800 tokens).
+5. **Task-Specific Relevance:** Load only requirements, ADRs, and references directly relevant to the current task (Layer 3, budget: 1,000–3,000 tokens).
+6. **Inspect Status Before History:** Inspect task front matter `status:` first. Read top **Status and resume point** only for active tasks (`in progress`, `blocked`). Never load completed task histories (`status: done`) unless explicitly requested.
+7. **Issue Summaries:** Summarize external issue discussions, objectives, and acceptance criteria; never dump raw JSON or lengthy comment threads into context.
+8. **Never Reread:** Never reload documentation or instructions already present in the active session context.
+9. **On-Demand Progressive Expansion:** Load additional documentation progressively only when a concrete technical need arises.
+
+**Initial Context Target:** Skills should aim for under 5% initial context consumption before development begins.
+
+**Core Rule:** Being referenced or linked by a document does *not* mean that file must be loaded immediately. Retrieve referenced files only when their specific contents are required to solve the task. Do not remove essential safety, development, or quality requirements to reduce token consumption.
 
 ### 11.4 Context budget guidelines
 
@@ -850,17 +858,27 @@ Rules:
   coding conventions, test and build commands, and branch and pull request rules. Repositories
   in one project may differ (for example a TypeScript API and web app with a Flutter mobile
   app), and adding a project in a new language changes nothing here.
-- Agents read a repository's instruction files before working in it, because they aren't
-  always loaded automatically: Claude Code loads `CLAUDE.md` files but not `AGENTS.md`, and
-  some repositories have only `AGENTS.md`. Where a
-  repository has no instructions, agents follow its existing code and configuration instead
-  of introducing conventions.
+- Agents read a repository's primary instruction file before working in it: prefer
+  `AGENTS.md` if present; fallback to `CLAUDE.md` only if `AGENTS.md` is absent. **Never load both.**
+  Where a repository has no instructions, agents follow its existing code and configuration
+  instead of introducing conventions.
 - **Conflicts:** a repository's rules win on how its code is written, tested, branched, and
   reviewed; the library's rules win on permissions and safety (when to commit, push, open pull
   requests, never merging, and never committing to or pushing a protected branch, section 14),
   so the stricter rule always applies. A
   repository rule that needs something the library forbids, such as new documentation inside
   the repository, is put to the user instead of being decided by the agent.
+
+### 12.1 Cross-skill progressive context loading standard
+
+Every skill in `.claude/skills/` must adhere to Progressive Context Loading as a permanent engineering standard:
+
+- **Load on actual necessity:** Skills must never load full repository trees, unlinked templates, or broad documentation upfront.
+- **Scope first:** Confirm project and affected repositories before issuing file reads.
+- **Instruction deduplication:** Never load both `AGENTS.md` and `CLAUDE.md`.
+- **Metadata before body:** Read task YAML front matter or inspect status (`status: in progress` / `status: blocked`) before reading task bodies; skip `status: done` tasks.
+- **Summarize external outputs:** Extract only the necessary fields from issues, pull requests, and commit logs.
+- **Initial overhead under 5%:** Keep initial context consumption under 5% so the majority of tokens are preserved for code edits, test execution, and verification.
 
 ## 13. Code repositories and documentation ownership
 
@@ -880,7 +898,7 @@ Git repository with its own history and remote. This library ignores them, so:
 | Project-wide architecture, requirements, feature and task records, engineering decisions, cross-repository implementation details, completed work, status | `workspace_knowledge/` |
 | Documentation that already exists in a code repository (its README, setup steps, API references, team rules) | The code repository. Agents edit it only when the task requires; they never add new documentation files there unless the user explicitly asks |
 | Technical explanations that apply beyond one project | `knowledge/` |
-| Agent workflow skills (`/start-task`, `/checkpoint`, `/resume`, `/sync-workspace`, `/create-issue`, `/add-project`, `/code-reviewer`, `/commit-pr-workspace`, `/commit-merge-library`) | This library's `.claude/skills/` only. Code repositories carry none: agents never add them, and remove existing ones only when the user asks, through that repository's own pull request |
+| Agent workflow skills (`/start-task`, `/checkpoint`, `/resume`, `/sync-workspace`, `/create-issue`, `/add-project`, `/code-reviewer`, `/commit-pr-workspace`, `/commit-merge-library`, `/configure-pr`) | This library's `.claude/skills/` only. Code repositories carry none: agents never add them, and remove existing ones only when the user asks, through that repository's own pull request |
 | A repository's own coding, test, and branch rules (`AGENTS.md`, `CLAUDE.md`, `.github/copilot-instructions.md`) | The code repository. They stay, and agents read them before working there |
 
 Code repositories stay free of the user's documentation: no notes, task records, resume points,
@@ -1038,17 +1056,16 @@ repositories (for example, "checkpoint, and commit the API" or `commit project <
 completion (below). A narrower request (such as `commit library` without push/PR, or naming specific
 operations/repositories) overrides the default library workflow and authorizes only what is explicitly specified.
 
-**Task completion opens the pull requests.** When a task is verified `done` (section 4.4), the
-developer is not asked for a pull request; finishing the task is the authorization. The agent:
+**Task completion and PR mode (`auto` vs. `manual`).** Every feature or issue task has an effective **PR mode** (`auto` by default, or `manual`), configured during `/add-project` onboarding or at any time via [configure-pr](.claude/skills/configure-pr/SKILL.md) (`/configure-pr`) at the project level, repository level, or per feature/issue task record (`templates/task-template.md`). When a task is verified `done` (section 4.4), finishing the task authorizes:
 
-1. In each code repository the task touched: commits on its task branch, pushes it, and opens its
-   pull request to `staging` with `Closes #<issue>`, then checks CI. It never merges a code pull
-   request; review and merge are done by people on GitHub.
+1. In each code repository the task touched:
+   - If **PR mode is `auto`** *(default)*: commits on its task branch, pushes it, and opens its pull request to `staging` with `Closes #<issue>`, then checks CI. It never merges a code pull request; review and merge are done by people on GitHub.
+   - If **PR mode is `manual`**: runs all required verification checks and records that the feature/issue branch is ready, but waits for the developer to explicitly run `/commit-pr-workspace` (or ask to open a PR) before pushing and opening the code pull request.
 2. Runs the full library integration (section 15.1, step 8): opens the library pull request to
    `staging`, resolves safe conflicts, verifies CI, and auto-merges in project copies.
 
 If checks failed, were skipped, or are blocked, the task is not `done`: the agent reports it and
-opens nothing. So each finished task produces one pull request per code repository and one
+opens nothing. So each finished task produces one pull request per code repository (automatically in `auto` mode, or on demand via `/commit-pr-workspace` in `manual` mode) and one
 library pull request.
 
 Apart from task completion, agents never commit, push, or open pull requests on their own, and
@@ -1097,7 +1114,8 @@ The architecture enforces a strict division of responsibility across development
 | PR update | Update PR, but do not merge |
 | Conflict detection | Check and report |
 | `/checkpoint` (mid-task) | Commit and push the developer branch only |
-| Task verified `done` | Open each touched code repository's PR (never merged), then run `/checkpoint` integration: fetch staging, resolve safe conflicts, validate, and auto-merge (project copies only; core library PRs merged manually) |
+| Task verified `done` (`PR mode: auto`) | Open each touched code repository's PR (never merged), then run `/checkpoint` integration: fetch staging, resolve safe conflicts, validate, and auto-merge (project copies only; core library PRs merged manually) |
+| Task verified `done` (`PR mode: manual`) | Verify code repository checks without auto-opening code PRs (wait for explicit `/commit-pr-workspace`), then run `/checkpoint` library integration |
 | Manual PR merge | Governed by repository permissions and policy (code PRs, human delivery to `main`) |
 
 **The Integration Axiom:**
