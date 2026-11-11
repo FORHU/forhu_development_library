@@ -1,13 +1,15 @@
 ---
 title: Rewards revision (Tokens, Paws, milestones, Provider specialties, no XP)
-status: draft
+status: deprecated
 created: 2026-11-10
 created_by: rmValdez
-updated: 2026-11-10
-updated_by: []
+updated: 2026-11-11
+updated_by: [rmValdez]
 ---
 
 # Rewards revision: Tokens, Paws, milestones and Provider specialties
+
+> **Deprecated 2026-11-11.** Approved by the product owner and merged into the canonical [rewards spec](xp-and-coins.md). Read that file; this one is kept as the record of the revision.
 
 A full revision of the approved [XP, Coins, ranks, achievements and leaderboards](xp-and-coins.md) spec, from the team whiteboard session on 2026-11-10 and rmValdez's answers the same day. Where the two disagree, this file wins. Once the owner approves it, `xp-and-coins.md` is rewritten to match and this file is marked `deprecated`.
 
