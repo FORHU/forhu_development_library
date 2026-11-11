@@ -4,7 +4,7 @@ status: active
 updated: 2026-11-11
 created_by: rmValdez
 updated_by: []
-applied_by: [rmValdez]
+applied_by: [rmValdez, eyyannnn]
 ---
 
 # Rewards revision approved — Tokens and Paws replace XP; start Stage 1
