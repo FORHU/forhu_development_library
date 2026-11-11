@@ -32,7 +32,7 @@ Shared files (rules, skills, templates) change first in the maintainer's `develo
 
 6. **Canonical docs:** Search first; update canonical files rather than duplicating.
 7. **Layout:** Specs/tasks/reports/deliverables in `workspace_knowledge/<group>/<project>/` (multi-repo at project root, single-repo in `repositories/<repo>/`); reusable knowledge in `knowledge/`. No docs in clones.
-   - *Feature plans:* Use [`/deliverables`](.claude/skills/deliverables/SKILL.md) to scaffold `deliverables/<name>/` (`architecture.md` + step-by-step `tasks.md`), keeping project `architecture.md` high-level.
+   - *Feature plans:* Use [`/deliverables`](.claude/skills/deliverables/SKILL.md) to scaffold `deliverables/<name>/` (`architecture.md` + `deliverables.md` + `diagrams.md`), keeping project `architecture.md` high-level.
    - *Per developer:* Tasks in `tasks/<github-username>/<task>.md`; reports in `report_summary/<github-username>/YYYY-MM-DD.md` (project level only). `requirements/`, `decisions/`, `deliverables/`, and READMEs stay shared. Never write in a teammate's folder.
 7b. **Library updates:** A shared change that needs a manual step from each developer also adds `library_updates/YYYY-MM-DD-<title>.md` ([format](library_updates/README.md)). `/resume` shows yours; applying one adds your login to its `applied_by`.
 8. **Tasks:** Track substantial work with `templates/task-template.md`. Mark `done` only when verified.
@@ -50,7 +50,7 @@ Shared files (rules, skills, templates) change first in the maintainer's `develo
     - **Staging-first:** Task PRs target `staging`.
     - **CI gate:** Run `gh pr checks <num>` on `staging` PRs. If `.github/workflows/` is missing, log `N/A (no CI)`. If workflows exist with no checks, treat as `BLOCKED (missing checks)`. Active checks must pass.
     - **Branches:** Project copies use `docs/<dev>-<project>-workspace` (`--no-track`). Full copies use `docs/<desc>`.
-    - **Shortcuts** (`developer_note.md`): `commit library`; `commit project [repo]`; `/commit-pr-workspace [repo]` (commit, push, and open PR without merging); `/commit-merge-library` (checkpoint with full integration now, before the task is done); `/configure-pr` (set `auto` or `manual` PR mode per project, repo, or feature/issue); `/deliverables [name]` (scaffold feature architecture and step-by-step tasks).
+    - **Shortcuts** (`developer_note.md`): `commit library`; `commit project [repo]`; `/commit-pr-workspace [repo]` (commit, push, and open PR without merging); `/commit-merge-library` (checkpoint with full integration now, before the task is done); `/configure-pr` (set `auto` or `manual` PR mode per project, repo, or feature/issue); `/deliverables [name]` (scaffold feature architecture, step-by-step deliverables, and plain-language diagrams).
 12. **Checkpoints:** Run [`/checkpoint`](.claude/skills/checkpoint/SKILL.md) to save resume points, commit, and push. When a task completed, it also opens the PRs, resolves safe conflicts, verifies CI, auto-merges project copies (or leaves the PR for core review), and syncs.
 13. **Resuming:** Run [`/resume`](.claude/skills/resume/SKILL.md) to fetch, sync `staging`, inspect resume points, and continue.
 14. **Human author:** Commits/PRs show human user as author. No AI attribution or co-author trailers.
