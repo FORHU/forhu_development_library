@@ -67,6 +67,8 @@ architecture documentation when needed.
 Lasting project rules: authentication, permissions, API conventions, database requirements,
 deployment, testing. Link to detailed specifications instead of duplicating them.
 
+- **PR mode:** `auto` | `manual` (visibility: `ready` | `draft`) — controls whether verified `done` tasks automatically open code PRs to `staging` at `/checkpoint` (`auto`) or wait for an explicit `/commit-pr-workspace` request (`manual`). Overridable per repository or per feature/issue task via `/configure-pr`.
+
 ## Team
 
 Everyone who works on this project, added by their agent the first time they start a session

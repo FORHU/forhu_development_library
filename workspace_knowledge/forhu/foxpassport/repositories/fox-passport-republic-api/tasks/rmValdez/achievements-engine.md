@@ -1,7 +1,7 @@
 ---
 title: BE — Gamification Achievements Engine: Milestone Progress, Multi-Tier Badges & Automation
-status: active
-updated: 2026-11-06
+status: done
+updated: 2026-11-09
 created_by: rmValdez
 updated_by: [rmValdez]
 owner: rmValdez
@@ -13,7 +13,7 @@ Saved in: `workspace_knowledge/forhu/foxpassport/repositories/fox-passport-repub
 
 ## Status and resume point
 
-- **State:** in progress
+- **State:** done
 - **Done so far:**
   - Fast-forwarded and branched `feat/achievements-engine` from latest `origin/staging` (`af7e14d`). (rmValdez, 2026-11-06)
   - Implemented `AchievementRepo` with aggregation queries for citizen & Foxer operational metrics. (rmValdez, 2026-11-06)
@@ -33,7 +33,7 @@ Saved in: `workspace_knowledge/forhu/foxpassport/repositories/fox-passport-repub
   - Web App: `feat/ranks-badges-foxer-reputation` (PR #239)
 - **Issues:** Pending issue link
 - **Blockers and open questions:** None
-- **Last verified:** 2026-11-06
+- **Last verified:** 2026-11-09 (PR merged into `staging`)
 
 ## Objective
 
