@@ -14,13 +14,15 @@ owner: rmValdez
 - **State:** in progress
 - **Done so far:**
   - Branch created from `origin/staging` `9f742f3`. api#298 moved to `In progress` on board #29. (rmValdez, 2026-11-11)
+  - D0: contract note posted on api#298. (rmValdez, 2026-11-11)
+  - D1 and D3, uncommitted: `RewardService.grant` and `reverse` pay and reverse Tokens only, and ledger rows record `xp: 0`. `GrantRewardResult` is `{ coinsAwarded, isIdempotentReplay? }`. The wallet drops `level`, `rank` and `history[].xp`; the catalog drops `minLevel` and `levelQualified`; redeem has no level check. Every direct `awardXP` and `OrganizerXpService` call is removed (achievement, admin approvals, asset, service and venue bookings, event completion, check-ins, investment, venue upload). Badges and specialization checks next to those calls are kept. Helpful votes and Foxer posts paid XP only, so their grant calls were removed. `awardXP` and `organizer-xp.service.ts` are left uncalled (`@deprecated`), to be deleted with Ian's rank removal. (rmValdez, 2026-11-11)
+    - Checks: validate, validate:rbac, lint, build pass; test 146 files, 1906 passed, against a throwaway Postgres 16 (`postgres:16` on port 55432, `prisma migrate deploy`). Without it, about 30 database specs fail on `foxpassport_dev_test does not exist`.
+    - Side effects of stopping `awardXP`: no more level-based perks, rank badges, rank-up Coins, or the Venue "District Champion" and "Grand Mayor" level badges. The perks question is open with the owner.
 - **Next steps:**
-  1. D0 done: contract note posted on api#298 (2026-11-11).
-  2. D1: `RewardService.grant` pays Tokens only; remove `PassportSvc.awardXP` (`passport.service.ts:164`) and its callers; drop XP, level and rank from `GrantResult` and the action responses.
-  3. D2 and D3: a migration setting the Foxer-only `RewardRule` rows inactive; drop the `minLevel` check.
-  4. D4 and D5: `VOUCHER_RETURN` plus `src/jobs/voucher-return.job.ts`; Token history endpoint; confirm there is no manual grant path.
-  5. D9: run `pnpm validate`, `validate:rbac`, `lint`, `test` and `build`, then `/code-reviewer`.
-- **Working branches:** library: `docs/rmValdez-foxpassport-workspace` (no PR); `fox-passport-republic-api`: `feat/rr-1-tokens-only-grants` (no upstream yet), clean
+  1. D2: a migration setting the Foxer-only `RewardRule` rows inactive (review the SQL first).
+  2. D4 and D5: `VOUCHER_RETURN` plus `src/jobs/voucher-return.job.ts`; Token history endpoint; confirm there is no manual grant path.
+  3. D9: rerun the five checks, then `/code-reviewer`, commit, and open the PR to `staging` (`Part of #298`).
+- **Working branches:** library: `docs/rmValdez-foxpassport-workspace` (no PR); `fox-passport-republic-api`: `feat/rr-1-tokens-only-grants` (no upstream yet), uncommitted D1 and D3 changes (22 files)
 - **PR mode:** `auto` (none recorded; default) (visibility: `ready`). The PR to `staging` says `Part of #298`, or `Closes #298` if it merges after Ian's `feat/rr-1-retire-xp-reads`.
 - **Issues:** `fox-passport-republic-api#298` (https://github.com/FORHU/fox-passport-republic-api/issues/298), board status `In progress`
 - **Blockers and open questions:** none. Ian (eyyannnn) takes D6 to D8 on his own branch. Both branches edit `passport.service.ts`: this branch owns `awardXP` and its callers, and this PR merges first.
