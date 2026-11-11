@@ -47,6 +47,46 @@ Detailed impact assessment of how this feature touches and coexists with existin
 
 ## 4. Architectural Data Flow & Topology
 
+### 4.1 Structural Component & Boundary Diagram
+
+```mermaid
+flowchart TD
+  subgraph UI_Layer["UI & Presentation Layer"]
+    View["Feature Views & Pages"]
+    Component["Feature UI Components"]
+    Shell["App Shell / Navigation"]
+    
+    Shell -->|"renders slot / navigation link"| Component
+    View -->|"renders"| Component
+  end
+
+  subgraph Server_Layer["Server Action & Feature Service Layer"]
+    Action["Server Action (auth & validation gate)"]
+    Service["Feature Domain Service"]
+
+    Component -->|"invokes mutation / query"| Action
+    Action -->|"calls business logic"| Service
+  end
+
+  subgraph Data_Layer["Data & Persistence Layer"]
+    DB["Database / Tables"]
+    Cache["External API / Cache"]
+
+    Service -->|"queries / mutations"| DB
+    Service -->|"fetch / revalidate"| Cache
+  end
+
+  classDef ui fill:#e0f2fe,stroke:#0284c7,stroke-width:2px;
+  classDef server fill:#fef3c7,stroke:#d97706,stroke-width:2px;
+  classDef data fill:#f3e8ff,stroke:#7e22ce,stroke-width:2px;
+
+  class View,Component,Shell ui;
+  class Action,Service server;
+  class DB,Cache data;
+```
+
+### 4.2 Runtime Sequence Diagram
+
 ```mermaid
 sequenceDiagram
   autonumber
@@ -54,7 +94,7 @@ sequenceDiagram
   participant UI as Feature UI Component
   participant Action as Server Action
   participant Service as Core Feature Service
-  participant Shared as Shared DB / GitHub API
+  participant Shared as Shared DB / External API
 
   User->>UI: Interacts with feature
   UI->>Action: Invoke Server Action
