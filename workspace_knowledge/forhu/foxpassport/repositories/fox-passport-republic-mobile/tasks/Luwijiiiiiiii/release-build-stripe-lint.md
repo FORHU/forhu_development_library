@@ -2,9 +2,9 @@
 title: Fix release APK build failing on Stripe lint
 status: in progress
 created: 2026-11-10
-updated: 2026-11-10
+updated: 2026-11-11
 created_by: Luwijiiiiiiii
-updated_by: []
+updated_by: [Luwijiiiiiiii]
 owner: Luwijiiiiiiii
 ---
 
@@ -13,13 +13,13 @@ owner: Luwijiiiiiiii
 ## Status and resume point
 
 - **State:** in progress
-- **Next step:** install `build/app/outputs/flutter-apk/app-release.apk` on a device and check that it launches; then mark done and open the PR to `staging`.
-- **Done so far:** release build fixed and verified locally (commit `159d373`); PR #372 opened to `staging`; CI `build_and_test` passed (Luwijiiiiiiii, 2026-11-10).
-- **Branches:** library: `docs/Luwijiiiiiiii-foxpassport-workspace` (PR https://github.com/FORHU/forhu_development_library/pull/128, merged to `staging`); `fox-passport-republic-mobile`: `fix/release-build-stripe-lint` (from `origin/staging`), working tree clean
-- **PR:** https://github.com/FORHU/fox-passport-republic-mobile/pull/372 (to `staging`): Open, awaiting review. CI `build_and_test`: passed (4m59s).
+- **Next step:** install `build/app/outputs/flutter-apk/app-release.apk` on a device and check that it launches; then mark the task done (the PR is already merged).
+- **Done so far:** release build fixed and verified locally (commit `159d373`); PR #372 opened to `staging`; CI `build_and_test` passed (Luwijiiiiiiii, 2026-11-10). PR #372 merged to `staging` by rmValdez on 2026-11-10; local branch fast-forwarded to `f8222d8` (Luwijiiiiiiii, 2026-11-11).
+- **Branches:** library: `docs/Luwijiiiiiiii-foxpassport-workspace` (PR https://github.com/FORHU/forhu_development_library/pull/128, merged to `staging`); `fox-passport-republic-mobile`: `fix/release-build-stripe-lint` (from `origin/staging`), working tree clean, 1 commit ahead of origin (the staging merge commit `f8222d8`)
+- **PR:** https://github.com/FORHU/fox-passport-republic-mobile/pull/372 (to `staging`): Merged 2026-11-10 by rmValdez. CI `build_and_test`: passed (4m59s).
 - **Blockers:** none; on-device check pending.
-- **Last verified:** 2026-11-10
-- **Issues:** fox-passport-republic-mobile#371 — https://github.com/FORHU/fox-passport-republic-mobile/issues/371 (board #29: In progress). Related: #365 (FP-4c Provider build).
+- **Last verified:** 2026-11-11
+- **Issues:** fox-passport-republic-mobile#371 — https://github.com/FORHU/fox-passport-republic-mobile/issues/371 (board #29: Dev - Done; closed (merged to staging) 2026-11-11). Related: #365 (FP-4c Provider build).
 
 ## Objective
 
