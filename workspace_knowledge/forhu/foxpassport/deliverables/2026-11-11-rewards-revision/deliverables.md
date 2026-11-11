@@ -27,15 +27,15 @@ Every PR targets `staging`, says `Closes #<issue>` (RR-1's two PRs say `Part of 
 
 - [ ] **Phase 1: Contracts & Data Schema**
   - [x] **D0** (rmValdez, Wed 11): note listing every removed response field and endpoint, [posted on api#298](https://github.com/FORHU/fox-passport-republic-api/issues/298#issuecomment-6785869318).
-  - [ ] **D2** (rmValdez, Thu 12): migration setting the Foxer-only `RewardRule` rows `active = false` (not deleted); SQL reviewed first.
-  - [ ] **D4 schema** (rmValdez, Fri 13): `VOUCHER_RETURN` in `RewardLifecycleType`.
+  - [x] **D2** (rmValdez, Thu 12): migration `20261111120000_deactivate_foxer_only_reward_rules` sets `five_star_review` (the only rule paid to Foxers) `active = false`, row kept. Merged in api PR #307.
+  - [x] **D4 schema** (rmValdez, Fri 13): `VOUCHER_RETURN` in `RewardLifecycleType` (migration `20261111130000_add_voucher_return_lifecycle_type`). In [api PR #310](https://github.com/FORHU/fox-passport-republic-api/pull/310).
 
 - [ ] **Phase 2: Core Server Logic & API Endpoints**
   - RR-1 api#298, rmValdez, branch `feat/rr-1-tokens-only-grants`:
-    - [x] **D1** (Thu 12): `RewardService.grant`/`reverse` Tokens only; `awardXP` and Organizer XP calls removed; no XP, level or rank in action responses. Built and checked, not yet committed.
-    - [x] **D3** (Thu 12): no `minLevel` check in catalog or redeem. Built and checked, not yet committed.
-    - [ ] **D4** (Fri 13): nightly `src/jobs/voucher-return.job.ts` returns the full Token price of a voucher that expired unused, once per voucher.
-    - [ ] **D5** (Fri 13): Token history endpoint; confirm no route, admin action or script adds or edits a balance.
+    - [x] **D1** (Thu 12): `RewardService.grant`/`reverse` Tokens only; `awardXP` and Organizer XP calls removed; no XP, level or rank in action responses. Merged to `staging` in [api PR #307](https://github.com/FORHU/fox-passport-republic-api/pull/307).
+    - [x] **D3** (Thu 12): no `minLevel` check in catalog or redeem. Merged in api PR #307.
+    - [x] **D4** (Fri 13): nightly `src/jobs/voucher-return.job.ts` returns the full Token price of a voucher that expired unused, once per voucher. In api PR #310, with an integration test.
+    - [x] **D5** (Fri 13): `GET /rewards/me` is the Token history; release and reversal rows now show their booking. No route, admin action or script adds or edits a balance (checked). In api PR #310.
   - RR-1 api#298, Ian, branch `feat/rr-1-retire-xp-reads`:
     - [ ] **D6** (Thu 12): no level, rank or XP in passport, profile and feed responses; stop using `rank.service.ts` and `level-recompute.ts`. Only the read methods of `passport.service.ts`.
     - [ ] **D7** (Thu 12): remove `GET /leaderboard/citizens` and `GET /passport/leaderboard`; `GET /leaderboard/foxers` keeps working. Only the citizen route in `leaderboard.service.ts`.
@@ -45,14 +45,14 @@ Every PR targets `staging`, says `Closes #<issue>` (RR-1's two PRs say `Part of 
     - [ ] **I2** (Mon 16): add and remove specialties in profile settings; not the last one, not one with upcoming bookings.
     - [ ] **I3** (Mon 16): specialty filter in search; each specialty searchable on its own.
   - RR-2 api#299, rmValdez:
-    - [ ] **A1** (Mon 16): Top rated by Bayesian Paws; ties on completed bookings; minimum completed bookings from settings (default 3).
-    - [ ] **A2** (Mon 16): `paws`, `reviewCount`, `completedBookings`, `foxerSince` on leaderboard rows and Foxer profiles, "New" under 5 reviews; remove `rankTitle` and `level` from the Foxer rows.
+    - [x] **A1** (Mon 16): Top rated by Bayesian Paws; ties on completed bookings; minimum completed bookings from settings (default 3). In [api PR #312](https://github.com/FORHU/fox-passport-republic-api/pull/312); the prior and minimum are env settings until RR-8.
+    - [x] **A2** (Mon 16): `paws`, `reviewCount`, `completedBookings`, `foxerSince`, `isVerified` on leaderboard rows and Foxer profiles, "New" under 5 reviews; `rankTitle` removed from the Foxer rows (`starRating` kept for current clients). In api PR #312.
     - [ ] **A3** (Tue 17): specialty filter on `GET /leaderboard/foxers` (after I1).
 
 - [ ] **Phase 3: Frontend Client & UI Components**
   - RR-4 app#279, rmValdez:
-    - [ ] **J1** (Tue 17): remove XP bars, level chips, `RankBadge`, rank-up and the citizen leaderboard tab.
-    - [ ] **J2** (Tue 17): Coins → **Tokens** in every string; wallet and store without a level lock.
+    - [ ] **J1** (Tue 17): remove XP bars, level chips, `RankBadge`, rank-up and the citizen leaderboard tab. Citizen leaderboard tab removed in [app PR #283](https://github.com/FORHU/fox-passport-republic-app/pull/283); the passport and profile screens are next.
+    - [ ] **J2** (Tue 17): Coins → **Tokens** in every string; wallet and store without a level lock. Wallet and store merged first, in [app PR #282](https://github.com/FORHU/fox-passport-republic-app/pull/282) (merges before api #307); the remaining Coins wording and the wallet history mapping are in app PR #283.
     - [ ] **J3** (Thu 19): Paws and the Foxer card (Foxer since, Paws with review count, bookings, Verified); specialties in apply form, profile and search (after A2 and RR-3).
   - RR-5 mobile#373, Ian:
     - [ ] **E1** (Tue 17): remove XP, level, rank and the citizen board; Coins → Tokens (after D0 and I1).
@@ -66,7 +66,7 @@ Every PR targets `staging`, says `Closes #<issue>` (RR-1's two PRs say `Part of 
 - [ ] **Phase 5: Staging Review & Delivery Gate**
   - [ ] Commit as the human author (no AI trailer), push the task branch, open the PR to `staging`.
   - [ ] `gh pr checks <num>` green; the repository owner approves the merge.
-  - [ ] Order: rmValdez's RR-1 PR before Ian's; RR-2 before J3 and E2.
+  - [ ] Order: the web store fix (app PR #282) before api PR #307 (the store reads `levelQualified`/`minLevel`/`wallet.level`); rmValdez's RR-1 PR before Ian's; RR-2 before J3 and E2.
   - [ ] `staging` → `main` only when the team decides to deliver.
 
 ---
