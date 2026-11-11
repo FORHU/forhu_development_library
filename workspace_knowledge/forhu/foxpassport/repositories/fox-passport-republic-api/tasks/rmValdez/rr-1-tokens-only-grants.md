@@ -15,7 +15,7 @@ owner: rmValdez
 - **Done so far:**
   - Branch created from `origin/staging` `9f742f3`. api#298 moved to `In progress` on board #29. (rmValdez, 2026-11-11)
 - **Next steps:**
-  1. D0: draft the note listing every response field and endpoint RR-1 removes, from `reward.types.ts` (`GrantResult`), the action responses, `/passport/*` and `/leaderboard/citizens`. Post it on api#298 once rmValdez approves.
+  1. D0 done: contract note posted on api#298 (2026-11-11).
   2. D1: `RewardService.grant` pays Tokens only; remove `PassportSvc.awardXP` (`passport.service.ts:164`) and its callers; drop XP, level and rank from `GrantResult` and the action responses.
   3. D2 and D3: a migration setting the Foxer-only `RewardRule` rows inactive; drop the `minLevel` check.
   4. D4 and D5: `VOUCHER_RETURN` plus `src/jobs/voucher-return.job.ts`; Token history endpoint; confirm there is no manual grant path.
