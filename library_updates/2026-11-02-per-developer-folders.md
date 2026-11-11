@@ -4,7 +4,7 @@ status: active
 updated: 2026-11-02
 created_by: rmValdez
 updated_by: []
-applied_by: [rmValdez, As3l, Luwijiiiiiiii]
+applied_by: [rmValdez, As3l, Luwijiiiiiiii, eyyannnn]
 ---
 
 # Move to your own branch and your own task and report folders
