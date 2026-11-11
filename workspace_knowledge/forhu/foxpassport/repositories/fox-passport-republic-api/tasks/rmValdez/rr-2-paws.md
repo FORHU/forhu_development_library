@@ -1,6 +1,6 @@
 ---
 title: RR-2 Paws (Top rated by star rating, Foxer card fields)
-status: active
+status: archived
 updated: 2026-11-11
 created_by: rmValdez
 updated_by: []
@@ -11,7 +11,7 @@ owner: rmValdez
 
 ## Status and resume point
 
-- **State:** in progress
+- **State:** done
 - **Done so far:**
   - Branch `feat/rr-2-paws` from `origin/staging` `8ac2413`; api#299 moved to `In progress` on board #29. (rmValdez, 2026-11-11)
   - A1 and A2 (`799ba2c`), pushed; [api PR #312](https://github.com/FORHU/fox-passport-republic-api/pull/312) open to `staging` (`Part of #299`). Top rated ranks by `pawsRankingScore` (Bayesian), ties on completed bookings; `LEADERBOARD_PAWS_PRIOR` (5) and `LEADERBOARD_TOP_RATED_MIN_BOOKINGS` (3) in `config.ts`, env-backed until RR-8. Rows and the public reputation gain `paws`, `foxerSince`, `isVerified` (plus the existing `reviewCount`, `completedBookings`); `rankTitle` removed from Foxer rows (clients cope); `starRating` kept. `FoxerOperationalMetrics.avgRating` added; Trust untouched (Ian's D8). (rmValdez, 2026-11-11)
@@ -19,15 +19,13 @@ owner: rmValdez
   - Merged `origin/staging` into the branch (`5c6bc63`): one conflict in `leaderboard.service.ts` with Ian's #308 (citizen board removed). Kept both sides: his removal and this branch's Paws helper. Dropped the now-unused imports. Checks after: validate, validate:rbac, lint, build pass; test 154 files, 1973 passed. Pushed. (rmValdez, 2026-11-11)
   - api PR #312 merged to `staging` 2026-11-11 08:26 UTC. (rmValdez, 2026-11-11)
   - A3 on `feat/rr-2-specialty-filter` (from `staging` `b0e6684`), `a315093`, pushed; [api PR #323](https://github.com/FORHU/fox-passport-republic-api/pull/323) open (`Closes #299`). `GET /leaderboard/foxers?specialty=<slug>`, matched as search does (RR-3); in the cache key; echoed in the response. New `leaderboard-specialty.integration.test.ts`. Checks: validate, validate:rbac, lint, build pass; test 158 files, 1990 passed. (rmValdez, 2026-11-11)
-- **Next steps:**
-  1. Get api PR #323 reviewed and merged; it closes #299.
-  2. Follow-up: `RewardService.calculateRank` has no callers left; remove it.
-  3. When the admin settings land (RR-8), move the two settings from the environment to the database.
+  - api PR #323 merged to `staging` 09:02 UTC and released to `main` in #325 (09:32 UTC); api#299 closed as completed, board `Dev - Done`. A1 to A3 done; checks and CI passed on every PR. (rmValdez, 2026-11-11)
+- **Next steps:** none. Follow-ups, outside this task: remove the uncalled `RewardService.calculateRank`; move the two leaderboard settings from the environment to the database when RR-8 adds admin settings.
 - **Working branches:** library: `docs/rmValdez-foxpassport-workspace`; `fox-passport-republic-api`: `feat/rr-2-paws` (PR #312, merged); `feat/rr-2-specialty-filter` (PR #323, open)
 - **PR mode:** `auto` (none recorded; default) (visibility: `ready`)
-- **Issues:** `fox-passport-republic-api#299` (https://github.com/FORHU/fox-passport-republic-api/issues/299), board status `In progress`; PR #312 (`Part of #299`)
+- **Issues:** `fox-passport-republic-api#299` (https://github.com/FORHU/fox-passport-republic-api/issues/299), closed (merged to staging), board status `Dev - Done`; PRs #312 and #323 merged, released in #322 and #325
 - **Blockers and open questions:** none. The `leaderboard.service.ts` overlap with Ian's #308 is resolved.
-- **Last verified:** 2026-11-11
+- **Last verified:** 2026-11-11 (issue state, board status and PR merges checked with `gh`)
 
 `done` means the acceptance criteria are met and the required verification was performed. If
 implementation is finished but checks remain, the task stays `in progress` or `blocked`.
