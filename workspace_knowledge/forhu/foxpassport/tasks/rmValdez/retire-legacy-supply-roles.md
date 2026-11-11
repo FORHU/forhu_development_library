@@ -1,9 +1,9 @@
 ---
 title: Remove legacy supply roles (Gear, Talent, Performer Foxer) completely
 status: done
-updated: 2026-11-09
+updated: 2026-11-10
 created_by: rmValdez
-updated_by: []
+updated_by: [rmValdez]
 owner: rmValdez
 ---
 
@@ -63,17 +63,42 @@ Saved in: `workspace_knowledge/forhu/foxpassport/tasks/rmValdez/retire-legacy-su
   - **Second staging pull and PRs** (rmValdez, 2026-11-09): API to `27635d4` (event pricing, no overlap); mobile to `c4b56c2` (Iyan's leaderboard #348 and #352). `app_en.arb` rebuilt from staging (now LF) minus our 11 keys; l10n regenerated. Iyan's `LeaderboardRole` still sends the old role names, which the API maps to Provider boards, so it is left as is.
     - Checks. API: 143 files, 1871 passed, 5 skipped, plus validate, rbac, lint and build. Mobile: gen-l10n, format, isolation pass; analyze 13 info notes, none in our files; 1419 tests pass.
     - PRs to `staging`, not merged: API https://github.com/FORHU/fox-passport-republic-api/pull/281 (CI pass), app https://github.com/FORHU/fox-passport-republic-app/pull/268, mobile https://github.com/FORHU/fox-passport-republic-mobile/pull/353.
+- **Database check** (rmValdez, 2026-11-10):
+  - dev.foxpassport.com runs `main` (now `e00e861`, without the migrations) on the EC2 host's database, from `/opt/forhu-dev/credentials/foxpassport.env`. `deploy-dev.yml` deliberately leaves `DATABASE_URL` out of the repo, and Deploy Dev runs `prisma migrate deploy` on each push to `main`.
+  - Vercel has only `Preview` deployments of the API, including the `staging` head `5a93126`. Their `DATABASE_URL` is set in Vercel, and this machine has no Vercel CLI or access, so it is still unknown.
+  - Running Deploy Dev with `ref=staging` is unsafe: the next push to `main` would redeploy old code onto a database whose `RoleType` no longer has the legacy values. Migrate the dev database by delivering `staging` to `main`, after a backup.
+- **Released to dev** (rmValdez, 2026-11-10):
+  - EddaCelis split the remaining work into board #29 issues FP-1 to FP-9 (api #285–#293, app #275–#277, mobile #365–#367), all assigned to rmValdez.
+  - rmValdez approved the release (api #286) and chose to go without a backup, because dev is a test environment and there is no production database yet (api #287).
+  - Delivery PRs api #295, app #278 and mobile #369 (`staging` to `main`) passed CI and were merged by hand at 04:58 UTC.
+  - API Deploy Dev run 42759117928 succeeded. `prisma migrate deploy` applied 7 migrations, including `20261109140000` and `20261109140100`. App Deploy Dev run 42759137176 succeeded.
+  - Smoke checks: `/api/health` is ok, `/earn/gear` redirects (308) to `/earn/provider`, and `/api/v1/leaderboard/foxers?role=providerFoxer&tab=most_booked` lists the seeded former Gear Foxer "Equipment Foxer Dela Rosa" as `providerFoxer`. `role=gear|services|performers` return without errors.
+  - Closed api #285, #286, #287, #288 and #289, and app #275.
+  - The API's Vercel check links to `clydeantoniowork-9415s-projects`, so Clyde Antonio's Vercel account makes the Preview builds.
+- **FP-6a API and data checks passed** (rmValdez, 2026-11-10, api #290 closed):
+  - A scan of all 147 public Foxers found no legacy roles (providerFoxer 129).
+  - The former Gear Foxer kept 7,300 Provider XP (level 14) and their listings.
+  - The old filter and board names map to Provider.
+  - Signed in as the seeded admin (read-only): `/role-requests/list` and `/my` return 200 with `providerFoxerApplication` details and no P2021. The admin's three legacy roles merged into one `providerFoxer`.
+  - The totals comparison with a backup was not possible, because none was taken.
+  - The three clones are back on `staging`, fast-forwarded.
+- **FP-6b web checks passed** (rmValdez, 2026-11-10, app #276 closed):
+  - The seeded `gearfoxer@`, `servicefoxer@` and `performerfoxer@example.com` sign in as `providerFoxer` only. Gear kept 7,300 XP and Talent kept 5,200; Performer never had any XP in the seed.
+  - 0 badges everywhere, including on non-migrated seed users, so the seed badges are simply not on dev.
+  - The server-rendered HTML of 12 pages plus the sitemap has no legacy labels.
+  - New Provider flow: signed up `fp6b-test@example.com`, which is left on dev and safe to delete. A `gearFoxer` application gets a 400. A `providerFoxer` application gets 201, the admin approved it, and the session became `providerFoxer`.
+  - Low-priority finding: an API string `experience` causes a Prisma 500. The web form sends an integer, so users don't hit it.
 - **Next steps:**
-  1. Find which database the Vercel `staging` API deployment uses (Vercel, Settings, Environment Variables, `DATABASE_URL`). No shared database has the migrations yet: CI only migrates its throwaway Postgres, and Deploy Dev (`prisma migrate deploy`) runs on pushes to `main`.
-  2. If only `staging` code uses that database: back it up, then run Actions, Deploy Dev with `ref=staging`. If `main` code also uses it, deliver `staging` to `main` first. Until then, holders of the old roles may fail to load on that database.
-  3. Browser and phone check after deploy: former Gear, Talent and Performer Foxers show as Providers; leaderboards look right.
-  4. Owner sign-off on the terms wording (app #268, merged).
+  1. FP-4c/FP-6c (mobile #365, #366): install the release APK built against `https://dev.foxpassport.com/api/v1` on the physical test phone. The build temporarily sets `BASE_URL` in the untracked `.env.dev`, then restores it. Smoke test: login, Provider onboarding, Provider profile.
+  2. FP-7 (api #291): fix anything the checks find, on a new task branch from `staging`.
+  3. FP-8: owner sign-off on the Terms wording (api #292). The web wording is already in (app #277), and mobile opens the web Terms page (mobile #367).
+  4. FP-9 (api #293): confirm the results and submit the weekly report on Friday.
   - Done: PRs merged to `staging` 2026-11-09 (API #281, app #268, mobile #353, library #121 and #122); issues #273, #258, #350 closed and `Dev - Done`; test container `fp-migtest` removed.
   - Also today: fixed Iyan's mobile PR #351 conflict (`app_en.arb`, merge `78ad354`, 1529 tests pass); he merged it. Worktree `active_workspace/_wt-reward-sheets` can be removed.
 - **Working branches:** library: `docs/rmValdez-foxpassport-workspace`; `fox-passport-republic-api`, `fox-passport-republic-app`, `fox-passport-republic-mobile`: `fix/retire-legacy-supply-roles` (pushed; API `6968aa8`, app `4684a022`, mobile `8e5681c`)
 - **Issues:** `fox-passport-republic-api#273` (https://github.com/FORHU/fox-passport-republic-api/issues/273), `fox-passport-republic-app#258` (https://github.com/FORHU/fox-passport-republic-app/issues/258), `fox-passport-republic-mobile#350` (https://github.com/FORHU/fox-passport-republic-mobile/issues/350); board status `Dev - Done` (closed)
 - **Blockers and open questions:** The drop migration is irreversible and locks six tables while it runs; deploy at a quiet time, with a backup.
-- **Last verified:** 2026-11-09
+- **Last verified:** 2026-11-10
 
 `done` means the acceptance criteria are met and the required verification was performed.
 

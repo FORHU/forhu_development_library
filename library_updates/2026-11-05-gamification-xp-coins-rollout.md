@@ -4,7 +4,11 @@ status: active
 updated: 2026-11-05
 created_by: rmValdez
 updated_by: []
+<<<<<<< HEAD
 applied_by: [rmValdez, eyyannnn, As3l]
+=======
+applied_by: [rmValdez, As3l, Luwijiiiiiiii]
+>>>>>>> origin/staging
 ---
 
 # XP & Coins Gamification System: Revised Rollout, Architecture & Board Issues

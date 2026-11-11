@@ -55,10 +55,12 @@ Usage:
      gh pr list --repo <owner>/<repo> --head <task-branch> --state open --json number,url
      ```
    - If none exists, identify the linked GitHub issue from the active task record in `workspace_knowledge/<group>/<project>/tasks/<github-username>/<task>.md` (or `<project>/repositories/<repo-name>/tasks/<github-username>/<task>.md`) (or prompt for one).
+   - Check the visibility setting from the task record, repository README, or project README (configured via [configure-pr](../configure-pr/SKILL.md): `ready` by default, or `draft` to pass `--draft`).
    - Create the pull request targeting `staging`:
      ```bash
      gh pr create --repo <owner>/<repo> --base staging --head <task-branch> --title "<title>" --body "<summary>\n\nCloses #<issue-number>"
      ```
+     (Add `--draft` if configured as `draft`.)
    - **CRITICAL - DO NOT MERGE:** Do NOT execute `gh pr merge`. Do NOT pass `--auto`. Leave the pull request open for senior developer / maintainer review.
 
 7. **Verify CI:**
