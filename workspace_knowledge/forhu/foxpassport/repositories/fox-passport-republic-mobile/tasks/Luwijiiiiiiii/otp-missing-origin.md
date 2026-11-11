@@ -19,7 +19,7 @@ owner: Luwijiiiiiiii
 - **Next steps:**
   1. Verify sign-up → verify OTP and forgot/reset on an Android/iOS device against the API.
   2. Run `/code-reviewer`, then mark done (PR mode `auto` → PR to `staging`, `Closes #284`).
-- **Working branches:** library: `docs/Luwijiiiiiiii-foxpassport-workspace` (pull request: none); `fox-passport-republic-mobile`: `fix/otp-missing-origin`, uncommitted fix (`lib/core/services/api_service.dart`, `test/core/services/cookie_service_test.dart`)
+- **Working branches:** library: `docs/Luwijiiiiiiii-foxpassport-workspace` (pull request: [#138](https://github.com/FORHU/forhu_development_library/pull/138), merged to `staging` 2026-11-11); `fox-passport-republic-mobile`: `fix/otp-missing-origin`, uncommitted fix (`lib/core/services/api_service.dart`, `test/core/services/cookie_service_test.dart`)
 - **PR mode:** `auto` (visibility: `ready`; default, none recorded)
 - **Issues:** `fox-passport-republic-mobile#284` (https://github.com/FORHU/fox-passport-republic-mobile/issues/284), board status `In progress`
 - **Blockers and open questions:** #284 was assigned to eyyannnn; Luwijiiiiiiii added as assignee and should tell eyyannnn.
