@@ -3,8 +3,8 @@ title: Rewards revision approved — Tokens and Paws replace XP; start Stage 1
 status: active
 updated: 2026-11-11
 created_by: rmValdez
-updated_by: []
-applied_by: [rmValdez]
+updated_by: [Luwijiiiiiiii]
+applied_by: [rmValdez, Luwijiiiiiiii]
 ---
 
 # Rewards revision approved — Tokens and Paws replace XP; start Stage 1
