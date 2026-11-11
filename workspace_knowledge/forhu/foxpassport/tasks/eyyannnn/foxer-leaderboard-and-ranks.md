@@ -1,9 +1,9 @@
 ---
 title: Rank display and the Foxer leaderboard (Most booked)
 status: active
-updated: 2026-11-06
+updated: 2026-11-11
 created_by: eyyannnn
-updated_by: []
+updated_by: [eyyannnn]
 owner: eyyannnn
 ---
 
@@ -23,7 +23,7 @@ owner: eyyannnn
   - Mobile screens: Citizens | Foxers switch, role chips, city filter, pinned own place, loading, empty and error states, and a no-city message with an Edit profile button.
   - Merge of `staging` into the stacked API branches kept both sides of every conflict; the leaderboard files were a true collision (see State), not a merge artifact.
 - **Next steps:**
-  1. Owner merges mobile #348 once CI is green; I then close API #257 and #259 (their work was delivered by rmValdez's commit) if asked.
+  1. Mobile #348 is merged into `staging` (2026-11-09, checked 2026-11-11). Close API #257 and #259 (their work was delivered by rmValdez's commit) if asked, and close mobile #347 and move it to done if it is still open.
   2. Try the leaderboards and the Passport row on a phone with the API on `staging`.
   3. Rank badge widget and rank-up sheet (mobile #327), after checking that the app renders SVG.
   4. Foxer Score on Foxer cards, profiles and reviews, and an Achievements screen: the API exists on `staging`, the mobile screens do not.

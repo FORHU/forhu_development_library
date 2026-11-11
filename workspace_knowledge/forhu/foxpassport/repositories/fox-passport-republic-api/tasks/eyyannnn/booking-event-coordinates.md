@@ -1,9 +1,9 @@
 ---
 title: Booking: return the event's lat/lng on a confirmed booking
 status: active
-updated: 2026-11-10
+updated: 2026-11-11
 created_by: eyyannnn
-updated_by: []
+updated_by: [eyyannnn]
 owner: eyyannnn
 ---
 
@@ -11,7 +11,7 @@ owner: eyyannnn
 
 ## Status and resume point
 
-- **State:** in progress. Code and tests written on the branch, not committed or pushed; waiting on the owner for two rules (see Blockers) and for the go-ahead to open the PR. Mobile PR #364 (Directions) is now merged into `staging`, so the app already reads `event.lat` / `event.lng` and falls back to a name and town search until this ships.
+- **State:** in progress. Code and tests committed on the branch (`f93edba`, 2026-11-11), not pushed, no PR; waiting on the owner for two rules (see Blockers) and for the go-ahead to open the PR. Mobile PR #364 (Directions) is now merged into `staging`, so the app already reads `event.lat` / `event.lng` and falls back to a name and town search until this ships.
 - **Done so far:**
   - Checked the API: `GET /bookings/upcoming` (`BookingRepo.findUpcomingByUserId`, `include: { event: true }`) returns the Event scalars only. `Event` has no `lat`/`lng`; they are on `EventTemplate` (`prisma/schema/event.prisma`) and on `Venue` (`prisma/schema/catalog.prisma`). (eyyannnn, 2026-11-10)
   - Issue created and put on board 29 as In progress, Size S. (eyyannnn, 2026-11-10)
@@ -22,7 +22,7 @@ owner: eyyannnn
   1. Get the owner's answer on the two rules below; adjust `booking.place.ts` if they differ.
   2. Commit, push and open the PR to `staging` (`Closes #283`) when the user says so; then tell mobile (PR #364, merged) the fields are live.
   3. Decide what to do about the issue text: it says "single-booking read" and "only the owner"; only the two ticket reads changed, and `/bookings/user/:userId` is also open to admins with `bookings:read:all`, as before.
-- **Working branches:** library: `docs/eyyannnn-foxpassport-workspace`; API: `feat/booking-event-coordinates` (from `origin/staging` `5a93126`; 2 modified files and 2 new files, uncommitted, not pushed).
+- **Working branches:** library: `docs/eyyannnn-foxpassport-workspace`; API: `feat/booking-event-coordinates` (from `origin/staging` `5a93126`; committed as `f93edba` "feat(booking): send event coordinates on a user's bookings" on 2026-11-11, working tree clean, not pushed).
 - **Issues:** `fox-passport-republic-api#283` (https://github.com/FORHU/fox-passport-republic-api/issues/283), board status `In progress`, Size S.
 - **Blockers and open questions:**
   - Source order (venue, then template) is my assumption; confirm with the repository owner if an event can have both.
