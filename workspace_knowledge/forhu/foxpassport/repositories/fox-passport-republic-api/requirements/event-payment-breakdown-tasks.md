@@ -3,8 +3,8 @@ title: Event payment breakdown — implementation tasks
 status: active
 created: 2026-11-06
 created_by: averie-gaspar
-updated: 2026-11-10
-updated_by: []
+updated: 2026-11-11
+updated_by: [averie-gaspar]
 ---
 
 # Event payment breakdown — implementation tasks
@@ -46,20 +46,20 @@ know it's done.
 | T1 | Schema, migration, backfill | ✅ done, merged to `staging` (PR #271, 2026-11-09) | — |
 | T2 | Config | ✅ T2.1, T2.3 merged to `staging` (PR #276, 2026-11-09); T2.2 moved into T6.2/T12.1 | — |
 | T3 | platform-fee-config | ✅ done, merged to `staging` (PR #276, 2026-11-09) | — (Q1 handled: both readings supported) |
-| T4 | pricing | ✅ done (2026-11-09), uncommitted on `feat/event-payment-t4-pricing` | — |
-| T5 | profile (commission rate) | ✅ done (2026-11-09), uncommitted on `feat/event-payment-t5-commission-rate` | — (Q11 assumption) |
-| T6 | event-template | ✅ done (2026-11-09) in the switch-over, uncommitted on `feat/event-payment-switchover` | — |
-| T7 | event-transaction | ✅ done (2026-11-09) in the switch-over, uncommitted on `feat/event-payment-switchover` | — |
-| T8 | booking | ✅ T8.1, T8.2 in the switch-over (uncommitted); T8.3 not started | Q9 (T8.3) |
-| T9 | event-request | ✅ done (2026-11-09) in the switch-over, uncommitted on `feat/event-payment-switchover` | — (Q6 assumption) |
-| T10 | match | ✅ done (2026-11-10), uncommitted on `feat/event-payment-t10-t14` | — (Q6 assumption) |
+| T4 | pricing | ✅ done, merged to `staging` (PR #280, 2026-11-09) | — |
+| T5 | profile (commission rate) | ✅ done, merged to `staging` (PR #282, 2026-11-09) | — (Q11 assumption) |
+| T6 | event-template | ✅ done, merged to `staging` (PR #282) | — |
+| T7 | event-transaction | ✅ done, merged to `staging` (PR #282) | — |
+| T8 | booking | ✅ T8.1, T8.2 merged (PR #282); T8.3 not started | Q9 (T8.3) |
+| T9 | event-request | ✅ done, merged to `staging` (PR #282) | — (Q6 assumption) |
+| T10 | match | ✅ done, merged to `staging` (PR #304, 2026-11-11) | — (Q6 assumption) |
 | T11 | bidding | not started | Q5 |
-| T12 | Central Payment checkout | ✅ T12.1, T12.2 merged (#282); T12.3 done (2026-11-10), uncommitted on `feat/event-payment-t10-t14` | — (Q7 assumption) |
-| T13 | payouts | ✅ done (2026-11-10), uncommitted on `feat/event-payment-t10-t14` | — |
-| T14 | refunds | ✅ done (2026-11-10), uncommitted on `feat/event-payment-t10-t14` | — (owner decision on policy %) |
-| T15 | tests | not started (T1's spec is done) | — |
-| T16 | docs | not started | — |
-| T17 | verification and PR | not started | all of the above |
+| T12 | Central Payment checkout | ✅ T12.1, T12.2 merged (#282); T12.3 merged (#304) | — (Q7 assumption) |
+| T13 | payouts | ✅ done, merged to `staging` (PR #304) | — |
+| T14 | refunds | ✅ done, merged to `staging` (PR #304) | — (owner decision on policy %) |
+| T15 | tests | ✅ done, merged to `staging` (PR #318, 2026-11-11) | — |
+| T16 | docs | ✅ done, merged to `staging` (PR #318, 2026-11-11); the library plan is marked `implemented` once T8.3 and T11 are done or moved out | — |
+| T17 | verification and PR | ✅ five checks pass, review fixed, PR #318 merged to `staging` (2026-11-11), `Part of #264` (no `Closes`) | #264 stays open for T8.3 (Q9) and T11 (Q5): move them to follow-up issues, or wait (owner's call) |
 
 ## Tasks
 
@@ -308,21 +308,29 @@ price they're charged. T5 is separate (stashed on `feat/event-payment-t5-commiss
 
 ### T15 — Tests (`tests/`)
 - [x] Backfill rule and write path (`backfill-eventfoxer-commission.spec.ts`, `.integration.test.ts`), part of T1.
-- [ ] Breakdown math: the worked example, per-line rounding, the default fee rule.
-- [ ] Fee by category: a category rule beats the default.
-- [ ] Commission rate: unbooked Events only; booked Events keep their stored rate; simultaneous first bookings.
-- [ ] Payouts = stored prices + commission total; no payout for fees.
-- [ ] Full refund before payout.
-- [ ] RBAC on the commission route.
-- [ ] Update specs that use `calculateTotalsBreakdown` or `hostMarkupPct`, and check every `vi.mock` path still resolves (GOTCHAS §3).
+- [x] Breakdown math: the worked example, per-line rounding, the default fee rule (`payment/event-breakdown.spec.ts`, T4).
+- [x] Fee by category: a category rule beats the default (`payment/event-item-fee.spec.ts`, T3).
+- [x] Commission rate: booked Events keep their stored rate (`profile-commission.integration.test.ts`, T5); a rate
+  change between creating an Event and pricing its lines leaves every line at the Event's stored rate, and the next
+  Event gets the new one (`event-payment-lifecycle.integration.test.ts`).
+- [x] Payouts = stored prices + commission total; no payout for fees (`event-payment-lifecycle.integration.test.ts`).
+- [x] Full refund before payout (`event-payment-lifecycle.integration.test.ts`).
+- [x] RBAC on the commission route (`profile-commission.http.spec.ts`: 401 without a session, 403 for a citizen).
+- [x] Specs updated for `calculateTotalsBreakdown`/`hostMarkupPct` (T4–T6); what's left reads the old column on
+  purpose (the backfill) or strips it (the template controller). Every suite passes.
+- [x] Test cleanups never pass an `undefined` id to `deleteMany` (Prisma drops the filter and deletes the whole table).
+  A failed setup did this once to the test database (2026-11-11); its default fee rule was restored from the migration.
 
 ### T16 — Documentation
-- [ ] `docs/PAYMENTS.md` §1–2 in the API repo: the new formula, and payout timing as it is on `staging`.
-- [ ] New ADR `docs/adr/0009-event-commission-and-category-fees.md`, replacing ADR 0001.
-- [ ] `CONTEXT.md`: update **Host Markup** and **Platform Fee**.
-- [ ] Mark the library plan `implemented`.
+- [x] `docs/PAYMENTS.md` §1–2 and §5 in the API repo: the new formula, payout timing as it is on `staging`, refunds.
+- [x] New ADR `docs/adr/0009-event-commission-and-category-fees.md`, replacing ADR 0001 (marked superseded).
+- [x] `CONTEXT.md`: update **Host Markup** and **Platform Fee**.
+- [ ] Mark the library plan `implemented` (once T8.3 and T11 are done or moved to follow-up issues).
+- [x] Flowchart summary for the team: [event-payment-flow.pdf](event-payment-flow.pdf) (pricing, checkout, payouts,
+  refunds, and the API calls).
 
 ### T17 — Verification and PR
-- [ ] The five checks, each reported as passed, failed, pre-existing or blocked. `pnpm test` needs Postgres and
-  Redis running and a `*_test` database in `.env.test.local`.
-- [ ] `/code-reviewer`, then commit, push, and open the PR to `staging` with `Closes #264`. Don't merge it.
+- [x] The five checks, each reported as passed, failed, pre-existing or blocked. All passed (149 files, 1,914 tests,
+  5 skipped) after the `/code-review` fixes (2026-11-11).
+- [x] `/code-review` (8 findings, all fixed), then commit, push, and PR to `staging`: PR #318, merged 2026-11-11.
+  It says `Part of #264`, not `Closes #264`, because T8.3 and T11 are still blocked.

@@ -1,9 +1,9 @@
 ---
 title: Event payment breakdown — EventFoxer commission, FoxPassport fee per category, processing fee
 status: active
-updated: 2026-11-10
+updated: 2026-11-11
 created_by: averie-gaspar
-updated_by: []
+updated_by: [averie-gaspar]
 owner: averie-gaspar
 ---
 
@@ -70,24 +70,59 @@ Saved as `workspace_knowledge/forhu/foxpassport/repositories/fox-passport-republ
   - **T10, T12.3, T13, T14 done** on `feat/event-payment-t10-t14` from `staging` `5a93126`; refunds follow each
     Foxer's policy % on the whole line (owner decision 2026-11-10); all five checks pass (148 files, 1,910 tests).
     Uncommitted (averie-gaspar, 2026-11-10)
+  - `/code-review` on T10–T14: 9 findings, all fixed (averie-gaspar, 2026-11-11):
+    - commission is paid only on lines the paid invoice charged that weren't rejected or cancelled;
+    - admin and cancellation refunds count each other, so a line is never refunded twice or past what was charged;
+    - the admin cap comes from the paid invoice;
+    - an admin refund claws back the Foxer's and the EventFoxer's shares;
+    - pending refunds count;
+    - reversals name the recipient, so an investor's payout is never the one hit;
+    - one shared rounding helper, and the snapshot reader and writer live together in `event-breakdown-snapshot.ts`.
+
+    All five checks pass (148 files, 1,911 tests).
+  - PR #304 (T10–T14 + review fixes) merged to `staging` (2026-11-11)
+  - **T15 + T16 done** on `feat/event-payment-t15-t17` from `staging` `fcf2890` (averie-gaspar, 2026-11-11):
+    - new `tests/event-payment-lifecycle.integration.test.ts` covers simultaneous first bookings, payouts with no
+      fees paid out, and a full refund before payout;
+    - test cleanups made safe;
+    - `docs/PAYMENTS.md`, ADR 0009 (ADR 0001 superseded), `CONTEXT.md` updated.
+
+    All five checks pass (149 files, 1,914 tests). Uncommitted.
+
+    A failed first run of the new test emptied tables in the **test database only** through an `undefined` id in
+    `deleteMany`. The default fee rule was restored from its migration, and the dev database was checked as unchanged
+    (150 users, 88 templates).
   - Teammate migrations `20261109140000`/`20261109140100` (legacy supply roles → providerFoxer; they delete and drop
     data) applied to the test database only. The dev database is waiting on the owner's OK.
+  - `/code-review` on T15/T16: 8 findings, all fixed (averie-gaspar, 2026-11-11):
+    - the rate-change test now changes the rate between creating an Event and pricing its lines, so it can fail;
+    - the payout and refund tests create their own Events in setup;
+    - cancellation notifications are stubbed in the tests;
+    - one shared safe-cleanup helper, `tests/helpers/cleanup.ts`, used by all three event-payment tests;
+    - `PAYMENTS.md` lists the real callers of the breakdown and its header no longer points at §7;
+    - `CONTEXT.md` has a **Processing Fee** entry and notes that "commission" is now allowed.
+
+    All five checks pass (149 files, 1,914 tests, 5 skipped).
+  - PR #318 (T15–T17) merged to `staging` (2026-11-11), `Part of #264`. The API clone is on `staging` `9abce13`, clean.
+  - Flowchart PDF for the team: [event-payment-flow.pdf](../../requirements/event-payment-flow.pdf) (pricing, checkout,
+    payouts, refunds, API calls) (averie-gaspar, 2026-11-11)
 - **Next steps:**
-  1. Commit and push `feat/event-payment-t10-t14`, open its PR to `staging` (`Part of #264`).
+  1. Owner's call on T8.3 (ticket pricing, Q9) and T11 (bids, Q5): move them to follow-up issues and close #264, or
+     keep #264 open until they're answered. Then mark the library plan `implemented`.
   2. Decide whether to apply the two teammate migrations to the dev database (backup first).
   3. Clean up: `git stash drop` and `git worktree remove --force ../fox-passport-republic-api-t5` (T5 is merged in
-     #282). Old branches are kept (never delete branches).
+     #282; both are still present). Old branches are kept (never delete branches).
   4. Open question from review: checkout charges only `pending` venue rows, so a matched (`approved`) venue is never
-     charged but is still paid (predates #264).
-  5. T15 leftovers, T16 docs, T17 final PR with `Closes #264`. Blocked: T8.3 (Q9), T11 (Q5).
-  6. Acknowledge the two library updates from `staging`.
-- **Working branches:** library: `docs/averie-gaspar-foxpassport-workspace` (saved and pushed by the mid-task
-  checkpoint of 2026-11-10, no library PR); `fox-passport-republic-api`: `feat/event-payment-t10-t14` (7 source files +
-  2 new tests uncommitted, from `staging` `5a93126`)
-- **Issues:** `fox-passport-republic-api#264` (https://github.com/FORHU/fox-passport-republic-api/issues/264), open; board 29 (FoxPassport) status `In progress`
-- **Blockers and open questions:** Q4, Q5, Q6, Q7, Q9, Q11, Q12 (plan §6). Q1 no longer blocks: T3 supports both answers.
-- **Last verified:** 2026-11-10, on `feat/event-payment-t10-t14` (uncommitted, from `staging` `5a93126`): all five
-  checks pass, 148 files, 1,910 tests (see [QA outcomes](#qa-outcomes))
+     charged but is still paid (predates #264; `PAYMENTS.md` gap 7).
+  5. Acknowledge the two library updates from `staging`.
+- **Working branches:** library: `docs/averie-gaspar-foxpassport-workspace` (mid-task checkpoint 2026-11-11, pushed,
+  no library PR); `fox-passport-republic-api`: on `staging` `9abce13`, clean. All #264 code is merged (PRs #271, #276,
+  #280, #282, #304, #318).
+- **Issues:** `fox-passport-republic-api#264` (https://github.com/FORHU/fox-passport-republic-api/issues/264), open (T8.3, T11 left); board 29 (FoxPassport) status `In progress`
+- **Blockers and open questions:** Q5 (T11), Q9 (T8.3); also Q4, Q6, Q7, Q11, Q12 answered by assumption (plan §6).
+  Q1 no longer blocks: T3 supports both answers.
+- **Last verified:** 2026-11-11, on `feat/event-payment-t15-t17` before PR #318: all five checks pass, 149 files,
+  1,914 tests, 5 skipped (see [QA outcomes](#qa-outcomes))
 
 ## Objective
 
