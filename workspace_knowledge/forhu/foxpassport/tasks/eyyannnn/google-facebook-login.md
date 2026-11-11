@@ -11,18 +11,20 @@ owner: eyyannnn
 
 ## Status and resume point
 
-- **State:** in progress. Branches created from `staging`; no code written yet.
+- **State:** blocked on the phone. The mobile side is built and the Google and Facebook consoles are set; sign-in still fails on the test phone with Google "[16] Account reauth failed". The API side is untouched.
 - **Done so far:**
   - Read what exists: the API already configures Better Auth `socialProviders` for Google and Facebook (`src/infrastructure/auth/better-auth.ts`, on only when the ids and secrets are set; `.env.example` lists the Google pair only). The mobile app has native sign-in (`social_credential_source.dart`, `social_auth_buttons.dart`) that sends the provider token to `/auth/sign-in/social`; Facebook native config and `FACEBOOK_NATIVE` are not set up. Flutter web cannot run either flow. (eyyannnn, 2026-11-05)
   - Issues created and put on board 29 as In progress. (eyyannnn, 2026-11-05)
+  - Facebook native config written (Android manifest, strings, iOS plist), Google web client id and `FACEBOOK_NATIVE=true` set in the mobile `.env.dev`, this machine's debug SHA-1 added in Google Cloud, Android debug build compiles. (eyyannnn, 2026-11-05)
 - **Next steps:**
-  1. Read the API `AGENTS.md` rules (the mobile ones are read) and get the Google and Facebook credentials from the developer (kept in `.env` files, never committed).
-  2. API: add the Facebook variables to `.env.example`; check ID-token sign-in for Google and access-token sign-in for Facebook; tests for sign-up and account linking.
-  3. Mobile: Facebook native config (`AndroidManifest.xml`, `Info.plist`, `FACEBOOK_NATIVE`); recheck Google against the dev API; a clear message on web.
-- **Working branches:** library: `docs/eyyannnn-foxpassport-workspace`; API: `feat/google-facebook-login` (from `staging`, clean); mobile: `feat/google-facebook-login` (from `staging`, clean).
+  1. Fix the Google account on the test phone (re-add or re-sign it in under Settings, check the clock, or try another account), run the app again and send the `Google sign-in:` log line.
+  2. Then try Facebook (needs the Meta Android platform with the key hash `kGw2nhSwfl+sPtcT+6h3PEOsmy0=` for this machine's debug key, and the account under Roles).
+  3. API: add the Facebook variables to `.env.example`, check what `/auth/sign-in/social` does with a Facebook access token, and write tests for sign-up and account linking.
+  4. Push the mobile branch and open the pull requests once sign-in works on a device.
+- **Working branches:** library: `docs/eyyannnn-foxpassport-workspace`; API: `feat/google-facebook-login` (from `staging`, clean, behind `staging`); mobile: `feat/google-facebook-login` (local commit `569c47f` with the Facebook native config and a log line for Google errors; not pushed).
 - **Issues:** `fox-passport-republic-api#235` (https://github.com/FORHU/fox-passport-republic-api/issues/235), `fox-passport-republic-mobile#323` (https://github.com/FORHU/fox-passport-republic-mobile/issues/323), board status `In progress`.
-- **Blockers and open questions:** needs real Google and Facebook app credentials and a device to verify; the Facebook app must have the callback URL and the Android key hash registered.
-- **Last verified:** 2026-11-05 (nothing built or run yet).
+- **Blockers and open questions:** the phone's Google account fails with "[16] Account reauth failed" (see Next steps 1). The API `.env` already holds the Google web client and the Facebook app id and secret; the mobile `.env.dev` holds the Google server client id and `FACEBOOK_NATIVE=true`. This machine's debug SHA-1 is `90:6C:36:9E:14:B0:7E:5F:AC:3E:D7:13:FB:A8:77:3C:43:AC:9B:2D` (registered in Google Cloud). The earlier `A2:B5:...` fingerprint was not this machine's.
+- **Last verified:** 2026-11-05 (Android debug build compiles with the Facebook config; sign-in not working on the phone yet; web cannot run either flow).
 
 ## Objective
 

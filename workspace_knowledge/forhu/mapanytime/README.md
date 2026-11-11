@@ -1,7 +1,7 @@
 ---
 title: MapAnytime
 status: active
-updated: 2026-11-10
+updated: 2026-11-09
 updated_by: [rmValdez]
 ---
 
@@ -62,17 +62,6 @@ use; the name and role come from the developer, never guessed from the login.
 | GitHub login | Name | Role | Since |
 |---|---|---|---|
 | rmValdez | Reign Mark Valdez | Full-stack Developer | 2026-11-09 |
-
-## Project and product management
-
-- **Project Management:** [`Project Management/README.md`](Project%20Management/README.md)
-  - Active Weekly Deliverables: [`Project Management/Weekly Deliverables/2026/2026-W46.md`](Project%20Management/Weekly%20Deliverables/2026/2026-W46.md)
-  - Active Weekly Task Plan: [`tasks/rmValdez/2026-w46-weekly-tasks.md`](tasks/rmValdez/2026-w46-weekly-tasks.md)
-- **Product Management:** [`Product Management/README.md`](Product%20Management/README.md)
-  - Product Roadmap: [`Product Management/Product Roadmap.md`](Product%20Management/Product%20Roadmap.md)
-  - Product Requirements: [`Product Management/Product Requirements.md`](Product%20Management/Product%20Requirements.md)
-  - Feature Planning: [`Product Management/Feature Planning.md`](Product%20Management/Feature%20Planning.md)
-  - Product Decisions: [`Product Management/Product Decisions.md`](Product%20Management/Product%20Decisions.md)
 
 ## Related references
 
