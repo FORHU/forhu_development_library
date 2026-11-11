@@ -29,10 +29,11 @@ owner: rmValdez
   - Created the 8 issues RR-1 to RR-8 on board #29, assigned per the plan to Friday. (rmValdez, 2026-11-10)
   - Owner approval confirmed by rmValdez. Rewrote the canonical [xp-and-coins.md](../../requirements/xp-and-coins.md) (`status: approved`) to match the revision. Marked the draft `deprecated`. Added [library_updates/2026-11-11-rewards-revision-approved.md](../../../../../library_updates/2026-11-11-rewards-revision-approved.md). (rmValdez, 2026-11-11)
     - Left open in the spec (section 12): whether the introduction, profile and social rewards still pay Tokens, and whether onboarding keeps its design.
-- **Next steps (2026-11-11, Wednesday):**
-  1. Tell Ian his deliverables (RR-1 D6 to D8, RR-3, RR-5), pointing him to the library update. (RR-2, RR-4, RR-7 and RR-8 were reassigned to rmValdez on GitHub on 2026-11-11.)
-  2. Start RR-1 (api#298) with `/start-task` in `fox-passport-republic-api`: rmValdez takes D0 to D5, Ian D6 to D8 (see **RR-1 deliverables**). Post D0 today.
-  3. Ask the owner the two section 12 questions in `xp-and-coins.md`.
+  - Only rmValdez and Ian work on the revision: RR-2, RR-4, RR-7 and RR-8 reassigned to rmValdez on GitHub. RR-1 started; D0 posted on api#298; D1 and D3 implemented and checked, uncommitted (see [rr-1-tokens-only-grants](../../repositories/fox-passport-republic-api/tasks/rmValdez/rr-1-tokens-only-grants.md)). (rmValdez, 2026-11-11)
+- **Next steps:**
+  1. RR-1: commit D1 and D3, merge API `origin/staging` (6 commits; `admin.service.ts` overlaps), rerun the checks, then D2, D4 and D5 by Friday.
+  2. Make sure Ian has his deliverables (RR-1 D6 to D8, RR-3, RR-5) and has acknowledged the library update.
+  3. Ask the owner the open questions: the section 12 questions in `xp-and-coins.md`, and what happens to level-based perks now that levels are gone.
   4. On Friday (2026-11-13), add a "Rewards revision" section to the FP-9 report (api #293). It covers the approval, Stage 1 progress, and the Stage 2 and 3 plan.
 - **Working branches:** library: `docs/rmValdez-foxpassport-workspace` (synced to `staging` by the workflow, no PR); `fox-passport-republic-api`: `feat/rr-1-tokens-only-grants` (RR-1, task record [rr-1-tokens-only-grants](../../repositories/fox-passport-republic-api/tasks/rmValdez/rr-1-tokens-only-grants.md))
 - **Issues:** all on board #29, `To-Do`, label `enhancement` (created 2026-11-10):
