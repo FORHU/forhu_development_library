@@ -33,7 +33,7 @@ implementation is finished but checks remain, the task stays `in progress` or `b
 
 ## Objective
 
-Implement the reward side of RR-1 from the canonical rewards spec [xp-and-coins.md](../../../../requirements/xp-and-coins.md) (sections 2, 3, 3.4 and 10): Tokens are the only thing `RewardService.grant` pays, Foxers earn only as citizens, rewards have no level lock, and vouchers that expire unused return their Tokens. The split with Ian and the due dates are in the [rewards-revision task](../../../../tasks/rmValdez/rewards-revision.md) under **RR-1 deliverables**.
+Implement the reward side of RR-1 from the canonical rewards spec [xp-and-coins.md](../../../../requirements/xp-and-coins.md) (sections 2, 3, 3.4 and 10): Tokens are the only thing `RewardService.grant` pays, Foxers earn only as citizens, rewards have no level lock, and vouchers that expire unused return their Tokens. The split with Ian and the due dates are in the [rewards revision deliverables](../../../../deliverables/2026-11-11-rewards-revision/deliverables.md).
 
 ## Affected repositories
 
