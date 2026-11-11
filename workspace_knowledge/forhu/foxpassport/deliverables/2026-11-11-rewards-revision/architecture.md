@@ -54,6 +54,70 @@ How the rewards revision works and where it touches the existing API, web app an
 
 ## 4. Architectural Data Flow & Topology
 
+### 4.1 Structural Component & Boundary Diagram
+
+```mermaid
+flowchart TD
+  subgraph UI_Layer["UI & Presentation Layer (web and mobile)"]
+    Wallet["Wallet, Rewards store, history
+(app: RewardsWalletView, RewardsStoreModal)"]
+    Board["Foxer leaderboard & Foxer card
+(app: LeaderboardView; mobile: foxers_view)"]
+    Passport["Passport: Badges tab, stamps"]
+  end
+
+  subgraph Server_Layer["API: routes -> controllers -> services"]
+    RewardsRoutes["/rewards/me, /rewards/catalog, /rewards/redeem"]
+    BoardRoute["/leaderboard/foxers?tab&role&city&specialty"]
+    RewardSvc["RewardService
+(grant, reverse, redeem, returnExpiredVouchers)"]
+    LeaderboardSvc["LeaderboardService
+(pawsRankingScore)"]
+    ScoreSvc["FoxerScoreService
+(internal score, public reputation)"]
+    Actions["Action endpoints
+(booking, review, onboarding)"]
+    Job["Nightly job
+voucher-return.job.ts"]
+
+    Wallet --> RewardsRoutes --> RewardSvc
+    Board --> BoardRoute --> LeaderboardSvc --> ScoreSvc
+    Actions -->|"grant Tokens"| RewardSvc
+    Job --> RewardSvc
+  end
+
+  subgraph Data_Layer["Data & Persistence (Prisma / Postgres)"]
+    Rules["RewardRule
+(admin-set amounts; Foxer-only rules inactive)"]
+    Ledger["RewardEvent (immutable grants)
+RewardLifecycle (RELEASE, REDEMPTION,
+VOUCHER_RETURN, REVERSAL)"]
+    Wallets["Passport.coins (cached balance)
+CoinRedemption / Voucher"]
+    Specs["FoxerSpecialization
+(Provider specialties)"]
+    Hidden["PassportPath XP and level
+(kept, unread)"]
+
+    RewardSvc --> Rules
+    RewardSvc --> Ledger
+    RewardSvc --> Wallets
+    LeaderboardSvc --> Specs
+  end
+
+  classDef ui fill:#e0f2fe,stroke:#0284c7,stroke-width:2px;
+  classDef server fill:#fef3c7,stroke:#d97706,stroke-width:2px;
+  classDef data fill:#f3e8ff,stroke:#7e22ce,stroke-width:2px;
+  classDef hidden fill:#f1f5f9,stroke:#94a3b8,stroke-dasharray: 5 5;
+
+  class Wallet,Board,Passport ui;
+  class RewardsRoutes,BoardRoute,RewardSvc,LeaderboardSvc,ScoreSvc,Actions,Job server;
+  class Rules,Ledger,Wallets,Specs data;
+  class Hidden hidden;
+```
+
+### 4.2 Runtime Sequence Diagram
+
 ```mermaid
 sequenceDiagram
   autonumber

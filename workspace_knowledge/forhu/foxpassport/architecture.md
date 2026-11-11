@@ -63,4 +63,4 @@ Feature-specific designs and plans live in their own `deliverables/YYYY-MM-DD-<n
 
 | Deliverable | Date | Scope | Architecture & Roadmap |
 | :--- | :--- | :--- | :--- |
-| Rewards revision (Tokens, Paws, milestones, specialties; no XP) | 2026-11-11 | api, app, mobile | [architecture.md](deliverables/2026-11-11-rewards-revision/architecture.md), [deliverables.md](deliverables/2026-11-11-rewards-revision/deliverables.md) |
+| Rewards revision (Tokens, Paws, milestones, specialties; no XP) | 2026-11-11 | api, app, mobile | [architecture.md](deliverables/2026-11-11-rewards-revision/architecture.md), [deliverables.md](deliverables/2026-11-11-rewards-revision/deliverables.md), [diagrams.md](deliverables/2026-11-11-rewards-revision/diagrams.md) |
