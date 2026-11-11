@@ -1,13 +1,13 @@
 ---
 name: deliverables
-description: Creates and structures a dedicated deliverable folder for a feature or milestone (deliverables/YYYY-MM-DD-<name>/), containing architecture.md (how the new feature works and collides with the project) and deliverables.md (step-by-step deliverables and task execution process). Keeps project-level architecture.md high-level by decoupling feature-specific designs into dedicated deliverable packages. Use when the user runs /deliverables [name], asks to plan a feature deliverable, or needs an architecture plan and step-by-step tasks for upcoming work.
+description: Creates and structures a dedicated deliverable folder for a feature or milestone (deliverables/YYYY-MM-DD-<name>/), containing architecture.md (how the new feature works and collides with the project) and deliverables.md (step-by-step deliverables and task execution process). Automatically infers and generates clean kebab-case names from active tasks, roadmap milestones, or git branches when omitted. Use when the user runs /deliverables [name], asks to plan a feature deliverable, or needs an architecture plan and step-by-step tasks for upcoming work.
 ---
 
 # Deliverables (`/deliverables`)
 
 Usage:
-- `/deliverables <name>` — scaffolds a dedicated feature deliverable directory named with the creation date: `deliverables/YYYY-MM-DD-<name>/` containing `architecture.md` and `deliverables.md`.
-- `/deliverables` — prompts for the feature name, scope, and affected repositories.
+- `/deliverables [name-or-description]` — scaffolds a dedicated feature deliverable directory named with today's date: `deliverables/YYYY-MM-DD-<name>/` containing `architecture.md` and `deliverables.md`.
+- **Auto-generated names:** If the name is omitted or provided as a phrase, the skill automatically infers a clean, kebab-case deliverable name from the current task context, roadmap, or branch.
 
 ---
 
@@ -36,13 +36,20 @@ workspace_knowledge/<group>/<project>/deliverables/YYYY-MM-DD-<deliverable-name>
 
 ## Steps
 
-### 1. Identify Scope & Context
-1. Determine the active project (`workspace_knowledge/<group>/<project>/`).
-2. Identify affected repositories registered in the project README's **Repositories** table.
-3. Check if the deliverable is project-wide (spans $\ge 2$ repositories or core platform architecture) or repository-specific.
+### 1. Identify Scope & Auto-Generate Name
+
+1. **Active Project Scope:** Determine the active project (`workspace_knowledge/<group>/<project>/`) and affected repositories registered in the project README's **Repositories** table.
+2. **Auto-Generate Deliverable Name:**
+   - **Case A (Name/Description provided):** Normalize user input to concise, lowercase kebab-case (e.g. `"full text search modal with cmd k"` $\to$ `full-text-search`).
+   - **Case B (Omitted):** Automatically infer the name from the highest-priority source available:
+     1. *Active Task:* The developer's open task file in `tasks/<github-username>/<task>.md` (e.g. `modular-full-text-search.md` $\to$ `modular-full-text-search`).
+     2. *Active Branch:* Current git task branch in `active_workspace/<repo>` (e.g. `feat/admin-settlement-summary` $\to$ `admin-settlement-summary`).
+     3. *Next Roadmap Milestone:* Next uncompleted milestone in `requirements/*roadmap*.md` (e.g. Milestone 10 $\to$ `modular-full-text-search`).
+     4. *GitHub Issue:* Title of the active issue being worked on.
+   - Combine with today's ISO date: `YYYY-MM-DD-<inferred-name>`.
 
 ### 2. Scaffold the Deliverable Folder
-1. Create directory `deliverables/YYYY-MM-DD-<deliverable-name>/` using today's date in UTC/local ISO format (`YYYY-MM-DD`) and kebab-case name (e.g. `2026-11-11-modular-full-text-search`).
+1. Create directory `deliverables/YYYY-MM-DD-<deliverable-name>/` (e.g. `deliverables/2026-11-11-modular-full-text-search`).
 2. Create `architecture.md` using `templates/deliverable-architecture-template.md`:
    - **Frontmatter:** `title`, `status: active`, `updated`, `created_by`, `updated_by`.
    - **How It Works:** Core domain model, functional mechanisms, component architecture.
