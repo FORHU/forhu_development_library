@@ -1,6 +1,6 @@
 ---
 title: RR-1 (Ian's part): retire XP, level and rank from the read APIs
-status: active
+status: done
 updated: 2026-11-11
 created_by: eyyannnn
 updated_by: []
@@ -11,7 +11,7 @@ owner: eyyannnn
 
 ## Status and resume point
 
-- **State:** in review. D6, D7 and D8 are done and pushed on `feat/rr-1-retire-xp-reads`; PR [#308](https://github.com/FORHU/fox-passport-republic-api/pull/308) to `staging` is open (`Part of #298`), waiting on CI and the owner. Local checks: `validate`, `validate:rbac`, `lint`, `build` passed; `pnpm test` pre-existing/blocked (no test database; 9 failed, 1718 passed, 194 skipped, same 9 failures as clean `staging`). `/code-reviewer` run: no blockers, one fix applied (kept the path name on feed and profile reads). (eyyannnn, 2026-11-11)
+- **State:** done (my part). D6, D7 and D8 merged into `staging` as [api#308](https://github.com/FORHU/fox-passport-republic-api/pull/308) on 2026-11-11 (merged by rmValdez; rmValdez's grants and rewards half merged earlier as #307). Issue #298 is rmValdez's and shared, so I left it open for them to close. CI passed; `/code-reviewer` run (one fix). Mobile E1 (mobile#395) builds against this contract.
 - **Done so far:**
   - Started the task: read the repo rules (`AGENTS.md`), the issue, rmValdez's D0 contract note, and checked the library-update gate (all three updates acknowledged). `staging` already has rmValdez's RR-1 PR [#307](https://github.com/FORHU/fox-passport-republic-api/pull/307) (grants and rewards: D1 to D5). (eyyannnn, 2026-11-11)
   - **D7 done locally (2026-11-11):** removed `GET /leaderboard/citizens` (route, controller, service, repository methods, types, and the citizen block of `tests/leaderboards.spec.ts`) and `GET /passport/leaderboard` (route, controller, `PassportSvc.getLeaderboard`, `PassportRepo.findAllWithPaths`). The Foxer leaderboard is untouched, including its `rankTitle` (that is rmValdez's RR-2 A2). (eyyannnn, 2026-11-11)

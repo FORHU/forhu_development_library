@@ -11,7 +11,7 @@ owner: eyyannnn
 
 ## Status and resume point
 
-- **State:** in progress. Branch created from `origin/staging` `b032e05`; issue moved to `In progress`; no code changed yet.
+- **State:** in progress. E1 (Tokens, no XP, level, rank or Citizens board) is done and in review as [mobile#395](https://github.com/FORHU/fox-passport-republic-mobile/pull/395) (`Part of #373`): full suite 1540 passed, analyze, format and the isolation scan clean, CI running. E2 (Paws, Foxer card, leaderboard filters, specialties in apply, profile and search) not started; the API side (api#308, api#315) is merged into `staging`, RR-2 (Paws fields) is rmValdez's.
 - **Done so far:**
   - Started the task: read the repo rules (`AGENTS.md`), issue [mobile#373](https://github.com/FORHU/fox-passport-republic-mobile/issues/373) and the spec, checked the library-update gate (all acknowledged), moved the issue from To-Do to In progress on board #29. The API side is open for review: [api#308](https://github.com/FORHU/fox-passport-republic-api/pull/308) (RR-1: no XP, level or rank in reads) and [api#315](https://github.com/FORHU/fox-passport-republic-api/pull/315) (RR-3: specialties). (eyyannnn, 2026-11-11)
   - Mapped the code: 53 files under `lib/` mention XP, level or rank; 20 strings in `app_en.arb` say Coins; leaderboard, star-rating and specialty code listed below. (eyyannnn, 2026-11-11)
