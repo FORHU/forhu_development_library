@@ -18,7 +18,7 @@ owner: Luwijiiiiiiii
   - Developer accepted the fix and marked the task done; committed, pushed, and opened [PR #386](https://github.com/FORHU/fox-passport-republic-mobile/pull/386) to `staging` (Luwijiiiiiiii, 2026-11-11)
 - **Next steps:**
   1. Review and merge of PR #386; close #384 on merge.
-- **Working branches:** library: `docs/Luwijiiiiiiii-foxpassport-workspace`; `fox-passport-republic-mobile`: `fix/passport-tab-highlight` (pushed, clean), PR #386 open (awaiting review), CI `build_and_test` in progress at checkpoint
+- **Working branches:** library: `docs/Luwijiiiiiiii-foxpassport-workspace`; `fox-passport-republic-mobile`: `fix/passport-tab-highlight` (pushed, clean), PR #386 open (awaiting review), CI `build_and_test` passed
 - **PR mode:** `auto` (visibility: `ready`; default, not recorded in the README)
 - **Issues:** `fox-passport-republic-mobile#384` (https://github.com/FORHU/fox-passport-republic-mobile/issues/384), board status `Dev - Done`
 - **Blockers and open questions:** None. If the first tab's 10px inset looks wrong in review, cancel it out with a negative offset on the row.
