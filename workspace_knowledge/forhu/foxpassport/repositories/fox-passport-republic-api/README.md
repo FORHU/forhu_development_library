@@ -1,7 +1,8 @@
 ---
 title: fox-passport-republic-api
 status: active
-updated: 2026-10-28
+updated: 2026-11-11
+updated_by: [As3l]
 ---
 
 # fox-passport-republic-api
@@ -63,6 +64,11 @@ list: `docs/NEXT.md`.
 
 - **28 Oct 2026:** `staging` is 3 commits ahead of `main` (including #208, an auth fix);
   open pull request #209. The local clone is on `main`, clean.
+
+## Requirements
+
+- [What is missing in the API](requirements/api-missing-features.md) (draft, 11 Nov 2026):
+  upload, feed, privacy and moderation gaps, ranked by risk.
 
 ## Tasks
 

@@ -11,7 +11,7 @@ owner: eyyannnn
 
 ## Status and resume point
 
-- **State:** planned. Design done; no code started, no branch, no issue.
+- **State:** blocked on a decision. The rewards revision approved on 2026-11-11 (see [library update](../../../../../../../library_updates/2026-11-11-rewards-revision-approved.md), [deliverables](../../../../deliverables/2026-11-11-rewards-revision/deliverables.md)) removes XP, levels, ranks and the Citizens leaderboard for everyone, including Foxers, and sets milestone steps at 1/5/10/25/50. This record's design (written before it was seen) keeps Foxer XP and rank and a Citizens leaderboard, so it must be reconciled; the real work is issue RR-5 [mobile#373](https://github.com/FORHU/fox-passport-republic-mobile/issues/373). No code, no branch.
 - **Done so far:**
   - Design blueprint and six phone screens made from the whiteboard: https://claude.ai/artifact/QxymgADs2Tq6eB9noKkRgd (Citizen Milestones, Booked events track, Challenges, Foxer profile, Foxer Leaderboard, grouped Settings). (eyyannnn, 2026-11-11)
 - **Next steps:**
@@ -66,7 +66,9 @@ Give each kind of user one clear reward system. Citizens earn Tokens (the rename
 3. Leaderboard: ranked by XP, Paws, or both (design shows a toggle).
 4. Paws scale (design assumes 1 to 5) and whether Paws also depend on bookings and experience, as the whiteboard says.
 5. What happens to existing Citizen XP and levels (convert to Tokens, or drop).
-6. Whether the Foxer XP is visible to guests (design shows it only to the Foxer).
+6. Whether the Foxer XP is visible to guests (the design does not show it to guests).
+7. Citizen ranks (Newcomer to Pioneer) and rank-up Coins come from XP levels, so removing Citizen XP removes them; replace with milestone badges, or drop.
+8. Design v2 (2026-11-11) follows what is live: the leaderboard keeps its Citizens | Foxers switch, Most booked, Top rated and Rising tabs and role and city filters (no XP column); the Foxer profile shows Foxer Score, its labels and leaderboard place next to Paws; phone frames use the real tabs (Home, Republic, Bookings, Messages, Passport). Foxer-space screens have no bottom bar drawn because the space bars differ per space.
 
 ## Implementation notes
 
