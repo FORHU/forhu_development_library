@@ -16,14 +16,16 @@ owner: rmValdez
   - Branch `feat/rr-2-paws` from `origin/staging` `8ac2413`; api#299 moved to `In progress` on board #29. (rmValdez, 2026-11-11)
   - A1 and A2 (`799ba2c`), pushed; [api PR #312](https://github.com/FORHU/fox-passport-republic-api/pull/312) open to `staging` (`Part of #299`). Top rated ranks by `pawsRankingScore` (Bayesian), ties on completed bookings; `LEADERBOARD_PAWS_PRIOR` (5) and `LEADERBOARD_TOP_RATED_MIN_BOOKINGS` (3) in `config.ts`, env-backed until RR-8. Rows and the public reputation gain `paws`, `foxerSince`, `isVerified` (plus the existing `reviewCount`, `completedBookings`); `rankTitle` removed from Foxer rows (clients cope); `starRating` kept. `FoxerOperationalMetrics.avgRating` added; Trust untouched (Ian's D8). (rmValdez, 2026-11-11)
     - Checks: validate, validate:rbac, lint, build pass; test 149 files, 1927 passed; one teardown log error from `booking.settle-for-review.spec.ts` (unrelated; clean on its own twice).
+  - Merged `origin/staging` into the branch (`5c6bc63`): one conflict in `leaderboard.service.ts` with Ian's #308 (citizen board removed). Kept both sides: his removal and this branch's Paws helper. Dropped the now-unused imports. Checks after: validate, validate:rbac, lint, build pass; test 154 files, 1973 passed. Pushed. (rmValdez, 2026-11-11)
 - **Next steps:**
   1. Get api PR #312 reviewed and merged.
-  2. A3 (Tue 17): `specialty=<slug>` filter on `GET /leaderboard/foxers`, after Ian's RR-3 I1.
-  3. When the admin settings land (RR-8), move the two settings from the environment to the database.
+  2. A3 (Tue 17): `specialty=<slug>` filter on `GET /leaderboard/foxers`. RR-3 is on `staging` (#315), so it can start.
+  3. Follow-up: `RewardService.calculateRank` has no callers left; remove it.
+  4. When the admin settings land (RR-8), move the two settings from the environment to the database.
 - **Working branches:** library: `docs/rmValdez-foxpassport-workspace`; `fox-passport-republic-api`: `feat/rr-2-paws`, pushed, PR #312
 - **PR mode:** `auto` (none recorded; default) (visibility: `ready`)
 - **Issues:** `fox-passport-republic-api#299` (https://github.com/FORHU/fox-passport-republic-api/issues/299), board status `In progress`; PR #312 (`Part of #299`)
-- **Blockers and open questions:** A3 waits on RR-3 I1. Ian's D7 also edits `leaderboard.service.ts` (citizen route only); whichever merges second rebases.
+- **Blockers and open questions:** none. The `leaderboard.service.ts` overlap with Ian's #308 is resolved.
 - **Last verified:** 2026-11-11
 
 `done` means the acceptance criteria are met and the required verification was performed. If

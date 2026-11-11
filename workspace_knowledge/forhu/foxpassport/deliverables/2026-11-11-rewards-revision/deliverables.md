@@ -51,7 +51,7 @@ Every PR targets `staging`, says `Closes #<issue>` (RR-1's two PRs say `Part of 
 
 - [ ] **Phase 3: Frontend Client & UI Components**
   - RR-4 app#279, rmValdez:
-    - [ ] **J1** (Tue 17): remove XP bars, level chips, `RankBadge`, rank-up and the citizen leaderboard tab. Citizen leaderboard tab removed in [app PR #283](https://github.com/FORHU/fox-passport-republic-app/pull/283); the passport and profile screens are next.
+    - [ ] **J1** (Tue 17): remove XP bars, level chips, `RankBadge`, rank-up and the citizen leaderboard tab. Citizen leaderboard tab removed in [app PR #283](https://github.com/FORHU/fox-passport-republic-app/pull/283); XP, levels and ranks on the passport and profiles in [app PR #287](https://github.com/FORHU/fox-passport-republic-app/pull/287) (the Progress tab becomes Badges).
     - [ ] **J2** (Tue 17): Coins → **Tokens** in every string; wallet and store without a level lock. Wallet and store merged first, in [app PR #282](https://github.com/FORHU/fox-passport-republic-app/pull/282) (merges before api #307); the remaining Coins wording and the wallet history mapping are in app PR #283.
     - [ ] **J3** (Thu 19): Paws and the Foxer card (Foxer since, Paws with review count, bookings, Verified); specialties in apply form, profile and search (after A2 and RR-3).
   - RR-5 mobile#373, Ian:
