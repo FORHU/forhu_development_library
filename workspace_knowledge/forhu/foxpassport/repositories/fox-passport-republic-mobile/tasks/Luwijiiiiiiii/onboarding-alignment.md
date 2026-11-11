@@ -18,7 +18,7 @@ owner: Luwijiiiiiiii
 - **Working branches:** library: `docs/Luwijiiiiiiii-foxpassport-workspace`; `fox-passport-republic-mobile`: `fix/onboarding-alignment` (pushed, working tree clean)
 - **PR:** https://github.com/FORHU/fox-passport-republic-mobile/pull/378 (to `staging`): open, awaiting review. CI `build_and_test`: passed.
 - **PR mode:** `auto` (visibility: `ready`; default, none recorded in the README)
-- **Issues:** `fox-passport-republic-mobile#374` (https://github.com/FORHU/fox-passport-republic-mobile/issues/374), board status `Dev - Done`
+- **Issues:** `fox-passport-republic-mobile#374` (https://github.com/FORHU/fox-passport-republic-mobile/issues/374), board status `Dev - Done`, closed (merged to staging: PR #378, merged by rmValdez, 2026-11-11)
 - **Blockers and open questions:** none
 - **Last verified:** 2026-11-11
 
