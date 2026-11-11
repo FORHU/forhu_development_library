@@ -22,7 +22,7 @@ owner: rmValdez
   1. D2: a migration setting the Foxer-only `RewardRule` rows inactive (review the SQL first).
   2. D4 and D5: `VOUCHER_RETURN` plus `src/jobs/voucher-return.job.ts`; Token history endpoint; confirm there is no manual grant path.
   3. D9: rerun the five checks, then `/code-reviewer`, commit, and open the PR to `staging` (`Part of #298`).
-- **Working branches:** library: `docs/rmValdez-foxpassport-workspace` (PR [#134](https://github.com/FORHU/forhu_development_library/pull/134) merged to `staging` 2026-11-11); `fox-passport-republic-api`: `feat/rr-1-tokens-only-grants` (no upstream yet), uncommitted D1 and D3 changes (22 files)
+- **Working branches:** library: `docs/rmValdez-foxpassport-workspace` (PRs [#134](https://github.com/FORHU/forhu_development_library/pull/134) and [#135](https://github.com/FORHU/forhu_development_library/pull/135) merged to `staging` 2026-11-11); `fox-passport-republic-api`: `feat/rr-1-tokens-only-grants` (no upstream yet), uncommitted D1 and D3 changes (22 files)
 - **PR mode:** `auto` (none recorded; default) (visibility: `ready`). The PR to `staging` says `Part of #298`, or `Closes #298` if it merges after Ian's `feat/rr-1-retire-xp-reads`.
 - **Issues:** `fox-passport-republic-api#298` (https://github.com/FORHU/fox-passport-republic-api/issues/298), board status `In progress`
 - **Blockers and open questions:** none. Ian (eyyannnn) takes D6 to D8 on his own branch. Both branches edit `passport.service.ts`: this branch owns `awardXP` and its callers, and this PR merges first.
@@ -33,7 +33,7 @@ implementation is finished but checks remain, the task stays `in progress` or `b
 
 ## Objective
 
-Implement the reward side of RR-1 from the canonical rewards spec [xp-and-coins.md](../../../../requirements/xp-and-coins.md) (sections 2, 3, 3.4 and 10): Tokens are the only thing `RewardService.grant` pays, Foxers earn only as citizens, rewards have no level lock, and vouchers that expire unused return their Tokens. The split with Ian and the due dates are in the [rewards-revision task](../../../../tasks/rmValdez/rewards-revision.md) under **RR-1 deliverables**.
+Implement the reward side of RR-1 from the canonical rewards spec [xp-and-coins.md](../../../../requirements/xp-and-coins.md) (sections 2, 3, 3.4 and 10): Tokens are the only thing `RewardService.grant` pays, Foxers earn only as citizens, rewards have no level lock, and vouchers that expire unused return their Tokens. The split with Ian and the due dates are in the [rewards revision deliverables](../../../../deliverables/2026-11-11-rewards-revision/deliverables.md).
 
 ## Affected repositories
 

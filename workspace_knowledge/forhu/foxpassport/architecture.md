@@ -1,7 +1,8 @@
 ---
 title: FoxPassport Architecture & Stack
 status: active
-updated: 2026-10-29
+updated: 2026-11-11
+updated_by: [rmValdez]
 ---
 
 # FoxPassport Architecture & Technical Specifications
@@ -55,3 +56,11 @@ The team's documentation stays in the code repositories, where every developer m
 | Design and UX | | `DESIGN.md`, `docs/responsive-plan.md`, `docs/SPATIAL-PLAN.md` | `docs/mobile-design.md`, `THEMING.md`, `DESIGN_SYSTEM_AND_INTEGRATION.md`, `docs/mockups/` |
 | Integration with the API | | `docs/api-audit.md` | `docs/BACKEND_INTEGRATION.md`, `docs/CITIZEN_CORE_PORT_PLAN.md` |
 | Setup and verification | `README.md`, `DOCKER_SETUP.md`, `docs/GOTCHAS.md`, `docs/REDIS-PLAN.md` | `README.md`, `docs/VERIFY.md` (browser runbook) | `README.md`, `docs/Framework-Guide/` |
+
+## Deliverables & Feature Architecture
+
+Feature-specific designs and plans live in their own `deliverables/YYYY-MM-DD-<name>/` folder, not in this file.
+
+| Deliverable | Date | Scope | Architecture & Roadmap |
+| :--- | :--- | :--- | :--- |
+| Rewards revision (Tokens, Paws, milestones, specialties; no XP) | 2026-11-11 | api, app, mobile | [architecture.md](deliverables/2026-11-11-rewards-revision/architecture.md), [deliverables.md](deliverables/2026-11-11-rewards-revision/deliverables.md) |
