@@ -35,7 +35,7 @@ owner: rmValdez
   2. Make sure Ian has his deliverables (RR-1 D6 to D8, RR-3, RR-5) and has acknowledged the library update.
   3. Ask the owner the open questions: the section 12 questions in `xp-and-coins.md`, and what happens to level-based perks now that levels are gone.
   4. On Friday (2026-11-13), add a "Rewards revision" section to the FP-9 report (api #293). It covers the approval, Stage 1 progress, and the Stage 2 and 3 plan.
-- **Working branches:** library: `docs/rmValdez-foxpassport-workspace` (PR [#134](https://github.com/FORHU/forhu_development_library/pull/134) merged to `staging` 2026-11-11); `fox-passport-republic-api`: `feat/rr-1-tokens-only-grants` (RR-1, task record [rr-1-tokens-only-grants](../../repositories/fox-passport-republic-api/tasks/rmValdez/rr-1-tokens-only-grants.md))
+- **Working branches:** library: `docs/rmValdez-foxpassport-workspace` (PRs [#134](https://github.com/FORHU/forhu_development_library/pull/134) and [#135](https://github.com/FORHU/forhu_development_library/pull/135) merged to `staging` 2026-11-11); `fox-passport-republic-api`: `feat/rr-1-tokens-only-grants` (RR-1, task record [rr-1-tokens-only-grants](../../repositories/fox-passport-republic-api/tasks/rmValdez/rr-1-tokens-only-grants.md))
 - **Issues:** all on board #29, `To-Do`, label `enhancement` (created 2026-11-10):
   - RR-1 `fox-passport-republic-api#298` (https://github.com/FORHU/fox-passport-republic-api/issues/298), rmValdez and eyyannnn, L, `In progress`. D0 contract note posted 2026-11-11.
   - RR-2 `fox-passport-republic-api#299` (https://github.com/FORHU/fox-passport-republic-api/issues/299), rmValdez (was averie-gaspar; reassigned on GitHub 2026-11-11), M. Paws.
