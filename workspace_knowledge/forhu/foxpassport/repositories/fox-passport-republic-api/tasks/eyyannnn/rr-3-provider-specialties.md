@@ -1,6 +1,6 @@
 ---
 title: RR-3: Provider specialties from the category catalog
-status: active
+status: done
 updated: 2026-11-11
 created_by: eyyannnn
 updated_by: []
@@ -11,7 +11,7 @@ owner: eyyannnn
 
 ## Status and resume point
 
-- **State:** in review. I1, I2 and I3 are done and pushed on `feat/rr-3-provider-specialties`; PR [#315](https://github.com/FORHU/fox-passport-republic-api/pull/315) to `staging` is open (`Closes #300`), CI green (Lint, Build and Test passed), waiting on the owner. Local checks: `validate`, `validate:rbac`, `lint`, `build` passed; `pnpm test` pre-existing/blocked (no test database: 10 failed, 1754 passed, 194 skipped; the same failures as clean `staging`, including a password-policy sign-up timeout). `/code-reviewer` run: one fix applied (a specialty the Provider already holds stays valid). (eyyannnn, 2026-11-11)
+- **State:** done. I1, I2 and I3 merged into `staging` as [api#315](https://github.com/FORHU/fox-passport-republic-api/pull/315) on 2026-11-11 (merged by rmValdez, CI green). Issue #300 closed (merged to staging) and moved to Dev - Done. Open for rmValdez: whether Provider groups should be a new `provider` catalog root (I used listing subcategories that are not venue categories). Behaviour change: a Provider application with no valid specialty is refused, so the apply forms need the specialties field (mobile E2, web RR-4).
 - **Done so far:**
   - Started the task: read issue [api#300](https://github.com/FORHU/fox-passport-republic-api/issues/300) and the spec (sections 7 and 8), checked the library-update gate (all acknowledged), moved the issue from To-Do to In progress on board #29. (eyyannnn, 2026-11-11)
   - Read the existing pieces: `FoxerSpecialization` (userId, roleType, category, source `declared` or `earned`, unique per user, role and category) already stores specialties; `ProviderFoxerApplication.specializations String[]` holds the declared ones and `role-request.service.ts` copies them into `FoxerSpecialization` on approval; `Category` has two roots (`event`, `listing`) and subcategories whose `slug` matches the enum values listings carry. (eyyannnn, 2026-11-11)
