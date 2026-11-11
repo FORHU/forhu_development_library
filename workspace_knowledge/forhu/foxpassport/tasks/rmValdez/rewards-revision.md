@@ -30,20 +30,20 @@ owner: rmValdez
   - Owner approval confirmed by rmValdez. Rewrote the canonical [xp-and-coins.md](../../requirements/xp-and-coins.md) (`status: approved`) to match the revision. Marked the draft `deprecated`. Added [library_updates/2026-11-11-rewards-revision-approved.md](../../../../../library_updates/2026-11-11-rewards-revision-approved.md). (rmValdez, 2026-11-11)
     - Left open in the spec (section 12): whether the introduction, profile and social rewards still pay Tokens, and whether onboarding keeps its design.
 - **Next steps (2026-11-11, Wednesday):**
-  1. Tell Ian his deliverables (RR-1 D6 to D8, RR-3, RR-5), pointing him to the library update. Reassign RR-2, RR-4, RR-7 and RR-8 to rmValdez on GitHub (rmValdez decided on 2026-11-11 that only rmValdez and Ian work on the revision).
+  1. Tell Ian his deliverables (RR-1 D6 to D8, RR-3, RR-5), pointing him to the library update. (RR-2, RR-4, RR-7 and RR-8 were reassigned to rmValdez on GitHub on 2026-11-11.)
   2. Start RR-1 (api#298) with `/start-task` in `fox-passport-republic-api`: rmValdez takes D0 to D5, Ian D6 to D8 (see **RR-1 deliverables**). Post D0 today.
   3. Ask the owner the two section 12 questions in `xp-and-coins.md`.
   4. On Friday (2026-11-13), add a "Rewards revision" section to the FP-9 report (api #293). It covers the approval, Stage 1 progress, and the Stage 2 and 3 plan.
 - **Working branches:** library: `docs/rmValdez-foxpassport-workspace` (synced to `staging` by the workflow, no PR); `fox-passport-republic-api`: `feat/rr-1-tokens-only-grants` (RR-1, task record [rr-1-tokens-only-grants](../../repositories/fox-passport-republic-api/tasks/rmValdez/rr-1-tokens-only-grants.md))
 - **Issues:** all on board #29, `To-Do`, label `enhancement` (created 2026-11-10):
-  - RR-1 `fox-passport-republic-api#298` (https://github.com/FORHU/fox-passport-republic-api/issues/298), rmValdez, L. Starts after approval.
-  - RR-2 `fox-passport-republic-api#299` (https://github.com/FORHU/fox-passport-republic-api/issues/299), rmValdez (was averie-gaspar; GitHub reassignment pending), M. Paws.
+  - RR-1 `fox-passport-republic-api#298` (https://github.com/FORHU/fox-passport-republic-api/issues/298), rmValdez and eyyannnn, L, `In progress`. D0 contract note posted 2026-11-11.
+  - RR-2 `fox-passport-republic-api#299` (https://github.com/FORHU/fox-passport-republic-api/issues/299), rmValdez (was averie-gaspar; reassigned on GitHub 2026-11-11), M. Paws.
   - RR-3 `fox-passport-republic-api#300` (https://github.com/FORHU/fox-passport-republic-api/issues/300), eyyannnn, M. Specialties.
-  - RR-4 `fox-passport-republic-app#279` (https://github.com/FORHU/fox-passport-republic-app/issues/279), rmValdez (was As3l; GitHub reassignment pending), L. Web Stage 1.
+  - RR-4 `fox-passport-republic-app#279` (https://github.com/FORHU/fox-passport-republic-app/issues/279), rmValdez (was As3l; reassigned on GitHub 2026-11-11), L. Web Stage 1.
   - RR-5 `fox-passport-republic-mobile#373` (https://github.com/FORHU/fox-passport-republic-mobile/issues/373), eyyannnn, L. Mobile Stage 1.
   - RR-6 `fox-passport-republic-api#301` (https://github.com/FORHU/fox-passport-republic-api/issues/301), rmValdez, XL. Stage 2.
-  - RR-7 `fox-passport-republic-api#302` (https://github.com/FORHU/fox-passport-republic-api/issues/302), rmValdez (was averie-gaspar; GitHub reassignment pending), L. Stage 2.
-  - RR-8 `fox-passport-republic-api#303` (https://github.com/FORHU/fox-passport-republic-api/issues/303), rmValdez (was averie-gaspar; GitHub reassignment pending), L. Stage 3.
+  - RR-7 `fox-passport-republic-api#302` (https://github.com/FORHU/fox-passport-republic-api/issues/302), rmValdez (was averie-gaspar; reassigned on GitHub 2026-11-11), L. Stage 2.
+  - RR-8 `fox-passport-republic-api#303` (https://github.com/FORHU/fox-passport-republic-api/issues/303), rmValdez (was averie-gaspar; reassigned on GitHub 2026-11-11), L. Stage 3.
 - **Blockers and open questions:** none blocking. Default amounts are placeholders that admins can change. The two section 12 questions are open.
 - **Last verified:** 2026-11-11
 
