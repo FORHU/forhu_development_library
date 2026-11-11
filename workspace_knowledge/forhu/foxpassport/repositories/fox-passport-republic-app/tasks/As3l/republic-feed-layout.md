@@ -20,7 +20,7 @@ owner: As3l
 - **Next steps:**
   1. Owner reviews and merges app PR #281 into `staging` (closes #280).
   2. After it reaches dev: check the feed on a real phone.
-- **Working branches:** library: `docs/As3l-foxpassport-workspace`; `fox-passport-republic-app`: `fix/republic-feed-layout` (commit 6459347d, pushed; PR https://github.com/FORHU/fox-passport-republic-app/pull/281, open, awaiting review); working tree clean
+- **Working branches:** library: `docs/As3l-foxpassport-workspace` (pull request: https://github.com/FORHU/forhu_development_library/pull/132, merged to staging 2026-11-11); `fox-passport-republic-app`: `fix/republic-feed-layout` (commit 6459347d, pushed; PR https://github.com/FORHU/fox-passport-republic-app/pull/281, open, awaiting review); working tree clean
 - **Issues:** `fox-passport-republic-app#280` (https://github.com/FORHU/fox-passport-republic-app/issues/280), board status `Dev - Done`
 - **Blockers and open questions:** none
 - **Last verified:** 2026-11-11
