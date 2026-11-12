@@ -42,19 +42,21 @@ Building the Outdoor Games is out of scope; it starts after this plan. Design: [
 
 - [ ] **Phase 1: Provider rollout close-out (Thu 12 to Fri 13)**
   - [x] Build the phone app from mobile `staging` against the test server and install it on the Realme test phone (RMX3231, Android 11). (rmValdez, 2026-11-12)
-  - [ ] FP-6c checklist on the phone: three former Foxer accounts (Gear, Talent, Performer), new sign-up, Provider application, no old role names, no XP, level or rank.
-    - Found 2026-11-12: the leaderboard still had Gear, Services and Performers tabs and no Providers tab → [mobile#414](https://github.com/FORHU/fox-passport-republic-mobile/issues/414), fixed in [mobile PR #415](https://github.com/FORHU/fox-passport-republic-mobile/pull/415): one Providers tab, fixed role bar, old links open Providers. CI pass; waiting on review.
-    - Found 2026-11-12: the home screen calls `GET /events/browse`, which the API has never had (404 on the test server). Pre-existing since mobile `7563cb7` (2026-10-14). To file under FP-7.
-    - Expected until api #326 reaches `main`: the Provider application's specialty list fails on the test server.
+  - [x] FP-6c checklist on the phone (2026-11-12, results on [mobile#366](https://github.com/FORHU/fox-passport-republic-mobile/issues/366)): former Gear, Talent and Performer accounts all show "Provider Foxer" with no XP, level or rank; Become a Foxer shows one Provider card; no old role names. Sign-up works up to the email code (test address on `@example.com` couldn't receive it; unverified account `rmvaldez.fp6c.test@example.com` left on dev). The phone sends the Provider application to the web ("Continue on the web").
+    - [x] Leaderboard [mobile#414](https://github.com/FORHU/fox-passport-republic-mobile/issues/414), fixed in [mobile PR #415](https://github.com/FORHU/fox-passport-republic-mobile/pull/415), merged to `staging` 2026-11-12:
+      - one Providers tab instead of Gear, Services and Performers; old links open Providers;
+      - **top header fixed:** the role bar (Venues · Events · Providers) and the board tabs (Top rated · Most booked · Rising) are each one fixed row sharing the full width, with no sideways scrolling and no stacking. Checked on the phone.
+    - [x] Events list always empty: the phone calls `GET /events/browse`, which is only in Ian's unmerged API commit `1dbfea8` (public events, `events.isPublic`). Handed to Ian as [mobile#416](https://github.com/FORHU/fox-passport-republic-mobile/issues/416) (the same commit also changes Google/Facebook sign-in, Luigi's area).
+    - [ ] Re-check the web Provider application after the release (the web form on `main` still offers "Other").
   - [ ] FP-7: file each remaining failure in its repo (FE/BE prefix), link it on api#291, fix or defer with a reason.
   - [ ] FP-8: owner approves the Terms wording; close app#277 and mobile#367.
   - [ ] FP-9: finish [report_summary/rmValdez/2026-11-13.md](../../../report_summary/rmValdez/2026-11-13.md), set `status: active`, send, close api#293.
-  - [ ] Ian merges mobile #408, #409 and #415.
+  - [x] Ian merged mobile #408, #409 and #415 (2026-11-12).
 
 - [ ] **Phase 2: Release to the test site (when the team agrees)**
   - [ ] api: `staging` → `main` (#326, the specialty list).
   - [ ] app: `staging` → `main` (#289 "Other" fix, #290, #291).
-  - [ ] mobile: `staging` → `main` after #408, #409 and #415 merge.
+  - [ ] mobile: `staging` → `main` (#408, #409, #415 now on `staging`).
   - [ ] Re-check the specialty step of the Provider application on the phone.
 
 - [ ] **Phase 3: Outdoor Games spec and decisions (Mon 16 to Tue 17)**
