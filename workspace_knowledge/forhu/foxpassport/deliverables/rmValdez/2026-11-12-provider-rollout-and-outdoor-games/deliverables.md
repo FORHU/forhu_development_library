@@ -63,9 +63,9 @@ Building the Outdoor Games is out of scope; it starts after this plan. Design: [
   - [x] Re-checked the specialty step on the phone (13 catalog specialties, no "Other").
 
 - [ ] **Phase 3: Outdoor Games spec and decisions (Mon 16 to Tue 17)**
-  - [ ] Spec in `requirements/outdoor-games.md` (`status: draft`): trail runs, group runs, Fox Finder, the shared pieces, anti-cheat, privacy.
-  - [ ] Check whether a free (₱0) booking completes from start to finish (checkout, Stripe, check-in). This decides whether group runs reuse Events (see [architecture.md](architecture.md) section 3).
-  - [ ] Owner decisions (section 4 below).
+  - [x] Draft spec written 2026-11-12: [outdoor-games-foxpassport-adventures-spec.md](outdoor-games-foxpassport-adventures-spec.md) (`status: draft`, pending owner decisions). It folds in the "FoxPassport Adventures" brief, corrected to the 2026-11-11 rewards rules (no XP, no Tokens for free play), existing roles and the real map stacks; MVP is Fox Finder at one pilot place plus solo trails and friends-only group runs.
+  - [ ] Owner review of the spec and its section 14 decisions.
+  - [ ] Check whether a free (₱0) booking completes from start to finish. Only needed if group runs later become free Events (spec section 15); not needed for the MVP.
 
 - [ ] **Phase 4: Phone prototype (Wed 18 to Thu 19)**
   - [ ] Mobile prototype branch from `staging`: trail map (`flutter_map`), location (`geolocator`), catch a fox within range, Start/Finish timing on a trail. Local data only; no API.
