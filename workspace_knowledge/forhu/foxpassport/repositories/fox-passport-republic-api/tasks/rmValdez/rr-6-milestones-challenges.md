@@ -14,7 +14,7 @@ owner: eyyannnn
 - **State:** planned
 - **Handed over to eyyannnn (Ian), 2026-11-12:** rmValdez decided that all remaining rewards-revision work (RR-6, RR-7, RR-8) is Ian's. api#301, #302 and #303 reassigned to eyyannnn; api#301 back to `To-Do`; findings posted on [api#301](https://github.com/FORHU/fox-passport-republic-api/issues/301#issuecomment-6812527422). No RR-6 code was written. This record stays in rmValdez's folder; Ian can keep it here (as `owner`) or start his own in `tasks/eyyannnn/`. (rmValdez, 2026-11-12)
 - **Done so far:**
-  - Branch `feat/rr-6-milestones-challenges` created locally on rmValdez's machine from API `origin/staging` `3014263`, with no commits and never pushed. Ian starts his own branch. (rmValdez, 2026-11-12)
+  - Branch `feat/rr-6-milestones-challenges` from API `origin/staging` `3014263`, pushed to `origin` with no commits of its own. Ian can reuse it (merge `origin/staging` first) or start his own. (rmValdez, 2026-11-12)
   - Read the current code and wrote the design below. Findings that shape it (rmValdez, 2026-11-12):
     - `AchievementSvc.getUserAchievements` **pays on read**: any `GET /achievements/me` or the public `GET /achievements/user/:userId` grants tiers through `RewardRepo.recordGrant` directly. That skips `RewardService.grant`, so there's no Pending, no budget cap and no reversal.
     - `RewardRepo.releasePendingGrants` releases **every** held grant a user has on any paid attendance. Pending milestone and challenge Tokens would be released by the wrong booking, so release must be limited to `HELD_ACTIONS` and a per-grant release added.
@@ -22,7 +22,7 @@ owner: eyyannnn
     - The web reads `GET /achievements/me` (`fox-passport-republic-app` `src/shared/api/achievements.ts`); its shape must stay compatible or change together with the web.
 - **Next steps:**
   1. Ian: settle the open questions below (with the owner where needed), then `/start-task` and build slice 1.
-- **Working branches:** library: `docs/rmValdez-foxpassport-workspace`; `fox-passport-republic-api`: none pushed
+- **Working branches:** library: `docs/rmValdez-foxpassport-workspace`; `fox-passport-republic-api`: `feat/rr-6-milestones-challenges` (on `origin`, no commits beyond `staging` `3014263`)
 - **PR mode:** `auto` (none recorded; default) (visibility: `ready`)
 - **Issues:** `fox-passport-republic-api#301` (https://github.com/FORHU/fox-passport-republic-api/issues/301), assigned eyyannnn, board status `To-Do`
 - **Blockers and open questions:** see **Open questions**.
