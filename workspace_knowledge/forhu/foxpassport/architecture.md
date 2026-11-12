@@ -1,8 +1,8 @@
 ---
 title: FoxPassport Architecture & Stack
 status: active
-updated: 2026-11-11
-updated_by: [rmValdez]
+updated: 2026-11-12
+updated_by: [rmValdez, As3l]
 ---
 
 # FoxPassport Architecture & Technical Specifications
@@ -64,3 +64,4 @@ Feature-specific designs and plans live in their own `deliverables/YYYY-MM-DD-<n
 | Deliverable | Date | Scope | Architecture & Roadmap |
 | :--- | :--- | :--- | :--- |
 | Rewards revision (Tokens, Paws, milestones, specialties; no XP) | 2026-11-11 | api, app, mobile | [architecture.md](deliverables/2026-11-11-rewards-revision/architecture.md), [deliverables.md](deliverables/2026-11-11-rewards-revision/deliverables.md) |
+| Share video posts to Facebook Pages | 2026-11-11 | api, app | [architecture.md](deliverables/2026-11-11-facebook-video-share/architecture.md), [deliverables.md](deliverables/2026-11-11-facebook-video-share/deliverables.md) |
