@@ -1,6 +1,6 @@
 ---
 title: FoxPassport Outdoor Games (FoxPassport Adventures) specification
-status: draft      # pending owner decisions (section 14); approves the spec, not the build
+status: draft      # ready for owner review; section 14 decisions unresolved; approves the spec, not the build
 updated: 2026-11-12
 created_by: rmValdez
 updated_by: []
@@ -8,13 +8,25 @@ updated_by: []
 
 # FoxPassport Outdoor Games (FoxPassport Adventures)
 
-**Status: draft, pending owner decisions.** Approving this document approves the direction and the MVP scope, not the implementation. It is next week's product deliverable (plan: [deliverables.md](deliverables.md), phase 3) and replaces the separate "Fox Hunting and Shrine ecosystem" brief of 2026-11-12, corrected against the approved rewards rules ([xp-and-coins.md](../../../requirements/xp-and-coins.md), approved 2026-11-11), the existing roles and the actual code.
+**Status: draft, ready for owner review.** The decisions in section 14 are unresolved. Approving this document approves the direction and the MVP scope, not the implementation. It is next week's product deliverable (plan: [deliverables.md](deliverables.md), phase 3) and replaces the separate "Fox Hunting and Shrine ecosystem" brief of 2026-11-12, corrected against the approved rewards rules ([xp-and-coins.md](../../../requirements/xp-and-coins.md), approved 2026-11-11), the existing roles and the actual code.
 
 ## 1. Product direction
 
 **Outdoor Games** is the product category: real-world activities that bring people to real places. **Fox Finder** is its first game. Trail challenges and friends-only group runs come in the same MVP. Later games (treasure hunts, photo missions, community adventures) plug into the same pieces without depending on collectible Foxes.
 
 Principle: **FoxPassport builds the mechanics; the community creates the experiences.** The server decides every capture, time, result and reward.
+
+### Identity: collecting experiences, not creatures
+
+Outdoor Games is about exploring real places and documenting it in the Passport, not evolving creatures or gaining levels:
+
+| Piece | Role |
+|---|---|
+| **Fox Finder** | Discover the Fox |
+| **Trail Challenges** | Explore the place |
+| **Passport stamps** | Record the achievement |
+| **Badges** | Recognize accomplishments |
+| **Fox Collection** | Show discoveries across places |
 
 ### Corrections to the original brief
 
@@ -78,8 +90,9 @@ Not reusable as-is: Events are paid bookings (organizer, invoice, fees), and the
   - the GPS fix is recent (≤ 30 s) and inside the radius;
   - the reported accuracy is good enough (e.g. ≤ 30 m);
   - the speed since the previous accepted fix is plausible for walking or running (configurable, e.g. ≤ 25 km/h);
-  - Android doesn't flag the fix as mock (`isMocked`, sent by the app; a signal, not proof);
-  - or a valid, single-use QR token from that spot is scanned (QR wins over GPS where a spot has one).
+  - Android's mock-location flag (`isMocked`, sent by the app) is not raised. This is a **risk signal only**: it can be absent on a spoofed device, and the app reports it, so it can't prove a fix is genuine;
+  - or, at spots with a QR code, a valid QR token **plus** a GPS fix inside the radius (section 11). A QR scan alone is never enough.
+- **What this promises:** server-side validation and risk detection (rules above, plus flags for impossible patterns in section 11). It does **not** promise perfect prevention of GPS spoofing; no app can.
 - **Rewards hook**: on a counted event, the server grants badges and stamps through the passport and achievement code. No Tokens (section 8).
 
 ## 5. Fox Finder
@@ -119,6 +132,7 @@ A Trail is a Place plus an ordered list of Spots: start, checkpoints, finish. Pl
 ### Group run (friends-only)
 - A citizen creates a run on a trail: start time, meeting point, capacity, visibility `friends` (mutual follows), `invite` (link or code) or `public` (owner decision).
 - Members join; the meeting point is shown only to members.
+- **Start window:** a group run has one shared start window set by the creator (e.g. 7:00 to 7:30). Each member starts their own attempt at the start spot within that window; an attempt started outside it counts as a normal solo run, not for the group. (Proposal; owner may prefer one shared mass start.)
 - Each member's attempt is a normal solo attempt linked to the run, so the same checks apply.
 - Results show within the group. A friends-only result goes on the public board only if the runner allows it.
 - The creator can remove a member; anyone can report.
@@ -139,7 +153,9 @@ A Trail is a Place plus an ordered list of Spots: start, checkpoints, finish. Pl
 ## 8. Rewards (aligned with 2026-11-11)
 
 - **Badges**: new rows in `Badge`, granted once per passport (`UserBadge` is unique per passport and badge).
-- **Passport stamps**: one per Place completed (all foxes) and per trail first finished. **Schema change needed**: `PassportStamp.bookingId` becomes optional with a `source` (`booking`, `outdoor`) and an optional reference to the Place or trail, keeping one stamp per booking for bookings.
+- **Passport stamps**: one per Place completed (all foxes) and per trail first finished. **Schema change needed**: `PassportStamp.bookingId` becomes optional, with a `source` (`booking`, `outdoor`) and optional `outdoorPlaceId` / `trailId`.
+  - **Uniqueness:** booking stamps keep `@@unique(bookingId)` (unchanged behavior). Outdoor stamps are unique per passport and Place (`passportId` + `outdoorPlaceId`) and per passport and trail (`passportId` + `trailId`), as partial unique indexes, so the same Place or trail can never stamp twice, even with two requests at once.
+  - Existing booking stamps and the screens that show them keep working; the migration only adds nullable columns and indexes.
 - **Collection progress and leaderboards**: as above.
 - **No Tokens and no XP.** Exception to decide: a partner-funded voucher at a partner venue (owner decision; would come with Partner experiences, not the MVP).
 - Nothing purchasable affects catches, times or boards.
@@ -178,7 +194,10 @@ Every write is authenticated; catches and finishes are idempotent (same request 
 
 - Location only with explicit consent, only while a catch or run is active; no background tracking otherwise.
 - Spots only on public, safe paths; none on roads, private land or closed areas; the pilot place's permission first.
-- Presence checks as in section 4; QR codes single-use per player and spawn window, rotated, so a photo of a QR can't be replayed elsewhere.
+- Presence checks as in section 4. A printed, static QR can be photographed and shared, so QR codes are never trusted alone:
+  - **Rotating signed tokens** where the spot has a screen (partner venue tablet): the code changes every short interval (e.g. 60 s) and is signed by the server, which accepts each token once per player.
+  - **Static printed codes** (e.g. on a trail sign) only together with a GPS fix inside the spot's radius, and once per player per spawn window.
+- Outdoor stamps and badges are granted in a transaction against unique constraints (section 8), so duplicate or simultaneous requests grant once.
 - Rate limits on catch and checkpoint calls; flag accounts with impossible patterns for review.
 - Players' locations and routes are never shown to anyone; boards show times and names only.
 - Report flow through the existing `reports` module.
@@ -205,10 +224,27 @@ Every write is authenticated; catches and finishes are idempotent (same request 
 | Phase | Scope | Done when |
 |---|---|---|
 | 0. Spec (week of 2026-11-16) | This document, owner decisions, a phone prototype walked on one real route, issues on board #29 | Owner decisions recorded; prototype results written down; issues created with owners |
-| 1. MVP | Sections 2 to 12 at the pilot place | A player catches a Fox only at its spot (and not from 200 m away or with a mock location); a solo run with a skipped checkpoint is rejected; a run at car speed is rejected; a friends-only run is invisible to non-friends; finishing all Foxes of the place gives its badge and stamp once; no Tokens or XP are granted; location stops when the run ends |
+| 1. MVP | Sections 2 to 12 at the pilot place | See "MVP acceptance tests" below |
 | 2. Partner experiences | Partner venues host spots and trails; partner-paid vouchers; Fox Dens if approved | Owner decisions on monetization and Dens |
 | 3. Community-created | Organizer-created trails and hunts with review; public challenges | Organizer permissions defined; moderation in place |
 | 4. Advanced | Seasonal hunts, more games (photo, quiz), live group view, AR if ever | Later |
+
+### MVP acceptance tests
+
+Server integration tests, plus a walk of the pilot route on a real phone:
+
+1. **Capture location:** a catch succeeds inside the spot's radius and fails from 200 m away.
+2. **Mock location:** a fix flagged as mock is rejected or held for review (risk signal, section 4).
+3. **Duplicate capture:** the same catch sent twice, or twice at the same moment, records one catch.
+4. **Replayed QR:** a rotating token used a second time, or after it expired, is refused; a static code without a GPS fix inside the radius is refused.
+5. **Skipped checkpoint:** a run missing a checkpoint, or in the wrong order, is rejected with a reason.
+6. **Vehicle speed:** a run with car-like speed between checkpoints is rejected.
+7. **Interrupted run:** a run abandoned or cut off (app closed, no signal) stays `active` until a timeout, then ends as not finished; it never becomes `verified`, and the player can start a new attempt.
+8. **Friends-only visibility:** a friends-only run and its results are invisible to non-friends.
+9. **Stamps and badges once:** finishing all Foxes of the Place gives its badge and stamp once, including for simultaneous requests; booking stamps are unaffected.
+10. **No Tokens, no XP:** no Outdoor Games action creates a reward ledger entry.
+11. **Location stops:** location tracking stops when the run ends or is cancelled.
+12. **Later, if redemption is introduced** (Fox Dens, Phase 2+): two simultaneous redemptions of the same item consume it once.
 
 ## 14. Owner decisions
 
@@ -220,11 +256,12 @@ Every write is authenticated; catches and finishes are idempotent (same request 
 - [ ] **Permission:** written permission from the pilot location's operator.
 - [ ] **Organizer:** what Organizers may create (trails, hunts) and what needs review.
 - [ ] **Group run visibility:** allow `public` group runs in the MVP, or friends and invite only?
+- [ ] **Group run start:** one shared start window with individual starts (proposed), or a single mass start?
 
 ## 15. Risks and dependencies
 
 - **Look and feel too close to existing capture games:** keep FoxPassport's own identity (trails, passport stamps, keyhole fox), no evolution in the MVP.
-- **GPS spoofing on Android:** checks reduce it; QR at key spots is stronger; top results can be reviewed.
+- **GPS spoofing on Android:** cannot be fully prevented. Checks and risk flags reduce it; QR plus GPS at key spots is stronger; top results can be held for review.
 - **Battery and background limits:** foreground service only during a run.
 - **Stamps schema change** (section 8) touches the passport; needs care with the existing booking stamps.
 - **Capacity:** the team is booked until 2026-11-20; the MVP needs owners after that.
