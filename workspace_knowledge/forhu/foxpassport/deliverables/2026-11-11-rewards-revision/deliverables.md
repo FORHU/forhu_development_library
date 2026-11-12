@@ -1,23 +1,23 @@
 ---
 title: Rewards Revision Deliverables & Execution Plan
 status: active
-updated: 2026-11-11
+updated: 2026-11-12
 created_by: rmValdez
-updated_by: []
+updated_by: [rmValdez]
 ---
 
 # Rewards Revision Deliverables & Implementation Plan
 
 Saved in `workspace_knowledge/forhu/foxpassport/deliverables/2026-11-11-rewards-revision/deliverables.md`.
-Every deliverable, owner and due date for the rewards revision. Rules: [xp-and-coins.md](../../requirements/xp-and-coins.md). Technical design: [architecture.md](architecture.md). Plain-language guide and diagrams: [diagrams.md](diagrams.md). Issues are on [board #29](https://github.com/orgs/FORHU/projects/29). Only rmValdez and Ian (eyyannnn) work on it.
+Every deliverable, owner and due date for the rewards revision. Rules: [xp-and-coins.md](../../requirements/xp-and-coins.md). Technical design: [architecture.md](architecture.md). Plain-language guide and diagrams: [diagrams.md](diagrams.md). Issues are on [board #29](https://github.com/orgs/FORHU/projects/29). Ian (eyyannnn) owns all remaining work from 2026-11-12 (rmValdez did Stage 1 RR-1, RR-2 and RR-4).
 
 ---
 
 ## 1. Deliverables Breakdown
 
 1. **Stage 1, Foundation (now to Wed 18):** XP, levels, ranks and the citizen leaderboard removed; Tokens wording; Paws and the Foxer card; Provider specialties. RR-1 to RR-5.
-2. **Stage 2, Engagement (after Stage 1 merges):** milestones, challenges, Big Spender, First Booking and Verified badges, daily login, referrals. RR-6 (api#301) and RR-7 (api#302), rmValdez; mobile screens Ian.
-3. **Stage 3, Administration:** admin settings endpoints and screens, abuse report, audit log. RR-8 (api#303), rmValdez.
+2. **Stage 2, Engagement (after Stage 1 merges):** milestones, challenges, Big Spender, First Booking and Verified badges, daily login, referrals. RR-6 (api#301) and RR-7 (api#302), Ian; mobile screens Ian.
+3. **Stage 3, Administration:** admin settings endpoints and screens, abuse report, audit log. RR-8 (api#303), Ian.
 
 Every PR targets `staging`, says `Closes #<issue>` (RR-1's two PRs say `Part of #298`, and the second to merge says `Closes #298`), and passes its repository's checks first.
 
@@ -53,7 +53,7 @@ Every PR targets `staging`, says `Closes #<issue>` (RR-1's two PRs say `Part of 
   - RR-4 app#279, rmValdez:
     - [x] **J1** (Tue 17): remove XP bars, level chips, `RankBadge`, rank-up and the citizen leaderboard tab. Citizen leaderboard tab removed in [app PR #283](https://github.com/FORHU/fox-passport-republic-app/pull/283); XP, levels and ranks on the passport and profiles in [app PR #287](https://github.com/FORHU/fox-passport-republic-app/pull/287) (the Progress tab becomes Badges).
     - [x] **J2** (Tue 17): Coins → **Tokens** in every string; wallet and store without a level lock. Wallet and store merged first, in [app PR #282](https://github.com/FORHU/fox-passport-republic-app/pull/282) (merges before api #307); the remaining Coins wording and the wallet history mapping are in app PR #283.
-    - [ ] **J3** (Thu 19): Paws and the Foxer card (Foxer since, Paws with review count, bookings, Verified); specialties in apply form, profile and search (after A2 and RR-3). In progress: apply-form specialties from the catalog in [app PR #289](https://github.com/FORHU/fox-passport-republic-app/pull/289) (+ api #326); Paws, Verified, Foxer since and the specialty filter on the leaderboard in [app PR #290](https://github.com/FORHU/fox-passport-republic-app/pull/290); profile settings and search in [app PR #291](https://github.com/FORHU/fox-passport-republic-app/pull/291).
+    - [x] **J3** (Thu 19): Paws and the Foxer card (Foxer since, Paws with review count, bookings, Verified); specialties in apply form, profile and search (after A2 and RR-3). All merged to `staging` 2026-11-11; app#279 closed 2026-11-12. Apply-form specialties from the catalog in [app PR #289](https://github.com/FORHU/fox-passport-republic-app/pull/289) (+ api #326); Paws, Verified, Foxer since and the specialty filter on the leaderboard in [app PR #290](https://github.com/FORHU/fox-passport-republic-app/pull/290); profile settings and search in [app PR #291](https://github.com/FORHU/fox-passport-republic-app/pull/291).
   - RR-5 mobile#373, Ian:
     - [x] **E1** (Tue 17): remove XP, level, rank and the citizen board; Coins → Tokens (after D0 and I1) Merged in mobile #395 (eyyannnn); the specialty apply form in #397..
     - [ ] **E2** (Wed 18): Paws, the Foxer card and specialties (after A2 and RR-3).

@@ -1,10 +1,10 @@
 ---
 title: Rewards revision (Tokens, Paws, milestones, Provider specialties, no XP)
 status: active
-updated: 2026-11-11
+updated: 2026-11-12
 created_by: rmValdez
-updated_by: []
-owner: rmValdez
+updated_by: [rmValdez]
+owner: eyyannnn
 ---
 
 # Rewards revision (Tokens, Paws, milestones, Provider specialties, no XP)
@@ -30,11 +30,13 @@ owner: rmValdez
   - Owner approval confirmed by rmValdez. Rewrote the canonical [xp-and-coins.md](../../requirements/xp-and-coins.md) (`status: approved`) to match the revision. Marked the draft `deprecated`. Added [library_updates/2026-11-11-rewards-revision-approved.md](../../../../../library_updates/2026-11-11-rewards-revision-approved.md). (rmValdez, 2026-11-11)
     - Left open in the spec (section 12): whether the introduction, profile and social rewards still pay Tokens, and whether onboarding keeps its design.
   - Only rmValdez and Ian work on the revision: RR-2, RR-4, RR-7 and RR-8 reassigned to rmValdez on GitHub. RR-1 started; D0 posted on api#298; D1 and D3 implemented and checked, uncommitted (see [rr-1-tokens-only-grants](../../repositories/fox-passport-republic-api/tasks/rmValdez/rr-1-tokens-only-grants.md)). (rmValdez, 2026-11-11)
+  - **Handed over to eyyannnn (Ian), 2026-11-12:** rmValdez decided that all remaining rewards-revision work is Ian's. api#301 (RR-6), #302 (RR-7) and #303 (RR-8) reassigned to eyyannnn; RR-5 was already his. RR-6 findings and a suggested design are on [api#301](https://github.com/FORHU/fox-passport-republic-api/issues/301#issuecomment-6812527422) and in [rr-6-milestones-challenges](../../repositories/fox-passport-republic-api/tasks/rmValdez/rr-6-milestones-challenges.md). Library update [2026-11-12-rewards-revision-handed-to-ian](../../../../../library_updates/2026-11-12-rewards-revision-handed-to-ian.md) asks Ian to acknowledge. rmValdez keeps the FP-9 report. (rmValdez, 2026-11-12)
+  - Stage 1 status (checked 2026-11-12): RR-1 (api#298), RR-2 (api#299), RR-3 (api#300) closed; RR-4 (app#279) closed 2026-11-12 after app #290 and #291 merged. Only RR-5 (mobile#373, Ian) is open: E1 merged, E2 (Paws, Foxer card, specialties) in progress. (rmValdez, 2026-11-12)
 - **Next steps:**
-  1. RR-1: commit D1 and D3, merge API `origin/staging` (6 commits; `admin.service.ts` overlaps), rerun the checks, then D2, D4 and D5 by Friday.
-  2. Make sure Ian has his deliverables (RR-1 D6 to D8, RR-3, RR-5) and has acknowledged the library update.
-  3. Ask the owner the open questions: the section 12 questions in `xp-and-coins.md`, and what happens to level-based perks now that levels are gone.
-  4. On Friday (2026-11-13), add a "Rewards revision" section to the FP-9 report (api #293). It covers the approval, Stage 1 progress, and the Stage 2 and 3 plan.
+  1. FP-9 weekly report (api #293) drafted 2026-11-12 in [report_summary/rmValdez/2026-11-13.md](../../report_summary/rmValdez/2026-11-13.md) (`status: draft`), with the rewards revision section. On Friday: add Friday's progress, set `status: active`, submit to the owner, close api #293.
+  2. Ian: finish RR-5 E2 (mobile #400 to #403), then Stage 2 (RR-6 api#301, RR-7 api#302) and Stage 3 (RR-8 api#303).
+  3. Ian (with the owner): the open questions: the section 12 questions in `xp-and-coins.md`, what happens to level-based perks, and RR-6's four questions on api#301.
+  4. Before the next `staging` → `main` release: check the Stage 1 web on a browser, and with Ian on a phone.
 - **Working branches:** library: `docs/rmValdez-foxpassport-workspace` (PRs [#134](https://github.com/FORHU/forhu_development_library/pull/134) and [#135](https://github.com/FORHU/forhu_development_library/pull/135) merged to `staging` 2026-11-11); `fox-passport-republic-api`: `feat/rr-1-tokens-only-grants` (RR-1, task record [rr-1-tokens-only-grants](../../repositories/fox-passport-republic-api/tasks/rmValdez/rr-1-tokens-only-grants.md))
 - **Issues:** all on board #29, `To-Do`, label `enhancement` (created 2026-11-10):
   - RR-1 `fox-passport-republic-api#298` (https://github.com/FORHU/fox-passport-republic-api/issues/298), rmValdez and eyyannnn, L, `In progress`. D0 contract note posted 2026-11-11.
@@ -42,9 +44,9 @@ owner: rmValdez
   - RR-3 `fox-passport-republic-api#300` (https://github.com/FORHU/fox-passport-republic-api/issues/300), eyyannnn, M. Specialties.
   - RR-4 `fox-passport-republic-app#279` (https://github.com/FORHU/fox-passport-republic-app/issues/279), rmValdez (was As3l; reassigned on GitHub 2026-11-11), L. Web Stage 1.
   - RR-5 `fox-passport-republic-mobile#373` (https://github.com/FORHU/fox-passport-republic-mobile/issues/373), eyyannnn, L. Mobile Stage 1.
-  - RR-6 `fox-passport-republic-api#301` (https://github.com/FORHU/fox-passport-republic-api/issues/301), rmValdez, XL. Stage 2.
-  - RR-7 `fox-passport-republic-api#302` (https://github.com/FORHU/fox-passport-republic-api/issues/302), rmValdez (was averie-gaspar; reassigned on GitHub 2026-11-11), L. Stage 2.
-  - RR-8 `fox-passport-republic-api#303` (https://github.com/FORHU/fox-passport-republic-api/issues/303), rmValdez (was averie-gaspar; reassigned on GitHub 2026-11-11), L. Stage 3.
+  - RR-6 `fox-passport-republic-api#301` (https://github.com/FORHU/fox-passport-republic-api/issues/301), eyyannnn (from rmValdez 2026-11-12), XL. Stage 2.
+  - RR-7 `fox-passport-republic-api#302` (https://github.com/FORHU/fox-passport-republic-api/issues/302), eyyannnn (was averie-gaspar, then rmValdez; reassigned 2026-11-12), L. Stage 2.
+  - RR-8 `fox-passport-republic-api#303` (https://github.com/FORHU/fox-passport-republic-api/issues/303), eyyannnn (was averie-gaspar, then rmValdez; reassigned 2026-11-12), L. Stage 3.
 - **Blockers and open questions:** none blocking. Default amounts are placeholders that admins can change. The two section 12 questions are open.
 - **Last verified:** 2026-11-11
 
