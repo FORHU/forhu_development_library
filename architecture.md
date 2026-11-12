@@ -241,7 +241,8 @@ In the paths below, `<project>/` means the project folder or a repository folder
 
 **Per-developer folders.** Work that belongs to one developer is kept in that developer's own
 subfolder, named by their GitHub login (`gh api user --jq .login`): tasks in
-`tasks/<github-username>/` and daily reports in `report_summary/<github-username>/`. Each
+`tasks/<github-username>/`, daily reports in `report_summary/<github-username>/`, and feature
+deliverables in `deliverables/<github-username>/`. Each
 developer writes only in their own folders, so teammates never touch the same files and a
 developer's work is found in one place. Documents that describe the project rather than one
 person's work (`README.md`, `architecture.md`, `requirements/`, `decisions/`, `references.md`)
@@ -256,6 +257,10 @@ its requirements and implementation history are not lost when the work ends.
   owner's own folder, created from [templates/task-template.md](templates/task-template.md).
 - **Scope:** only work substantial enough to need a specification or a lasting record. Small
   or routine changes don't get a task document.
+- **Deliverables generation:** starting a task automatically scaffolds the feature deliverables
+  package in `deliverables/<github-username>/YYYY-MM-DD-<name>/` via the deliverables skill
+  (`architecture.md` + `deliverables.md` + `diagrams.md`), linked directly in the task record
+  under **Deliverables & Architecture Reference**.
 - **Status and resume point:** the first section of every task file. It holds the state
   (`planned`, `in progress`, `blocked`, or `done`), what is done so far, the next steps,
   the working branch in each repository, and blockers. It is updated as work progresses and at
@@ -819,8 +824,10 @@ The library records which one in the project README's **Issue tracking** section
 - **Creating issues:** the [create-issue skill](.claude/skills/create-issue/SKILL.md)
   (`/create-issue`) drafts the issue, shows it, and only after the user confirms creates it
   in a registered repository, adds it to the board, and sets its status.
-- **Linking tasks:** `/start-task` asks for the task's issue, links an existing one or
-  creates one on a yes, and records it on the task record's **Issues** line.
+- **Starting tasks & deliverables:** `/start-task` asks for the task's issue, links an existing one or
+  creates one on a yes, records it on the task record's **Issues** line, and automatically scaffolds
+  the feature deliverables package (`deliverables/<developer>/YYYY-MM-DD-<name>/` containing
+  `architecture.md`, `deliverables.md`, and `diagrams.md`) linking it in the task record.
 - **Syncing status:** a checkpoint moves each linked issue to the option mapped to its task's
   state (section 15.1), never backwards from a status people set.
 - **Closing: delivered to `staging` means closed.** A code pull request for a linked issue
