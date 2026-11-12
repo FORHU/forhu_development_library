@@ -2,7 +2,7 @@
 title: FoxPassport Architecture & Stack
 status: active
 updated: 2026-11-12
-updated_by: [rmValdez, eyyannnn]
+updated_by: [rmValdez, eyyannnn, Luwijiiiiiiii]
 ---
 
 # FoxPassport Architecture & Technical Specifications
@@ -66,3 +66,4 @@ Feature-specific designs and plans live in their own `deliverables/<github-usern
 | Rewards revision (Tokens, Paws, milestones, specialties; no XP) | 2026-11-11 | rmValdez | api, app, mobile | [architecture.md](deliverables/2026-11-11-rewards-revision/architecture.md), [deliverables.md](deliverables/2026-11-11-rewards-revision/deliverables.md), [diagrams.md](deliverables/2026-11-11-rewards-revision/diagrams.md) |
 | Rewards revision completion week (finish RR-5 to RR-8, verify on a phone) | 2026-11-12 | eyyannnn | api, mobile | [architecture.md](deliverables/2026-11-12-rewards-revision-completion/architecture.md), [deliverables.md](deliverables/2026-11-12-rewards-revision-completion/deliverables.md), [diagrams.md](deliverables/2026-11-12-rewards-revision-completion/diagrams.md) |
 | Provider rollout close-out and Outdoor Games plan (trail runs, group runs, Fox Finder) | 2026-11-12 | rmValdez | api, app, mobile | [architecture.md](deliverables/rmValdez/2026-11-12-provider-rollout-and-outdoor-games/architecture.md), [deliverables.md](deliverables/rmValdez/2026-11-12-provider-rollout-and-outdoor-games/deliverables.md), [diagrams.md](deliverables/rmValdez/2026-11-12-provider-rollout-and-outdoor-games/diagrams.md) |
+| Google and Facebook Login (Thu 12 to Fri 13), then Stripe webhooks (next week) | 2026-11-12 | Luwijiiiiiiii | api, app, mobile | [architecture.md](deliverables/Luwijiiiiiiii/2026-11-12-google-facebook-login-and-stripe-webhooks/architecture.md), [deliverables.md](deliverables/Luwijiiiiiiii/2026-11-12-google-facebook-login-and-stripe-webhooks/deliverables.md), [diagrams.md](deliverables/Luwijiiiiiiii/2026-11-12-google-facebook-login-and-stripe-webhooks/diagrams.md) |
