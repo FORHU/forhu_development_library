@@ -43,6 +43,14 @@ Only repositories involved in this task, registered in the project README's Repo
 
 - `<repo-name>`: responsibility in this task
 
+## Deliverables & Architecture Reference
+
+Every task generates a dedicated feature deliverable package via `/deliverables` (`deliverables/<developer>/YYYY-MM-DD-<name>/`):
+
+- **Architecture:** [`architecture.md`](../../../../deliverables/<developer>/YYYY-MM-DD-<name>/architecture.md)
+- **Execution Plan:** [`deliverables.md`](../../../../deliverables/<developer>/YYYY-MM-DD-<name>/deliverables.md)
+- **Visual Diagrams & Guide:** [`diagrams.md`](../../../../deliverables/<developer>/YYYY-MM-DD-<name>/diagrams.md)
+
 ## Requirements
 
 Task-specific functional and technical requirements. Link to the project's requirement
