@@ -48,19 +48,19 @@ Building the Outdoor Games is out of scope; it starts after this plan. Design: [
       - one Providers tab instead of Gear, Services and Performers; old links open Providers;
       - **top header fixed:** the role bar (Venues · Events · Providers) and the board tabs (Top rated · Most booked · Rising) are each one fixed row sharing the full width, with no sideways scrolling and no stacking. Checked on the phone.
     - [x] Events list always empty: the phone calls `GET /events/browse`, which is only in Ian's unmerged API commit `1dbfea8` (public events, `events.isPublic`). Handed to Ian as [mobile#416](https://github.com/FORHU/fox-passport-republic-mobile/issues/416) (the same commit also changes Google/Facebook sign-in, Luigi's area).
-    - [ ] Re-check the web Provider application after the release (the web form on `main` still offers "Other").
+    - [x] New-Provider check (2026-11-12): sign-up, emailed code, verify, log in, first-time setup, Provider form with 13 catalog specialties and no "Other". Found [mobile#426](https://github.com/FORHU/fox-passport-republic-mobile/issues/426) (setup couldn't open the application), fixed in mobile #427 and released.
+    - [x] Test server sent no email ([api#332](https://github.com/FORHU/fox-passport-republic-api/issues/332)): fixed in api #333 and #337 and the `staging` environment; code emails redesigned ([api#335](https://github.com/FORHU/fox-passport-republic-api/issues/335), api #336, #345). Released.
+    - [x] FP-6c mobile#366 closed 2026-11-12.
   - [ ] FP-7: file each remaining failure in its repo (FE/BE prefix), link it on api#291, fix or defer with a reason.
   - [ ] FP-8: owner approves the Terms wording (posted on api#292); then merge [app PR #296](https://github.com/FORHU/fox-passport-republic-app/pull/296) (XP and levels → Tokens in Terms and Privacy; CI pass) and close app#277 and mobile#367 (the phone opens the web `/terms`; no mobile change).
   - [x] FP-9: [report_summary/rmValdez/2026-11-13.md](../../../report_summary/rmValdez/2026-11-13.md) finalized 2026-11-12 (`status: active`).
   - [ ] FP-9: send to the owner, close api#293.
   - [x] Ian merged mobile #408, #409 and #415 (2026-11-12).
 
-- [ ] **Phase 2: Release to the test site (when the team agrees)**
+- [x] **Phase 2: Release to the test site**
   - [x] Release PRs opened 2026-11-12, CI pass, not merged: [api #331](https://github.com/FORHU/fox-passport-republic-api/pull/331), [app #295](https://github.com/FORHU/fox-passport-republic-app/pull/295), [mobile #418](https://github.com/FORHU/fox-passport-republic-mobile/pull/418).
-  - [ ] api: `staging` → `main` (#326, the specialty list).
-  - [ ] app: `staging` → `main` (#289 "Other" fix, #290, #291).
-  - [ ] mobile: `staging` → `main` (#408, #409, #415 now on `staging`).
-  - [ ] Re-check the specialty step of the Provider application on the phone.
+  - [x] Merged and deployed 2026-11-12: api #331, #334, #338, #347; app #295, #298; mobile #418, #428. All three `staging` = `main`.
+  - [x] Re-checked the specialty step on the phone (13 catalog specialties, no "Other").
 
 - [ ] **Phase 3: Outdoor Games spec and decisions (Mon 16 to Tue 17)**
   - [ ] Spec in `requirements/outdoor-games.md` (`status: draft`): trail runs, group runs, Fox Finder, the shared pieces, anti-cheat, privacy.
@@ -80,7 +80,7 @@ Building the Outdoor Games is out of scope; it starts after this plan. Design: [
 
 ## 3. Acceptance Criteria
 
-- [ ] AC-1: three former Foxer accounts are Providers on the phone, and a new Provider can apply. No old role names, XP, level or rank on any screen.
+- [x] AC-1: three former Foxer accounts are Providers on the phone, and a new Provider can apply. No old role names, XP, level or rank on any screen.
 - [ ] AC-2: every FP-7 bug is fixed and re-tested, or deferred with a reason on api#291.
 - [ ] AC-3: Terms approved; FP-8 items closed.
 - [ ] AC-4: reports sent Fri 13 and Fri 20.
