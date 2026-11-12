@@ -8,7 +8,7 @@ updated_by: []
 
 # <Deliverable Name> Feature Architecture
 
-Saved in `workspace_knowledge/<group>/<project>/deliverables/YYYY-MM-DD-<deliverable-name>/architecture.md`.  
+Saved in `workspace_knowledge/<group>/<project>/deliverables/<developer>/YYYY-MM-DD-<deliverable-name>/architecture.md`.  
 Technical design specification explaining how this feature works and how it collides/integrates with the existing project.
 
 ---
