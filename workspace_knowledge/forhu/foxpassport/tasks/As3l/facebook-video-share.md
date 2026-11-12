@@ -28,19 +28,22 @@ owner: As3l        # who is working on it now; change it when someone takes over
   - `/code-reviewer` on both repos: no blockers. Fixed three small issues: Page list paging now sends `appsecret_proof`, `videoKeyFromUrl` returns null on a malformed %-escape (new unit test), and a joined line in `deploy-dev.yml` was split. (As3l, 2026-11-12)
   - Committed (API `b77976c` without the seeder files; web `d38198c9`), merged the latest `origin/staging` into both (no conflicts), pushed, and opened PRs to `staging`: api #327 (https://github.com/FORHU/fox-passport-republic-api/pull/327), app #293 (https://github.com/FORHU/fox-passport-republic-app/pull/293). Ready for review, not merged. CI passed on both (api: Lint, Build & Test, Vercel; app: Lint, Build & Test). Local AWS video storage isn't allowed for this developer, so the real share is tested on dev after deployment. (As3l, 2026-11-12)
   - Locally applied staging's migration `20261111130000_add_voucher_return_lifecycle_type` to `foxpassportrepublic` and `foxpassportrepublic_test`; the API suite needed it after the merge. (As3l, 2026-11-12)
+  - api #327 and app #293 merged into `staging` (05:19 UTC). Issues #320 and #285 closed, board `Dev - Done`. (As3l, 2026-11-12)
+  - Checked whether an apex domain is needed: no (see Dependencies). (As3l, 2026-11-12)
 - **Next steps:**
-  1. Lead review and merge of api #327 and app #293 together (manual).
-  2. Owner/repo admin: set dev var `FACEBOOK_PAGES_APP_ID` and secrets `FACEBOOK_PAGES_APP_SECRET`, `FACEBOOK_TOKEN_ENCRYPTION_KEY`; add the dev callback `<dev BETTER_AUTH_URL>/api/v1/integrations/facebook/callback` on the Page-sharing Meta app.
-  3. After staging → main deploys to dev: connect a Page, upload a public video post, Share → Share to Facebook Page, check the Page; then the edge checks (double click, disconnect/reconnect, removed app → Reconnect). Record results here, then mark done.
+  1. Owner: deliver `staging` → `main` so dev deploys (manual).
+  2. Owner/repo admin: set dev var `FACEBOOK_PAGES_APP_ID` and secrets `FACEBOOK_PAGES_APP_SECRET`, `FACEBOOK_TOKEN_ENCRYPTION_KEY`; confirm the dev `BETTER_AUTH_URL` and add exactly `<that>/api/v1/integrations/facebook/callback` to Valid OAuth Redirect URIs on the Page-sharing Meta app, with `dev.foxpassport.com` in its App Domains.
+  3. On dev: connect a Page, upload a public video post, Share → Share to Facebook Page, check the Page; then the edge checks (double click, disconnect/reconnect, removed app → Reconnect). Record results here, then mark done.
 - **Working branches:**
   - library: `docs/As3l-foxpassport-workspace` (pull request: none for this task).
-  - `fox-passport-republic-api`: `feat/facebook-video-share`, pushed, PR #327, with `origin/staging` merged in on 2026-11-12. It still carries the uncommitted [republic-media-seeder](../../repositories/fox-passport-republic-api/tasks/As3l/republic-media-seeder.md) files (`package.json` script line, `prisma/seeder/republic-media.seeder.ts`). Never commit them with this task.
-  - `fox-passport-republic-app`: `feat/facebook-video-share`, pushed, PR #293, with `origin/staging` merged in on 2026-11-12. Clean.
+  - `fox-passport-republic-api`: `feat/facebook-video-share`, PR #327 merged into `staging`. The clone is now on `fix/otp-send-rate-limits` and still carries the uncommitted [republic-media-seeder](../../repositories/fox-passport-republic-api/tasks/As3l/republic-media-seeder.md) files (`package.json` script line, `prisma/seeder/republic-media.seeder.ts`). Never commit them with this task.
+  - `fox-passport-republic-app`: `feat/facebook-video-share`, PR #293 merged into `staging`. Clean.
 - **PR mode:** `auto` (visibility: `ready`; project default, nothing recorded)
 - **Issues:**
-  - `fox-passport-republic-api#320` (https://github.com/FORHU/fox-passport-republic-api/issues/320), board status `In progress`
-  - `fox-passport-republic-app#285` (https://github.com/FORHU/fox-passport-republic-app/issues/285), board status `In progress`
+  - `fox-passport-republic-api#320` (https://github.com/FORHU/fox-passport-republic-api/issues/320), closed (merged to staging), board status `Dev - Done`
+  - `fox-passport-republic-app#285` (https://github.com/FORHU/fox-passport-republic-app/issues/285), closed (merged to staging), board status `Dev - Done`
 - **Blockers and open questions:**
+  - Resolved 2026-11-12: no apex domain is needed. Meta needs exact HTTPS redirect URIs (Strict Mode) and public privacy and data-deletion URLs; subdomains such as `dev.foxpassport.com` work. Business domain verification isn't needed because the API uploads video bytes instead of sharing links.
   - Resolved 2026-11-12: the Page-sharing Meta app uses the "Manage everything on your Page" use case, not Login for Business, so `FACEBOOK_LOGIN_CONFIG_ID` stays empty.
   - Pending: the privacy and data-deletion wording needs product/legal sign-off.
   - Blocked (2026-11-11): Meta's dialog answers "Invalid Scopes: pages_show_list, pages_read_engagement, pages_manage_posts".
@@ -96,6 +99,7 @@ See the issues above.
 
 - Dev Meta app: an app role (admin, developer or tester) for each person testing, a test Page, and the redirect URIs added.
 - Production: App Review for `pages_show_list`, `pages_read_engagement` and `pages_manage_posts`, plus Business Verification.
+- Domain (checked 2026-11-12): no apex domain needed. Any HTTPS host works. Per environment, register the exact callback URL in Valid OAuth Redirect URIs, list the host in App Domains, and give public HTTPS Privacy Policy and Data Deletion URLs (web `/privacy`, `/data-deletion`). Business domain verification is only for link previews and ads; if it's ever needed, it is done on `foxpassport.com` with a DNS TXT record and doesn't need the site served there. Sources: [Login security](https://developers.facebook.com/docs/facebook-login/security), [manual flow](https://developers.facebook.com/documentation/facebook-login/guides/advanced/manual-flow), [strict URI matching](https://developers.facebook.com/blog/post/2017/12/18/strict-uri-matching/).
 
 ## Implementation notes
 
