@@ -1,7 +1,7 @@
 ---
 title: RR-5: Tokens, Paws, Foxer card and specialties on mobile (no XP)
 status: active
-updated: 2026-11-11
+updated: 2026-11-12
 created_by: eyyannnn
 updated_by: [eyyannnn]
 owner: eyyannnn
@@ -14,7 +14,7 @@ owner: eyyannnn
 - **State:** in progress. E1 merged into `staging` as [mobile#395](https://github.com/FORHU/fox-passport-republic-mobile/pull/395). The Provider apply fix (at least one specialty, no cap) merged as [mobile#397](https://github.com/FORHU/fox-passport-republic-mobile/pull/397). The rest of E2 is built and open (2026-11-11), each with format, analyze and isolation scan clean and the full suite passing, none seen on a device:
   - [#400](https://github.com/FORHU/fox-passport-republic-mobile/pull/400) (`feat/rr-5-leaderboard-filters`, to `staging`): Paws on Foxer leaderboard rows ("4.8 · 32" or "New"), shared `PawsLabel`/`PawsRow`, entry model reads `paws`, `completedBookings`, `foxerSince`, `isVerified` (api#312). Role and city filters already existed.
   - [#401](https://github.com/FORHU/fox-passport-republic-mobile/pull/401) (`feat/rr-5-paws-screens`, stacked on #400): five paws on the Foxer profile; paw icon in search and home rows.
-  - [#402](https://github.com/FORHU/fox-passport-republic-mobile/pull/402) (`feat/rr-5-specialties`, to `staging`): Provider apply form reads the catalog (`providerSpecialtiesProvider`), loading and retry states. Needs [api#324](https://github.com/FORHU/fox-passport-republic-api/pull/324).
+  - [#402](https://github.com/FORHU/fox-passport-republic-mobile/pull/402) (`feat/rr-5-specialties`, to `staging`): Provider apply form reads the catalog (`providerSpecialtiesProvider`), loading and retry states. Reads the catalog from [api#326](https://github.com/FORHU/fox-passport-republic-api/pull/326) (merged; api#324 was closed as a duplicate). Merged.
   - [#403](https://github.com/FORHU/fox-passport-republic-mobile/pull/403) (`feat/rr-5-specialties-profile-search`, stacked on #402): specialties in profile settings and a specialty chip filter on Foxer search.
   - **Not done:** leaderboard specialty filter (API accepts only `tab`, `role`, `city`); Foxer card extras Foxer since, bookings, specialties (the profile endpoint does not send them); stars still shown in the reviews section and the owner-only Foxer score card; web (RR-4) is not mine. Issue #373 stays open until these land.
 
@@ -22,7 +22,7 @@ owner: eyyannnn
   - Started the task: read the repo rules (`AGENTS.md`), issue [mobile#373](https://github.com/FORHU/fox-passport-republic-mobile/issues/373) and the spec, checked the library-update gate (all acknowledged), moved the issue from To-Do to In progress on board #29. The API side is open for review: [api#308](https://github.com/FORHU/fox-passport-republic-api/pull/308) (RR-1: no XP, level or rank in reads) and [api#315](https://github.com/FORHU/fox-passport-republic-api/pull/315) (RR-3: specialties). (eyyannnn, 2026-11-11)
   - Mapped the code: 53 files under `lib/` mention XP, level or rank; 20 strings in `app_en.arb` say Coins; leaderboard, star-rating and specialty code listed below. (eyyannnn, 2026-11-11)
 - **Next steps (current, 2026-11-11):**
-  1. Get api#324 and mobile #400 to #403 reviewed and merged in order (api#324, #400, then #401; #402, then #403); retarget each stacked PR to `staging` after the one below merges.
+  1. Done 2026-11-12: api#324 closed (superseded by api#326), mobile #400 to #403 merged. Next: step 2.
   2. Ask rmValdez or add on the API: `specialty` on the leaderboard, and Foxer since, bookings and specialties on the public Foxer profile. Then build the Foxer card extras and the leaderboard specialty filter.
   3. Real-device check of all of E1 and E2.
   4. Library: when everything merges, close #373 (merged to staging) and mark this task done.
