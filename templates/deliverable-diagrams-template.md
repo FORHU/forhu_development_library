@@ -8,7 +8,7 @@ updated_by: []
 
 # <Deliverable Name> Visual Diagrams & Plain-Language Guide
 
-Saved in `workspace_knowledge/<group>/<project>/deliverables/YYYY-MM-DD-<deliverable-name>/diagrams.md`.  
+Saved in `workspace_knowledge/<group>/<project>/deliverables/<developer>/YYYY-MM-DD-<deliverable-name>/diagrams.md`.  
 A visual, plain-language architectural guide designed for non-technical stakeholders, product managers, and team members.
 
 ---
