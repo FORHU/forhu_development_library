@@ -71,11 +71,11 @@ The exact scope of 8 and 9 is Pending until it is confirmed with the lead on Mon
   - [x] `/code-reviewer`: no blockers; suggestions applied.
   - [x] CI passed on PRs api#329, app#294, mobile#417.
 
-- [ ] **Phase 5: Facebook Login (Fri 13)**
+- [ ] **Phase 5: Facebook Login (Fri 13)**: branch `feat/facebook-sign-in` (API, app, mobile) from `staging` after PRs api#329, app#294, mobile#417 merged; issues api#235, mobile#323, app#297.
   - [ ] Meta app: Facebook Login redirect URIs, privacy and data-deletion URLs, switch to Live (fixes `email_not_found`).
   - [ ] Mobile native config (Facebook app ID and client token); ask eyyannnn for local commit `569c47f` or redo it.
-  - [ ] API `.env.example`: `FACEBOOK_APP_ID`, `FACEBOOK_APP_SECRET`.
-  - [ ] Web: Facebook button on `MobileAuthPage.tsx`.
+  - [x] API `.env.example`: `FACEBOOK_APP_ID`, `FACEBOOK_APP_SECRET` (already on `staging`).
+  - [ ] Web: Facebook button on `MobileAuthPage.tsx` (app#297).
   - [ ] Check `/auth/sign-in/social` with a Facebook access token from the phone.
 
 - [ ] **Phase 6: Release and check (Fri 13)**
