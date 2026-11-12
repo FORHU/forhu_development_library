@@ -8,7 +8,7 @@ updated_by: []
 
 # <Deliverable Name> Deliverables & Implementation Plan
 
-Saved in `workspace_knowledge/<group>/<project>/deliverables/YYYY-MM-DD-<deliverable-name>/deliverables.md`.  
+Saved in `workspace_knowledge/<group>/<project>/deliverables/<developer>/YYYY-MM-DD-<deliverable-name>/deliverables.md`.  
 Functional deliverables breakdown and step-by-step phased execution plan for `<Deliverable Name>`.
 
 ---

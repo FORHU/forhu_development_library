@@ -1,6 +1,6 @@
 ---
 title: RR-1 Tokens-only grants (retire XP, levels and ranks on the reward side)
-status: active
+status: archived
 updated: 2026-11-11
 created_by: rmValdez
 updated_by: []
@@ -11,20 +11,28 @@ owner: rmValdez
 
 ## Status and resume point
 
-- **State:** in progress
+- **State:** done
 - **Done so far:**
   - Branch created from `origin/staging` `9f742f3`. api#298 moved to `In progress` on board #29. (rmValdez, 2026-11-11)
   - D0: contract note posted on api#298. (rmValdez, 2026-11-11)
   - D1 and D3, uncommitted: `RewardService.grant` and `reverse` pay and reverse Tokens only, and ledger rows record `xp: 0`. `GrantRewardResult` is `{ coinsAwarded, isIdempotentReplay? }`. The wallet drops `level`, `rank` and `history[].xp`; the catalog drops `minLevel` and `levelQualified`; redeem has no level check. Every direct `awardXP` and `OrganizerXpService` call is removed (achievement, admin approvals, asset, service and venue bookings, event completion, check-ins, investment, venue upload). Badges and specialization checks next to those calls are kept. Helpful votes and Foxer posts paid XP only, so their grant calls were removed. `awardXP` and `organizer-xp.service.ts` are left uncalled (`@deprecated`), to be deleted with Ian's rank removal. (rmValdez, 2026-11-11)
     - Checks: validate, validate:rbac, lint, build pass; test 146 files, 1906 passed, against a throwaway Postgres 16 (`postgres:16` on port 55432, `prisma migrate deploy`). Without it, about 30 database specs fail on `foxpassport_dev_test does not exist`.
     - Side effects of stopping `awardXP`: no more level-based perks, rank badges, rank-up Coins, or the Venue "District Champion" and "Grand Mayor" level badges. The perks question is open with the owner.
-- **Next steps:**
-  1. D2: a migration setting the Foxer-only `RewardRule` rows inactive (review the SQL first).
-  2. D4 and D5: `VOUCHER_RETURN` plus `src/jobs/voucher-return.job.ts`; Token history endpoint; confirm there is no manual grant path.
-  3. D9: rerun the five checks, then `/code-reviewer`, commit, and open the PR to `staging` (`Part of #298`).
-- **Working branches:** library: `docs/rmValdez-foxpassport-workspace` (PRs [#134](https://github.com/FORHU/forhu_development_library/pull/134) and [#135](https://github.com/FORHU/forhu_development_library/pull/135) merged to `staging` 2026-11-11); `fox-passport-republic-api`: `feat/rr-1-tokens-only-grants` (no upstream yet), uncommitted D1 and D3 changes (22 files)
+  - D1 and D3 committed locally (`e2ac24b`); API `origin/staging` merged (`2510854`, clean, including `admin.service.ts`). D2 committed locally (`655c566`): migration `20261111120000_deactivate_foxer_only_reward_rules` sets `five_star_review` inactive (the only rule paid to Foxers; checked on a fresh database), plus a test that an inactive rule pays nothing. (rmValdez, 2026-11-11)
+    - Checks after the merge: validate, validate:rbac, lint, build pass; test 149 files, 1920 passed, 3 failed. The 3 (`auth.rate-limit.spec.ts` x2, `better-auth.brute.spec.ts` x1) fail the same way on clean `origin/staging`: pre-existing, most likely from api PR #305 (relaxed login limits, eyyannnn). Not from RR-1.
+  - `/code-reviewer`: warn. Merge blocker found: web `RewardsStoreModal.tsx:129-131` (`item.levelQualified ?? userLevel >= item.minLevel`) would lock every reward once the API stops sending those fields; `RewardsWalletView.tsx` would show "Citizen Level undefined". Mobile falls back to defaults and is safe. Pushed and opened [api PR #307](https://github.com/FORHU/fox-passport-republic-api/pull/307) to `staging` (`Part of #298`), marked "don't merge before the web store fix". (rmValdez, 2026-11-11)
+    - CI on #307: `Lint, Build & Test` FAILED, on the same 3 tests (`auth.rate-limit.spec.ts` x2, `better-auth.brute.spec.ts` x1). `staging`'s own CI fails identically since api PR #305 (`8c94e49`, relaxed login limits, eyyannnn). Pre-existing, not from RR-1, but it blocks the merge until those tests match the new limits.
+    - Fixed in #307 at rmValdez's choice (`f44018c`, test-only): the account-budget tests spend 30 failures and the brute-force run uses 30 bad passwords. Local full suite: 149 files, 1924 passed.
+  - [api PR #307](https://github.com/FORHU/fox-passport-republic-api/pull/307) merged to `staging` 2026-11-11 04:51 UTC (CI green; `staging` CI green again at `8ac2413`). app PR #282 merged 05:11, so the order was reversed for 20 minutes; dev deploys only from `main`, so no one saw it. #298 stays open (D4, D5 and Ian's D6 to D8 remain). (rmValdez, 2026-11-11)
+  - D4 on branch `feat/rr-1-voucher-return` (from `staging` `8ac2413`), committed locally (`5da958a`): `VOUCHER_RETURN` enum value (migration `20261111130000_add_voucher_return_lifecycle_type`, enum only); `RewardRepo.findExpiredUnusedRedemptions` and `recordVoucherReturn` (claims `CoinRedemption` completed -> returned and writes the return row in one transaction, `reversalOf` = the REDEMPTION row); `RewardService.returnExpiredVouchers`; nightly job `src/jobs/voucher-return.job.ts` (01:30), registered in `server.ts`. Integration test `tests/voucher-return.integration.test.ts` (returned once, re-run pays nothing, used voucher kept). Checks: validate, validate:rbac, lint, build pass; test 150 files, 1927 passed (throwaway Postgres 16). (rmValdez, 2026-11-11)
+  - D5, no-manual-grant check: confirmed. The only Token writes are rule grants, achievement tiers, redemption, release, reversal and voucher return; `/rewards/redeem` is the only writing reward route; the rank-up Coins inside `awardXP` are unreachable. (rmValdez, 2026-11-11)
+  - D5 history (`49e4608`): `GET /rewards/me` is the Token history; release and reversal rows now carry their grant's `refType`/`refId` (`action` stays on grants only, so clients keep labelling lifecycle rows by reason). Checks: validate, validate:rbac, lint, build pass; test 150 files, 1928 passed. Pushed; [api PR #310](https://github.com/FORHU/fox-passport-republic-api/pull/310) open to `staging` (`Part of #298`). (rmValdez, 2026-11-11)
+    - Found for web (RR-4 J2 rest): the wallet's history type union (`EARNED`/`REVERSED`/`REDEMPTION`/`RELEASED`) doesn't match the API's `type: grant | lifecycle` plus `lifecycleType`. It predates RR-1.
+  - api PR #310 (D4, D5) merged to `staging` 2026-11-11 08:26 UTC. eyyannnn's #308 (D6 to D8) also merged. All of RR-1 is on `staging`; api#298 closed as completed and moved to `Dev - Done`. (rmValdez, 2026-11-11)
+- **Next steps:** none. Follow-up tracked in the RR-2 record: remove the uncalled `RewardService.calculateRank`, and `awardXP` and `organizer-xp.service.ts` if still present.
+- **Working branches:** library: `docs/rmValdez-foxpassport-workspace` (PRs [#134](https://github.com/FORHU/forhu_development_library/pull/134) and [#135](https://github.com/FORHU/forhu_development_library/pull/135) merged to `staging` 2026-11-11); `fox-passport-republic-api`: `feat/rr-1-tokens-only-grants` (no upstream yet), D1 to D3 merged to `staging` (PR #307); D4 and D5 go on a new branch from `staging`
 - **PR mode:** `auto` (none recorded; default) (visibility: `ready`). The PR to `staging` says `Part of #298`, or `Closes #298` if it merges after Ian's `feat/rr-1-retire-xp-reads`.
-- **Issues:** `fox-passport-republic-api#298` (https://github.com/FORHU/fox-passport-republic-api/issues/298), board status `In progress`
+- **Issues:** `fox-passport-republic-api#298` (https://github.com/FORHU/fox-passport-republic-api/issues/298), closed (merged to staging), board status `Dev - Done`; PRs #307, #310 and #308 merged
 - **Blockers and open questions:** none. Ian (eyyannnn) takes D6 to D8 on his own branch. Both branches edit `passport.service.ts`: this branch owns `awardXP` and its callers, and this PR merges first.
 - **Last verified:** 2026-11-11
 

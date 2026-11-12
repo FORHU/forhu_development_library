@@ -1,0 +1,102 @@
+---
+title: Provider Rollout Close-out and Outdoor Games Plan Deliverables & Execution Plan
+status: active
+updated: 2026-11-12
+created_by: rmValdez
+updated_by: []
+---
+
+# Provider Rollout Close-out and Outdoor Games Plan: Deliverables & Implementation Plan
+
+Saved in `workspace_knowledge/forhu/foxpassport/deliverables/rmValdez/2026-11-12-provider-rollout-and-outdoor-games/deliverables.md`.
+rmValdez's deliverables for **Thu 12 to Fri 20 November 2026**:
+- **This week:** close the single Provider role rollout (FP-4c to FP-9).
+- **Next week:** plan the Outdoor Games (trail runs, friends-only group runs, Fox Finder) up to a tested phone prototype and issues on the board.
+
+Building the Outdoor Games is out of scope; it starts after this plan. Design: [architecture.md](architecture.md). Plain-language guide: [diagrams.md](diagrams.md). Rewards rules: [xp-and-coins.md](../../../requirements/xp-and-coins.md).
+
+## Team context (same dates)
+
+| Who | Work | Plan |
+|---|---|---|
+| eyyannnn (Ian) | Rewards revision completion: RR-5 to RR-8, phone screens, phone test | [2026-11-12-rewards-revision-completion](../../2026-11-12-rewards-revision-completion/deliverables.md) |
+| Luigi | Google and Facebook Login (Thu 12 to Fri 13), then Stripe payment webhooks (next week) | — |
+| As3l (Jahz) | Facebook Page sharing (Thu 12 to Sat 14), then Yza's reported bugs (next week) | — |
+
+---
+
+## 1. Deliverables Breakdown
+
+1. **Provider role verified on a phone** (FP-4c mobile#365, FP-6c mobile#366): former Gear, Talent and Performer Foxers show as Providers; sign-up and the Provider application work.
+2. **Provider bugs fixed** (FP-7 api#291): each bug found is filed in its repo, linked to FP-7, then fixed or deferred with a reason.
+3. **Terms approved and closed** (FP-8, app#277, mobile#367).
+4. **Weekly reports** (FP-9 api#293): sent Fri 13 and Fri 20.
+5. **Release to the test site:** `staging` → `main` for api, app and mobile when the team agrees.
+6. **Outdoor Games spec and owner decisions.**
+7. **Outdoor Games phone prototype**, tested on one real route.
+8. **Outdoor Games build plan:** issues on board #29, owners, order.
+
+---
+
+## 2. Step-by-Step Implementation Process
+
+- [ ] **Phase 1: Provider rollout close-out (Thu 12 to Fri 13)**
+  - [x] Build the phone app from mobile `staging` against the test server and install it on the Realme test phone (RMX3231, Android 11). (rmValdez, 2026-11-12)
+  - [x] FP-6c checklist on the phone (2026-11-12, results on [mobile#366](https://github.com/FORHU/fox-passport-republic-mobile/issues/366)): former Gear, Talent and Performer accounts all show "Provider Foxer" with no XP, level or rank; Become a Foxer shows one Provider card; no old role names. Sign-up works up to the email code (test address on `@example.com` couldn't receive it; unverified account `rmvaldez.fp6c.test@example.com` left on dev). The phone sends the Provider application to the web ("Continue on the web").
+    - [x] Leaderboard [mobile#414](https://github.com/FORHU/fox-passport-republic-mobile/issues/414), fixed in [mobile PR #415](https://github.com/FORHU/fox-passport-republic-mobile/pull/415), merged to `staging` 2026-11-12:
+      - one Providers tab instead of Gear, Services and Performers; old links open Providers;
+      - **top header fixed:** the role bar (Venues · Events · Providers) and the board tabs (Top rated · Most booked · Rising) are each one fixed row sharing the full width, with no sideways scrolling and no stacking. Checked on the phone.
+    - [x] Events list always empty: the phone calls `GET /events/browse`, which is only in Ian's unmerged API commit `1dbfea8` (public events, `events.isPublic`). Handed to Ian as [mobile#416](https://github.com/FORHU/fox-passport-republic-mobile/issues/416) (the same commit also changes Google/Facebook sign-in, Luigi's area).
+    - [ ] Re-check the web Provider application after the release (the web form on `main` still offers "Other").
+  - [ ] FP-7: file each remaining failure in its repo (FE/BE prefix), link it on api#291, fix or defer with a reason.
+  - [ ] FP-8: owner approves the Terms wording; close app#277 and mobile#367.
+  - [ ] FP-9: finish [report_summary/rmValdez/2026-11-13.md](../../../report_summary/rmValdez/2026-11-13.md), set `status: active`, send, close api#293.
+  - [x] Ian merged mobile #408, #409 and #415 (2026-11-12).
+
+- [ ] **Phase 2: Release to the test site (when the team agrees)**
+  - [ ] api: `staging` → `main` (#326, the specialty list).
+  - [ ] app: `staging` → `main` (#289 "Other" fix, #290, #291).
+  - [ ] mobile: `staging` → `main` (#408, #409, #415 now on `staging`).
+  - [ ] Re-check the specialty step of the Provider application on the phone.
+
+- [ ] **Phase 3: Outdoor Games spec and decisions (Mon 16 to Tue 17)**
+  - [ ] Spec in `requirements/outdoor-games.md` (`status: draft`): trail runs, group runs, Fox Finder, the shared pieces, anti-cheat, privacy.
+  - [ ] Check whether a free (₱0) booking completes from start to finish (checkout, Stripe, check-in). This decides whether group runs reuse Events (see [architecture.md](architecture.md) section 3).
+  - [ ] Owner decisions (section 4 below).
+
+- [ ] **Phase 4: Phone prototype (Wed 18 to Thu 19)**
+  - [ ] Mobile prototype branch from `staging`: trail map (`flutter_map`), location (`geolocator`), catch a fox within range, Start/Finish timing on a trail. Local data only; no API.
+  - [ ] Walk one real route; record GPS accuracy, battery use and anything that breaks.
+
+- [ ] **Phase 5: Build plan (Fri 20)**
+  - [ ] Server design: tables, endpoints and checks (from [architecture.md](architecture.md)).
+  - [ ] Issues on board #29 for api, mobile and app (admin screens), with owners and the build order: shared places and check-in → Fox Finder → solo trail runs → group runs.
+  - [ ] FP-9-style weekly report (Fri 20).
+
+---
+
+## 3. Acceptance Criteria
+
+- [ ] AC-1: three former Foxer accounts are Providers on the phone, and a new Provider can apply. No old role names, XP, level or rank on any screen.
+- [ ] AC-2: every FP-7 bug is fixed and re-tested, or deferred with a reason on api#291.
+- [ ] AC-3: Terms approved; FP-8 items closed.
+- [ ] AC-4: reports sent Fri 13 and Fri 20.
+- [ ] AC-5: the Outdoor Games spec is written, and the owner has answered every decision in section 4.
+- [ ] AC-6: the prototype was walked on a real route, and its results are written down.
+- [ ] AC-7: the build issues are on board #29 with owners.
+
+---
+
+## 4. Owner decisions (Outdoor Games)
+
+1. **Rewards:** badges, Passport stamps and leaderboards only, no Tokens? Free activity brings in no booking fee, and the rewards code already pays 0 Tokens for ₱0-fee bookings (`reward.service.ts`). Exception to decide: a fox at a partner venue that unlocks a partner-paid voucher.
+2. **Anti-cheat:** GPS checkpoints and a speed limit for trail runs; QR signs or GPS for foxes; review of top times?
+3. **Safety:** rank personal improvement as well as the fastest time; foxes only on public, safe paths; meeting point visible only to people who joined.
+4. **Places:** Camp John Hay's permission before placing trails or foxes there.
+5. **Group runs:** visibility Public, Friends only (mutual follows) or Invite only; results of a friends-only run stay in the group unless the runner shares them.
+
+## 5. Risks
+
+- Fake-GPS apps on Android: checkpoints and server checks reduce this but don't stop it; QR signs are stronger.
+- Battery and background location on Android 11+: recording only while a run is active.
+- Ian's week is full, and Jahz's and Luigi's are too. Building the Outdoor Games needs an owner after Nov 20.
