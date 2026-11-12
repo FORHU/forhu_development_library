@@ -27,7 +27,7 @@ branch.
 |---|---|
 | `/checkpoint` | Same as **checkpoint**. |
 | `/resume` | Same as **continue**. |
-| `/start-task <type>/<name>` | Start a code task (also **start task**): confirms which repositories it touches, requires and links (or creates) the task's issue on the project's board, checks each one, creates the same task branch in each from `staging`, and creates the task record. Nothing is committed. |
+| `/start-task <type>/<name>` | Start a code task (also **start task**): confirms repositories, requires/links issue on board, checks each repo, creates task branch from `staging`, scaffolds feature deliverables package (`architecture.md` + `deliverables.md` + `diagrams.md`) in `deliverables/<developer>/YYYY-MM-DD-<name>/`, and creates the task record. Nothing is committed. |
 | `/create-issue <title>` | Same as **create issue**. `/start-task` also offers to link or create the task's issue, and a checkpoint moves linked issues on the board to match their task's state. Once an issue's pull request is merged into `staging`, the agent closes the issue (delivered to `staging` = closed). |
 | `/add-project [name]` | Onboard a project or set up a fresh clone: infers name from `<project>-library` if omitted. For a new project, asks for group, repository URLs, and PR mode (`auto` vs. `manual`), registers and clones them, writes README. For an existing project (fresh clone), automatically applies sparse-checkout, switches to its branch, and clones its repositories into `active_workspace/`. |
 | `/configure-pr [auto\|manual] [scope]` | Configure pull request creation mode (`auto` vs. `manual`, and `ready` vs. `draft`) via an interactive Q&A form — for the whole project, a specific repository, or a specific feature/issue task record. |
