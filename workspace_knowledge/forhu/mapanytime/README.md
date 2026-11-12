@@ -44,7 +44,7 @@ Repository guides, commands, and quirks live in each repository's `README.md` ab
 
 ## Architecture summary
 
-The API owns data, auth, payments, events, and realtime; it runs as two processes (API and worker) from one image. The web portal and mobile app are clients of the API. Full architecture: API `docs/specs/MAPANYTIME_SYSTEM_ARCHITECTURE_AND_SPECS.md`.
+The API owns data, auth, payments, events, and realtime; it runs as two processes (API and worker) from one image. The web portal and mobile app are clients of the API. See high-level architecture and feature deliverables index in [`architecture.md`](architecture.md), and full system architecture in API `docs/specs/MAPANYTIME_SYSTEM_ARCHITECTURE_AND_SPECS.md`.
 
 ## Constraints and conventions
 
