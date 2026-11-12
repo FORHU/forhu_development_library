@@ -49,7 +49,8 @@ no AI attribution: no `Co-Authored-By`, no "Generated with" lines.
    request, each code repository's branch and working-tree status), blockers and open
    questions, last verified date. Create a task record from `templates/task-template.md` for
    ongoing work that has none, in the developer's own `tasks/<github-username>/` folder, with
-   `created_by` and `owner` set to the developer. Never edit a task in a teammate's folder.
+   `created_by` and `owner` set to the developer, and ensure its corresponding feature deliverable package
+   (`deliverables/<developer>/YYYY-MM-DD-<name>/` via `/deliverables`) is scaffolded and linked. Never edit a task in a teammate's folder.
 
    For each linked issue (the **Issues** line), sync its status on each board it is on with
    the task's state, using the project README's **Status mapping** (`planned`,
