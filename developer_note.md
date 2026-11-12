@@ -35,7 +35,7 @@ branch.
 | `/commit-pr-workspace [repo]` | Commit code in `active_workspace/`, push task branch to origin, and open a PR targeting `staging` WITHOUT merging (leaves PR open for review). |
 | `/commit-merge-library` | Put library docs on `staging` now, before the task is done: runs **checkpoint** with its full integration (PR, conflict check, CI, auto-merge in project copies; core library PRs stay manual). |
 | `/sync-workspace` (or `/sync-library`) | Fetch and merge latest `origin/staging` into the current library workspace branch, and pull/fast-forward code repositories in `active_workspace/`. |
-| `/deliverables [name]` | Scaffold a dedicated feature deliverable folder (`deliverables/<name>/`) with its feature `architecture.md` and step-by-step `tasks.md`, keeping project `architecture.md` high-level. |
+| `/deliverables [name]` | Scaffold a dedicated feature deliverable folder (`deliverables/<developer>/YYYY-MM-DD-<name>/`) with feature `architecture.md`, step-by-step `deliverables.md`, and visual `diagrams.md`, keeping project `architecture.md` high-level. |
 
 ## Using the terminal
 
