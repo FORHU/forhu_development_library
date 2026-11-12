@@ -3,7 +3,7 @@ title: Rewards Revision Completion Week Deliverables & Execution Plan
 status: active
 updated: 2026-11-12
 created_by: eyyannnn
-updated_by: []
+updated_by: [eyyannnn]
 ---
 
 # Rewards Revision Completion Week: Deliverables & Implementation Plan
@@ -52,6 +52,26 @@ The plan for **Mon 16 to Fri 20 November 2026**: finish every open piece of the 
   - [ ] Every PR to `staging` with `Closes #<issue>`, checks green, owner approval. I never merge them.
   - [ ] Close api#301 to #303 and mobile#373; tick the [revision deliverables](../2026-11-11-rewards-revision/deliverables.md); write the report in `report_summary/eyyannnn/`.
   - [ ] `staging` to `main` only if the team decides.
+
+## 2b. Day-by-Day Detail
+
+Branches are created with `/start-task` from `staging`, one issue each, PR to `staging` with `Closes #<issue>`. Each PR lists its checks as passed, failed, skipped or blocked.
+
+| Day | Work | Repo and branch | Done when |
+|---|---|---|---|
+| **Mon 16** | **C2, C3:** Foxer card extras from what the profile endpoint sends; leaderboard specialty chip wired to the `specialty` filter (api#323); remove stars from the reviews section and the owner-only Foxer score card. Then close mobile#373. | mobile `feat/rr-5-foxer-card-finish` (issue mobile#373) | Foxer card shows Foxer since, bookings, specialties; leaderboard filters by specialty; no star icon anywhere; format, analyze, full suite pass |
+| Mon 16 | Product answers: ask the owner the three open questions (introduction, profile and social rewards; level-unlocked perks; amounts). Record answers in `requirements/xp-and-coins.md` section 12. | library | answers written, or `[AMOUNT]` placeholders agreed |
+| Mon 16 | **R6 start:** `/start-task` for api#301; schema for `Milestone`, `Challenge`, progress and claim state (Prisma migration). | api `feat/rr-6-milestones-challenges` | migration applies on a clean and an existing database |
+| **Tue 17** | **R6:** step logic 1/5/10/25/50, Big Spender, `GET` milestones and challenges for the citizen, `POST` claim in one transaction through `RewardService.grant`. Tests: claim once, claim twice (409, no Tokens), step not reached. | api (same) | integration tests pass against a real `_test` database; `pnpm validate`, `validate:rbac`, `lint`, `test`, `build` reported |
+| Tue 17 | PR for R6 to `staging`; ask for review the same morning. | api | PR open, CI green |
+| **Wed 18** | **R7:** First Booking and Verified badges, daily login (once per day key), referrals (once per referred user); budget check against the 40% booking-fee rule; start `/start-task` for api#302. | api `feat/rr-7-badges-login-referrals` | each rule pays once in tests; PR open |
+| Wed 18 | **M1 start:** Milestones and Challenges screens against R6 (models, repository, providers, pages, Claim button, strings). | mobile `feat/rr-6-milestones-screens` (new issue, linked to #373's successor) | screens render loading, empty, error and data states |
+| **Thu 19** | **M1, M2:** finish screens; badges on the Passport; daily login and referral entry points from R7. | mobile | widget tests for each state and for claim success and failure |
+| Thu 19 | **R8:** admin settings table, read and change endpoints, audit log row per change, defaults equal to the env values from api PR #312; admin role only. | api `feat/rr-8-admin-reward-settings` | change is applied on the next grant and appears in the audit log; `validate:rbac` passes |
+| **Fri 20** | **V1 to V3:** full checks on `staging`; phone run with a throwaway account (onboarding, book, earn, claim, redeem, history); negative checks. Write each result as pass or fail. | mobile `staging` build, api `staging` | results file in the task record; each failure has an issue |
+| Fri 20 | **V4, delivery:** fix, `/code-reviewer`, PRs, close issues, report. | all | AC-1 to AC-7 below |
+
+**Cut order if behind (decide by Wed 18):** RR-8 first (env settings stay), then referrals, then daily login. Never cut the claim-once test or the phone run.
 
 ## 3. Acceptance Criteria
 
