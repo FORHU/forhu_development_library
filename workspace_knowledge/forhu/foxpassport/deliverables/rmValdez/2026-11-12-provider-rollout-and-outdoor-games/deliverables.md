@@ -41,6 +41,7 @@ Building the Outdoor Games is out of scope; it starts after this plan. Design: [
 ## 2. Step-by-Step Implementation Process
 
 - [ ] **Phase 1: Provider rollout close-out (Thu 12 to Fri 13)**
+  - [x] FP-4c mobile#365 closed 2026-11-12.
   - [x] Build the phone app from mobile `staging` against the test server and install it on the Realme test phone (RMX3231, Android 11). (rmValdez, 2026-11-12)
   - [x] FP-6c checklist on the phone (2026-11-12, results on [mobile#366](https://github.com/FORHU/fox-passport-republic-mobile/issues/366)): former Gear, Talent and Performer accounts all show "Provider Foxer" with no XP, level or rank; Become a Foxer shows one Provider card; no old role names. Sign-up works up to the email code (test address on `@example.com` couldn't receive it; unverified account `rmvaldez.fp6c.test@example.com` left on dev). The phone sends the Provider application to the web ("Continue on the web").
     - [x] Leaderboard [mobile#414](https://github.com/FORHU/fox-passport-republic-mobile/issues/414), fixed in [mobile PR #415](https://github.com/FORHU/fox-passport-republic-mobile/pull/415), merged to `staging` 2026-11-12:
@@ -49,11 +50,13 @@ Building the Outdoor Games is out of scope; it starts after this plan. Design: [
     - [x] Events list always empty: the phone calls `GET /events/browse`, which is only in Ian's unmerged API commit `1dbfea8` (public events, `events.isPublic`). Handed to Ian as [mobile#416](https://github.com/FORHU/fox-passport-republic-mobile/issues/416) (the same commit also changes Google/Facebook sign-in, Luigi's area).
     - [ ] Re-check the web Provider application after the release (the web form on `main` still offers "Other").
   - [ ] FP-7: file each remaining failure in its repo (FE/BE prefix), link it on api#291, fix or defer with a reason.
-  - [ ] FP-8: owner approves the Terms wording; close app#277 and mobile#367.
-  - [ ] FP-9: finish [report_summary/rmValdez/2026-11-13.md](../../../report_summary/rmValdez/2026-11-13.md), set `status: active`, send, close api#293.
+  - [ ] FP-8: owner approves the Terms wording (posted on api#292); then merge [app PR #296](https://github.com/FORHU/fox-passport-republic-app/pull/296) (XP and levels → Tokens in Terms and Privacy; CI pass) and close app#277 and mobile#367 (the phone opens the web `/terms`; no mobile change).
+  - [x] FP-9: [report_summary/rmValdez/2026-11-13.md](../../../report_summary/rmValdez/2026-11-13.md) finalized 2026-11-12 (`status: active`).
+  - [ ] FP-9: send to the owner, close api#293.
   - [x] Ian merged mobile #408, #409 and #415 (2026-11-12).
 
 - [ ] **Phase 2: Release to the test site (when the team agrees)**
+  - [x] Release PRs opened 2026-11-12, CI pass, not merged: [api #331](https://github.com/FORHU/fox-passport-republic-api/pull/331), [app #295](https://github.com/FORHU/fox-passport-republic-app/pull/295), [mobile #418](https://github.com/FORHU/fox-passport-republic-mobile/pull/418).
   - [ ] api: `staging` → `main` (#326, the specialty list).
   - [ ] app: `staging` → `main` (#289 "Other" fix, #290, #291).
   - [ ] mobile: `staging` → `main` (#408, #409, #415 now on `staging`).
