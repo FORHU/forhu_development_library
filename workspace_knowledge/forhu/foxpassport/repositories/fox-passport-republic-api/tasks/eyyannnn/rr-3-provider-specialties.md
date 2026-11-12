@@ -1,7 +1,7 @@
 ---
 title: RR-3: Provider specialties from the category catalog
 status: done
-updated: 2026-11-11
+updated: 2026-11-12
 created_by: eyyannnn
 updated_by: [eyyannnn]
 owner: eyyannnn
@@ -12,7 +12,7 @@ owner: eyyannnn
 ## Status and resume point
 
 - **State:** done. I1, I2 and I3 merged into `staging` as [api#315](https://github.com/FORHU/fox-passport-republic-api/pull/315) on 2026-11-11 (merged by rmValdez, CI green). Issue #300 closed (merged to staging) and moved to Dev - Done. Open for rmValdez: whether Provider groups should be a new `provider` catalog root (I used listing subcategories that are not venue categories). Behaviour change: a Provider application with no valid specialty is refused, so the apply forms need the specialties field (mobile E2, web RR-4).
-- **Follow-up (2026-11-11):** [api#324](https://github.com/FORHU/fox-passport-republic-api/pull/324) (open, branch `feat/provider-specialties-endpoint`) adds `GET /categories/provider-specialties` (`{slug, name}`), so apps read the valid list instead of hardcoding it. Checks: `tsc`, `validate`, `validate:rbac`, `lint` clean; new spec plus `category.http.spec` pass (11); full `pnpm test` not run (needs a test database). Waiting for review and merge.
+- **Follow-up (2026-11-11):** [api#324](https://github.com/FORHU/fox-passport-republic-api/pull/324) (closed 2026-11-12 as superseded by [api#326](https://github.com/FORHU/fox-passport-republic-api/pull/326), the same endpoint by rmValdez; branch kept) added `GET /categories/provider-specialties` (`{slug, name}`), so apps read the valid list instead of hardcoding it. Checks: `tsc`, `validate`, `validate:rbac`, `lint` clean; new spec plus `category.http.spec` pass (11); full `pnpm test` not run (needs a test database). Nothing left to merge: after merging staging the branch had no code difference.
 - **Done so far:**
   - Started the task: read issue [api#300](https://github.com/FORHU/fox-passport-republic-api/issues/300) and the spec (sections 7 and 8), checked the library-update gate (all acknowledged), moved the issue from To-Do to In progress on board #29. (eyyannnn, 2026-11-11)
   - Read the existing pieces: `FoxerSpecialization` (userId, roleType, category, source `declared` or `earned`, unique per user, role and category) already stores specialties; `ProviderFoxerApplication.specializations String[]` holds the declared ones and `role-request.service.ts` copies them into `FoxerSpecialization` on approval; `Category` has two roots (`event`, `listing`) and subcategories whose `slug` matches the enum values listings carry. (eyyannnn, 2026-11-11)
