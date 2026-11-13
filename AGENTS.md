@@ -32,10 +32,10 @@ Shared files (rules, skills, templates) change first in the maintainer's `develo
 
 6. **Canonical docs:** Search first; update canonical files rather than duplicating.
 7. **Layout:** Specs/tasks/reports/deliverables in `workspace_knowledge/<group>/<project>/` (multi-repo at project root, single-repo in `repositories/<repo>/`); reusable knowledge in `knowledge/`. No docs in clones.
-   - *Feature plans:* Use [`/deliverables`](.claude/skills/deliverables/SKILL.md) to scaffold `deliverables/<name>/` (`architecture.md` + `deliverables.md` + `diagrams.md`), keeping project `architecture.md` high-level.
-   - *Per developer:* Tasks in `tasks/<github-username>/<task>.md`; reports in `report_summary/<github-username>/YYYY-MM-DD.md` (project level only). `requirements/`, `decisions/`, `deliverables/`, and READMEs stay shared. Never write in a teammate's folder.
+   - *Feature plans:* Use [`/deliverables`](.claude/skills/deliverables/SKILL.md) to scaffold `deliverables/<github-username>/YYYY-MM-DD-<name>/` (`architecture.md` + `deliverables.md` + `diagrams.md`), keeping project `architecture.md` high-level.
+   - *Per developer:* Tasks in `tasks/<github-username>/<task>.md`; reports in `report_summary/<github-username>/YYYY-MM-DD.md` (project level only); deliverables in `deliverables/<github-username>/YYYY-MM-DD-<name>/`. `requirements/`, `decisions/`, and READMEs stay shared. Never write in a teammate's folder.
 7b. **Library updates:** A shared change that needs a manual step from each developer also adds `library_updates/YYYY-MM-DD-<title>.md` ([format](library_updates/README.md)). `/resume` shows yours; applying one adds your login to its `applied_by`.
-8. **Tasks:** Track substantial work with `templates/task-template.md`. Mark `done` only when verified.
+8. **Tasks:** Track substantial work with `templates/task-template.md`. Starting a task automatically scaffolds its feature deliverable package via [`/deliverables`](.claude/skills/deliverables/SKILL.md) (`architecture.md` + `deliverables.md` + `diagrams.md`). Mark `done` only when verified.
 9. **Knowledge:** Record verified facts in project docs; mark unverified as `Pending`.
 10. **Attribution:** No secrets. Track author in front matter (`created_by`, `updated_by`). Add new devs to **Team** table. Never delete others' docs (mark `deprecated`).
 

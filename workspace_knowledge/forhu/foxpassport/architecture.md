@@ -1,8 +1,8 @@
 ---
 title: FoxPassport Architecture & Stack
 status: active
-updated: 2026-11-11
-updated_by: [rmValdez]
+updated: 2026-11-12
+updated_by: [rmValdez, eyyannnn]
 ---
 
 # FoxPassport Architecture & Technical Specifications
@@ -59,8 +59,10 @@ The team's documentation stays in the code repositories, where every developer m
 
 ## Deliverables & Feature Architecture
 
-Feature-specific designs and plans live in their own `deliverables/YYYY-MM-DD-<name>/` folder, not in this file.
+Feature-specific designs and plans live in their own `deliverables/<github-username>/YYYY-MM-DD-<name>/` folder (before 2026-11-12: `deliverables/YYYY-MM-DD-<name>/`), not in this file.
 
-| Deliverable | Date | Scope | Architecture & Roadmap |
-| :--- | :--- | :--- | :--- |
-| Rewards revision (Tokens, Paws, milestones, specialties; no XP) | 2026-11-11 | api, app, mobile | [architecture.md](deliverables/2026-11-11-rewards-revision/architecture.md), [deliverables.md](deliverables/2026-11-11-rewards-revision/deliverables.md) |
+| Deliverable | Date | Developer | Scope | Architecture & Roadmap |
+| :--- | :--- | :--- | :--- | :--- |
+| Rewards revision (Tokens, Paws, milestones, specialties; no XP) | 2026-11-11 | rmValdez | api, app, mobile | [architecture.md](deliverables/2026-11-11-rewards-revision/architecture.md), [deliverables.md](deliverables/2026-11-11-rewards-revision/deliverables.md), [diagrams.md](deliverables/2026-11-11-rewards-revision/diagrams.md) |
+| Rewards revision completion week (finish RR-5 to RR-8, verify on a phone) | 2026-11-12 | eyyannnn | api, mobile | [architecture.md](deliverables/2026-11-12-rewards-revision-completion/architecture.md), [deliverables.md](deliverables/2026-11-12-rewards-revision-completion/deliverables.md), [diagrams.md](deliverables/2026-11-12-rewards-revision-completion/diagrams.md) |
+| Provider rollout close-out and Outdoor Games plan (trail runs, group runs, Fox Finder) | 2026-11-12 | rmValdez | api, app, mobile | [architecture.md](deliverables/rmValdez/2026-11-12-provider-rollout-and-outdoor-games/architecture.md), [deliverables.md](deliverables/rmValdez/2026-11-12-provider-rollout-and-outdoor-games/deliverables.md), [diagrams.md](deliverables/rmValdez/2026-11-12-provider-rollout-and-outdoor-games/diagrams.md) |
