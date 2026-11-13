@@ -1,9 +1,9 @@
 ---
 title: Admin audit log — coverage, query route and viewer (MA-10, MA-11)
-status: active
-updated: 2026-11-12
+status: archived
+updated: 2026-11-13
 created_by: rmValdez
-updated_by: []
+updated_by: [rmValdez]
 owner: rmValdez
 ---
 
@@ -13,7 +13,7 @@ Saved in `workspace_knowledge/forhu/mapanytime/tasks/rmValdez/admin-audit-log.md
 
 ## Status and resume point
 
-- **State:** in progress
+- **State:** done
 - **Done so far:**
   - Linked issues and moved both to `In progress` on Board #32; created branch `feat/admin-audit-log` from `origin/staging` in both repos; scaffolded the deliverables package (rmValdez, 2026-11-12).
   - Implemented API Phase 1: added `AuditService.record()` calls with before/after metadata across staff invitations, role creation/update, pricing configuration and component mutations, seller payout status changes, and agent payout approve/reject/refund (rmValdez, 2026-11-12).
@@ -25,17 +25,17 @@ Saved in `workspace_knowledge/forhu/mapanytime/tasks/rmValdez/admin-audit-log.md
   - Committed and pushed task branches, and opened pull requests targeting `staging` (rmValdez, 2026-11-12):
     - `mapanytime-api`: [PR #197](https://github.com/FORHU/mapanytime-api/pull/197) (`Closes #190`) — CI: **pass** (`Lint, Build & Test`)
     - `mapanytime-market-web`: [PR #114](https://github.com/FORHU/mapanytime-market-web/pull/114) (`Closes #111`) — CI: **pass** (`Build and Validate`, `Playwright E2E`)
+  - Reviewed and merged pull requests into `staging` by maintainer; synced local staging branches to `9a1e10c` (API) and `a72a89d` (Web); closed issues #190 and #111 and moved to `Done` on Board #32 (rmValdez, 2026-11-13).
 - **Next steps:**
-  1. Await senior lead review and manual merge of [api PR #197](https://github.com/FORHU/mapanytime-api/pull/197) and [web PR #114](https://github.com/FORHU/mapanytime-market-web/pull/114) into `staging`.
-  2. Mobile physical phone verification on Realme `RMX3231` (`MA-6`–`MA-9`, `app #71`).
-  3. Production AWS event-bus & SSM pre-deployment verification (`MA-12`–`MA-15`).
-- **Working branches:** library: `docs/rmValdez-mapanytime-workspace` (merged to `staging`); `mapanytime-api`: `feat/admin-audit-log` ([PR #197](https://github.com/FORHU/mapanytime-api/pull/197), clean); `mapanytime-market-web`: `feat/admin-audit-log` ([PR #114](https://github.com/FORHU/mapanytime-market-web/pull/114), clean)
+  1. Mobile physical phone verification on Realme `RMX3231` (`MA-6`–`MA-9`, `app #71`).
+  2. Production AWS event-bus & SSM pre-deployment verification (`MA-12`–`MA-15`).
+- **Working branches:** library: `docs/rmValdez-mapanytime-workspace` (merged to `staging`); `mapanytime-api`: `staging` (`9a1e10c`, clean); `mapanytime-market-web`: `staging` (`a72a89d`, clean)
 - **PR mode:** `auto` (visibility: `ready`)
 - **Issues:**
-  - `mapanytime-api#190` (https://github.com/FORHU/mapanytime-api/issues/190): `In progress` (PR #197 open, CI pass)
-  - `mapanytime-market-web#111` (https://github.com/FORHU/mapanytime-market-web/issues/111): `In progress` (PR #114 open, CI pass)
+  - `mapanytime-api#190` (https://github.com/FORHU/mapanytime-api/issues/190): closed (merged to staging), board status `Done`
+  - `mapanytime-market-web#111` (https://github.com/FORHU/mapanytime-market-web/issues/111): closed (merged to staging), board status `Done`
 - **Blockers and open questions:** none
-- **Last verified:** 2026-11-12
+- **Last verified:** 2026-11-13
 
 ## Objective
 
