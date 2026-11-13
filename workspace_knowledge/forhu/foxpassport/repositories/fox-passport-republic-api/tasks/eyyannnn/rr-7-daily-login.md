@@ -1,9 +1,9 @@
 ---
 title: RR-7 API: Daily login claim and status
 status: active
-updated: 2026-11-12
+updated: 2026-11-13
 created_by: eyyannnn
-updated_by: []
+updated_by: [eyyannnn]
 owner: eyyannnn
 ---
 
@@ -13,6 +13,7 @@ Saved in `workspace_knowledge/forhu/foxpassport/repositories/fox-passport-republ
 
 ## Status and resume point
 
+- **Update 2026-11-13:** #341 is merged to `staging`. [api#348](https://github.com/FORHU/fox-passport-republic-api/pull/348) is also merged: the daily amount now ramps (day N pays base + `DAILY_LOGIN_STEP_TOKENS` x (N-1), default step 10, so 15, 25, ... 75 with a rule of 15; the day 7 bonus env is removed), and daily login now needs a paid booking attended in the current Manila month (new status reason `no_attended_booking`). **Open for the owner:** the monthly cap is still 100 Tokens, which a ramp reaches in about 4 days of a first cycle, after which daily login pays nothing until next month; the whiteboard says a flat 15, so the step may need to go back to 0. The phone check is still not built. Next for RR-7: First Booking and Verified badges, referrals, abuse controls.
 - **State:** daily login slice built and in review; the rest of RR-7 (First Booking and Verified badges, referrals, abuse controls) not started. [api#341](https://github.com/FORHU/fox-passport-republic-api/pull/341) open to `staging` (part of #302, not `Closes`); its CI `Lint, Build & Test` passed (including the full suite and build, which I did not run locally). Not merged.
 - **Issue:** [api#302](https://github.com/FORHU/fox-passport-republic-api/issues/302) (RR-7), board In progress. Mobile side: [mobile#424](https://github.com/FORHU/fox-passport-republic-mobile/issues/424).
 - **Branch:** api `feat/rr-7-daily-login` (from `origin/staging`, pushed; the API clone is currently on it). Library: `docs/eyyannnn-foxpassport-workspace`.
