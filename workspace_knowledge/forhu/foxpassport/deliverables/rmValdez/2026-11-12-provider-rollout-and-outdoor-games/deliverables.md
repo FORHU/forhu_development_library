@@ -1,7 +1,7 @@
 ---
 title: Provider Rollout Close-out and Outdoor Games Plan Deliverables & Execution Plan
 status: active
-updated: 2026-11-12
+updated: 2026-11-13
 created_by: rmValdez
 updated_by: []
 ---
@@ -52,9 +52,9 @@ Building the Outdoor Games is out of scope; it starts after this plan. Design: [
     - [x] Test server sent no email ([api#332](https://github.com/FORHU/fox-passport-republic-api/issues/332)): fixed in api #333 and #337 and the `staging` environment; code emails redesigned ([api#335](https://github.com/FORHU/fox-passport-republic-api/issues/335), api #336, #345). Released.
     - [x] FP-6c mobile#366 closed 2026-11-12.
   - [ ] FP-7: file each remaining failure in its repo (FE/BE prefix), link it on api#291, fix or defer with a reason.
-  - [ ] FP-8: owner approves the Terms wording (posted on api#292); then merge [app PR #296](https://github.com/FORHU/fox-passport-republic-app/pull/296) (XP and levels → Tokens in Terms and Privacy; CI pass) and close app#277 and mobile#367 (the phone opens the web `/terms`; no mobile change).
+  - [x] FP-8: owner approved the Terms wording 2026-11-13 ([recorded on api#292](https://github.com/FORHU/fox-passport-republic-api/issues/292#issuecomment-6841449827)); api#292, app#277 and mobile#367 closed (the phone opens the web `/terms`; no mobile change). [App PR #296](https://github.com/FORHU/fox-passport-republic-app/pull/296) (XP and levels → Tokens in Terms and Privacy) was merged and released 2026-11-12, ahead of approval.
   - [x] FP-9: [report_summary/rmValdez/2026-11-13.md](../../../report_summary/rmValdez/2026-11-13.md) finalized 2026-11-12 (`status: active`).
-  - [ ] FP-9: send to the owner, close api#293.
+  - [x] FP-9: report posted on [api#293](https://github.com/FORHU/fox-passport-republic-api/issues/293#issuecomment-6840951095) and api#293 closed, `Dev - Done` (rmValdez, 2026-11-13).
   - [x] Ian merged mobile #408, #409 and #415 (2026-11-12).
 
 - [x] **Phase 2: Release to the test site**
@@ -82,8 +82,8 @@ Building the Outdoor Games is out of scope; it starts after this plan. Design: [
 
 - [x] AC-1: three former Foxer accounts are Providers on the phone, and a new Provider can apply. No old role names, XP, level or rank on any screen.
 - [ ] AC-2: every FP-7 bug is fixed and re-tested, or deferred with a reason on api#291.
-- [ ] AC-3: Terms approved; FP-8 items closed.
-- [ ] AC-4: reports sent Fri 13 and Fri 20.
+- [x] AC-3: Terms approved; FP-8 items closed (2026-11-13).
+- [ ] AC-4: reports sent Fri 13 and Fri 20. (Fri 13 sent on api#293, 2026-11-13.)
 - [ ] AC-5: the Outdoor Games spec is written, and the owner has answered every decision in section 4.
 - [ ] AC-6: the prototype was walked on a real route, and its results are written down.
 - [ ] AC-7: the build issues are on board #29 with owners.
