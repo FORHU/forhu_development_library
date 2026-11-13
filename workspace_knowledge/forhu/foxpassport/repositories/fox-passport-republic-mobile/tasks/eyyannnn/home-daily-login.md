@@ -1,9 +1,9 @@
 ---
 title: RR-7 mobile: Daily login card and modals on Home
 status: active
-updated: 2026-11-12
+updated: 2026-11-13
 created_by: eyyannnn
-updated_by: []
+updated_by: [eyyannnn]
 owner: eyyannnn
 ---
 
@@ -11,6 +11,7 @@ owner: eyyannnn
 
 ## Status and resume point
 
+- **Update 2026-11-13:** #425 is merged to `staging`. Two follow-ups are merged too: [mobile#429](https://github.com/FORHU/fox-passport-republic-mobile/pull/429) removes the redundant "Not now" button from the sheet (the corner close stays) and adds the `no_attended_booking` block message (daily login unlocks after a paid booking is attended this month), and [mobile#430](https://github.com/FORHU/fox-passport-republic-mobile/pull/430) turns a 404 from `/milestones/me` into the empty state until RR-6 ships (remove that branch once api#350 is deployed). The week now shows a ramp (15, 25, ... 75), not a flat +15, because the API sends the cycle. Still not checked on a device.
 - **State:** built and in review, not checked end to end on a device (the card was seen working once on a device in its first version: claim paid 15, chip 410 to 425; the compact card, its new position and both modals have not been seen). [mobile#425](https://github.com/FORHU/fox-passport-republic-mobile/pull/425) open to `staging` (`Closes #424`). Not merged. CI `build_and_test` was still running on the latest push (the first version passed). Needs api#341 merged and its migration applied; until then the endpoint does not exist and the card hides itself.
 - **Issue:** [mobile#424](https://github.com/FORHU/fox-passport-republic-mobile/issues/424), board In progress, Size M. API side: [api#302](https://github.com/FORHU/fox-passport-republic-api/issues/302), PR [api#341](https://github.com/FORHU/fox-passport-republic-api/pull/341).
 - **Branch:** mobile `feat/home-daily-login` (from `origin/staging`, pushed). Library: `docs/eyyannnn-foxpassport-workspace`.
