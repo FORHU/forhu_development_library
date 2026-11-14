@@ -19,9 +19,9 @@ Saved as `workspace_knowledge/forhu/mapanytime/tasks/rmValdez/open-items.md`. Co
   - Onboarded `mapanytime` into `mapanytime_library`, cloned `mapanytime-api`, `mapanytime-market-web`, and `mapanytime-market-app` into `active_workspace/`, evaluated legacy `C:\Users\devrm\Documents\GitHub\marketPlace`, and documented repository guides and current state (rmValdez, 2026-11-09).
   - Completed [`board-32-and-spec-alignment.md`](board-32-and-spec-alignment.md): moved 14 already-merged issues on Project Board #32 to `Done`, updated `CLAUDE.md` in all 3 repositories to reference FORHU Project #32, synced `MASTER_EXECUTION_PLAN.md` and `REQUIREMENTS.md` with code-verified statuses, and opened CI-passing PRs [`FORHU/mapanytime-api#187`](https://github.com/FORHU/mapanytime-api/pull/187) and [`FORHU/mapanytime-market-web#105`](https://github.com/FORHU/mapanytime-market-web/pull/105) targeting `staging` (rmValdez, 2026-11-09).
   - Completed [`product-and-store-reviews.md`](../repositories/mapanytime-market-app/tasks/rmValdez/product-and-store-reviews.md): wired `/v1/reviews` (`CAT-6` product reviews & `STO-6` store reviews) into `ProductDetailPage` and `StorefrontPage` in `mapanytime-market-app` with unit tests, and opened CI-passing PR [`FORHU/mapanytime-market-app#85`](https://github.com/FORHU/mapanytime-market-app/pull/85) targeting `staging` (rmValdez, 2026-11-09).
+  - Completed [`admin-invitations-ui.md`](../../repositories/mapanytime-market-web/tasks/rmValdez/admin-invitations-ui.md): implemented Admin Invitations client, modal, table with revoke action, public onboarding `/accept-invite`, bypass of `AdminAuthGate`, 374 unit tests passing, and opened CI-passing PR [`FORHU/mapanytime-market-web#107`](https://github.com/FORHU/mapanytime-market-web/pull/107) targeting `staging` (`Closes #106`) (rmValdez, 2026-11-10).
 - **Next steps:**
-  1. **Web Admin Invites & Financial/Audit Oversight (`ID-5`, `ADM-4`, `FIN-1`–`FIN-3` in `mapanytime-market-web` / `mapanytime-api`)**:
-     - Wire the existing `/v1/admin/invites` endpoints (PR #179) into `/admin/users` (and `/accept-invite`) in `mapanytime-market-web`.
+  1. **Financial Settlements & Agent Payouts Oversight (`FIN-1`–`FIN-3`, `AGT-4` in `mapanytime-market-web` / `mapanytime-api`)**:
      - Expose admin settlement/payout/agent-payout management and audit log inspection in `mapanytime-market-web`.
   2. **Physical Phone Verification (`FORHU/mapanytime-market-app#71`)**:
      - Connect physical device (`RMX3231`), log in with `dual@example.com` / `Password123!`, verify runtime hardening (#70) and Map Pin → Storefront flow (`StoreFloatingCard` distance badge + tap to open storefront), and close Issue #71 on Board #32.
@@ -30,10 +30,11 @@ Saved as `workspace_knowledge/forhu/mapanytime/tasks/rmValdez/open-items.md`. Co
 - **Working branches:**
   - Library: `docs/rmValdez-mapanytime-workspace` (auto-merged to `staging`)
   - `mapanytime-api`: `docs/board-32-and-spec-alignment` (`3735aa3`, clean; [PR #187](https://github.com/FORHU/mapanytime-api/pull/187) open to `staging`, CI passed)
-  - `mapanytime-market-web`: `docs/board-32-and-spec-alignment` (`e3c0e9d`, clean; [PR #105](https://github.com/FORHU/mapanytime-market-web/pull/105) open to `staging`, CI passed)
+  - `mapanytime-market-web`: `feat/admin-invitations-ui` (`cf80918`, clean; [PR #107](https://github.com/FORHU/mapanytime-market-web/pull/107) open to `staging`, CI passed)
   - `mapanytime-market-app`: `feat/product-and-store-reviews` (`8bc2d7d`, clean; [PR #85](https://github.com/FORHU/mapanytime-market-app/pull/85) open to `staging`, CI passed)
 - **Issues:**
   - Tracked on [FORHU Project #32 ("MapAnytime")](https://github.com/orgs/FORHU/projects/32):
+    - `FORHU/mapanytime-market-web#106` (`Done`, PR `#107` open to `staging`): Wire admin invitations flow into `/admin/users` and `/accept-invite` (`ID-5`)
     - `FORHU/mapanytime-api#186` (`Done`, PR `#187` open to `staging`): Align `CLAUDE.md` to FORHU Project #32 and sync completed statuses in `MASTER_EXECUTION_PLAN` & `REQUIREMENTS`
     - `FORHU/mapanytime-market-web#104` (`Done`, PR `#105` open to `staging`): Align `CLAUDE.md` to FORHU Project #32 ("MapAnytime")
     - `FORHU/mapanytime-market-app#84` (`Done`, PR `#85` open to `staging`): Wire product and store reviews into mobile app (`CAT-6`, `STO-6`)
