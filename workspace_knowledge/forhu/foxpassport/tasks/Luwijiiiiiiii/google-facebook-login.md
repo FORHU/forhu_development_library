@@ -1,9 +1,9 @@
 ---
 title: Google and Facebook login
 status: active
-updated: 2026-11-12
+updated: 2026-11-14
 created_by: Luwijiiiiiiii
-updated_by: []
+updated_by: [Luwijiiiiiiii]
 owner: Luwijiiiiiiii
 ---
 
@@ -16,7 +16,7 @@ Taken over from eyyannnn on 2026-11-12. Their record, with the earlier history:
 
 ## Status and resume point
 
-- **State:** in progress. Google fix merged to `staging`, not yet verified on a device or deployed; now building Facebook sign-in on `feat/facebook-sign-in` (API, web, mobile).
+- **State:** in progress. Google fix merged to `staging`, not yet verified on a device or deployed. Facebook sign-in restarts from scratch: the uncommitted Facebook code was discarded on 2026-11-14 at Luwijiiiiiiii's request, and `feat/facebook-sign-in` in all three repos now matches `origin/staging`.
 - **Done so far:**
   - Inherited from eyyannnn (to 2026-11-05): the API configures Better Auth `socialProviders` for Google and Facebook; the mobile app has native sign-in sending the provider token to `/auth/sign-in/social`; Facebook native config is a local, unpushed commit `569c47f` on eyyannnn's machine (mobile `feat/google-facebook-login`). Test phone failed with Google "[16] Account reauth failed". (Luwijiiiiiiii, 2026-11-12)
   - Gathered the Google Console values (below). (Luwijiiiiiiii, 2026-11-12)
@@ -35,16 +35,18 @@ Taken over from eyyannnn on 2026-11-12. Their record, with the earlier history:
   - Release-build finding: mobile `main.dart` loads `.env.dev` at runtime in release builds; `--dart-define-from-file=.env.prod` in the README has no effect, and `main_prod.dart` (`AppConfig.prod()`) has an empty Google client ID and a `localhost` URL. A release build needs `.env.dev` `BASE_URL` set to the deployed API. (Luwijiiiiiiii, 2026-11-12)
   - Facebook code on `feat/facebook-sign-in` (uncommitted, 2026-11-12). Web: `FacebookButton` + `SocialButtons` in `MobileAuthPage.tsx` (login and sign-up), test `src/__tests__/auth/mobileAuthSocialButtons.test.tsx`. API: no code change needed; Better Auth 1.7.7 accepts the mobile body `{provider:"facebook", idToken:{token, accessToken}}`, checks the token with Graph `debug_token` (must be this app's) and reads `/me`; new spec `tests/auth.facebook-token.spec.ts` (new user, repeat sign-in, other app's token refused, links a verified account, refuses an unverified one). Mobile Android: `build.gradle.kts` reads `facebook.appId` (default `1516141770554323`) and `facebook.clientToken` from `android/local.properties` or `FACEBOOK_APP_ID`/`FACEBOOK_CLIENT_TOKEN`, as `resValue` strings (`buildFeatures.resValues = true`); `AndroidManifest.xml` has the SDK meta-data, `FacebookActivity`, `CustomTabActivity` (`fb1516141770554323`), and the `com.facebook.katana` provider query; `.env.example` note updated (browser flow was removed in mobile `5d40398`). (Luwijiiiiiiii, 2026-11-12)
   - Checks 2026-11-12: web type-check pass, validate pass, lint 0 errors (88 pre-existing warnings, none in changed files), MobileAuthPage tests 14 passed. API new spec 5 passed, eslint clean on the spec; full suite, validate, rbac, build not run (test-only change). Mobile `flutter build apk --debug` pass (merged manifest checked), `flutter analyze` no issues; Dart unchanged so format and tests not run. (Luwijiiiiiiii, 2026-11-12)
+  - Discarded 2026-11-14, at Luwijiiiiiiii's request: all the uncommitted Facebook code described in the two bullets above (API spec, web `MobileAuthPage.tsx` buttons and test, mobile Android `build.gradle.kts`/`AndroidManifest.xml`/`.env.example`). It was never committed or pushed, so none of it is on GitHub. The bullets above still describe how it was built, so it can be redone. Then `origin/staging` was fast-forwarded into `feat/facebook-sign-in`: API at `d67f021` (19 commits: daily login, leaderboard, OTP send limits, email/mailer fixes), app unchanged at `8ec2fbc3`, mobile at `00aa97a` (16 commits: daily login, milestones, challenges, onboarding). A temporary copy of the discarded changes was saved to the session scratchpad, outside the library; it will not be kept. (Luwijiiiiiiii, 2026-11-14)
 - **Next steps:**
+  0. Decide whether to rebuild the Facebook code (as described above) now or wait for the Meta admin items in step 1. Note: API `c85952d` changed OTP send limits in auth code; re-check `tests/auth.*` when the Facebook spec is rewritten.
   1. Get from a Meta app admin (app `1516141770554323`): the **client token** (App settings > Advanced > Security), put in `android/local.properties` as `facebook.clientToken=...`; add Android platform: package `com.foxpassport.app`, class `com.foxpassport.app.MainActivity`, key hashes `GzFzu9p9SLu9PYMxz8ERiNB9Jpc=` (Luwijiiiiiiii debug) and `kGw2nhSwfl+sPtcT+6h3PEOsmy0=` (eyyannnn debug); Valid OAuth Redirect URIs `https://dev.foxpassport.com/api/auth/callback/facebook` (and `http://localhost:6002/api/auth/callback/facebook` for local); privacy and data-deletion URLs; switch to Live (fixes `email_not_found`). CI/release builds need `FACEBOOK_CLIENT_TOKEN` too.
   2. Then: phone test (`--release`, `.env.dev` `BASE_URL` at the deployed API once released, or local API), web narrow-screen test, `/code-reviewer`, commit, PRs to `staging`. iOS Facebook (Info.plist `FacebookAppID`, `FacebookClientToken`, `fb1516141770554323` URL scheme, `LSApplicationQueriesSchemes`; ATT for `LoginTracking.enabled`) not started.
   3. Google, still open: lead releases `staging` → `main`; device test (new account, unverified account links after the code, sign-out shows the picker); consent screen publish status; iOS deferred.
   4. End to end per provider (app `docs/NEXT.md` §3a): new account, existing-email link, password account then social sign-in. Web and Android.
-- **Working branches:** library: `docs/Luwijiiiiiiii-foxpassport-workspace`; `fox-passport-republic-api`, `fox-passport-republic-app`, `fox-passport-republic-mobile`: `feat/facebook-sign-in` (local, not pushed; uncommitted: API `tests/auth.facebook-token.spec.ts`; app `MobileAuthPage.tsx`, `mobileAuthSocialButtons.test.tsx`; mobile `.env.example`, `android/app/build.gradle.kts`, `AndroidManifest.xml`). Library PR: none (mid-task checkpoint). `fix/google-sign-in-linking` merged (kept). `dev.foxpassport.com` deploys from `main`.
+- **Working branches:** library: `docs/Luwijiiiiiiii-foxpassport-workspace`; `fox-passport-republic-api`, `fox-passport-republic-app`, `fox-passport-republic-mobile`: `feat/facebook-sign-in` (local, not pushed, clean working tree, no commits of its own; equal to `origin/staging` as of 2026-11-14). Library PR: none (mid-task checkpoint). `fix/google-sign-in-linking` merged (kept). `dev.foxpassport.com` deploys from `main`.
 - **PR mode:** `auto` (default; none recorded in the project or repository READMEs).
 - **Issues:** `fox-passport-republic-api#235` (https://github.com/FORHU/fox-passport-republic-api/issues/235) closed (merged to staging via api#329), board `Dev - Done`; `fox-passport-republic-mobile#323` (https://github.com/FORHU/fox-passport-republic-mobile/issues/323) closed (merged to staging via mobile#417), board `Dev - Done`; `fox-passport-republic-app#297` (https://github.com/FORHU/fox-passport-republic-app/issues/297) open, board `In progress`; `fox-passport-republic-app#292` closed (done by app#294). The API test and mobile Android Facebook work have no open issue (api#235 and mobile#323 closed on the Google merge): open one each, or link to app#297, before their PRs.
 - **Blockers and open questions:** Blocked on a Meta app admin for the Facebook client token, Android platform and key hashes, redirect URIs, and Live mode (Luwijiiiiiiii has codebase access only). Google: `staging` → `main` release pending (lead); consent screen Testing vs In production unknown; Play App Signing SHA-1 and production domain Pending.
-- **Last verified:** 2026-11-12 (Facebook checks listed above; GitHub issue and board states read at checkpoint; Meta console not seen).
+- **Last verified:** 2026-11-14 (clone branches and working trees checked after the discard and sync; issue and board states not re-read; Meta console not seen).
 
 ## Google Cloud Console values
 
