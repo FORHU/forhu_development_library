@@ -2,7 +2,7 @@
 title: FoxPassport Architecture & Stack
 status: active
 updated: 2026-11-12
-updated_by: [rmValdez, eyyannnn]
+updated_by: [rmValdez, eyyannnn, As3l]
 ---
 
 # FoxPassport Architecture & Technical Specifications
@@ -64,5 +64,6 @@ Feature-specific designs and plans live in their own `deliverables/<github-usern
 | Deliverable | Date | Developer | Scope | Architecture & Roadmap |
 | :--- | :--- | :--- | :--- | :--- |
 | Rewards revision (Tokens, Paws, milestones, specialties; no XP) | 2026-11-11 | rmValdez | api, app, mobile | [architecture.md](deliverables/2026-11-11-rewards-revision/architecture.md), [deliverables.md](deliverables/2026-11-11-rewards-revision/deliverables.md), [diagrams.md](deliverables/2026-11-11-rewards-revision/diagrams.md) |
+| Share video posts to Facebook Pages | 2026-11-11 | As3l | api, app | [architecture.md](deliverables/2026-11-11-facebook-video-share/architecture.md), [deliverables.md](deliverables/2026-11-11-facebook-video-share/deliverables.md) |
 | Rewards revision completion week (finish RR-5 to RR-8, verify on a phone) | 2026-11-12 | eyyannnn | api, mobile | [architecture.md](deliverables/2026-11-12-rewards-revision-completion/architecture.md), [deliverables.md](deliverables/2026-11-12-rewards-revision-completion/deliverables.md), [diagrams.md](deliverables/2026-11-12-rewards-revision-completion/diagrams.md) |
 | Provider rollout close-out and Outdoor Games plan (trail runs, group runs, Fox Finder) | 2026-11-12 | rmValdez | api, app, mobile | [architecture.md](deliverables/rmValdez/2026-11-12-provider-rollout-and-outdoor-games/architecture.md), [deliverables.md](deliverables/rmValdez/2026-11-12-provider-rollout-and-outdoor-games/deliverables.md), [diagrams.md](deliverables/rmValdez/2026-11-12-provider-rollout-and-outdoor-games/diagrams.md) |
