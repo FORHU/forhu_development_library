@@ -18,10 +18,10 @@ owner: As3l
   - Checked a video upload from the local web app: the API answers 503 `VIDEO_STORAGE_NOT_CONFIGURED`. (As3l, 2026-11-11)
   - Investigated videos not playing on dev: every video and poster link answers S3 403 `AccessDenied`. (As3l, 2026-11-11)
   - Added a `seed-media-mixed-sizes` post (tall 800×1400, square 800×800 and wide 800×450 photos; tall 720×1280 and square 720×720 clips); type-check and lint pass, local run seeded 9 posts. Not yet checked in the browser. (As3l, 2026-11-11)
+  - Decision on the seeder: **not submitted**. At the developer's request, `prisma/seeder/republic-media.seeder.ts` was deleted (it had never been committed, so it can't be recovered from git), and the `seed:republic-media` line was dropped from `package.json`. (As3l, 2026-11-16)
 - **Next steps:**
-  1. Decide whether to commit the seeder as its own PR: move the two files to a fresh `chore/` branch from `origin/staging`, run `/code-reviewer`, then `/commit-pr-workspace fox-passport-republic-api`.
-  2. After the dev video fix ([dev-video-cdn-url](dev-video-cdn-url.md), merged to staging) reaches dev: re-check a dev video post.
-- **Working branches:** library: `docs/As3l-foxpassport-workspace`; `fox-passport-republic-api`: the uncommitted `package.json` script line and new `prisma/seeder/republic-media.seeder.ts` are carried on `fix/inline-email-error` (2026-11-16; earlier `feat/facebook-video-share`, `fix/otp-send-rate-limits`). They belong to no PR and must never be committed with the branch that carries them.
+  1. After the dev video fix ([dev-video-cdn-url](dev-video-cdn-url.md), merged to staging) reaches dev: re-check a dev video post.
+- **Working branches:** library: `docs/As3l-foxpassport-workspace`; `fox-passport-republic-api`: none. The seeder files are gone, and nothing from this task is carried on any branch.
 - **PR mode:** `auto` (default)
 - **Issues:** none
 - **Blockers and open questions:** dev video storage is the owner's (AWS access). Local AWS video storage is not allowed for this developer (senior's decision, 2026-11-12), so local video uploads keep answering 503.
