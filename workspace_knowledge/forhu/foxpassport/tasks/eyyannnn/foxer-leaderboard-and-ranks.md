@@ -1,7 +1,7 @@
 ---
 title: Rank display and the Foxer leaderboard (Most booked)
 status: active
-updated: 2026-11-11
+updated: 2026-11-16
 created_by: eyyannnn
 updated_by: [eyyannnn]
 owner: eyyannnn
@@ -11,6 +11,7 @@ owner: eyyannnn
 
 ## Status and resume point
 
+- **Update 2026-11-16 (board):** mobile#348 is merged into `staging`; issue #347 moved to To QA and closed. API issues #257 and #259 (my leaderboard endpoints, PRs closed unmerged as superseded by rmValdez's) were moved to To QA and closed as completed, since the work is on `staging`. Phone check still left.
 - **State:** in review. API #256 (`RankSvc`) and the mobile leaderboard screens (#344, #346) are merged. **API #258 and #261 (my leaderboard endpoints) were closed unmerged on 2026-11-06 as superseded**: `staging` already had a complete leaderboard from rmValdez (commit `cf05511`) at the same endpoints, and my files would have overwritten it. The merged screens had been built against my contract, not theirs, so mobile [#348](https://github.com/FORHU/fox-passport-republic-mobile/pull/348) (closes #347, CI was running) aligns them with the API on `staging` and adds the Top rated and Rising Foxer tabs. Not run against a live API or a phone.
 - **Pull requests:**
   - API [#256](https://github.com/FORHU/fox-passport-republic-api/pull/256) `RankSvc` and a rank on each passport path: merged. Refs #240.
