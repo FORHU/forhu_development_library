@@ -1,9 +1,9 @@
 ---
 title: Republic media seeder (photo and video mixes) and video checks
 status: active     # active until State is done, then archived
-updated: 2026-11-11
+updated: 2026-11-16
 created_by: As3l
-updated_by: []
+updated_by: [As3l]
 owner: As3l
 ---
 
@@ -17,14 +17,15 @@ owner: As3l
   - Installed ffmpeg on this machine (winget `Gyan.FFmpeg`). (As3l, 2026-11-11)
   - Checked a video upload from the local web app: the API answers 503 `VIDEO_STORAGE_NOT_CONFIGURED`. (As3l, 2026-11-11)
   - Investigated videos not playing on dev: every video and poster link answers S3 403 `AccessDenied`. (As3l, 2026-11-11)
+  - Added a `seed-media-mixed-sizes` post (tall 800×1400, square 800×800 and wide 800×450 photos; tall 720×1280 and square 720×720 clips); type-check and lint pass, local run seeded 9 posts. Not yet checked in the browser. (As3l, 2026-11-11)
+  - Decision on the seeder: **not submitted**. At the developer's request, `prisma/seeder/republic-media.seeder.ts` was deleted (it had never been committed, so it can't be recovered from git), and the `seed:republic-media` line was dropped from `package.json`. (As3l, 2026-11-16)
 - **Next steps:**
-  1. Decide whether to commit the seeder (run `/code-reviewer`, then `/commit-pr-workspace fox-passport-republic-api`).
-  2. Owner: make dev videos readable (see Findings), then re-check a dev video post.
-- **Working branches:** library: `docs/As3l-foxpassport-workspace` (pull request: see the report for 2026-11-11); `fox-passport-republic-api`: `chore/jz-testing` (same commit as `origin/staging` 8c94e49), uncommitted: `package.json`, new `prisma/seeder/republic-media.seeder.ts`
+  1. After the dev video fix ([dev-video-cdn-url](dev-video-cdn-url.md), merged to staging) reaches dev: re-check a dev video post.
+- **Working branches:** library: `docs/As3l-foxpassport-workspace`; `fox-passport-republic-api`: none. The seeder files are gone, and nothing from this task is carried on any branch.
 - **PR mode:** `auto` (default)
 - **Issues:** none
-- **Blockers and open questions:** dev video storage is the owner's (AWS access).
-- **Last verified:** 2026-11-11
+- **Blockers and open questions:** dev video storage is the owner's (AWS access). Local AWS video storage is not allowed for this developer (senior's decision, 2026-11-12), so local video uploads keep answering 503.
+- **Last verified:** 2026-11-16
 
 ## Objective
 
@@ -36,12 +37,12 @@ Give testers posts covering every media mix the Republic feed gallery lays out d
 
 ## Requirements
 
-- **In scope:** one post each for 1 photo, 1 tall photo, 1 video, 2 videos, 3 photos, 2 photos, 1 photo + 1 video, 6 photos; local DB and MinIO only, like `seed:reels`; re-runnable.
+- **In scope:** one post each for 1 photo, 1 tall photo, 1 video, 2 videos, 3 photos, 2 photos, 1 photo + 1 video, 6 photos, and mixed sizes (tall, square and wide photos + a tall and a square video); local DB and MinIO only, like `seed:reels`; re-runnable.
 - **Out of scope:** dev seeding; changing where videos are stored.
 
 ## Acceptance criteria
 
-`pnpm seed:republic-media` creates the 8 `seed-media-*` posts and replaces them on a re-run; each shows the expected layout in `/republic`.
+`pnpm seed:republic-media` creates the 9 `seed-media-*` posts and replaces them on a re-run; each shows the expected layout in `/republic`.
 
 ## Testing requirements
 
