@@ -11,7 +11,7 @@ updated_by: []
 Built in slices, one PR each, in this order.
 
 - [x] **Slice A: foundation.** (built 2026-11-16, uncommitted; redemption rules and abuse controls not added: nothing reads them yet) `rewards:manage` permission; `RewardSetting` table and typed registry; GET and PUT settings endpoints with audit; move the Paws prior, leaderboard minimum, daily login cap and step to read the setting with the env default as fallback.
-- [ ] **Slice B: content.** Admin CRUD for `RewardRule`, `Milestone` and tiers, `Challenge`, `CoinReward`, each audited, with a history route.
+- [x] **Slice B: content.** (built 2026-11-16, PR api#373, stacked on #370) Admin CRUD for `RewardRule`, `Milestone` and tiers, `Challenge`, `CoinReward`, each audited, with a history route.
 - [ ] **Slice C: admin actions.** Freeze and unfreeze (schema, earn and redeem enforcement), mark booking or referral as fraud with reversal, both audited. Confirm there is still no endpoint that edits a balance.
 - [ ] **Slice D: reports.** The four reports in the issue.
 - [ ] **Slice E: referral settings.** Referral amounts and cap, once api#352 is merged.
