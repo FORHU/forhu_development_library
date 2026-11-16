@@ -1,7 +1,7 @@
 ---
 title: Republic media seeder (photo and video mixes) and video checks
 status: active     # active until State is done, then archived
-updated: 2026-11-12
+updated: 2026-11-16
 created_by: As3l
 updated_by: [As3l]
 owner: As3l
@@ -21,11 +21,11 @@ owner: As3l
 - **Next steps:**
   1. Decide whether to commit the seeder as its own PR: move the two files to a fresh `chore/` branch from `origin/staging`, run `/code-reviewer`, then `/commit-pr-workspace fox-passport-republic-api`.
   2. After the dev video fix ([dev-video-cdn-url](dev-video-cdn-url.md), merged to staging) reaches dev: re-check a dev video post.
-- **Working branches:** library: `docs/As3l-foxpassport-workspace`; `fox-passport-republic-api`: the uncommitted `package.json` script line and new `prisma/seeder/republic-media.seeder.ts` are carried on `feat/facebook-video-share` (2026-11-12). They were left out of that branch's commit and PR #327, and must never be committed with it.
+- **Working branches:** library: `docs/As3l-foxpassport-workspace`; `fox-passport-republic-api`: the uncommitted `package.json` script line and new `prisma/seeder/republic-media.seeder.ts` are carried on `fix/inline-email-error` (2026-11-16; earlier `feat/facebook-video-share`, `fix/otp-send-rate-limits`). They belong to no PR and must never be committed with the branch that carries them.
 - **PR mode:** `auto` (default)
 - **Issues:** none
 - **Blockers and open questions:** dev video storage is the owner's (AWS access). Local AWS video storage is not allowed for this developer (senior's decision, 2026-11-12), so local video uploads keep answering 503.
-- **Last verified:** 2026-11-12
+- **Last verified:** 2026-11-16
 
 ## Objective
 
