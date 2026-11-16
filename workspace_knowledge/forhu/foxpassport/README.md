@@ -1,7 +1,7 @@
 ---
 title: FoxPassport
 status: active
-updated: 2026-11-12
+updated: 2026-11-16
 updated_by: [As3l, averie-gaspar, eyyannnn, Luwijiiiiiiii, rmValdez]
 ---
 
@@ -54,6 +54,7 @@ use; the name and role come from the developer, never guessed from the login.
 - **Deployments:** Dev environment deploys automatically on pushes to `main` (`deploy-dev.yml`). Merging to `main` is a release decision.
 - **Authentication:** Better Auth across stack; no custom JWT logic.
 - **Cross-repository:** Coordinated features use identical branch names across repositories.
+- **PR mode:** auto (visibility: ready)
 
 ## Current status and references
 
