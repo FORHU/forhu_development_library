@@ -1,7 +1,7 @@
 ---
 title: FoxPassport open items
 status: active
-updated: 2026-11-11
+updated: 2026-11-16
 updated_by: [As3l, eyyannnn, rmValdez]
 ---
 
@@ -27,6 +27,10 @@ Saved as `workspace_knowledge/forhu/foxpassport/tasks/open-items.md`. Carries fo
      - Waiting on the owner: one phone test pass of everything from the last week; a real S3 bucket for videos (`AWS_S3_VIDEO_BUCKET` plus keys or an AWS profile, public read or a CDN, CORS if tested in Chrome; until then video posts show "not set up"; never invent credentials or use local MinIO. Verified 2026-11-11 (As3l): on dev, uploads work but every video and poster link (`fox-passport-republic-staging.s3.ap-southeast-1.amazonaws.com/users/*/uploads/*.mp4|.jpg`) answers 403 `AccessDenied`, so videos don't play; the bucket needs public read on those keys or a CDN with `VIDEO_CDN_URL` set, see [republic-media-seeder](../repositories/fox-passport-republic-api/tasks/As3l/republic-media-seeder.md)); when mobile `staging` syncs to `main`; the owner's checkouts are on stale local branches (mobile `dev/mobile-combined`, API `dev/api-open-prs`), which the owner deletes (don't switch the API checkout without asking, it affects the dev database).
      - Next mobile features, in order: (1) the role applications still on the web (Venue Foxer, Event Foxer, Organizer, Investor, resubmission), checking the API's `POST /role-requests/apply` fields for each role first; (2) play videos inside a post (`video_player`, after the phone test); (3) photos on a saved service or gear listing (needs an API change: the update call has no `imgIds`); (4) smaller ideas: link previews in posts, promotions for gear and services, push notifications, Stripe onboarding and `/creator-dashboard` (web-only).
      - Loose ends: API `pnpm lint` fails on five older files (asset-booking, booking-edit-request, calendar, event-template, service-booking), not from recent work; the NBI clearance is a phone photo (not a PDF as on the web) and it isn't confirmed that the API's private storage accepts it.
+  6. **Waiting on the owner, carried over from the finished [Provider rollout close-out](rmValdez/provider-rollout-closeout.md)** (rmValdez, 2026-11-16):
+     - FP-9 decisions 2 to 5 on [api#293](https://github.com/FORHU/fox-passport-republic-api/issues/293#issuecomment-6909092964) (reminder posted 2026-11-16): welcome/profile/social rewards still pay Tokens?; onboarding design with points wording removed?; perks unlocked by level now that levels are gone? (rewards questions go to eyyannnn's [rewards-revision](rmValdez/rewards-revision.md)); must Providers upload an ID and a selfie? (rmValdez).
+     - Owner review of the [Outdoor Games draft spec](../deliverables/rmValdez/2026-11-12-provider-rollout-and-outdoor-games/outdoor-games-foxpassport-adventures-spec.md) and its section 14 decisions; rmValdez starts a task with `/start-task` after the review.
+     - Test accounts left on dev: `rmvaldez.fp6c.test@example.com` (unverified), `aiforhu+fp6c@gmail.com` / `fp6c_provider` (verified, setup unfinished).
 - **Working branches:**
   - Library: `docs/rmValdez-foxpassport-workspace` (targets `staging`; open pull request FORHU/forhu_development_library#85).
   - App: clean on `main` in this copy (was `fix/remove-stale-nav-and-routes`, PR #197 merged).
