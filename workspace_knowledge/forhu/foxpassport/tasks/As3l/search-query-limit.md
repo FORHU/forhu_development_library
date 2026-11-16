@@ -22,7 +22,7 @@ owner: As3l
   - CI passed on both PRs. App #320: Lint, Build & Test. API #374: Lint, Build & Test, which includes the full `pnpm test` on a migrated DB, plus the Vercel preview. (As3l, 2026-11-16)
 - **Next steps:** (1) The owner or team lead reviews and merges app #320 and API #374. (2) Run `/checkpoint` to integrate the library docs. (3) Move #300 to `Dev - Done` after the merge.
 - **Working branches:**
-  - Library: `docs/As3l-foxpassport-workspace` (pull request: none).
+  - Library: `docs/As3l-foxpassport-workspace`, PR [#162](https://github.com/FORHU/forhu_development_library/pull/162), merged into `staging` on 2026-11-16 (CI passed).
   - `fox-passport-republic-app`: `fix/search-query-max-length`, created from `origin/staging` `8ec2fbc3`.
   - `fox-passport-republic-api`: `fix/search-query-max-length`, created from `origin/staging` `3d6270c`. The unrelated seeder work (`republic-media.seeder.ts` and its `package.json` script) was removed at the user's request on 2026-11-16, so the working tree holds only #300 changes.
 - **PR mode:** `auto` (visibility: `ready`; project README).
