@@ -1,9 +1,9 @@
 ---
 title: RR-6 Milestones and challenges in the database, Big Spender
 status: active
-updated: 2026-11-12
+updated: 2026-11-16
 created_by: rmValdez
-updated_by: []
+updated_by: [rmValdez]
 owner: eyyannnn
 ---
 
@@ -21,7 +21,7 @@ owner: eyyannnn
     - `book_event` is granted at booking **creation** (before payment); `attend_event` from `PassportSvc` on check-in; `RewardService.reverse` on cancellation only (by `refType: booking`). Refund and chargeback paths don't reverse anything.
     - The web reads `GET /achievements/me` (`fox-passport-republic-app` `src/shared/api/achievements.ts`); its shape must stay compatible or change together with the web.
 - **Next steps:**
-  1. Ian: settle the open questions below (with the owner where needed), then `/start-task` and build slice 1.
+  1. Superseded: Ian built RR-6 in his own record ([tasks/eyyannnn/rr-6-milestones-challenges](../eyyannnn/rr-6-milestones-challenges.md)), PR api#350 (opened 2026-11-13, in review). The empty branch `feat/rr-6-milestones-challenges` wasn't used. Ian can archive this record. (rmValdez, 2026-11-16)
 - **Working branches:** library: `docs/rmValdez-foxpassport-workspace`; `fox-passport-republic-api`: `feat/rr-6-milestones-challenges` (on `origin`, no commits beyond `staging` `3014263`)
 - **PR mode:** `auto` (none recorded; default) (visibility: `ready`)
 - **Issues:** `fox-passport-republic-api#301` (https://github.com/FORHU/fox-passport-republic-api/issues/301), assigned eyyannnn, board status `To-Do`
