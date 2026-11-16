@@ -1,6 +1,6 @@
 ---
 title: Provider rollout close-out (FP-4c to FP-9) and the fixes it found
-status: active
+status: done
 updated: 2026-11-16
 created_by: rmValdez
 updated_by: [rmValdez]
@@ -11,7 +11,7 @@ owner: rmValdez
 
 ## Status and resume point
 
-- **State:** in progress
+- **State:** done
 - **Done so far** (rmValdez, 2026-11-12):
   - **FP-4c / FP-6c phone check** on the Realme RMX3231 (Android 11), debug APK built from mobile `staging` against `https://dev.foxpassport.com/api/v1` (`.env.dev` `BASE_URL` changed for the build and restored). Former Gear, Talent and Performer accounts (`gearfoxer@`, `servicefoxer@`, `performerfoxer@example.com`) show "Provider Foxer" with no XP, level or rank; Become a Foxer shows one Provider card. mobile#365 and #366 closed, `Dev - Done`. Results on [mobile#366](https://github.com/FORHU/fox-passport-republic-mobile/issues/366).
   - **FP-7 bugs found and fixed:**
@@ -24,17 +24,13 @@ owner: rmValdez
   - **Terms (FP-8):** app #296 (Tokens instead of XP and levels in Terms, signup modal and Privacy) merged and released. Wording approved by the Project Owner 2026-11-13 (relayed by rmValdez, [recorded on api#292](https://github.com/FORHU/fox-passport-republic-api/issues/292#issuecomment-6841449827)); api#292, app#277, mobile#367 closed, `Dev - Done`.
   - **Releases to `main`** (all merged by rmValdez, CI pass, Deploy Dev success): api #331, #334, #338, #347; app #295, #298; mobile #418, #428. api, app and mobile `staging` = `main`.
   - FP-9 report finalized and posted on [api#293](https://github.com/FORHU/fox-passport-republic-api/issues/293#issuecomment-6840951095) (2026-11-13; two stale lines about the "Other" fix corrected first); api#293 closed, `Dev - Done`. Report: [report_summary/rmValdez/2026-11-13.md](../../report_summary/rmValdez/2026-11-13.md).
-- **Next steps:**
-  1. Wait for the owner's answers to FP-9 decisions 2 to 5 (decision 1, Terms, approved 2026-11-13). Reminder [posted on api#293](https://github.com/FORHU/fox-passport-republic-api/issues/293#issuecomment-6909092964) 2026-11-16, with no @mention because the owner's GitHub login isn't recorded.
-  2. FP-7 (api#291): close once mobile#434 (fixes #416) is merged. rmValdez took #416 (2026-11-13) and on 2026-11-16 fixed it on mobile instead of porting `1dbfea8`: the phone's Events reads `GET /event-templates/browse` like the web. Device check passed on the emulator 2026-11-16; #434 waits for owner review. Task: [events-catalog-browse](../../repositories/fox-passport-republic-mobile/tasks/rmValdez/events-catalog-browse.md).
-  3. Week of 2026-11-16: owner review of the [Outdoor Games draft spec](../../deliverables/rmValdez/2026-11-12-provider-rollout-and-outdoor-games/outdoor-games-foxpassport-adventures-spec.md) (written 2026-11-12) and its section 14 decisions.
-  4. Owner question: should Providers have to upload an ID and a selfie? Today every Foxer document is optional (only Organizers must upload ID, background clearance and selfie).
-  5. Test accounts left on dev: `rmvaldez.fp6c.test@example.com` (unverified), `aiforhu+fp6c@gmail.com` / `fp6c_provider` (verified, setup unfinished).
+  - FP-7 closed 2026-11-16: mobile#434 (fixes #416, Events lists packages) merged into `staging` and device-checked on the emulator; #416 and api#291 closed, `Dev - Done` ([summary on api#291](https://github.com/FORHU/fox-passport-republic-api/issues/291#issuecomment-6909167907)). FP-9 reminder [posted on api#293](https://github.com/FORHU/fox-passport-republic-api/issues/293#issuecomment-6909092964). Every issue in scope (FP-4c to FP-9) is closed. (rmValdez, 2026-11-16)
+- **Next steps:** none in this task. The owner's open answers (FP-9 decisions 2 to 5, Outdoor Games spec review) and the dev test accounts moved to [open-items](../open-items.md) step 6.
 - **Working branches:** library: `docs/rmValdez-foxpassport-workspace`. Code branches merged and kept: api `fix/dev-mailer-transport`, `fix/mailer-resend-fallback`, `fix/otp-email-design`, `fix/email-logo-inline`; app `fix/terms-provider-tokens-wording`; mobile `fix/leaderboard-provider-tab`, `fix/onboarding-role-apply`; mobile `fix/events-catalog-packages` (local only, no commits, abandoned). Clones clean, on `staging` (synced 2026-11-13).
 - **PR mode:** `auto` (none recorded; default) (visibility: `ready`)
-- **Issues:** FP-7 `fox-passport-republic-api#291` (open; linked bugs mobile#414 closed, #426 closed, #416 rmValdez, PR mobile#434 open); mobile#365, #366, FP-8 api#292 / app#277 / mobile#367, FP-9 api#293, api#332, #335 closed (`Dev - Done`).
-- **Blockers and open questions:** owner answers on api#293; owner review of mobile#434.
-- **Last verified:** 2026-11-16 (api#293 reminder posted; mobile#434 CI passed)
+- **Issues:** FP-7 `fox-passport-republic-api#291` closed 2026-11-16 (linked bugs mobile#414, #426, #416 closed); mobile#365, #366, FP-8 api#292 / app#277 / mobile#367, FP-9 api#293, api#332, #335 closed (`Dev - Done`).
+- **Blockers and open questions:** none (owner follow-ups tracked in open-items).
+- **Last verified:** 2026-11-16 (#416 and api#291 closed with `gh issue close`; board set to `Dev - Done`)
 
 `done` means the acceptance criteria are met and the required verification was performed.
 
