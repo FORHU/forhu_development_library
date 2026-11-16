@@ -11,9 +11,9 @@ owner: eyyannnn
 
 ## Status and resume point
 
-- **State:** in review, not merged. [api#369](https://github.com/FORHU/fox-passport-republic-api/pull/369) open to `staging` (`Closes #167`), commit `247d232`; CI was running at the time of writing. Verified locally: validate, rbac, lint, build, full `pnpm test` 2094 passed.
+- **State:** in review, not merged. [api#369](https://github.com/FORHU/fox-passport-republic-api/pull/369) open to `staging` (`Closes #167`), commit `247d232`; GitHub CI passed. Verified locally: validate, rbac, lint, build, full `pnpm test` 2094 passed.
 - **Done so far:** issue linked, In progress on board 29; branch cut from `staging`; deliverables scaffolded; root cause confirmed; fix written (migration `20261116100000_lowercase_user_emails`, lowercase writes in `users.repository.ts`, spec `tests/auth.email-case.spec.ts`, 9 tests pass). (eyyannnn, 2026-11-16)
-- **Next steps:** 1) read CI on #369; 2) ask the owner before merge; 3) after merge run the migration on staging and check `SELECT id, email FROM users WHERE email <> lower(email);` for rows it skipped on purpose; 4) move #167 to To QA.
+- **Next steps:** 1) ask the owner before merge; 2) after merge run the migration on staging and check `SELECT id, email FROM users WHERE email <> lower(email);` for rows it skipped on purpose; 3) move #167 to To QA.
 - **Working branches:** library: `docs/eyyannnn-foxpassport-workspace` (pull request: none); `fox-passport-republic-api`: `fix/case-insensitive-email-login` (pushed, PR #369, clean).
 - **PR mode:** `auto` (ready; default, not overridden).
 - **Issues:** `fox-passport-republic-api#167` (https://github.com/FORHU/fox-passport-republic-api/issues/167), board `In progress`.
