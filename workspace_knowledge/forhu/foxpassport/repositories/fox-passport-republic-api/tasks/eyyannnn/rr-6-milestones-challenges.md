@@ -1,7 +1,7 @@
 ---
 title: RR-6 Milestones and challenges in the database, Big Spender
 status: active
-updated: 2026-11-13
+updated: 2026-11-16
 created_by: eyyannnn
 updated_by: [eyyannnn]
 owner: eyyannnn
@@ -13,6 +13,7 @@ Saved in `workspace_knowledge/forhu/foxpassport/repositories/fox-passport-republ
 
 ## Status and resume point
 
+- **Update 2026-11-16 (board check):** api#350 is merged into `staging` (2026-11-16). The 'open' wording below is out of date. Issue #301 stays In progress: the marketing-pool limit and chargeback reversal still wait on the owner, and **staging needs `prisma migrate deploy` and `MILESTONES_LAUNCH_AT` set before the new code serves**; then remove the 404 fallback from mobile#430.
 - **Very next action (2026-11-13 checkpoint):** nothing to build that needs no decision. [api#350](https://github.com/FORHU/fox-passport-republic-api/pull/350) is open and green on its latest commit (`ff4e53f`); the next step is review and merge (yours), then on deploy run `prisma migrate deploy` and set `MILESTONES_LAUNCH_AT`, then remove the 404 fallback from mobile#430. Still to build once the owner answers: the marketing-pool limit (floor, delayed or lost when a slice runs out, what counts as fee revenue, who is alerted) and chargeback reversal (what a chargeback does to a booking). Branch `feat/rr-6-milestones-challenges` is pushed and the API clone's working tree was clean at this checkpoint.
 - **State:** in progress, in review. [api#350](https://github.com/FORHU/fox-passport-republic-api/pull/350) is open to `staging` (part of #301, does not close it) with slices A, B and C (earning, challenges, held and scoped release, reversal, sweep, pay-on-read removed) at `80c81c9`, plus `ff4e53f` (2026-11-13): release and reversal now look milestones and challenges up by the grants' own keys, so switching one off no longer strands held or paid Tokens, and `tests/milestone.integration.test.ts` (14 tests) runs the milestone queries and the pay, hold, release, reverse and challenge flows against a real Postgres (they all passed first time, which the mocked unit specs could not show). CI passed on `80c81c9`; it was re-running on `ff4e53f`. **Chargeback reversal is not a decision-free build:** the API has no Stripe `charge.dispute` handling at all (its "disputes" are the in-app refund disputes), so there is nothing to hook; it needs a decision on what a chargeback does to a booking, and the event enabled in Stripe. Not done: the marketing-pool limit, chargeback reversal (see the 2026-11-13 notes below). Earlier note: slices A (schema, 1f9072e) and B (read path, a25a5bc) were committed on the branch; slices C to E were not started. Mobile screens over this endpoint are in review (mobile#420, #423).
 - **Done so far:**
