@@ -27,10 +27,10 @@ owner: As3l
 - **Next steps:**
   1. CI passed on both PRs (app #329: Lint, Build & Test; API #377: Lint, Build & Test, which includes the full `pnpm test`, plus the Vercel preview).
   2. The owner or team lead reviews and merges.
-  3. Run `/checkpoint` to integrate the library docs.
+  3. Library docs integrated (PR #163 merged).
   4. Move #286 to `Dev - Done` after the merge.
 - **Working branches:**
-  - Library: `docs/As3l-foxpassport-workspace`.
+  - Library: `docs/As3l-foxpassport-workspace`, PR [#163](https://github.com/FORHU/forhu_development_library/pull/163), merged into `staging` on 2026-11-17 (CI passed).
   - `fox-passport-republic-app`: `fix/search-max-price-limit`, created from `origin/staging` `8ec2fbc3`.
   - `fox-passport-republic-api`: `fix/search-max-price-limit`, created from `origin/staging` `d4dbd16`.
 - **PR mode:** `auto` (visibility: `ready`; project README).
