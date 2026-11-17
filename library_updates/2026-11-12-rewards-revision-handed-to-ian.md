@@ -4,7 +4,11 @@ status: active
 updated: 2026-11-12
 created_by: rmValdez
 updated_by: []
+<<<<<<< HEAD
 applied_by: [rmValdez, eyyannnn]
+=======
+applied_by: [rmValdez, As3l]
+>>>>>>> origin/staging
 ---
 
 # Rewards revision handed to Ian — RR-6, RR-7 and RR-8 are now his
