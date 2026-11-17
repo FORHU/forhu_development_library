@@ -1,7 +1,7 @@
 ---
 title: FoxPassport Architecture & Stack
 status: active
-updated: 2026-11-16
+updated: 2026-11-17
 updated_by: [rmValdez, eyyannnn, As3l]
 ---
 
@@ -68,4 +68,5 @@ Feature-specific designs and plans live in their own `deliverables/<github-usern
 | Rewards revision completion week (finish RR-5 to RR-8, verify on a phone) | 2026-11-12 | eyyannnn | api, mobile | [architecture.md](deliverables/2026-11-12-rewards-revision-completion/architecture.md), [deliverables.md](deliverables/2026-11-12-rewards-revision-completion/deliverables.md), [diagrams.md](deliverables/2026-11-12-rewards-revision-completion/diagrams.md) |
 | FP-7b Events catalog reads packages (mobile#416) | 2026-11-16 | rmValdez | mobile | [architecture.md](repositories/fox-passport-republic-mobile/deliverables/rmValdez/2026-11-16-events-catalog-browse/architecture.md), [deliverables.md](repositories/fox-passport-republic-mobile/deliverables/rmValdez/2026-11-16-events-catalog-browse/deliverables.md), [diagrams.md](repositories/fox-passport-republic-mobile/deliverables/rmValdez/2026-11-16-events-catalog-browse/diagrams.md) |
 | Foxer search query limit (app#300) | 2026-11-16 | As3l | api, app | [architecture.md](deliverables/As3l/2026-11-16-search-query-limit/architecture.md), [deliverables.md](deliverables/As3l/2026-11-16-search-query-limit/deliverables.md), [diagrams.md](deliverables/As3l/2026-11-16-search-query-limit/diagrams.md) |
+| Search Max Price limit (app#286) | 2026-11-17 | As3l | api, app | [architecture.md](deliverables/As3l/2026-11-17-search-max-price-limit/architecture.md), [deliverables.md](deliverables/As3l/2026-11-17-search-max-price-limit/deliverables.md), [diagrams.md](deliverables/As3l/2026-11-17-search-max-price-limit/diagrams.md) |
 | Provider rollout close-out and Outdoor Games plan (trail runs, group runs, Fox Finder) | 2026-11-12 | rmValdez | api, app, mobile | [architecture.md](deliverables/rmValdez/2026-11-12-provider-rollout-and-outdoor-games/architecture.md), [deliverables.md](deliverables/rmValdez/2026-11-12-provider-rollout-and-outdoor-games/deliverables.md), [diagrams.md](deliverables/rmValdez/2026-11-12-provider-rollout-and-outdoor-games/diagrams.md) |
