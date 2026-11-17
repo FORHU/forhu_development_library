@@ -1,7 +1,7 @@
 ---
 title: Rank badges, rank-up sheet and Getting started checklist on mobile
 status: active
-updated: 2026-11-09
+updated: 2026-11-16
 created_by: eyyannnn
 updated_by: []
 owner: eyyannnn
@@ -11,7 +11,8 @@ owner: eyyannnn
 
 ## Status and resume point
 
-- **State:** merged into `staging` (mobile #349, #351, #352 and API #269, #277, #278, #279, 2026-11-09). Left: a check on a phone and the items under Next steps. Issue #327 stays open for those.
+- **Update 2026-11-16 (board):** issue #327 moved to To QA and closed so QA can test it; the phone check and Next steps below are still open.
+- **State:** merged into `staging` (mobile #349, #351, #352 and API #269, #277, #278, #279, 2026-11-09). Left: a check on a phone and the items under Next steps. (Issue #327 was closed on 2026-11-16 for QA, see the update above.)
 - **Done so far:**
   - Linked mobile issue #327, assigned to eyyannnn and moved to `In progress` on board 29. (eyyannnn, 2026-11-09)
   - Branch `feat/rank-badges` created from `origin/staging` (`d61b673`). (eyyannnn, 2026-11-09)
