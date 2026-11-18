@@ -1,7 +1,7 @@
 ---
 title: Google and Facebook login
 status: active
-updated: 2026-11-14
+updated: 2026-11-18
 created_by: Luwijiiiiiiii
 updated_by: [Luwijiiiiiiii]
 owner: Luwijiiiiiiii
@@ -42,11 +42,11 @@ Taken over from eyyannnn on 2026-11-12. Their record, with the earlier history:
   2. Then: phone test (`--release`, `.env.dev` `BASE_URL` at the deployed API once released, or local API), web narrow-screen test, `/code-reviewer`, commit, PRs to `staging`. iOS Facebook (Info.plist `FacebookAppID`, `FacebookClientToken`, `fb1516141770554323` URL scheme, `LSApplicationQueriesSchemes`; ATT for `LoginTracking.enabled`) not started.
   3. Google, still open: lead releases `staging` → `main`; device test (new account, unverified account links after the code, sign-out shows the picker); consent screen publish status; iOS deferred.
   4. End to end per provider (app `docs/NEXT.md` §3a): new account, existing-email link, password account then social sign-in. Web and Android.
-- **Working branches:** library: `docs/Luwijiiiiiiii-foxpassport-workspace`; `fox-passport-republic-api`, `fox-passport-republic-app`, `fox-passport-republic-mobile`: `feat/facebook-sign-in` (local, not pushed, clean working tree, no commits of its own; equal to `origin/staging` as of 2026-11-14). Library PR: none (mid-task checkpoint). `fix/google-sign-in-linking` merged (kept). `dev.foxpassport.com` deploys from `main`.
+- **Working branches:** library: `docs/Luwijiiiiiiii-foxpassport-workspace`; `fox-passport-republic-api`, `fox-passport-republic-app`, `fox-passport-republic-mobile`: `feat/facebook-sign-in` (local, not pushed, clean working tree, no commits of its own; fast-forwarded to `origin/staging` on 2026-11-18: api `95d9578`, app `29c0b153`, mobile `798a2fc`; mobile has an untracked `android/.kotlin/` build cache). Library PR: none (mid-task checkpoint). `fix/google-sign-in-linking` merged (kept). `dev.foxpassport.com` deploys from `main`.
 - **PR mode:** `auto` (default; none recorded in the project or repository READMEs).
 - **Issues:** `fox-passport-republic-api#235` (https://github.com/FORHU/fox-passport-republic-api/issues/235) closed (merged to staging via api#329), board `Dev - Done`; `fox-passport-republic-mobile#323` (https://github.com/FORHU/fox-passport-republic-mobile/issues/323) closed (merged to staging via mobile#417), board `Dev - Done`; `fox-passport-republic-app#297` (https://github.com/FORHU/fox-passport-republic-app/issues/297) open, board `In progress`; `fox-passport-republic-app#292` closed (done by app#294). The API test and mobile Android Facebook work have no open issue (api#235 and mobile#323 closed on the Google merge): open one each, or link to app#297, before their PRs.
 - **Blockers and open questions:** Blocked on a Meta app admin for the Facebook client token, Android platform and key hashes, redirect URIs, and Live mode (Luwijiiiiiiii has codebase access only). Google: `staging` → `main` release pending (lead); consent screen Testing vs In production unknown; Play App Signing SHA-1 and production domain Pending.
-- **Last verified:** 2026-11-14 (clone branches and working trees checked after the discard and sync; issue and board states not re-read; Meta console not seen).
+- **Last verified:** 2026-11-18 (clone branches synced to `origin/staging`; 2026-11-14: clone branches and working trees checked after the discard and sync; issue and board states not re-read; Meta console not seen).
 
 ## Google Cloud Console values
 

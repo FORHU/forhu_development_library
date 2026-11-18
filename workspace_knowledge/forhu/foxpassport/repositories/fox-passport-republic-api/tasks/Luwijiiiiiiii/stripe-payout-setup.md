@@ -1,9 +1,9 @@
 ---
 title: Stripe payout setup — Connect webhook, settled transfers, payout retries, chargebacks
-status: active     # active until State is done, then archived
-updated: 2026-11-16
+status: done
+updated: 2026-11-18
 created_by: Luwijiiiiiiii
-updated_by: []
+updated_by: [Luwijiiiiiiii]
 owner: Luwijiiiiiiii
 ---
 
@@ -11,7 +11,7 @@ owner: Luwijiiiiiiii
 
 ## Status and resume point
 
-- **State:** in progress
+- **State:** done. PR #375 merged into `staging` on 2026-11-16 (merged by rmValdez); api#363 closed 2026-11-17 (Luwijiiiiiiii, 2026-11-18)
 - **Done so far:** gap analysis of `staging` `d67f021` against the Event payment flow PDF (#264): 6 API gaps (G1–G6), plus web commission screen and mobile onboarding left for separate issues; issue api#363 created, board `In progress`, Size L; branch `feat/stripe-payout-setup` from `origin/staging` `d67f021`; deliverables package written (Luwijiiiiiiii, 2026-11-16)
 - **Done so far (cont.):** Phases 1–4 implemented, uncommitted (Luwijiiiiiiii, 2026-11-16):
   - migration `20261116100000_add_payout_retry_and_payment_disputes` (additive: `PayoutFailureReason` enum `not_onboarded|stripe_error|source_refunded`, `payouts.sourceChargeId/failureReason/failureMessage/transferAttempts`, `payment_disputes`), applied to the local **test** database only;
@@ -24,16 +24,16 @@ owner: Luwijiiiiiiii
   - Checks: validate pass, validate:rbac pass, lint pass, build pass, test pass (167 files, 2,112 passed, 5 skipped). `/code-reviewer`: no blockers; charge resolution now once per PaymentIntent per Event booking.
 - **Done so far (cont.):** local Stripe test, Luwijiiiiiiii's own sandbox `acct_1UcEHFF0Tmg3xeWz` (Luwijiiiiiiii, 2026-11-16): Direct venue booking `cf08a523` paid (₱84,000), checked in as its organizer (venue owner, seeded `partner@example.com`): payout `146362b2` ₱80,000 `failed`/`not_onboarded`, `sourceChargeId` `ch_3UcKFiF0Tmg3xeWz0Zd5bepQ`, 0 attempts — as designed. Committed `3ddebf9`, merged `origin/staging` (no conflicts); validate, validate:rbac, lint, build pass after the merge.
 - **Not tested for real:** onboarding → automatic retry → transfer. The new sandbox refuses Accounts v1 (`stripe.accounts.create`, staging code): "Stripe no longer recommends Accounts v1 for new Connect integrations… POST /v2/core/accounts". The team's FoxPassport sandbox (`acct_1TQkfCANSxp9smLe`) still creates v1 Express accounts (latest 2026-11-13).
-- **Next steps:**
+- **Follow-ups (outside this task; none block it):**
   1. At home: test onboarding on the FoxPassport sandbox — its keys in the API and web `.env`, `stripe listen --api-key <its sk_test> --events payment_intent.succeeded,payment_intent.payment_failed,charge.refunded,refund.updated,account.updated,charge.dispute.created,charge.dispute.updated,charge.dispute.closed --forward-to localhost:6002/api/v1/payments/webhook --forward-connect-to localhost:6002/api/v1/payments/webhook`, its `whsec_` in the API `.env`; book, check in as the organizer, onboard the venue owner (US test values), expect the payout `paid` and a transfer with `metadata.payoutId`. `.env` changes on the office machine don't travel.
-  2. Before merge: GitHub secrets `STRIPE_SECRET_KEY` / `STRIPE_WEBHOOK_SECRET` set for `deploy-dev` (else dev crash-loops), Connect endpoint + `STRIPE_CONNECT_WEBHOOK_SECRET` (Stripe admin).
+  2. Before `staging` is delivered to `main` (`dev.foxpassport.com` deploys from `main`): GitHub secrets `STRIPE_SECRET_KEY` / `STRIPE_WEBHOOK_SECRET` set for `deploy-dev` (else dev crash-loops), Connect endpoint + `STRIPE_CONNECT_WEBHOOK_SECRET` (Stripe admin).
   3. Decide: skip ₱0 payouts. Check-in creates an `event_host_markup` payout of ₱0 for a Direct venue booking (staging does too); the onboarding retry would send it and Stripe refuses ₱0 transfers (`stripe_error`). Small guard in `createAndFire`, here or separately.
   4. Draft follow-up issues: Accounts v2 for Connect onboarding (new platforms refuse v1; stripe-node 18.5 has no v2 accounts; a new platform also has to finish Connect setup — losses collector); web check-in says "payout released" when the payout waits for onboarding; Direct venue booking's invoice stays `pending` after the confirm-payment path; web commission screen; mobile Stripe onboarding; web admin screens for failed payouts / disputes.
-- **Working branches:** library: `docs/Luwijiiiiiiii-foxpassport-workspace` (pull request: none, mid-task checkpoint); `fox-passport-republic-api`: `feat/stripe-payout-setup`, pushed, clean (`3ddebf9` + merge of `origin/staging`), PR https://github.com/FORHU/fox-passport-republic-api/pull/375 to `staging`, CI `Lint, Build & Test` pending at checkpoint
+- **Working branches:** library: `docs/Luwijiiiiiiii-foxpassport-workspace` (library PR: opened at the 2026-11-18 checkpoint, see the report); `fox-passport-republic-api`: `feat/stripe-payout-setup`, clean, fast-forwarded to `origin/staging` `95d9578` on 2026-11-18 (kept, never deleted); PR https://github.com/FORHU/fox-passport-republic-api/pull/375 merged into `staging`
 - **PR mode:** `auto` (visibility: `ready`; default, none recorded in the project or repository README). PR opened at Luwijiiiiiiii's request before the onboarding test, so work can continue at home.
-- **Issues:** `fox-passport-republic-api#363` (https://github.com/FORHU/fox-passport-republic-api/issues/363), board status `In progress`
+- **Issues:** `fox-passport-republic-api#363` (https://github.com/FORHU/fox-passport-republic-api/issues/363), closed (merged to staging), board status `QA Verified`
 - **Blockers and open questions:** Pending: whether a Connect webhook endpoint exists in the Stripe dashboard (needs a Stripe admin); platform account country / cross-border setup for PH recipients (owner); whether a Foxer can join an Event before onboarding (owner).
-- **Last verified:** 2026-11-16
+- **Last verified:** 2026-11-18
 
 ## Objective
 
