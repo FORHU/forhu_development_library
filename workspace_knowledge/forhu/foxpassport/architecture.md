@@ -2,7 +2,7 @@
 title: FoxPassport Architecture & Stack
 status: active
 updated: 2026-11-17
-updated_by: [rmValdez, eyyannnn, As3l]
+updated_by: [rmValdez, eyyannnn, Luwijiiiiiiii, As3l]
 ---
 
 # FoxPassport Architecture & Technical Specifications
@@ -63,6 +63,7 @@ Feature-specific designs and plans live in their own `deliverables/<github-usern
 
 | Deliverable | Date | Developer | Scope | Architecture & Roadmap |
 | :--- | :--- | :--- | :--- | :--- |
+| Stripe payout setup (Connect webhook, settled transfers, payout retries, chargebacks) | 2026-11-16 | Luwijiiiiiiii | api | [architecture.md](repositories/fox-passport-republic-api/deliverables/Luwijiiiiiiii/2026-11-16-stripe-payout-setup/architecture.md), [deliverables.md](repositories/fox-passport-republic-api/deliverables/Luwijiiiiiiii/2026-11-16-stripe-payout-setup/deliverables.md), [diagrams.md](repositories/fox-passport-republic-api/deliverables/Luwijiiiiiiii/2026-11-16-stripe-payout-setup/diagrams.md) |
 | Rewards revision (Tokens, Paws, milestones, specialties; no XP) | 2026-11-11 | rmValdez | api, app, mobile | [architecture.md](deliverables/2026-11-11-rewards-revision/architecture.md), [deliverables.md](deliverables/2026-11-11-rewards-revision/deliverables.md), [diagrams.md](deliverables/2026-11-11-rewards-revision/diagrams.md) |
 | Share video posts to Facebook Pages | 2026-11-11 | As3l | api, app | [architecture.md](deliverables/2026-11-11-facebook-video-share/architecture.md), [deliverables.md](deliverables/2026-11-11-facebook-video-share/deliverables.md) |
 | Rewards revision completion week (finish RR-5 to RR-8, verify on a phone) | 2026-11-12 | eyyannnn | api, mobile | [architecture.md](deliverables/2026-11-12-rewards-revision-completion/architecture.md), [deliverables.md](deliverables/2026-11-12-rewards-revision-completion/deliverables.md), [diagrams.md](deliverables/2026-11-12-rewards-revision-completion/diagrams.md) |
@@ -72,3 +73,4 @@ Feature-specific designs and plans live in their own `deliverables/<github-usern
 | Country-aware TIN format (app#299) | 2026-11-17 | As3l | api, app | [architecture.md](deliverables/As3l/2026-11-17-tin-country-format/architecture.md), [deliverables.md](deliverables/As3l/2026-11-17-tin-country-format/deliverables.md), [diagrams.md](deliverables/As3l/2026-11-17-tin-country-format/diagrams.md) |
 | Foxer ♥ favourite on /search (app#313) | 2026-11-17 | As3l | api, app | [architecture.md](deliverables/As3l/2026-11-17-foxer-favourite/architecture.md), [deliverables.md](deliverables/As3l/2026-11-17-foxer-favourite/deliverables.md), [diagrams.md](deliverables/As3l/2026-11-17-foxer-favourite/diagrams.md) |
 | Provider rollout close-out and Outdoor Games plan (trail runs, group runs, Fox Finder) | 2026-11-12 | rmValdez | api, app, mobile | [architecture.md](deliverables/rmValdez/2026-11-12-provider-rollout-and-outdoor-games/architecture.md), [deliverables.md](deliverables/rmValdez/2026-11-12-provider-rollout-and-outdoor-games/deliverables.md), [diagrams.md](deliverables/rmValdez/2026-11-12-provider-rollout-and-outdoor-games/diagrams.md) |
+| Google and Facebook Login (Thu 12 to Fri 13), then Stripe webhooks (next week) | 2026-11-12 | Luwijiiiiiiii | api, app, mobile | [architecture.md](deliverables/Luwijiiiiiiii/2026-11-12-google-facebook-login-and-stripe-webhooks/architecture.md), [deliverables.md](deliverables/Luwijiiiiiiii/2026-11-12-google-facebook-login-and-stripe-webhooks/deliverables.md), [diagrams.md](deliverables/Luwijiiiiiiii/2026-11-12-google-facebook-login-and-stripe-webhooks/diagrams.md) |
