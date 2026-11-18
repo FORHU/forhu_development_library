@@ -1,9 +1,9 @@
 ---
 title: Suppliers decline a booked event, Event Foxers edit it (epic api#371)
 status: active
-updated: 2026-11-16
+updated: 2026-11-18
 created_by: eyyannnn
-updated_by: []
+updated_by: [eyyannnn]
 owner: eyyannnn
 ---
 
@@ -13,14 +13,32 @@ Saved at the project level: API (api#372, co-assigned with As3l), mobile (mobile
 
 ## Status and resume point
 
-- **State:** planned, **blocked on decisions**. Nothing built, no issue moved. Read and planned only.
-- **Done so far:** (2026-11-16) read the epic and both sub-issues; checked the booking code (`bookFromTemplate`, `TransactionStatusSvc` `ALLOWED_TRANSITIONS`, `AvailabilitySvc.reserve`, the shared inbox, ADR 0003); drafted **ADR 0010** (status: proposed) at `docs/adr/0010-event-booking-supplier-decline-and-edits.md` in the API clone, **uncommitted, not pushed**, on the local branch `docs/adr-event-booking-supplier-decline-and-edits`. The developer said **not** to commit or open a PR for it; it stays as a local draft. (eyyannnn, 2026-11-16)
-- **Next steps:** 1) the developer or the owner sends the five open decisions to the epic author (proposed answers are in the ADR draft and in the architecture note); 2) agree the api#372 split with As3l; 3) once decisions 1 and the item-1 question are answered, build item 1 (unmatched Suppliers start `pending_provider_confirmation`) and item 2 (decline transitions); 4) items 3 and 4 and mobile#439 follow the API.
-- **Working branches:** library: `docs/eyyannnn-foxpassport-workspace` (pull request: none); `fox-passport-republic-api`: `docs/adr-event-booking-supplier-decline-and-edits` exists locally with the untracked ADR file (not pushed). The API clone is currently on `fix/hiring-quantity-max`, and the untracked ADR file is in its working tree; do not stage it.
-- **PR mode:** `auto` (default). No PR opened.
-- **Issues:** `fox-passport-republic-api#372` (board: not changed), `fox-passport-republic-mobile#439` (board: To-Do, not changed).
-- **Blockers and open questions:** the epic's five open decisions (how late a matched Supplier may decline; what happens if a declined Supplier is never replaced; whether the Event Foxer may edit when nothing went wrong; who must agree to an edit; swap candidates). Plus: the issue text and the code disagree on item 1 (an unmatched venue is `pending` in the code, not `pending_provider_confirmation`), and item 1 would block citizens from paying until an unmatched Supplier confirms (checkout blocks on that status, and a 24-hour sweep rejects it).
-- **Last verified:** 2026-11-16
+- **State:** in progress. The decline half is built and in open PRs (not merged). Editing a booked event (slice 1, the swap) is being written in the API, uncommitted.
+- **Decisions:** ADR 0010 and ADR 0011 are accepted with their proposed answers (the developer confirmed 2026-11-18): decline only until paid; a conflict is allowed and flagged; edits only after a decline or conflict; the citizen agrees to every edit; partners first as swap candidates; the host may decline an unpaid booking.
+- **Done so far (2026-11-18), all PRs open against stacked bases, none merged:**
+  - Supplier decline: api#397, mobile#466 (verified on the dev DB; a paid booking is refused).
+  - Conflict alerts, a booked-event screen, notification links, blocked days compared by calendar day: api#399, mobile#467.
+  - A declining Supplier can say it is busy with another booking: api#401, mobile#468.
+  - The Event Foxer can decline an unpaid booking (ADR 0011): api#402, mobile#469 (verified on the dev DB: stranger 403, second decline 409, citizen and Supplier told).
+  - Checkout charged a venue line only at `pending`, so a matched (`approved`) venue was left off the invoice: fixed in api#403 against `staging` (test fails on staging, passes with the fix). Needs the owner's review: it changes what citizens pay.
+  - ADRs: 0010 accepted on api#386, 0011 accepted on api#400.
+  - The `foxpassportrepublic_test` DB was brought up to date (three staging migrations, then the new proposal table); the API suite went from 12 failures to 2466 of 2466 passing.
+- **Merge order:** api#397 → #399 → #401 → #402; mobile#466 → #467 → #468 → #469. api#403, #386, #400 are independent.
+- **Next steps:**
+  1. In the API clone on `feat/event-edit-swap` (stacked on `feat/host-decline-booking`, with api#403 merged in): run `tsc`; the interrupted edit to `event-conflict.service.ts` (casting the proposal status list to `EventEditProposalStatus[]`, plus its import) did apply, so check it compiles.
+  2. Add the routes (GET `/event-transactions/:id/replacements?kind=`, POST `/:id/replace`, GET `/proposals?bookingId=`, POST `/proposals/:id/accept|decline|withdraw`), the controller, the RBAC allow-list entries, and specs; update `event-conflict.spec.ts` for `pendingProposalId` and the replaced-line rules.
+  3. Verify on the dev DB (apply the migration there first), then the full API suite, then commit and open the PR.
+  4. Mobile: "Find a replacement" on the booked-event screen, the candidate list and price, and the citizen's accept or decline on their booking.
+  5. Later slices: the replacement deadline and full refund; paid bookings (charge or refund the difference); date changes; auto-booking only matched Suppliers.
+- **Working branches:**
+  - Library: `docs/eyyannnn-foxpassport-workspace` (no PR).
+  - `fox-passport-republic-api`: on `feat/event-edit-swap`, uncommitted: the `EventEditProposal` model (`prisma/schema/event.prisma`, `booking.prisma`, `identity.prisma`), migration `20261118120000_add_event_edit_proposals` (applied to the test DB only, not dev), `src/modules/event-transaction/event-edit.service.ts` (new), `event-conflict.service.ts` (proposal-aware).
+  - `fox-passport-republic-mobile`: on `feat/host-decline-booking`, clean.
+  - Scratch worktrees, safe to delete: `active_workspace/adr0010-wt`, `adr0011-wt`, `fix-venue-wt` (its `node_modules` is a junction to the API clone's, and it holds a copied, git-ignored `.env`).
+- **PR mode:** `auto`. PRs say "part of #372" / "part of #439", no closing keywords, not linked to the shared cards.
+- **Issues:** `fox-passport-republic-api#372` (shared with As3l; board not changed), `fox-passport-republic-mobile#439` (board not changed).
+- **Blockers and open questions:** api#403 changes what citizens are charged and needs the owner's confirmation. Not tested on a phone. A host's own calendar is still not checked at booking time (ADR 0011 decision 2, first half).
+- **Last verified:** 2026-11-18
 
 ## Objective
 
@@ -52,4 +70,4 @@ Unit tests for the new transitions, conflict detection and repricing; the API ch
 
 ## QA outcomes
 
-Pending (nothing built).
+Automated only (see the PRs). Not tested on a phone.
