@@ -1,6 +1,6 @@
 ---
 title: RR-6 Milestones and challenges in the database, Big Spender
-status: active
+status: archived
 updated: 2026-11-16
 created_by: rmValdez
 updated_by: [rmValdez]
@@ -11,7 +11,7 @@ owner: eyyannnn
 
 ## Status and resume point
 
-- **State:** planned
+- **State:** archived (superseded by eyyannnn's record and api#350; archived by its creator rmValdez 2026-11-16)
 - **Handed over to eyyannnn (Ian), 2026-11-12:** rmValdez decided that all remaining rewards-revision work (RR-6, RR-7, RR-8) is Ian's. api#301, #302 and #303 reassigned to eyyannnn; api#301 back to `To-Do`; findings posted on [api#301](https://github.com/FORHU/fox-passport-republic-api/issues/301#issuecomment-6812527422). No RR-6 code was written. This record stays in rmValdez's folder; Ian can keep it here (as `owner`) or start his own in `tasks/eyyannnn/`. (rmValdez, 2026-11-12)
 - **Done so far:**
   - Branch `feat/rr-6-milestones-challenges` from API `origin/staging` `3014263`, pushed to `origin` with no commits of its own. Ian can reuse it (merge `origin/staging` first) or start his own. (rmValdez, 2026-11-12)
