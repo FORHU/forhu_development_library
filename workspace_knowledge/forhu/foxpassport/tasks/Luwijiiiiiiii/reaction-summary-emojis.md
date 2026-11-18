@@ -1,7 +1,7 @@
 ---
 title: Facebook-style reaction emojis on Republic posts
-status: active
-updated: 2026-11-11
+status: done
+updated: 2026-11-16
 created_by: Luwijiiiiiiii
 updated_by: [Luwijiiiiiiii]
 owner: Luwijiiiiiiii
@@ -11,17 +11,16 @@ owner: Luwijiiiiiiii
 
 ## Status and resume point
 
-- **State:** in progress (PRs open, awaiting review)
-- **Done so far:** found the cause in mobile and the API; opened api#311 and linked it from mobile#381 (Luwijiiiiiiii, 2026-11-11). API: `FeedRepo.findReactionCounts` adds `reactionCounts` to the feed list (including profile posts), single post, and saved posts; spec `tests/feed.reaction-counts.spec.ts`. Mobile: `Post.reactionCounts` / `topReactions`, `ReactionCount.change` in the optimistic update, `ReactionStack` in the summary row; tests in `reactions_media_test.dart`. Opened api#319 and mobile#394 to `staging`; CI passed on both (Luwijiiiiiiii, 2026-11-11). Follow-up commit on both PRs, live comment counts: API `d55b195` emits `post:comments_count {postId, commentsCount}` to every socket after a comment is added or deleted, public posts only (review finding: followers/only-me activity must not reach everyone), spec `tests/feed.comments-count-broadcast.spec.ts`; mobile `0222150` adds `postCommentsCountProvider` (`feed_realtime.dart`), every `FeedController` applies it, and `PostActions` reloads the post after commenting instead of counting locally, test `comment_count_realtime_test.dart` (Luwijiiiiiiii, 2026-11-11). The patch had been left uncommitted in the main clones on `perf/add-missing-db-indexes` (API) and `fix/passport-tab-highlight` (mobile); it was moved onto the PR branches, and a backup stash remains in each clone (`backup: realtime comment count patch ...`).
+- **State:** done (both PRs merged to `staging`; tested on a phone by Luwijiiiiiiii before the PRs were opened)
+- **Done so far:** found the cause in mobile and the API; opened api#311 and linked it from mobile#381 (Luwijiiiiiiii, 2026-11-11). API: `FeedRepo.findReactionCounts` adds `reactionCounts` to the feed list (including profile posts), single post, and saved posts; spec `tests/feed.reaction-counts.spec.ts`. Mobile: `Post.reactionCounts` / `topReactions`, `ReactionCount.change` in the optimistic update, `ReactionStack` in the summary row; tests in `reactions_media_test.dart`. Opened api#319 and mobile#394 to `staging`; CI passed on both (Luwijiiiiiiii, 2026-11-11). Follow-up commit on both PRs, live comment counts: API `d55b195` emits `post:comments_count {postId, commentsCount}` to every socket after a comment is added or deleted, public posts only (review finding: followers/only-me activity must not reach everyone), spec `tests/feed.comments-count-broadcast.spec.ts`; mobile `0222150` adds `postCommentsCountProvider` (`feed_realtime.dart`), every `FeedController` applies it, and `PostActions` reloads the post after commenting instead of counting locally, test `comment_count_realtime_test.dart` (Luwijiiiiiiii, 2026-11-11). The patch had been left uncommitted in the main clones on `perf/add-missing-db-indexes` (API) and `fix/passport-tab-highlight` (mobile); it was moved onto the PR branches, and a backup stash remains in each clone (`backup: realtime comment count patch ...`). mobile#394 and api#319 merged to `staging` by rmValdez on 2026-11-11; api#311 closed and moved to `QA Verified`, because Luwijiiiiiiii tests every change before asking for a PR (Luwijiiiiiiii, 2026-11-16).
 - **Next steps:**
-  1. Watch CI on api#319 and mobile#394 for the follow-up commits (`gh pr checks`).
-  2. Phone check against a local API: react 👍 on a ❤️ post → 👍❤️ with the total +1; change it, then remove it; comment on a public post from a second account and see the count change without refresh.
-  3. After review and merge to `staging`, mark done; drop the backup stashes once merged.
-- **Working branches:** library: `docs/Luwijiiiiiiii-foxpassport-workspace` (pull request: none); `fox-passport-republic-api`: `fix/reaction-summary-emojis` (PR #319, https://github.com/FORHU/fox-passport-republic-api/pull/319); `fox-passport-republic-mobile`: `fix/reaction-summary-emojis` (PR #394, https://github.com/FORHU/fox-passport-republic-mobile/pull/394). Both main clones are checked out on these branches; the earlier `*-reactions` worktrees no longer exist.
+  1. Optional cleanup: drop the backup stashes (API and mobile clones, `stash@{0}`, `backup: realtime comment count patch ...`); the patch is merged.
+  2. mobile#381 (assigned to eyyannnn) is still open, `In progress`, though mobile#394 is merged: ask eyyannnn whether to close it.
+- **Working branches:** library: `docs/Luwijiiiiiiii-foxpassport-workspace` (pull request: none); `fox-passport-republic-api`: `fix/reaction-summary-emojis` (PR #319, https://github.com/FORHU/fox-passport-republic-api/pull/319); `fox-passport-republic-mobile`: `fix/reaction-summary-emojis` (PR #394, https://github.com/FORHU/fox-passport-republic-mobile/pull/394). Both PRs merged; the clones have since moved to `feat/facebook-sign-in`. The earlier `*-reactions` worktrees no longer exist.
 - **PR mode:** `auto` (default; none recorded)
-- **Issues:** `fox-passport-republic-api#311` (https://github.com/FORHU/fox-passport-republic-api/issues/311), board `In progress`; `fox-passport-republic-mobile#381` (https://github.com/FORHU/fox-passport-republic-mobile/issues/381), board `In progress`
+- **Issues:** `fox-passport-republic-api#311` (https://github.com/FORHU/fox-passport-republic-api/issues/311) closed (merged to staging), board `QA Verified`; `fox-passport-republic-mobile#381` (https://github.com/FORHU/fox-passport-republic-mobile/issues/381), board `In progress`
 - **Blockers and open questions:** The live comment counts are a scope addition to the reaction PRs; reviewers may want them split. Windows: run API tests from PowerShell with an uppercase `C:` path, because `vi.mock` doesn't apply when the path is `c:/...` from Git Bash. The worktrees got copies of the gitignored `.env` (API) and `.env.dev`/`.env.prod` (mobile). mobile#381 is assigned to eyyannnn (opened by yzaBellaSP); check with them about the mobile PR.
-- **Last verified:** 2026-11-11
+- **Last verified:** 2026-11-16 (PR and issue states; the clones are now on `feat/facebook-sign-in`)
 
 ## Objective
 

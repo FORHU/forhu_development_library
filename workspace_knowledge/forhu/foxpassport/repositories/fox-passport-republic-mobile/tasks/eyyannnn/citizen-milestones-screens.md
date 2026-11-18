@@ -1,7 +1,7 @@
 ---
 title: RR-6 mobile: Citizen Milestones list and journey screens
 status: active
-updated: 2026-11-12
+updated: 2026-11-16
 created_by: eyyannnn
 updated_by: []
 owner: eyyannnn
@@ -11,6 +11,7 @@ owner: eyyannnn
 
 ## Status and resume point
 
+- **Update 2026-11-16 (board):** mobile#420 is merged into `staging`; issue #419 moved to To QA and closed. Not checked on a device.
 - **State:** built and in review, not checked on a device. [mobile#420](https://github.com/FORHU/fox-passport-republic-mobile/pull/420) open to `staging` (`Closes #419`), CI `build_and_test` passed. Not merged.
 - **Issue:** [mobile#419](https://github.com/FORHU/fox-passport-republic-mobile/issues/419), board 29 In progress, Size M. API side: [api#301](https://github.com/FORHU/fox-passport-republic-api/issues/301).
 - **Branch:** mobile `feat/citizen-milestones-screens` (from `origin/staging`, pushed). Library: `docs/eyyannnn-foxpassport-workspace`.

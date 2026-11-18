@@ -1,7 +1,7 @@
 ---
 title: RR-6 mobile: Challenges screen and Achievements restyle
 status: active
-updated: 2026-11-12
+updated: 2026-11-16
 created_by: eyyannnn
 updated_by: []
 owner: eyyannnn
@@ -11,6 +11,7 @@ owner: eyyannnn
 
 ## Status and resume point
 
+- **Update 2026-11-16 (board):** mobile#423 is merged into `staging`; issues #421 and #422 moved to To QA and closed. Not checked on a device.
 - **State:** built and in review, not checked on a device. [mobile#423](https://github.com/FORHU/fox-passport-republic-mobile/pull/423) open to `staging` (`Closes #421`, `Closes #422`), CI `build_and_test` passed. Not merged. It includes the commit of #420, so merge #420 first.
 - **Issues:** [mobile#421](https://github.com/FORHU/fox-passport-republic-mobile/issues/421) (Achievements restyle, board In progress, Size S) and [mobile#422](https://github.com/FORHU/fox-passport-republic-mobile/issues/422) (Challenges screen, board In progress, Size S). API side: [api#301](https://github.com/FORHU/fox-passport-republic-api/issues/301).
 - **Branch:** mobile `feat/challenges-achievements-design`, branched from `feat/citizen-milestones-screens` (not `staging`) because it uses the badge and model code of #420; the PR targets `staging`. Library: `docs/eyyannnn-foxpassport-workspace`.

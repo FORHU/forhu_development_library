@@ -1,7 +1,7 @@
 ---
 title: Remaining role applications in the mobile app
 status: active
-updated: 2026-11-03
+updated: 2026-11-16
 created_by: eyyannnn
 updated_by: [eyyannnn]
 owner: eyyannnn
@@ -13,13 +13,13 @@ Saved as `workspace_knowledge/forhu/foxpassport/repositories/fox-passport-republ
 
 ## Status and resume point
 
-- **State:** in progress. Venue (#283), Event (#292), Organizer (#295) and resubmission (#296) are merged into `staging`. The Investor application stays on the web by decision (3 Nov 2026). Only the issue #281 checklist is left.
+- **State:** done in code; issue #281 checklist ticked, moved to To QA and closed on 2026-11-16 (eyyannnn). Venue (#283), Event (#292), Organizer (#295) and resubmission (#296) are merged into `staging`; Investor stays on the web by decision (3 Nov 2026). Not checked on a phone or against a live API: left to QA.
 - **Done so far:**
   - Issue created and put on the board as In progress; task branch created from `origin/staging` (`97f4301`) (eyyannnn, 2026-10-29).
   - Venue Foxer built (eyyannnn, 2026-10-30): the draft gained contact number, address and description; the form shows venue name, contact, address, TIN (required), description, up to 3 venue categories and the five documents, and hides services, experience, portfolio and NBI; `venueFoxer` now applies in the app (Roles page, route guard, onboarding); l10n and tests added. Checks: gen-l10n, format, analyze, isolation scan, `flutter test` (1136) passed. Not run against a live API or on a phone.
   - Pull request opened into `staging`: https://github.com/FORHU/fox-passport-republic-mobile/pull/283 (CI `build_and_test` passed on 30 Oct; waiting for the owner's review, not merged) (eyyannnn, 2026-10-30).
 - **Next steps:**
-  1. Update the issue #281 checklist by hand: Venue, Event, Organizer and resubmission done; Investor stays on the web. Then #281 can be closed.
+  1. Done 2026-11-16: #281 checklist ticked, issue closed, board To QA. Left: the phone and live-API check (QA).
   4. Resubmission (done in code): `PATCH /role-requests/<id>/resubmit-documents` with `{documents: {field: fileId}}`; each flagged document is first stored through `POST /files/upload-private`, which answers with its file id. `RoleRequestSummary` now reads `flaggedDocuments` and `revisionNote`; new `RoleResubmitPage` at `/roles/resubmit/<id>`; the Roles page and onboarding open it for an application sent back instead of the web. Checks: gen-l10n, format, analyze, isolation scan, `flutter test` (1190) passed; not run against the API or on a phone.
 - **Working branches:** library: `docs/eyyannnn-foxpassport-workspace`; `fox-passport-republic-mobile`: none open (`feat/role-applications-organizer` and `feat/role-resubmission` are merged).
 - **Issues:** `fox-passport-republic-mobile#281` (https://github.com/FORHU/fox-passport-republic-mobile/issues/281), board FORHU project 29, status `In progress`

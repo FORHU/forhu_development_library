@@ -1,7 +1,7 @@
 ---
 title: Booking: return the event's lat/lng on a confirmed booking
 status: active
-updated: 2026-11-11
+updated: 2026-11-18
 created_by: eyyannnn
 updated_by: [eyyannnn]
 owner: eyyannnn
@@ -11,7 +11,7 @@ owner: eyyannnn
 
 ## Status and resume point
 
-- **State:** in progress. Code and tests committed on the branch (`f93edba`, 2026-11-11), not pushed, no PR; waiting on the owner for two rules (see Blockers) and for the go-ahead to open the PR. Mobile PR #364 (Directions) is now merged into `staging`, so the app already reads `event.lat` / `event.lng` and falls back to a name and town search until this ships.
+- **State:** in review. PR #387 to `staging` (`Closes #283`) opened 2026-11-18 after merging `staging` into the branch; CI (lint, build, test) passes. The two owner rules below are still assumptions, stated in the PR. (eyyannnn, 2026-11-18)
 - **Done so far:**
   - Checked the API: `GET /bookings/upcoming` (`BookingRepo.findUpcomingByUserId`, `include: { event: true }`) returns the Event scalars only. `Event` has no `lat`/`lng`; they are on `EventTemplate` (`prisma/schema/event.prisma`) and on `Venue` (`prisma/schema/catalog.prisma`). (eyyannnn, 2026-11-10)
   - Issue created and put on board 29 as In progress, Size S. (eyyannnn, 2026-11-10)

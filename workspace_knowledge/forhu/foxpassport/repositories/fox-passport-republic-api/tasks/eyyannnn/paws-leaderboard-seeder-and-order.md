@@ -1,7 +1,7 @@
 ---
 title: Paws leaderboard seeder and Top rated order fix
 status: active
-updated: 2026-11-12
+updated: 2026-11-16
 created_by: eyyannnn
 updated_by: []
 owner: eyyannnn
@@ -13,6 +13,7 @@ Saved in `workspace_knowledge/forhu/foxpassport/repositories/fox-passport-republ
 
 ## Status and resume point
 
+- **Update 2026-11-16 (board):** api#340 and api#343 are merged into `staging`, so the notes below saying 'not merged' are out of date. Issues #339 and #342 moved to To QA on the board and closed.
 - **State:** both pieces built and in review. Not merged.
   - Seeder: [api#340](https://github.com/FORHU/fox-passport-republic-api/pull/340) (`Closes #339`), CI `Lint, Build & Test` passed.
   - Order fix: [api#343](https://github.com/FORHU/fox-passport-republic-api/pull/343) (`Closes #342`), CI `Lint, Build & Test` passed.

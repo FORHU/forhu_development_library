@@ -2,5 +2,7 @@
   "git.autoRepositoryDetection": true,
   "git.repositoryScanMaxDepth": 2,
   "git.scanRepositories": ["active_workspace"],
-  "scm.alwaysShowRepositories": true
+  "scm.alwaysShowRepositories": true,
+  "java.compile.nullAnalysis.mode": "automatic",
+  "python.terminal.useEnvFile": true
 }
