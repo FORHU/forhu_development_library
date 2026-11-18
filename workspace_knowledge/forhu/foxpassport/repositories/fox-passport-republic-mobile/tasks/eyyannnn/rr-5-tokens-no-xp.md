@@ -1,7 +1,7 @@
 ---
 title: RR-5: Tokens, Paws, Foxer card and specialties on mobile (no XP)
 status: active
-updated: 2026-11-12
+updated: 2026-11-16
 created_by: eyyannnn
 updated_by: [eyyannnn]
 owner: eyyannnn
@@ -11,6 +11,9 @@ owner: eyyannnn
 
 ## Status and resume point
 
+- **Update 2026-11-16 (board check):** mobile#432 and #433 are merged into `staging`, so every RR-5 PR is merged. Issue #373 moved to To QA and closed; what is left is the real-device check of E1 and E2, which is QA's. Mark this task done once QA has confirmed it.
+- **Very next action (2026-11-13 checkpoint):** review and merge [mobile#432](https://github.com/FORHU/fox-passport-republic-mobile/pull/432) and [mobile#433](https://github.com/FORHU/fox-passport-republic-mobile/pull/433), both open and green. After that the only thing left on #373 is the real-device check of E1 and E2 (cannot be done from the session), then close #373 and mark this task done. Branches `feat/rr-5-leaderboard-specialty` and `fix/friendly-server-errors` are pushed; the mobile clone is on `fix/friendly-server-errors` with one old uncommitted change (`test/shared/widgets/achievements_row_test.dart`, line endings only, not mine).
+- **Update 2026-11-13:** the E2 leftovers are in [mobile#432](https://github.com/FORHU/fox-passport-republic-mobile/pull/432) (CI green, open): the Providers leaderboard takes a specialty (the API now accepts `specialty`), with the specialty chips shared between search and the leaderboard, and the overall rating on the reviews overview is drawn as Paws. Foxer since, completed bookings and specialties on the Foxer card turned out to be done already (reputation panel and profile). Individual reviews and the write-review sheet keep their stars on purpose (one person's 1 to 5 rating, not a Foxer's Paws; say if that should change). Still open for #373: the real-device check. Separately, [mobile#433](https://github.com/FORHU/fox-passport-republic-mobile/pull/433) stops raw Dio and exception text reaching screens (a 500 showed a paragraph about `validateStatus` on the Account screen); it also covers the eight `ServerFailure(e.toString())` fallbacks in the repositories once the suite is green.
 - **State:** in progress. E1 merged into `staging` as [mobile#395](https://github.com/FORHU/fox-passport-republic-mobile/pull/395). The Provider apply fix (at least one specialty, no cap) merged as [mobile#397](https://github.com/FORHU/fox-passport-republic-mobile/pull/397). The rest of E2 is built and open (2026-11-11), each with format, analyze and isolation scan clean and the full suite passing, none seen on a device:
   - [#400](https://github.com/FORHU/fox-passport-republic-mobile/pull/400) (`feat/rr-5-leaderboard-filters`, to `staging`): Paws on Foxer leaderboard rows ("4.8 · 32" or "New"), shared `PawsLabel`/`PawsRow`, entry model reads `paws`, `completedBookings`, `foxerSince`, `isVerified` (api#312). Role and city filters already existed.
   - [#401](https://github.com/FORHU/fox-passport-republic-mobile/pull/401) (`feat/rr-5-paws-screens`, stacked on #400): five paws on the Foxer profile; paw icon in search and home rows.

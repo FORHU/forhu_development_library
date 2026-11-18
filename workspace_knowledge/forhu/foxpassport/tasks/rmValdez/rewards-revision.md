@@ -1,7 +1,7 @@
 ---
 title: Rewards revision (Tokens, Paws, milestones, Provider specialties, no XP)
 status: active
-updated: 2026-11-12
+updated: 2026-11-16
 created_by: rmValdez
 updated_by: [rmValdez]
 owner: eyyannnn
@@ -32,11 +32,11 @@ owner: eyyannnn
   - Only rmValdez and Ian work on the revision: RR-2, RR-4, RR-7 and RR-8 reassigned to rmValdez on GitHub. RR-1 started; D0 posted on api#298; D1 and D3 implemented and checked, uncommitted (see [rr-1-tokens-only-grants](../../repositories/fox-passport-republic-api/tasks/rmValdez/rr-1-tokens-only-grants.md)). (rmValdez, 2026-11-11)
   - **Handed over to eyyannnn (Ian), 2026-11-12:** rmValdez decided that all remaining rewards-revision work is Ian's. api#301 (RR-6), #302 (RR-7) and #303 (RR-8) reassigned to eyyannnn; RR-5 was already his. RR-6 findings and a suggested design are on [api#301](https://github.com/FORHU/fox-passport-republic-api/issues/301#issuecomment-6812527422) and in [rr-6-milestones-challenges](../../repositories/fox-passport-republic-api/tasks/rmValdez/rr-6-milestones-challenges.md). Library update [2026-11-12-rewards-revision-handed-to-ian](../../../../../library_updates/2026-11-12-rewards-revision-handed-to-ian.md) asks Ian to acknowledge. rmValdez keeps the FP-9 report. (rmValdez, 2026-11-12)
   - Stage 1 status (checked 2026-11-12): RR-1 (api#298), RR-2 (api#299), RR-3 (api#300) closed; RR-4 (app#279) closed 2026-11-12 after app #290 and #291 merged. Only RR-5 (mobile#373, Ian) is open: E1 merged, E2 (Paws, Foxer card, specialties) in progress. (rmValdez, 2026-11-12)
+  - FP-9 report submitted and api#293 closed, 2026-11-13. (rmValdez, 2026-11-13; recorded 2026-11-16)
 - **Next steps:**
-  1. FP-9 weekly report (api #293) drafted 2026-11-12 in [report_summary/rmValdez/2026-11-13.md](../../report_summary/rmValdez/2026-11-13.md) (`status: draft`), with the rewards revision section. On Friday: add Friday's progress, set `status: active`, submit to the owner, close api #293.
-  2. Ian: finish RR-5 E2 (mobile #400 to #403), then Stage 2 (RR-6 api#301, RR-7 api#302) and Stage 3 (RR-8 api#303).
-  3. Ian (with the owner): the open questions: the section 12 questions in `xp-and-coins.md`, what happens to level-based perks, and RR-6's four questions on api#301.
-  4. Before the next `staging` → `main` release: check the Stage 1 web on a browser, and with Ian on a phone.
+  1. Ian: finish RR-5 E2 (mobile #400 to #403), then Stage 2 (RR-6 api#301, RR-7 api#302) and Stage 3 (RR-8 api#303).
+  2. Ian (with the owner): the open questions: the section 12 questions in `xp-and-coins.md`, what happens to level-based perks, and RR-6's four questions on api#301.
+  3. Before the next `staging` → `main` release: check the Stage 1 web on a browser, and with Ian on a phone.
 - **Working branches:** library: `docs/rmValdez-foxpassport-workspace` (handover in PR [#150](https://github.com/FORHU/forhu_development_library/pull/150), merged to `staging` 2026-11-12; earlier PRs [#134](https://github.com/FORHU/forhu_development_library/pull/134) and [#135](https://github.com/FORHU/forhu_development_library/pull/135) merged to `staging` 2026-11-11); `fox-passport-republic-api`: `feat/rr-1-tokens-only-grants` (RR-1, task record [rr-1-tokens-only-grants](../../repositories/fox-passport-republic-api/tasks/rmValdez/rr-1-tokens-only-grants.md))
 - **Issues:** all on board #29, `To-Do`, label `enhancement` (created 2026-11-10):
   - RR-1 `fox-passport-republic-api#298` (https://github.com/FORHU/fox-passport-republic-api/issues/298), rmValdez and eyyannnn, L, `In progress`. D0 contract note posted 2026-11-11.
