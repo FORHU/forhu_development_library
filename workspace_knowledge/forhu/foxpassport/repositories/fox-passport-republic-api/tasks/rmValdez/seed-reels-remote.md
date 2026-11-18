@@ -19,7 +19,7 @@ owner: rmValdez
   - `/code-reviewer`: pass. One fix applied: a failed feed list now stops the run instead of posting duplicates. (rmValdez, 2026-11-10)
 - **Next steps:** merge PR #297 by hand (closes #296). Run `SEED_API_URL=https://dev.foxpassport.com pnpm seed:reels:remote` whenever dev needs reels again.
 - **Working branches:** `fox-passport-republic-api`: `feat/seed-reels-remote` (pushed, PR #297)
-- **Issues:** `fox-passport-republic-api#296`, board status `Dev - Done`; closes when PR #297 merges
+- **Issues:** `fox-passport-republic-api#296`, closed (merged to staging) 2026-11-16, board status `To QA` (set by the team, left as is). PR #297 merged into `staging` 2026-11-11.
 - **Blockers and open questions:** none. ffmpeg must be on the PATH.
 - **Last verified:** 2026-11-10
 
