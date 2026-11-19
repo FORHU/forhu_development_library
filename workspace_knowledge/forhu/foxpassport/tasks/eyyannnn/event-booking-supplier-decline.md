@@ -47,7 +47,7 @@ Saved at the project level: API (api#372, co-assigned with As3l), mobile (mobile
      - The new Supplier's notification has no link.
      - The citizen isn't told when a proposal is withdrawn.
 - **Working branches:**
-  - Library: `docs/eyyannnn-foxpassport-workspace`.
+  - Library: `docs/eyyannnn-foxpassport-workspace`; checkpoint PR [library#166](https://github.com/FORHU/forhu_development_library/pull/166) merged into `staging` 2026-11-19.
   - API: `feat/event-edit-swap` → `feat/event-replacement-deadline` → `feat/auto-book-matched-only` → `feat/event-edit-paid`, all pushed and clean. The clone is currently on `fix/profile-sync-fields`.
   - Mobile: the same four branch names, pushed. The clone is on `feat/event-edit-paid`, clean.
   - Scratch worktrees, never to be committed: `active_workspace/adr0010-wt`, `adr0011-wt`, `fix-venue-wt`, `qa-build-mobile`.

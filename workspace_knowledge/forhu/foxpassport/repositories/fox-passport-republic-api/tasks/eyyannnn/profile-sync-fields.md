@@ -21,7 +21,7 @@ owner: eyyannnn
   2. Get a reviewer to merge #414.
   3. Web-app message fix: As3l's app#133, not this task.
   4. Ask EddaCelis why the card went from To QA back to In progress.
-- **Working branches:** library: `docs/eyyannnn-foxpassport-workspace` (pull request: none). `fox-passport-republic-api`: `fix/profile-sync-fields` (pushed, clean), PR #414.
+- **Working branches:** library: `docs/eyyannnn-foxpassport-workspace` (pull request: [#166](https://github.com/FORHU/forhu_development_library/pull/166), merged into `staging` 2026-11-19). `fox-passport-republic-api`: `fix/profile-sync-fields` (pushed, clean), PR #414.
 - **PR mode:** `auto` (inherited)
 - **Issues:** `fox-passport-republic-api#158` (https://github.com/FORHU/fox-passport-republic-api/issues/158), board status `Dev - Done` (PR #414 linked). Parent BUG-16 (#157) is closed.
 - **Blockers and open questions:** none. The web-app half is a separate issue, not yet created.
