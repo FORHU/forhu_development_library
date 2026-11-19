@@ -1,7 +1,7 @@
 ---
 title: FoxPassport Architecture & Stack
 status: active
-updated: 2026-11-18
+updated: 2026-11-19
 updated_by: [rmValdez, eyyannnn, Luwijiiiiiiii, As3l]
 ---
 
@@ -63,6 +63,7 @@ Feature-specific designs and plans live in their own `deliverables/<github-usern
 
 | Deliverable | Date | Developer | Scope | Architecture & Roadmap |
 | :--- | :--- | :--- | :--- | :--- |
+| Role application validation, no raw Prisma errors (api#366) | 2026-11-19 | Luwijiiiiiiii | api | [architecture.md](repositories/fox-passport-republic-api/deliverables/Luwijiiiiiiii/2026-11-19-role-request-apply-validation/architecture.md), [deliverables.md](repositories/fox-passport-republic-api/deliverables/Luwijiiiiiiii/2026-11-19-role-request-apply-validation/deliverables.md), [diagrams.md](repositories/fox-passport-republic-api/deliverables/Luwijiiiiiiii/2026-11-19-role-request-apply-validation/diagrams.md) |
 | Stripe payout setup (Connect webhook, settled transfers, payout retries, chargebacks) | 2026-11-16 | Luwijiiiiiiii | api | [architecture.md](repositories/fox-passport-republic-api/deliverables/Luwijiiiiiiii/2026-11-16-stripe-payout-setup/architecture.md), [deliverables.md](repositories/fox-passport-republic-api/deliverables/Luwijiiiiiiii/2026-11-16-stripe-payout-setup/deliverables.md), [diagrams.md](repositories/fox-passport-republic-api/deliverables/Luwijiiiiiiii/2026-11-16-stripe-payout-setup/diagrams.md) |
 | Stripe payout follow-ups (₱0 payouts, cancel race, Accounts v2, admin payouts/chargebacks, mobile onboarding) | 2026-11-18 | Luwijiiiiiiii | api, app, mobile | [architecture.md](deliverables/Luwijiiiiiiii/2026-11-18-stripe-payout-followups/architecture.md), [deliverables.md](deliverables/Luwijiiiiiiii/2026-11-18-stripe-payout-followups/deliverables.md), [diagrams.md](deliverables/Luwijiiiiiiii/2026-11-18-stripe-payout-followups/diagrams.md) |
 | Republic feed ranking and refresh (For you: fresh + resurfaced mix, New posts pill) (app#308) | 2026-11-18 | Luwijiiiiiiii | api, app, mobile | [architecture.md](deliverables/Luwijiiiiiiii/2026-11-18-republic-feed-ranking/architecture.md), [deliverables.md](deliverables/Luwijiiiiiiii/2026-11-18-republic-feed-ranking/deliverables.md), [diagrams.md](deliverables/Luwijiiiiiiii/2026-11-18-republic-feed-ranking/diagrams.md) |
