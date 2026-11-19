@@ -1,7 +1,7 @@
 ---
 title: Stripe payout follow-ups (api#395, api#396, app#346, mobile#465)
 status: active     # active until State is done, then archived
-updated: 2026-11-18
+updated: 2026-11-19
 created_by: Luwijiiiiiiii
 updated_by: []
 owner: Luwijiiiiiiii
@@ -21,7 +21,7 @@ owner: Luwijiiiiiiii
   3. Test 1 (`/admin/payouts` as admin) and Test 3 (chargeback: `stripe payment_intents create … pm_card_createDispute`, then `/admin/chargebacks`).
   4. Look into the embedded form's "An error occurred while authenticating your account" on **Add information** (console errors needed; may be browser pop-up/cookie blocking, or existing web behaviour).
   5. Commit, push, open the three PRs to `staging` (`Closes #395`/`#396`, `#346`, `#465`); decide whether mobile#465 goes without a manual test.
-- **Working branches:** library: `docs/Luwijiiiiiiii-foxpassport-workspace` (pull request: none; mid-task checkpoint pushed); `fox-passport-republic-api`, `fox-passport-republic-app`, `fox-passport-republic-mobile`: `feat/stripe-payout-followups` from `origin/staging`, **uncommitted changes, not pushed** (local only)
+- **Working branches:** library: `docs/Luwijiiiiiiii-foxpassport-workspace` (pull request: none; mid-task checkpoint pushed); `fox-passport-republic-api`, `fox-passport-republic-app`, `fox-passport-republic-mobile`: `feat/stripe-payout-followups` from `origin/staging`. App: committed `c5aab5ad` and pushed, no PR yet at Luwijiiiiiiii's request (type-check pass, eslint 0 errors and no warnings in changed files, admin panel tests 10 passed); its `AGENTS.md` heading change from `next dev` left uncommitted (Luwijiiiiiiii, 2026-11-19). API and mobile: **uncommitted changes, not pushed** (local only)
 - **PR mode:** `auto` (visibility: `ready`), from the project README; on hold for Luwijiiiiiiii's manual test
 - **Issues:** `fox-passport-republic-api#395` (https://github.com/FORHU/fox-passport-republic-api/issues/395), `fox-passport-republic-api#396` (https://github.com/FORHU/fox-passport-republic-api/issues/396), `fox-passport-republic-app#346` (https://github.com/FORHU/fox-passport-republic-app/issues/346), `fox-passport-republic-mobile#465` (https://github.com/FORHU/fox-passport-republic-mobile/issues/465); board status `In progress`
 - **Blockers and open questions:** Gap 10 (owner): Stripe doesn't support accounts in the Philippines and self-serve cross-border payouts don't reach PH, so paying Foxers into Philippine banks is unresolved; the sandbox platform is US/USD while payouts are PHP, so a test transfer may fail on funds/currency. Embedded onboarding authentication error (above). Stripe CLI `stripe trigger` fixtures fail (`payment_method_types` retired): use `stripe payment_intents create` instead.
