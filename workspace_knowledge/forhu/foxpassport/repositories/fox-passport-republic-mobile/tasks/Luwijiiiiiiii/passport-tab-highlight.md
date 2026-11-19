@@ -1,6 +1,6 @@
 ---
 title: Center profile tab labels inside their press highlight
-status: active
+status: done
 updated: 2026-11-11
 created_by: Luwijiiiiiiii
 updated_by: []

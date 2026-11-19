@@ -1,9 +1,9 @@
 ---
 title: Republic feed ranking and refresh (app#308)
-status: active     # active until State is done, then archived
-updated: 2026-11-18
+status: done
+updated: 2026-11-19
 created_by: Luwijiiiiiiii
-updated_by: []
+updated_by: [Luwijiiiiiiii]
 owner: Luwijiiiiiiii
 ---
 
@@ -11,7 +11,7 @@ owner: Luwijiiiiiiii
 
 ## Status and resume point
 
-- **State:** in progress: PRs open to `staging`, CI passing, awaiting review
+- **State:** done: all three PRs merged to `staging` on 2026-11-18 (mobile#463 11:33, app#344 11:38, api#393 11:57 UTC); app#308 closed 13:18 UTC, board `QA Verified` (Luwijiiiiiiii, 2026-11-19)
 - **Done so far:** committed, pushed, and PRs opened to `staging` at Luwijiiiiiiii's request, before `/code-reviewer`: API https://github.com/FORHU/fox-passport-republic-api/pull/393 (`c24f0c3`), web https://github.com/FORHU/fox-passport-republic-app/pull/344 (`46520131`, `Closes #308`), mobile https://github.com/FORHU/fox-passport-republic-mobile/pull/463 (`7fe7f4f`); cross-linked; never merged (Luwijiiiiiiii, 2026-11-18)
 - **Done so far (refresh):** refresh moved onto the nav's Republic button at Luwijiiiiiiii's request: the header pill and the mobile-width bottom bar call `requestRepublicRefresh()` (`src/shared/lib/republic-refresh.ts`), and the feed resets to a new For You session, live or on mount when clicked from another page. The refresh button beside the sort menu is removed. Web tests after: 985 passed, 1 failed (the pre-existing `permissions.test.ts`); type-check, lint and validate passed (Luwijiiiiiiii, 2026-11-18)
 - **Done so far (test data):** at Luwijiiiiiiii's request, the local dev database `foxpassportrepublic` was brought up to date (`prisma migrate deploy`: 3 staging migrations + `20261118100000_add_post_resurfacings`) and seeded with 300 public `seed-rank-*` community posts aged 1 minute to 120 days with mixed engagement counters (474 posts in total, so about 74 fall in the older pool). The script is outside the repo, idempotent, and re-running it refreshes the ages (Luwijiiiiiiii, 2026-11-18)
@@ -33,15 +33,14 @@ owner: Luwijiiiiiiii
 - **Done so far (decisions):** open points decided (resurfacing table A; mobile in scope, sending `mode`; post count unknown, so measure) (Luwijiiiiiiii, 2026-11-18)
 - **Done so far (design):** design agreed point by point, and the deliverables package written from it (Luwijiiiiiiii, 2026-11-18)
 - **Done so far (start):** task started; issue confirmed and moved to `In progress`; branches created from `origin/staging`; current ordering read in API `src/modules/feed/feed.repository.ts` `findPosts` (Luwijiiiiiiii, 2026-11-18)
-- **Next steps:**
-  1. `/code-reviewer` on the three branches (skipped before the PRs at Luwijiiiiiiii's request); push any fixes to the same branches.
+- **Next steps:** none. (Superseded, kept for the record: 1. `/code-reviewer` on the three branches (skipped before the PRs at Luwijiiiiiiii's request); push any fixes to the same branches.
   2. Owner review and merge (manual). Merge the API PR first: web and mobile need its `mode=foryou`, `anchor` and `new-count`. The API migration runs where `staging` deploys.
-  3. On merge to `staging`: close app#308, board `QA Verified` (Luwijiiiiiiii tests before asking for PRs), task `done`.
-- **Working branches:** library: `docs/Luwijiiiiiiii-foxpassport-workspace` (pull request: none yet, mid-task); `fox-passport-republic-api`, `fox-passport-republic-app`, `fox-passport-republic-mobile`: `feat/republic-feed-ranking`, pushed, clean (mobile keeps its untracked `android/.kotlin/` build cache), PRs #393 / #344 / #463 open (awaiting review); CI 2026-11-18: API `Lint, Build & Test` pass (4m19s) + Vercel pass, web `Lint, Build & Test` pass (4m26s), mobile `build_and_test` pass (6m3s)
+  3. On merge to `staging`: close app#308, board `QA Verified` (Luwijiiiiiiii tests before asking for PRs), task `done`.)
+- **Working branches:** library: `docs/Luwijiiiiiiii-foxpassport-workspace` (pull request: none yet, mid-task); `fox-passport-republic-api`, `fox-passport-republic-app`, `fox-passport-republic-mobile`: `feat/republic-feed-ranking`, pushed, clean (mobile keeps its untracked `android/.kotlin/` build cache), PRs #393 / #344 / #463 merged to `staging` 2026-11-18 (branches kept); CI 2026-11-18: API `Lint, Build & Test` pass (4m19s) + Vercel pass, web `Lint, Build & Test` pass (4m26s), mobile `build_and_test` pass (6m3s)
 - **PR mode:** `auto` (visibility: `ready`; default, none recorded in the project or repository README)
-- **Issues:** `fox-passport-republic-app#308` (https://github.com/FORHU/fox-passport-republic-app/issues/308), board status `In progress`; co-assigned to As3l
+- **Issues:** `fox-passport-republic-app#308` (https://github.com/FORHU/fox-passport-republic-app/issues/308), closed, board status `QA Verified`; co-assigned to As3l
 - **Blockers and open questions:** web `pnpm build` is blocked by Next.js's own `SecurityFatalError` (Next 16.4.2 has a known advisory) after compiling every route; upgrading Next.js is a separate decision for the team. Pre-existing on `staging`, outside this task: the web `permissions.test.ts` vocabulary check fails because the API added `rewards:manage` and the web list lacks it. Seen down-ranking and a per-viewer boost wait for app#303.
-- **Last verified:** 2026-11-18
+- **Last verified:** 2026-11-19 (PR and issue states read from GitHub)
 
 ## Objective
 
