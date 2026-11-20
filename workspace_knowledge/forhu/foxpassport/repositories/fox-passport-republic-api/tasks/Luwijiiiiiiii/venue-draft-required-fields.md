@@ -15,7 +15,7 @@ owner: Luwijiiiiiiii
 - **Done so far:** picked api#365 from Luwijiiiiiiii's assigned issues (Stripe issues set aside at their request; co-assigned As3l); board To-Do → `In progress`; branch `fix/venue-draft-required-fields` from `origin/staging` `81cd434`; draft-only optional create fields, blank placeholders, `assertPublishableVenue` on create and draft → `pending`, live venues can't drop every image; new spec and address-spec fixture fix; five repo checks run (see QA outcomes); `/code-reviewer` passed, no blockers; committed `815f198`, pushed, opened [PR #409](https://github.com/FORHU/fox-passport-republic-api/pull/409) to `staging` (`Closes #365`); CI `Lint, Build & Test` passed (3m9s), Vercel passed; local full-suite result commented on the PR (Luwijiiiiiiii, 2026-11-19)
 - **Next steps:**
   1. None. QA on `staging`.
-- **Working branches:** library: `docs/Luwijiiiiiiii-foxpassport-workspace` (pull request: none yet); `fox-passport-republic-api`: `fix/venue-draft-required-fields` (PR #409, merged), working tree clean
+- **Working branches:** library: `docs/Luwijiiiiiiii-foxpassport-workspace` (library [PR #167](https://github.com/FORHU/forhu_development_library/pull/167) merged into `staging` 2026-11-20 10:00 UTC); `fox-passport-republic-api`: `fix/venue-draft-required-fields` (PR #409, merged), working tree clean
 - **PR mode:** `auto` (visibility: `ready`; project README)
 - **Issues:** `fox-passport-republic-api#365` (https://github.com/FORHU/fox-passport-republic-api/issues/365), closed 2026-11-20, board status `To QA`
 - **Blockers and open questions:** none.
