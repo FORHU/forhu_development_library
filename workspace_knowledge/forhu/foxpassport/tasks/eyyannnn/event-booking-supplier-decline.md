@@ -39,7 +39,10 @@ Saved at the project level: API (api#372, co-assigned with As3l), mobile (mobile
   - Each was verified locally with the full suites and `flutter test`. Slice 3 was checked end to end in Stripe test mode against the dev DB.
 - **Next steps:**
   1. ~~Get the stacked PRs merged~~ done 2026-11-20.
-  1b. Committed 2026-11-20, not pushed, no PRs yet (the developer asked: commit now, PR later). Run `/code-reviewer` on each before its PR:
+  1b. PRs opened 2026-11-20 to `staging` (code-reviewed first; the developer asked for no board cards or new issues):
+     - api#425 partner replacement (part of #372). api#426 per-day pricing + 60-day cap, **draft**: merge only after web shows per-day package prices and the team agrees.
+     - mobile#479 booking (date ranges, typed guests, card-only pay; charge matches once api#426 merges). mobile#480 Passport/Home declutter. mobile#481 Foxer dashboard polish (floating add, no Calendar button, dropdown overflow).
+     - Details of each branch, as committed:
      - API `feat/partner-replacement-no-confirm` `7c6c390`: a partner replacement (approved venue affiliation, or accepted template match) is booked without asking to confirm. Part of #372. 115 related specs pass.
      - API `feat/package-per-day-pricing` `67b804e` (worktree `active_workspace/api-package-days`): packages charged per day; bookings capped at 60 days (400 `BOOKING_TOO_LONG`). 303 booking/pricing specs pass. Needs team agreement (yzaBellaSP / As3l), and web's package booking page still shows one day's price: update it before this merges.
      - Mobile `fix/remove-wallet-pay-buttons` `b6c2927`: date ranges with a covered band and 60-day cap, typed guest count, card-only pay (Apple/Google Pay removed), per-day package preview, range on tickets. No issue yet. Full suite passed (1843).
