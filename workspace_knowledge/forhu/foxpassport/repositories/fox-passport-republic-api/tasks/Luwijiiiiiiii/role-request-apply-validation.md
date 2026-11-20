@@ -1,9 +1,9 @@
 ---
 title: Role application validation, no raw Prisma errors (api#366)
-status: active     # active until State is done, then archived
-updated: 2026-11-19
+status: done
+updated: 2026-11-20
 created_by: Luwijiiiiiiii
-updated_by: []
+updated_by: [Luwijiiiiiiii]
 owner: Luwijiiiiiiii
 ---
 
@@ -11,15 +11,15 @@ owner: Luwijiiiiiiii
 
 ## Status and resume point
 
-- **State:** done: PR #407 open to `staging`, CI passed; waiting on review and merge (Luwijiiiiiiii, 2026-11-19)
+- **State:** done: PR #407 merged to `staging` 2026-11-19 11:46 UTC; #366 closed and moved to `To QA` (Luwijiiiiiiii, 2026-11-20)
 - **Done so far:** picked api#366 from issues assigned to Luwijiiiiiiii (co-assigned As3l; no branch or PR existed); board moved To-Do → `In progress`; branch `fix/role-request-apply-validation` from `origin/staging` `81cd434`; per-role required-field check, `[]` defaults, Prisma-safe catch block, `isPrismaError` util; new spec and completed Venue fixture in the provider spec; five repo checks run (see QA outcomes); `/code-reviewer` passed, no blockers (Luwijiiiiiiii, 2026-11-19). Re-checked before commit (diff and `staging` unchanged; role specs, lint, validate passed); committed `cc476af`, pushed, opened [PR #407](https://github.com/FORHU/fox-passport-republic-api/pull/407) to `staging` (`Closes #366`); CI `Lint, Build & Test` passed (3m50s), Vercel preview passed (Luwijiiiiiiii, 2026-11-19)
 - **Next steps:**
-  1. Review and merge of PR #407 (team lead); #366 closes on merge, then board → `QA Verified`.
-- **Working branches:** library: `docs/Luwijiiiiiiii-foxpassport-workspace` (library [PR #165](https://github.com/FORHU/forhu_development_library/pull/165) merged into `staging` 2026-11-19 04:46 UTC); `fox-passport-republic-api`: `fix/role-request-apply-validation` (PR #407, open, CI passed), working tree clean
+  1. None. QA on `staging`.
+- **Working branches:** library: `docs/Luwijiiiiiiii-foxpassport-workspace` (library [PR #165](https://github.com/FORHU/forhu_development_library/pull/165) merged into `staging` 2026-11-19 04:46 UTC); `fox-passport-republic-api`: `fix/role-request-apply-validation` (PR #407, merged), working tree clean
 - **PR mode:** `auto` (visibility: `ready`; project README)
-- **Issues:** `fox-passport-republic-api#366` (https://github.com/FORHU/fox-passport-republic-api/issues/366), board status `Dev - Done` (moved at checkpoint; `QA Verified` once merged)
+- **Issues:** `fox-passport-republic-api#366` (https://github.com/FORHU/fox-passport-republic-api/issues/366), closed 2026-11-20, board status `To QA`
 - **Blockers and open questions:** none. As3l (co-assigned) handed this task to Luwijiiiiiiii.
-- **Last verified:** 2026-11-19
+- **Last verified:** 2026-11-20
 
 ## Objective
 
