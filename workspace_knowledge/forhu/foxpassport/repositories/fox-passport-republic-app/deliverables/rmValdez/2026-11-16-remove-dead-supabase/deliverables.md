@@ -1,9 +1,9 @@
 ---
 title: Remove dead Supabase code Deliverables & Execution Plan
-status: active      # active | completed | deprecated
-updated: 2026-11-16
+status: completed
+updated: 2026-11-20
 created_by: rmValdez
-updated_by: []
+updated_by: [rmValdez]
 ---
 
 # Remove dead Supabase code Deliverables & Implementation Plan
@@ -26,5 +26,5 @@ updated_by: []
 
 ## 3. Acceptance Criteria
 
-- No Supabase file, import, package or CI variable left in the app.
-- All five checks pass, or any failure is shown to exist on `staging` before the change.
+- [x] No Supabase file, import, package or CI variable left in the app (`src/shared/lib/server/supabase.ts`, `src/shared/lib/server/business.ts`, `src/shared/lib/supabase.ts`, `@supabase/ssr`, `@supabase/supabase-js`, and CI placeholders removed).
+- [x] All five checks pass (`validate`, `lint`, `type-check`, `test`, `build`), [PR #319](https://github.com/FORHU/fox-passport-republic-app/pull/319) merged into `staging` (2026-11-17) and released to `main` ([app#350](https://github.com/FORHU/fox-passport-republic-app/pull/350)); [app#317](https://github.com/FORHU/fox-passport-republic-app/issues/317) closed.
