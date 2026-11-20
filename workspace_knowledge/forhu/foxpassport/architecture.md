@@ -1,7 +1,7 @@
 ---
 title: FoxPassport Architecture & Stack
 status: active
-updated: 2026-11-19
+updated: 2026-11-20
 updated_by: [rmValdez, eyyannnn, Luwijiiiiiiii, As3l]
 ---
 
@@ -26,7 +26,7 @@ Implemented technologies are taken from each repository's dependencies.
 | Payments | Stripe, with Stripe Connect payouts (API, web; `flutter_stripe` on mobile) | |
 | AI services | None in use. The API configures the OpenAI SDK (`src/config/openai.config.ts`), but nothing calls it as of 28 Oct 2026 | |
 
-The web app still contains Supabase client helpers (`src/shared/lib/supabase.ts` and `server/supabase.ts`), but they are dead code (see the [web app notes](repositories/fox-passport-republic-app/README.md#quirks-and-gotchas)).
+The dead Supabase client helpers and `@supabase/*` dependencies were removed from the web app in [app#319](https://github.com/FORHU/fox-passport-republic-app/pull/319) (see [2026-11-16-remove-dead-supabase](repositories/fox-passport-republic-app/deliverables/rmValdez/2026-11-16-remove-dead-supabase/deliverables.md)).
 
 ## Architecture details
 
@@ -72,6 +72,7 @@ Feature-specific designs and plans live in their own `deliverables/<github-usern
 | Rewards revision completion week (finish RR-5 to RR-8, verify on a phone) | 2026-11-12 | eyyannnn | api, mobile | [architecture.md](deliverables/2026-11-12-rewards-revision-completion/architecture.md), [deliverables.md](deliverables/2026-11-12-rewards-revision-completion/deliverables.md), [diagrams.md](deliverables/2026-11-12-rewards-revision-completion/diagrams.md) |
 | Token perks (Event Foxer, venue and FoxPassport perks; draft, nothing built) | 2026-11-18 | eyyannnn | api, mobile | [architecture.md](deliverables/eyyannnn/2026-11-18-token-perks/architecture.md), [deliverables.md](deliverables/eyyannnn/2026-11-18-token-perks/deliverables.md), [diagrams.md](deliverables/eyyannnn/2026-11-18-token-perks/diagrams.md) |
 | FP-7b Events catalog reads packages (mobile#416) | 2026-11-16 | rmValdez | mobile | [architecture.md](repositories/fox-passport-republic-mobile/deliverables/rmValdez/2026-11-16-events-catalog-browse/architecture.md), [deliverables.md](repositories/fox-passport-republic-mobile/deliverables/rmValdez/2026-11-16-events-catalog-browse/deliverables.md), [diagrams.md](repositories/fox-passport-republic-mobile/deliverables/rmValdez/2026-11-16-events-catalog-browse/diagrams.md) |
+| Remove dead Supabase code (app#317) | 2026-11-16 | rmValdez | app | [architecture.md](repositories/fox-passport-republic-app/deliverables/rmValdez/2026-11-16-remove-dead-supabase/architecture.md), [deliverables.md](repositories/fox-passport-republic-app/deliverables/rmValdez/2026-11-16-remove-dead-supabase/deliverables.md), [diagrams.md](repositories/fox-passport-republic-app/deliverables/rmValdez/2026-11-16-remove-dead-supabase/diagrams.md) |
 | Foxer search query limit (app#300) | 2026-11-16 | As3l | api, app | [architecture.md](deliverables/As3l/2026-11-16-search-query-limit/architecture.md), [deliverables.md](deliverables/As3l/2026-11-16-search-query-limit/deliverables.md), [diagrams.md](deliverables/As3l/2026-11-16-search-query-limit/diagrams.md) |
 | Search Max Price limit (app#286) | 2026-11-17 | As3l | api, app | [architecture.md](deliverables/As3l/2026-11-17-search-max-price-limit/architecture.md), [deliverables.md](deliverables/As3l/2026-11-17-search-max-price-limit/deliverables.md), [diagrams.md](deliverables/As3l/2026-11-17-search-max-price-limit/diagrams.md) |
 | Country-aware TIN format (app#299) | 2026-11-17 | As3l | api, app | [architecture.md](deliverables/As3l/2026-11-17-tin-country-format/architecture.md), [deliverables.md](deliverables/As3l/2026-11-17-tin-country-format/deliverables.md), [diagrams.md](deliverables/As3l/2026-11-17-tin-country-format/diagrams.md) |
