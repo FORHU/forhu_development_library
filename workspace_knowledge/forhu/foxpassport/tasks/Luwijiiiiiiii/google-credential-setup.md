@@ -18,7 +18,7 @@ owner: Luwijiiiiiiii
 - **Next steps:**
   1. CI passed on all three (api Lint, Build & Test 3m32s + Vercel; web Lint, Build & Test 4m33s; mobile build_and_test 5m52s). Review and merge (team lead); the API PR first or together.
   2. After merge: close api#419 → `To QA`; mark this task done.
-- **Working branches:** library: `docs/Luwijiiiiiiii-foxpassport-workspace` (pull request: none); `feat/google-credential-setup` in API (`451110a`), web (`c44af1e0`), mobile (`276cacf`), all pushed
+- **Working branches:** library: `docs/Luwijiiiiiiii-foxpassport-workspace` (library [PR #167](https://github.com/FORHU/forhu_development_library/pull/167) merged into `staging` 2026-11-20 10:00 UTC); `feat/google-credential-setup` in API (`451110a`), web (`c44af1e0`), mobile (`276cacf`), all pushed
 - **PR mode:** `auto` (visibility: `ready`; project README)
 - **Issues:** `fox-passport-republic-api#419` (https://github.com/FORHU/fox-passport-republic-api/issues/419), board status `Dev - Done`
 - **Blockers and open questions:** none.
