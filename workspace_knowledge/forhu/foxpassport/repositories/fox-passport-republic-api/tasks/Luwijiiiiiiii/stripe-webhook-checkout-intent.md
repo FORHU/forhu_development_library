@@ -16,7 +16,7 @@ owner: Luwijiiiiiiii
 - **Next steps:**
   1. Review and merge of PR #415 (team lead); then close #413 and move it to `To QA`.
   2. After delivery to `main` (dev deploys from `main`): make a Checkout payment on dev and confirm the delivery shows 200.
-- **Working branches:** library: `docs/Luwijiiiiiiii-foxpassport-workspace` (pull request: none); `fox-passport-republic-api`: `fix/stripe-webhook-checkout-intent` (PR #415, open, CI passed), committed and pushed
+- **Working branches:** library: `docs/Luwijiiiiiiii-foxpassport-workspace` (library [PR #167](https://github.com/FORHU/forhu_development_library/pull/167) merged into `staging` 2026-11-20 10:00 UTC); `fox-passport-republic-api`: `fix/stripe-webhook-checkout-intent` (PR #415, open, CI passed), committed and pushed
 - **PR mode:** `auto` (visibility: `ready`; project README)
 - **Issues:** `fox-passport-republic-api#413` (https://github.com/FORHU/fox-passport-republic-api/issues/413), board status `Dev - Done`
 - **Blockers and open questions:** none.
