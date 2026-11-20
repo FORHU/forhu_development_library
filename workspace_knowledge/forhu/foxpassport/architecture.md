@@ -1,7 +1,7 @@
 ---
 title: FoxPassport Architecture & Stack
 status: active
-updated: 2026-11-19
+updated: 2026-11-20
 updated_by: [rmValdez, eyyannnn, Luwijiiiiiiii, As3l]
 ---
 
@@ -63,6 +63,10 @@ Feature-specific designs and plans live in their own `deliverables/<github-usern
 
 | Deliverable | Date | Developer | Scope | Architecture & Roadmap |
 | :--- | :--- | :--- | :--- | :--- |
+| Username and password setup after Google sign-in (api#419) | 2026-11-20 | Luwijiiiiiiii | api, app, mobile | [architecture.md](deliverables/Luwijiiiiiiii/2026-11-20-google-credential-setup/architecture.md), [deliverables.md](deliverables/Luwijiiiiiiii/2026-11-20-google-credential-setup/deliverables.md), [diagrams.md](deliverables/Luwijiiiiiiii/2026-11-20-google-credential-setup/diagrams.md) |
+| Return to the app after Stripe payout setup (mobile#476) | 2026-11-20 | Luwijiiiiiiii | api, app, mobile | [architecture.md](deliverables/Luwijiiiiiiii/2026-11-20-stripe-onboarding-app-return/architecture.md), [deliverables.md](deliverables/Luwijiiiiiiii/2026-11-20-stripe-onboarding-app-return/deliverables.md), [diagrams.md](deliverables/Luwijiiiiiiii/2026-11-20-stripe-onboarding-app-return/diagrams.md) |
+| Stripe webhook acknowledges Checkout payment intents (api#413) | 2026-11-20 | Luwijiiiiiiii | api | [architecture.md](repositories/fox-passport-republic-api/deliverables/Luwijiiiiiiii/2026-11-20-stripe-webhook-checkout-intent/architecture.md), [deliverables.md](repositories/fox-passport-republic-api/deliverables/Luwijiiiiiiii/2026-11-20-stripe-webhook-checkout-intent/deliverables.md), [diagrams.md](repositories/fox-passport-republic-api/deliverables/Luwijiiiiiiii/2026-11-20-stripe-webhook-checkout-intent/diagrams.md) |
+| Venue draft with only a name; full check on publish (api#365) | 2026-11-19 | Luwijiiiiiiii | api | [architecture.md](repositories/fox-passport-republic-api/deliverables/Luwijiiiiiiii/2026-11-19-venue-draft-required-fields/architecture.md), [deliverables.md](repositories/fox-passport-republic-api/deliverables/Luwijiiiiiiii/2026-11-19-venue-draft-required-fields/deliverables.md), [diagrams.md](repositories/fox-passport-republic-api/deliverables/Luwijiiiiiiii/2026-11-19-venue-draft-required-fields/diagrams.md) |
 | Role application validation, no raw Prisma errors (api#366) | 2026-11-19 | Luwijiiiiiiii | api | [architecture.md](repositories/fox-passport-republic-api/deliverables/Luwijiiiiiiii/2026-11-19-role-request-apply-validation/architecture.md), [deliverables.md](repositories/fox-passport-republic-api/deliverables/Luwijiiiiiiii/2026-11-19-role-request-apply-validation/deliverables.md), [diagrams.md](repositories/fox-passport-republic-api/deliverables/Luwijiiiiiiii/2026-11-19-role-request-apply-validation/diagrams.md) |
 | Stripe payout setup (Connect webhook, settled transfers, payout retries, chargebacks) | 2026-11-16 | Luwijiiiiiiii | api | [architecture.md](repositories/fox-passport-republic-api/deliverables/Luwijiiiiiiii/2026-11-16-stripe-payout-setup/architecture.md), [deliverables.md](repositories/fox-passport-republic-api/deliverables/Luwijiiiiiiii/2026-11-16-stripe-payout-setup/deliverables.md), [diagrams.md](repositories/fox-passport-republic-api/deliverables/Luwijiiiiiiii/2026-11-16-stripe-payout-setup/diagrams.md) |
 | Stripe payout follow-ups (₱0 payouts, cancel race, Accounts v2, admin payouts/chargebacks, mobile onboarding) | 2026-11-18 | Luwijiiiiiiii | api, app, mobile | [architecture.md](deliverables/Luwijiiiiiiii/2026-11-18-stripe-payout-followups/architecture.md), [deliverables.md](deliverables/Luwijiiiiiiii/2026-11-18-stripe-payout-followups/deliverables.md), [diagrams.md](deliverables/Luwijiiiiiiii/2026-11-18-stripe-payout-followups/diagrams.md) |
