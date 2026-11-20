@@ -38,6 +38,7 @@ Saved at the project level: API (api#372, co-assigned with As3l), mobile (mobile
   4. Slice 3, paid bookings settle the difference: [api#411](https://github.com/FORHU/fox-passport-republic-api/pull/411), CI passed. [mobile#475](https://github.com/FORHU/fox-passport-republic-mobile/pull/475), no CI on a stacked base.
   - Each was verified locally with the full suites and `flutter test`. Slice 3 was checked end to end in Stripe test mode against the dev DB.
 - **Next steps:**
+  0. Very next: ask whether to commit the check-in card into mobile#481, and whether to make the web payment fix on mobile#479.
   1. ~~Get the stacked PRs merged~~ done 2026-11-20.
   1b. PRs opened 2026-11-20 to `staging` (code-reviewed first; the developer asked for no board cards or new issues):
      - api#425 partner replacement (part of #372). api#426 per-day pricing + 60-day cap, **draft**: merge only after web shows per-day package prices and the team agrees.
@@ -46,7 +47,10 @@ Saved at the project level: API (api#372, co-assigned with As3l), mobile (mobile
      - API `feat/partner-replacement-no-confirm` `7c6c390`: a partner replacement (approved venue affiliation, or accepted template match) is booked without asking to confirm. Part of #372. 115 related specs pass.
      - API `feat/package-per-day-pricing` `67b804e` (worktree `active_workspace/api-package-days`): packages charged per day; bookings capped at 60 days (400 `BOOKING_TOO_LONG`). 303 booking/pricing specs pass. Needs team agreement (yzaBellaSP / As3l), and web's package booking page still shows one day's price: update it before this merges.
      - Mobile `fix/remove-wallet-pay-buttons` `b6c2927`: date ranges with a covered band and 60-day cap, typed guest count, card-only pay (Apple/Google Pay removed), per-day package preview, range on tickets. No issue yet. Full suite passed (1843).
-     - Mobile `fix/citizen-passport-declutter` `0c66867` (off `staging`): Passport rewards as a 2x2 grid, duplicate Earn row removed; Home's duplicate "Plan your first event" card removed. No issue yet. The two mobile branches merge cleanly.
+     - Mobile `fix/citizen-passport-declutter` `0c66867`, `2e4339f` (off `staging`): Passport rewards as a 2x2 grid, duplicate Earn row removed; Home's duplicate "Plan your first event" card removed; role switcher removed from Home (Passport only). No issue yet. The mobile branches merge cleanly.
+     - Mobile `fix/foxer-visual-polish` `416c1ec` (off `staging`): dashboards lose the Calendar button (it's a tab), get a floating add button like Venues; dropdown overflow fixed in open slots and promotion sheet.
+     - **Uncommitted on `fix/foxer-visual-polish`:** a "Check in guests" card on the Venue and Event dashboards on event day (`check_in_today.dart` + test, 3 strings). 532 spaces/routes tests pass, analyze clean. Commit it into mobile#481 when the developer says so.
+     - **Bug found 2026-11-20, not fixed:** in Chrome, paying fails with "We couldn't complete the booking". `.env.dev` has a `pk_test_` key, so `paymentGatewayProvider` picks `StripePaymentGateway`, but the payment sheet doesn't exist on web. Proposed fix (awaiting OK): use the stub gateway on web with a clear "pay in the mobile app" message, on mobile#479. Card payments are tested on an Android emulator/phone (test key already set).
      - Open: replacements on multi-day events are still priced for one day (fix on the partner branch once per-day pricing is agreed).
   2. Try the whole flow on a phone against a local API.
   3. Share the designs with As3l and yzaBellaSP, and agree on the category list and the package-invite flow before building them.
@@ -59,7 +63,8 @@ Saved at the project level: API (api#372, co-assigned with As3l), mobile (mobile
 - **Working branches:**
   - Library: `docs/eyyannnn-foxpassport-workspace`; checkpoint PR [library#166](https://github.com/FORHU/forhu_development_library/pull/166) merged into `staging` 2026-11-19.
   - API: the clone is on `feat/partner-replacement-no-confirm`, clean (committed). The local API runs on port 6002 from this clone. Worktree `active_workspace/api-package-days` holds `feat/package-per-day-pricing`.
-  - Mobile: the clone is on `fix/remove-wallet-pay-buttons`, clean. `fix/citizen-passport-declutter` is committed beside it. The web app runs in Chrome from this clone (hot reload via DTD).
+  - Mobile: the clone is on `fix/foxer-visual-polish` with the uncommitted check-in card. `fix/remove-wallet-pay-buttons` and `fix/citizen-passport-declutter` are committed and pushed. The web app runs in Chrome from this clone (hot reload via DTD), so it shows staging's payment screen (wallet buttons still there until #479 merges).
+  - CI on api#425, #426 and mobile#479, #480, #481: all pass (2026-11-20).
   - Scratch worktrees, never to be committed: `active_workspace/adr0010-wt`, `adr0011-wt`, `fix-venue-wt`, `qa-build-mobile`.
 - **Gotcha:** run the API's vitest from PowerShell with the `C:\` path. The full suite takes about 25 minutes, and some auth specs time out under load.
 - **PR mode:** `auto`. The PRs say "part of #372" / "part of #439" and are linked to those issue cards on the board, so merging them won't close the issues.
