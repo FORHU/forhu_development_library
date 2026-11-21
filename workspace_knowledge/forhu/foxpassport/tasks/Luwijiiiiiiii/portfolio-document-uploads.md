@@ -20,7 +20,7 @@ owner: Luwijiiiiiiii
 - **Next steps:**
   1. CI passed on api#428, app#389, mobile#483 (2026-11-21).
   2. Review and merge API first (migration), then app and mobile. When merged, app#371 goes to QA Verified.
-- **Working branches:** library: `docs/Luwijiiiiiiii-foxpassport-workspace` (pull request: pending checkpoint); `fox-passport-republic-api`: `fix/portfolio-document-uploads` (from `c5001df`); `fox-passport-republic-app`: `fix/portfolio-document-uploads` (from `b46c6fd3`); `fox-passport-republic-mobile`: `fix/portfolio-document-uploads` (from `fce63a7`); all three committed and pushed
+- **Working branches:** library: `docs/Luwijiiiiiiii-foxpassport-workspace` (no PR needed: synced into `staging` by the sync-workspace-knowledge workflow, c997091, 2026-11-21); `fox-passport-republic-api`: `fix/portfolio-document-uploads` (from `c5001df`); `fox-passport-republic-app`: `fix/portfolio-document-uploads` (from `b46c6fd3`); `fox-passport-republic-mobile`: `fix/portfolio-document-uploads` (from `fce63a7`); all three committed and pushed
 - **PR mode:** `auto` (visibility: `ready`; inherited from project README)
 - **Issues:** `fox-passport-republic-app#371` (https://github.com/FORHU/fox-passport-republic-app/issues/371), board status `In progress`
 - **Blockers and open questions:** none
