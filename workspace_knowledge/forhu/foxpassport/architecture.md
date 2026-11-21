@@ -1,7 +1,7 @@
 ---
 title: FoxPassport Architecture & Stack
 status: active
-updated: 2026-11-20
+updated: 2026-11-21
 updated_by: [rmValdez, eyyannnn, Luwijiiiiiiii, As3l]
 ---
 
@@ -63,6 +63,7 @@ Feature-specific designs and plans live in their own `deliverables/<github-usern
 
 | Deliverable | Date | Developer | Scope | Architecture & Roadmap |
 | :--- | :--- | :--- | :--- | :--- |
+| Portfolio uploads take PDF/DOC/DOCX only; portfolio links kept and validated (app#371) | 2026-11-21 | Luwijiiiiiiii | api, app, mobile | [architecture.md](deliverables/Luwijiiiiiiii/2026-11-21-portfolio-document-uploads/architecture.md), [deliverables.md](deliverables/Luwijiiiiiiii/2026-11-21-portfolio-document-uploads/deliverables.md), [diagrams.md](deliverables/Luwijiiiiiiii/2026-11-21-portfolio-document-uploads/diagrams.md) |
 | Username and password setup after Google sign-in (api#419) | 2026-11-20 | Luwijiiiiiiii | api, app, mobile | [architecture.md](deliverables/Luwijiiiiiiii/2026-11-20-google-credential-setup/architecture.md), [deliverables.md](deliverables/Luwijiiiiiiii/2026-11-20-google-credential-setup/deliverables.md), [diagrams.md](deliverables/Luwijiiiiiiii/2026-11-20-google-credential-setup/diagrams.md) |
 | Return to the app after Stripe payout setup (mobile#476) | 2026-11-20 | Luwijiiiiiiii | api, app, mobile | [architecture.md](deliverables/Luwijiiiiiiii/2026-11-20-stripe-onboarding-app-return/architecture.md), [deliverables.md](deliverables/Luwijiiiiiiii/2026-11-20-stripe-onboarding-app-return/deliverables.md), [diagrams.md](deliverables/Luwijiiiiiiii/2026-11-20-stripe-onboarding-app-return/diagrams.md) |
 | Stripe webhook acknowledges Checkout payment intents (api#413) | 2026-11-20 | Luwijiiiiiiii | api | [architecture.md](repositories/fox-passport-republic-api/deliverables/Luwijiiiiiiii/2026-11-20-stripe-webhook-checkout-intent/architecture.md), [deliverables.md](repositories/fox-passport-republic-api/deliverables/Luwijiiiiiiii/2026-11-20-stripe-webhook-checkout-intent/deliverables.md), [diagrams.md](repositories/fox-passport-republic-api/deliverables/Luwijiiiiiiii/2026-11-20-stripe-webhook-checkout-intent/diagrams.md) |
