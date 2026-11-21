@@ -1,7 +1,7 @@
 ---
 title: FoxPassport Architecture & Stack
 status: active
-updated: 2026-11-20
+updated: 2026-11-21
 updated_by: [rmValdez, eyyannnn, As3l]
 ---
 
@@ -80,3 +80,8 @@ Feature-specific designs and plans live in their own `deliverables/<github-usern
 | Provider rollout close-out and Outdoor Games plan (trail runs, group runs, Fox Finder) | 2026-11-12 | rmValdez | api, app, mobile | [architecture.md](deliverables/rmValdez/2026-11-12-provider-rollout-and-outdoor-games/architecture.md), [deliverables.md](deliverables/rmValdez/2026-11-12-provider-rollout-and-outdoor-games/deliverables.md), [diagrams.md](deliverables/rmValdez/2026-11-12-provider-rollout-and-outdoor-games/diagrams.md) |
 | Remove the Calendar page (api#418) | 2026-11-20 | As3l | app | [architecture.md](deliverables/As3l/2026-11-20-remove-calendar-page/architecture.md), [deliverables.md](deliverables/As3l/2026-11-20-remove-calendar-page/deliverables.md), [diagrams.md](deliverables/As3l/2026-11-20-remove-calendar-page/diagrams.md) |
 | Journey card step indicator off the photo (app#377) | 2026-11-20 | As3l | app | [architecture.md](deliverables/As3l/2026-11-20-journey-step-indicator-placement/architecture.md), [deliverables.md](deliverables/As3l/2026-11-20-journey-step-indicator-placement/deliverables.md), [diagrams.md](deliverables/As3l/2026-11-20-journey-step-indicator-placement/diagrams.md) |
+| Remove Contact Owner button (app#364) | 2026-11-21 | As3l | app | [architecture.md](deliverables/As3l/2026-11-21-remove-contact-owner-button/architecture.md), [deliverables.md](deliverables/As3l/2026-11-21-remove-contact-owner-button/deliverables.md), [diagrams.md](deliverables/As3l/2026-11-21-remove-contact-owner-button/diagrams.md) |
+| End date no longer overwrites the start date (app#365) | 2026-11-21 | As3l | app | [architecture.md](deliverables/As3l/2026-11-21-date-range-end-overwrites-start/architecture.md), [deliverables.md](deliverables/As3l/2026-11-21-date-range-end-overwrites-start/deliverables.md), [diagrams.md](deliverables/As3l/2026-11-21-date-range-end-overwrites-start/diagrams.md) |
+| Standardize the Take a Tour option (app#366) | 2026-11-21 | As3l | app | [architecture.md](deliverables/As3l/2026-11-21-standardize-take-the-tour/architecture.md), [deliverables.md](deliverables/As3l/2026-11-21-standardize-take-the-tour/deliverables.md), [diagrams.md](deliverables/As3l/2026-11-21-standardize-take-the-tour/diagrams.md) |
+| Sign In button text in Light Theme (app#367) | 2026-11-21 | As3l | app | [architecture.md](deliverables/As3l/2026-11-21-login-button-light-theme/architecture.md), [deliverables.md](deliverables/As3l/2026-11-21-login-button-light-theme/deliverables.md), [diagrams.md](deliverables/As3l/2026-11-21-login-button-light-theme/diagrams.md) |
+| Listing card contrast (app#376) | 2026-11-21 | As3l | app | [architecture.md](deliverables/As3l/2026-11-21-listing-card-contrast/architecture.md), [deliverables.md](deliverables/As3l/2026-11-21-listing-card-contrast/deliverables.md), [diagrams.md](deliverables/As3l/2026-11-21-listing-card-contrast/diagrams.md) |
