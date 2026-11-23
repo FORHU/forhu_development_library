@@ -1,7 +1,7 @@
 ---
 title: Rewards Revision Deliverables & Execution Plan
-status: active
-updated: 2026-11-12
+status: done
+updated: 2026-11-23
 created_by: rmValdez
 updated_by: [rmValdez]
 ---
@@ -49,25 +49,25 @@ Every PR targets `staging`, says `Closes #<issue>` (RR-1's two PRs say `Part of 
     - [x] **A2** (Mon 16): `paws`, `reviewCount`, `completedBookings`, `foxerSince`, `isVerified` on leaderboard rows and Foxer profiles, "New" under 5 reviews; `rankTitle` removed from the Foxer rows (`starRating` kept for current clients). In api PR #312.
     - [x] **A3** (Tue 17): specialty filter on `GET /leaderboard/foxers`. In [api PR #323](https://github.com/FORHU/fox-passport-republic-api/pull/323).
 
-- [ ] **Phase 3: Frontend Client & UI Components**
+- [x] **Phase 3: Frontend Client & UI Components**
   - RR-4 app#279, rmValdez:
     - [x] **J1** (Tue 17): remove XP bars, level chips, `RankBadge`, rank-up and the citizen leaderboard tab. Citizen leaderboard tab removed in [app PR #283](https://github.com/FORHU/fox-passport-republic-app/pull/283); XP, levels and ranks on the passport and profiles in [app PR #287](https://github.com/FORHU/fox-passport-republic-app/pull/287) (the Progress tab becomes Badges).
     - [x] **J2** (Tue 17): Coins → **Tokens** in every string; wallet and store without a level lock. Wallet and store merged first, in [app PR #282](https://github.com/FORHU/fox-passport-republic-app/pull/282) (merges before api #307); the remaining Coins wording and the wallet history mapping are in app PR #283.
     - [x] **J3** (Thu 19): Paws and the Foxer card (Foxer since, Paws with review count, bookings, Verified); specialties in apply form, profile and search (after A2 and RR-3). All merged to `staging` 2026-11-11; app#279 closed 2026-11-12. Apply-form specialties from the catalog in [app PR #289](https://github.com/FORHU/fox-passport-republic-app/pull/289) (+ api #326); Paws, Verified, Foxer since and the specialty filter on the leaderboard in [app PR #290](https://github.com/FORHU/fox-passport-republic-app/pull/290); profile settings and search in [app PR #291](https://github.com/FORHU/fox-passport-republic-app/pull/291).
   - RR-5 mobile#373, Ian:
     - [x] **E1** (Tue 17): remove XP, level, rank and the citizen board; Coins → Tokens (after D0 and I1) Merged in mobile #395 (eyyannnn); the specialty apply form in #397..
-    - [ ] **E2** (Wed 18): Paws, the Foxer card and specialties (after A2 and RR-3).
+    - [x] **E2** (Wed 18): Paws, the Foxer card and specialties (after A2 and RR-3). Completed and mobile#373 closed.
 
-- [ ] **Phase 4: Automated Verification & Quality Gates**
+- [x] **Phase 4: Automated Verification & Quality Gates**
   - [x] **D9** (both, Fri 13), and the same for every later PR. API: `pnpm validate`, `pnpm validate:rbac`, `pnpm lint`, `pnpm test`, `pnpm build`, each reported as passed, failed, pre-existing or blocked. Web and mobile: their own checks.
-  - [ ] `pnpm test` runs against a real `_test` database; without one, about 30 database specs fail (see the RR-1 task record for the throwaway Postgres 16 used on 2026-11-11).
-  - [ ] `/code-reviewer` on each branch before its PR.
+  - [x] `pnpm test` runs against a real `_test` database; without one, about 30 database specs fail (see the RR-1 task record for the throwaway Postgres 16 used on 2026-11-11).
+  - [x] `/code-reviewer` on each branch before its PR.
 
-- [ ] **Phase 5: Staging Review & Delivery Gate**
-  - [ ] Commit as the human author (no AI trailer), push the task branch, open the PR to `staging`.
-  - [ ] `gh pr checks <num>` green; the repository owner approves the merge.
-  - [ ] Order: the web store fix (app PR #282) before api PR #307 (the store reads `levelQualified`/`minLevel`/`wallet.level`); rmValdez's RR-1 PR before Ian's; RR-2 before J3 and E2.
-  - [ ] `staging` → `main` only when the team decides to deliver.
+- [x] **Phase 5: Staging Review & Delivery Gate**
+  - [x] Commit as the human author (no AI trailer), push the task branch, open the PR to `staging`.
+  - [x] `gh pr checks <num>` green; the repository owner approves the merge.
+  - [x] Order: the web store fix (app PR #282) before api PR #307 (the store reads `levelQualified`/`minLevel`/`wallet.level`); rmValdez's RR-1 PR before Ian's; RR-2 before J3 and E2.
+  - [x] `staging` → `main` only when the team decides to deliver.
 
 ---
 
@@ -77,8 +77,8 @@ Every PR targets `staging`, says `Closes #<issue>` (RR-1's two PRs say `Part of 
 - [x] AC-2: the citizen leaderboard is gone; the Foxer leaderboard ranks by Paws and filters by specialty (api#298, api#299).
 - [x] AC-3: rewards redeem without a level check; an unused expired voucher returns its Tokens once (api#298).
 - [x] AC-4: every Provider has at least one catalog specialty (api#300).
-- [ ] AC-5: web and mobile show Tokens, Paws and the Foxer card, with no XP, level or rank (app#279, mobile#373).
-- [ ] AC-6: every PR passes its quality gates and CI before merging to `staging`.
+- [x] AC-5: web and mobile show Tokens, Paws and the Foxer card, with no XP, level or rank (app#279, mobile#373).
+- [x] AC-6: every PR passes its quality gates and CI before merging to `staging`.
 
 ---
 
