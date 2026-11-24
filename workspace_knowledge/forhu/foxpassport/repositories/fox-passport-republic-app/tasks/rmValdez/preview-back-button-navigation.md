@@ -1,27 +1,29 @@
 ---
 title: Fix Back Button Functionality in Preview Page
-status: active
+status: done
 updated: 2026-11-24
 created_by: rmValdez
 updated_by: []
 owner: rmValdez
+completed_at: 2026-11-24
 ---
 
 # Fix Back Button Functionality in Preview Page
 
 ## Status and resume point
 
-- **State:** in progress
-- **Done so far:** Scaffolding deliverables and analyzing root cause (rmValdez, 2026-11-24).
-- **Next steps:**
-  1. Implement smartBack improvements in `src/shared/lib/navigation.ts`.
-  2. Update `VenueDetailClient.tsx` to use `smartBack` with contextual fallback.
-  3. Update `VenueEditClient.tsx` to include `VenuePreviewModal` overlay.
-  4. Add unit test suite in `src/__tests__/venue/previewBackButton.test.tsx`.
-  5. Run tests, lint, and open PR to staging.
-- **Working branches:** library: `docs/rmValdez-foxpassport-workspace`; `fox-passport-republic-app`: `fix/preview-back-button-navigation` (PR: https://github.com/FORHU/fox-passport-republic-app/pull/412); clean working trees.
+- **State:** done
+- **Done so far:**
+  - Enhanced `smartBack` in `src/shared/lib/navigation.ts` to detect popups/tabs with `window.opener` and safely close or fallback, avoiding dead buttons (rmValdez, 2026-11-24).
+  - Updated `VenueDetailClient.tsx` to route owner back to `/creator-dashboard/venues/:id/edit` and guests to `/venues/map` (rmValdez, 2026-11-24).
+  - Integrated `VenuePreviewModal` directly inside `VenueEditClient.tsx` for seamless in-context preview with live form inputs and a "Close Preview" button (rmValdez, 2026-11-24).
+  - Aligned `EventDetailView.tsx` preview back buttons with `smartBack` (rmValdez, 2026-11-24).
+  - Added unit test suite `src/__tests__/venue/previewBackButton.test.tsx` (5/5 tests passing) (rmValdez, 2026-11-24).
+  - Opened PR #412, verified CI passing, and merged into `staging` (rmValdez, 2026-11-24).
+- **Next steps:** Next prioritized issue or feature task.
+- **Working branches:** library: `docs/rmValdez-foxpassport-workspace`; `fox-passport-republic-app`: `staging` (PR #412 merged); clean working trees.
 - **PR mode:** `auto`
-- **Issues:** `fox-passport-republic-app#408` (https://github.com/FORHU/fox-passport-republic-app/issues/408), board status `In progress`
+- **Issues:** `fox-passport-republic-app#408` (https://github.com/FORHU/fox-passport-republic-app/issues/408), closed (merged to staging)
 - **Blockers and open questions:** None.
 - **Last verified:** 2026-11-24
 
