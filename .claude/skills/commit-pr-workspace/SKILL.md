@@ -9,6 +9,10 @@ Usage:
 - `/commit-pr-workspace` (commits and opens PRs for all modified code repos in `active_workspace/`)
 - `/commit-pr-workspace <repo-name>` (limits to a specific repository)
 
+Can be invoked at two distinct points in the task lifecycle:
+1. **Upfront at task start ("PR first, then work"):** Pushes the initial branch and opens a Draft PR on `staging` for early visibility, code discussions, and CI verification while development proceeds.
+2. **On-demand mid-task or upon completion:** Submits the code changes for review without waiting for or coupling to a `/checkpoint`.
+
 ## Strict Rules
 - **NEVER merge:** The pull request is opened and verified, but NEVER merged (`gh pr merge` is forbidden). Merging is strictly manual on GitHub by the lead or maintainer.
 - **NEVER commit or push to protected branches:** If any repository is on `staging`, `main`, or `master`, STOP immediately and ask to move work to a task branch created with `/start-task`.
