@@ -38,6 +38,7 @@ Index of scoped feature architectures and technical specifications:
 | Deliverable | Date | Developer | Scope | Architecture & Roadmap |
 | :--- | :--- | :--- | :--- | :--- |
 | **Admin Audit Log (MA-10, MA-11)** | 2026-11-12 | `rmValdez` | `mapanytime-api`, `mapanytime-market-web` | [architecture.md](deliverables/rmValdez/2026-11-12-platform-audit-logging/architecture.md) |
+| **Production Pre-Deploy & Cloud Infrastructure (MA-12–MA-15)** | 2026-11-13 | `rmValdez` | `mapanytime-api` | [architecture.md](deliverables/rmValdez/2026-11-13-production-pre-deploy-and-infrastructure/architecture.md) |
 
 ---
 
