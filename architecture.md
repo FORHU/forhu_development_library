@@ -1123,6 +1123,7 @@ The architecture enforces a strict division of responsibility across development
 | `/checkpoint` (mid-task) | Commit and push the developer branch only |
 | Task verified `done` (`PR mode: auto`) | Open each touched code repository's PR (never merged), then run `/checkpoint` integration: fetch staging, resolve safe conflicts, validate, and auto-merge (project copies only; core library PRs merged manually) |
 | Task verified `done` (`PR mode: manual`) | Verify code repository checks without auto-opening code PRs (wait for explicit `/commit-pr-workspace`), then run `/checkpoint` library integration |
+| Manual PR creation (`/commit-pr-workspace`) | On-demand: open upfront Draft PR at task start ("PR first, then work") or open ready PR upon task completion |
 | Manual PR merge | Governed by repository permissions and policy (code PRs, human delivery to `main`) |
 
 **The Integration Axiom:**
