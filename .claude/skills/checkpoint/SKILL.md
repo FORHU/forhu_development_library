@@ -21,7 +21,7 @@ The user saying "checkpoint" or "turning point", or running `/checkpoint`, autho
 
 - In each code repository the task touched, governed by the task/repository/project **PR mode** (`auto` vs. `manual`, configured via [configure-pr](../configure-pr/SKILL.md); defaults to `auto` if not recorded):
   - **`auto`:** commit on its task branch, push it, and open its pull request to `staging` with `Closes #<issue>` (step 4). Never merge it.
-  - **`manual`:** run all required verification checks and report that the feature/issue branch is verified and ready, but **do not auto-open the code repository PR** (wait until the developer explicitly runs `/commit-pr-workspace` or asks to open a PR).
+  - **`manual`:** run all required verification checks and report that the feature/issue branch is verified and ready, but **never auto-open the code repository PR**. `/checkpoint` strictly preserves the developer's choice of PR timing — whether they created an upfront Draft PR at task start ("PR first, then work") or choose to open the PR on-demand via `/commit-pr-workspace` after the task is finished.
 - The full library integration (step 8, Steps 1–10).
 
 If checks failed, were skipped, or are blocked, the task isn't `done`: report it and open no
