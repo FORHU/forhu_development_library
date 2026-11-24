@@ -1,6 +1,6 @@
 ---
 title: Show that the item booking page scrolls below the calendar
-status: active
+status: done
 updated: 2026-11-12
 created_by: Luwijiiiiiiii
 updated_by: []

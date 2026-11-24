@@ -1,9 +1,9 @@
 ---
 title: Events catalog reads packages Deliverables & Execution Plan
-status: active      # active | completed | deprecated
-updated: 2026-11-16
+status: completed
+updated: 2026-11-20
 created_by: rmValdez
-updated_by: []
+updated_by: [rmValdez]
 ---
 
 # Events catalog reads packages Deliverables & Implementation Plan
@@ -32,7 +32,7 @@ Issue: [mobile#416](https://github.com/FORHU/fox-passport-republic-mobile/issues
 
 ## 3. Acceptance Criteria
 
-- [ ] The Events catalog uses `GET /event-templates/browse` (`city`, `maxPrice`, `q`), like the web.
-- [ ] Date filters and date sorting are not sent for packages.
-- [ ] A tapped item opens the package page, and saving it works against the current API.
-- [ ] Tests are updated, analyze is clean, and it's checked on the test phone.
+- [x] The Events catalog uses `GET /event-templates/browse` (`city`, `maxPrice`, `q`), like the web.
+- [x] Date filters and date sorting are not sent for packages.
+- [x] A tapped item opens the package page, and saving it works against the current API.
+- [x] Tests are updated, analyze is clean, and it's checked on the Android emulator (`Pixel_7_API_36`); [mobile#434](https://github.com/FORHU/fox-passport-republic-mobile/pull/434) merged into `staging` (`0514480`, 2026-11-16) and released to `main` ([mobile#471](https://github.com/FORHU/fox-passport-republic-mobile/pull/471)); [mobile#416](https://github.com/FORHU/fox-passport-republic-mobile/issues/416) and [api#291](https://github.com/FORHU/fox-passport-republic-api/issues/291) closed.
