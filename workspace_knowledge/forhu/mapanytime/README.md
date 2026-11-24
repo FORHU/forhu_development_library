@@ -84,10 +84,8 @@ use; the name and role come from the developer, never guessed from the login.
 
 ## Current status
 
-- **Status:** active (Phases 1–4 / P0–P3 completed on `staging`; product & store reviews `CAT-6`/`STO-6` and board #32 spec alignment PRs open and CI-verified on `staging`).
-- **Blockers:** Production AWS event-bus/SSM pre-deploy setup (`mapanytime-api` #115, #116, #134) and mail provider selection (#135).
+- **Status:** active (Phases 1–4 / P0–P3 completed on `staging`; Week 46 milestones `MA-1` through `MA-5`, and `MA-10` through `MA-15` merged into `staging`).
+- **Blockers:** Physical Android test device connection required for manual device QA (`MA-6`–`MA-9` / `mapanytime-market-app#71`).
 - **Current priorities:**
-  1. Review and merge open `staging` pull requests (`mapanytime-api` #187, `mapanytime-market-web` #105, `mapanytime-market-app` #85).
-  2. Physical device verification of runtime hardening and Map Pin → Storefront flow (`mapanytime-market-app` #71).
-  3. Production pre-deploy verification and rollout (`mapanytime-api` #115, #116, #134).
-  4. Remaining Phase 4 (P4) post-launch features: web admin invite/financial/audit dashboards (`ID-5`, `ADM-4`, `FIN-1`–`FIN-3`) and push notifications (`NTF-4`).
+  1. Physical device verification of runtime hardening and Map Pin → Storefront flow on Realme Android phone (`mapanytime-market-app#71`, `MA-6`–`MA-9`).
+  2. Final management launch review using [`PRODUCTION_LAUNCH_CHECKLIST.md`](https://github.com/FORHU/mapanytime-api/blob/staging/docs/specs/PRODUCTION_LAUNCH_CHECKLIST.md).
