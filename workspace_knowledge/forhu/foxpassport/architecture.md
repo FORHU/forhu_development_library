@@ -1,7 +1,7 @@
 ---
 title: FoxPassport Architecture & Stack
 status: active
-updated: 2026-11-23
+updated: 2026-11-24
 updated_by: [rmValdez, eyyannnn, Luwijiiiiiiii, As3l]
 ---
 
@@ -63,6 +63,7 @@ Feature-specific designs and plans live in their own `deliverables/<github-usern
 
 | Deliverable | Date | Developer | Scope | Architecture & Roadmap |
 | :--- | :--- | :--- | :--- | :--- |
+| Fix Back Button Functionality in Preview Page (app#408) | 2026-11-24 | rmValdez | app | [architecture.md](deliverables/rmValdez/2026-11-24-preview-back-button-navigation/architecture.md), [deliverables.md](deliverables/rmValdez/2026-11-24-preview-back-button-navigation/deliverables.md), [diagrams.md](deliverables/rmValdez/2026-11-24-preview-back-button-navigation/diagrams.md) |
 | Provider application wizard, category tags and reviewed suggestions; same layout for Venue, Event and Event Coordinator (mobile#490, api#446) | 2026-11-23 | eyyannnn | api, mobile | [architecture.md](deliverables/eyyannnn/2026-11-23-provider-application-tags/architecture.md), [deliverables.md](deliverables/eyyannnn/2026-11-23-provider-application-tags/deliverables.md), [diagrams.md](deliverables/eyyannnn/2026-11-23-provider-application-tags/diagrams.md) |
 | Roles: Providers subsection, Event Manager & Event Coordinator naming, remove Venue Staffing coordinator (api#429, app#396, app#397) | 2026-11-23 | rmValdez | api, app, mobile | [architecture.md](deliverables/rmValdez/2026-11-23-roles-provider-event-manager-coordinator/architecture.md), [deliverables.md](deliverables/rmValdez/2026-11-23-roles-provider-event-manager-coordinator/deliverables.md), [diagrams.md](deliverables/rmValdez/2026-11-23-roles-provider-event-manager-coordinator/diagrams.md) |
 | Remove "Open the full map" from the landing outro card (app#378) | 2026-11-23 | Luwijiiiiiiii | app | [architecture.md](repositories/fox-passport-republic-app/deliverables/Luwijiiiiiiii/2026-11-23-remove-landing-full-map-link/architecture.md), [deliverables.md](repositories/fox-passport-republic-app/deliverables/Luwijiiiiiiii/2026-11-23-remove-landing-full-map-link/deliverables.md), [diagrams.md](repositories/fox-passport-republic-app/deliverables/Luwijiiiiiiii/2026-11-23-remove-landing-full-map-link/diagrams.md) |
