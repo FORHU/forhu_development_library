@@ -1,9 +1,9 @@
 ---
 title: Production Pre-Deploy & Cloud Infrastructure Readiness (MA-12–MA-15)
-status: active
+status: archived
 updated: 2026-11-13
 created_by: rmValdez
-updated_by: []
+updated_by: [rmValdez]
 owner: rmValdez
 ---
 
@@ -13,7 +13,7 @@ Saved in `workspace_knowledge/forhu/mapanytime/tasks/rmValdez/production-pre-dep
 
 ## Status and resume point
 
-- **State:** in progress
+- **State:** done
 - **Done so far:**
   - Evaluated current repository configurations across `mapanytime-api` infra and GitHub environment settings (`dev` vs `production`) (rmValdez, 2026-11-13).
   - Scaffolded feature deliverables package under `deliverables/rmValdez/2026-11-13-production-pre-deploy-and-infrastructure/` containing `architecture.md`, `deliverables.md`, and `diagrams.md` (rmValdez, 2026-11-13).
@@ -23,23 +23,23 @@ Saved in `workspace_knowledge/forhu/mapanytime/tasks/rmValdez/production-pre-dep
   - Authored canonical production launch runbook and executive sign-off protocol `docs/specs/PRODUCTION_LAUNCH_CHECKLIST.md` covering pre-deploy checks, deploy sequence, smoke tests, and rollback procedures (`MA-15`) (rmValdez, 2026-11-13).
   - Updated `infra/README.md` to reference the dedicated runtime policies and canonical launch checklist (rmValdez, 2026-11-13).
   - Verified 100% clean validation pipeline in `mapanytime-api`: Prettier format, ESLint (0 warnings/errors), TypeScript `tsc` build, and full unit test suite (108/108 suites passed, 1,183/1,183 tests green) (rmValdez, 2026-11-13).
+  - Opened [PR #198](https://github.com/FORHU/mapanytime-api/pull/198) targeting `staging` (`Closes #115`, `#116`, `#134`, `#135`), verified green CI on GitHub Actions (`45343518219`), and successfully merged into `staging` (`68b3aed`) (rmValdez, 2026-11-13).
+  - Closed GitHub Issues #115, #116, #134, #135 and transitioned Board #32 milestone items `MA-12`, `MA-13`, `MA-14`, and `MA-15` to `Done` (rmValdez, 2026-11-13).
+  - Fast-forwarded `active_workspace/mapanytime-api` on `staging` to `68b3aed` (rmValdez, 2026-11-13).
 - **Next steps:**
-  1. Review task branch diff with `/code-reviewer`.
-  2. Commit and open PR for `mapanytime-api` targeting `staging` via `/commit-pr-workspace`.
-  3. Execute library integration via `/commit-merge-library` / `/checkpoint`.
-  4. Present completed production readiness artifacts and executive sign-off runbook to the team lead.
+  1. Complete physical device verification on Android (`RMX3231`) for runtime hardening (#70) and buyer app discovery flows (`MA-6`–`MA-9` / Issue [#71](https://github.com/FORHU/mapanytime-market-app/issues/71)) when device is attached.
 - **Working branches:**
   - Library: `docs/rmValdez-mapanytime-workspace` (clean)
-  - `mapanytime-api`: `chore/production-pre-deploy-readiness` (PR [#198](https://github.com/FORHU/mapanytime-api/pull/198) open to `staging`, CI passed)
+  - `mapanytime-api`: `staging` (`68b3aed`, clean)
 - **PR mode:** `auto` (targets `staging`)
 - **Issues:**
-  - `FORHU/mapanytime-api#115` ([Issue #115](https://github.com/FORHU/mapanytime-api/issues/115), `In progress` on Board #32)
-  - `FORHU/mapanytime-api#116` ([Issue #116](https://github.com/FORHU/mapanytime-api/issues/116), `In progress` on Board #32)
-  - `FORHU/mapanytime-api#134` ([Issue #134](https://github.com/FORHU/mapanytime-api/issues/134), `In progress` on Board #32)
-  - `FORHU/mapanytime-api#135` ([Issue #135](https://github.com/FORHU/mapanytime-api/issues/135), `In progress` on Board #32)
-  - Board Milestones: `MA-12` (`PVTI_lADODjZ5uc4Bn9jkzhHZRbQ`), `MA-13` (`PVTI_lADODjZ5uc4Bn9jkzhHZRjE`), `MA-14` (`PVTI_lADODjZ5uc4Bn9jkzhHZRoQ`), `MA-15` (`PVTI_lADODjZ5uc4Bn9jkzhHZRt8`)
+  - `FORHU/mapanytime-api#115`: closed (merged to staging in PR #198)
+  - `FORHU/mapanytime-api#116`: closed (merged to staging in PR #198)
+  - `FORHU/mapanytime-api#134`: closed (merged to staging in PR #198)
+  - `FORHU/mapanytime-api#135`: closed (merged to staging in PR #198)
+  - Board Milestones: `MA-12`, `MA-13`, `MA-14`, `MA-15` (`Done` on Board #32)
 - **Blockers and open questions:**
-  - None for code and checklist readiness. Ready for review and merge to `staging`.
+  - None. Ready for physical phone testing when device is connected.
 - **Last verified:** 2026-11-13
 
 ---
