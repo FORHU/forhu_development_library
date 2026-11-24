@@ -15,10 +15,12 @@ Every feature or issue always uses its own isolated task branch (`<type>/<short-
 
 ## PR Creation Modes
 
-| Mode | Behavior when a feature/issue task is verified `done` | How the PR is opened |
+`/checkpoint` is strictly a session-saving and documentation-tracking mechanism; code PR creation is an independent lifecycle concern.
+
+| Mode | Timing & Behavior | How the PR is opened |
 |---|---|---|
-| **`auto`** *(Default)* | Automatically commits, pushes the task branch, and opens the pull request to `staging` (`Closes #<issue>`) at `/checkpoint` without asking. | Automatically on task completion (or anytime via `/commit-pr-workspace`). |
-| **`manual`** | Runs all required verification checks and marks the task ready, but **never opens a code PR automatically**. | Only when the developer explicitly runs `/commit-pr-workspace [repo]` or says **"open a PR"**. |
+| **`auto`** *(Default)* | **Automatic by AI on completion:** Automatically commits, pushes the task branch, and opens the pull request to `staging` (`Closes #<issue>`) when the task is verified `done` at `/checkpoint`. | Automatically on task completion (or anytime via `/commit-pr-workspace`). |
+| **`manual`** | **Controlled by Developer:** `/checkpoint` never creates code PRs automatically. The developer chooses their timing:<br>• **PR First (Upfront Draft):** Open a Draft PR at task start (via `/commit-pr-workspace`) for early CI and team visibility, then code and push updates.<br>• **Work First:** Complete coding and testing first, then open the PR when ready. | On-demand via `/commit-pr-workspace [repo]`, saying **"open a PR"**, or creating it directly in the GitHub UI. |
 
 Both modes never auto-merge code repository pull requests (`gh pr merge` on code repos remains strictly manual on GitHub after review).
 
@@ -50,9 +52,9 @@ Unless the user already provided the answers in their prompt, ask the following 
    - **Current feature / issue task** (applies only to the selected active task/issue in `tasks/<github-username>/<task>.md`)
    - **Project default** (applies to all repositories and future tasks in `<project>/README.md`)
    - **Specific repository** (applies to a chosen repository in `repositories/<repo-name>/README.md`)
-2. **Q2 — PR Creation Mode:** *How should pull requests be created when a feature/issue is finished?*
+2. **Q2 — PR Creation Mode:** *How should pull requests be created?*
    - **`auto` (Recommended):** Automatically commit, push the feature branch, and open the PR targeting `staging` (`Closes #<issue>`) as soon as the task is verified `done` at `/checkpoint`.
-   - **`manual`:** Do not open a PR automatically when the task is `done`; keep changes on the feature branch until I explicitly run `/commit-pr-workspace` or ask to open the PR.
+   - **`manual`:** The developer controls PR timing. `/checkpoint` never opens code PRs automatically. Allows creating a Draft PR first before working (for early visibility and CI), or opening the PR on demand via `/commit-pr-workspace` when work is ready.
 3. **Q3 — PR Review State:** *Should newly opened pull requests be created as Ready for review or as Draft?*
    - **`ready` (Recommended):** Open pull requests ready for review (`gh pr create`).
    - **`draft`:** Open pull requests in draft state (`gh pr create --draft`) until marked ready on GitHub.
