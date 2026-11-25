@@ -12,7 +12,7 @@ owner: rmValdez
 
 ## Status and resume point
 
-- **State:** in progress (PR #514 open to `staging`, CI running)
+- **State:** blocked (upload key; mobile#514 merged)
 - **Done so far:**
   - Verified package name requirement on Google Play Console: updated `applicationId` and `namespace` to `com.forhu.foxpassport` (matching registered Play Console app entry).
   - Moved `MainActivity.kt` to `android/app/src/main/kotlin/com/forhu/foxpassport/MainActivity.kt` with package `com.forhu.foxpassport`.
@@ -22,13 +22,14 @@ owner: rmValdez
   - Generated production release keystore `upload-keystore.jks` and exported public certificate `upload_certificate.pem`.
   - Built production Android App Bundle: `build/app/outputs/bundle/release/app-release.aab` (93.2 MB).
   - Committed and pushed `chore/android-playstore-release-build` (`3c908a2`), opened [PR #514](https://github.com/FORHU/fox-passport-republic-mobile/pull/514) to `staging`.
+  - mobile#514 merged to `staging` and `main`. Bundle 1.0.0 (10) uploaded by hand and refused: Play expects SHA1 `9E:83:E0:B4…` (Joel, 2026-11-24), ours is `5C:95:07:5B…` (rmValdez, 2026-11-25).
+  - Automated release: [play-internal-release.md](play-internal-release.md) (mobile#518).
 - **Next steps:**
-  1. Joel (Play Console Admin) resets the upload key using `upload_certificate.pem` or provides the original keystore from 2026-11-24.
-  2. Upload `app-release.aab` to Google Play Console release track.
-  3. Merge PR #514 into `staging` once reviewed and CI passes.
+  1. Joel (Play Console admin) provides the original keystore from 2026-11-24, or resets the upload key with `upload_certificate.pem`.
+  2. Upload the bundle (same one after a reset; rebuilt with Joel's key otherwise).
 - **Working branches:**
   - Library: `docs/rmValdez-foxpassport-workspace`
-  - Mobile: `chore/android-playstore-release-build` ([PR #514](https://github.com/FORHU/fox-passport-republic-mobile/pull/514))
+  - Mobile: `chore/android-playstore-release-build` (merged, kept)
 - **PR mode:** `auto`
 - **Blockers and open questions:**
   - Google Play upload key reset requires Admin permission on Google Play Console (Joel).
