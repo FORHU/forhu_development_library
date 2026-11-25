@@ -18,7 +18,7 @@ owner: As3l
   - Committed and pushed. Opened app PR [#433](https://github.com/FORHU/fox-passport-republic-app/pull/433), which closes #382 (linked with GraphQL), and API PR [#491](https://github.com/FORHU/fox-passport-republic-api/pull/491). Published a before/after page: https://claude.ai/artifact/8nFQUdYxfx1mgprUFEm4Ny (As3l, 2026-11-25).
 - **Done so far (cont.):** App #433 and API #491 merged into `staging` by the owner on 2026-11-25. #382 closed, board status `Merged at staging` (recorded by As3l, 2026-11-25).
 - **Next steps:** follow-up only: the browser check of the four places, on the dev environment after the deploy.
-- **Working branches:** library: `docs/As3l-foxpassport-workspace` (pull request: none). `fox-passport-republic-app`: `fix/382-verified-tag-identity-only`. `fox-passport-republic-api`: `fix/382-verified-tag-identity-only`. Both merged into `staging` 2026-11-25 (app #433, API #491); branches kept.
+- **Working branches:** library: `docs/As3l-foxpassport-workspace` (pull request: [#178](https://github.com/FORHU/forhu_development_library/pull/178), merged into `staging` 2026-11-25). `fox-passport-republic-app`: `fix/382-verified-tag-identity-only`. `fox-passport-republic-api`: `fix/382-verified-tag-identity-only`. Both merged into `staging` 2026-11-25 (app #433, API #491); branches kept.
 - **PR mode:** `auto` (visibility: `ready`), from the project README.
 - **Issues:** `fox-passport-republic-app#382` (https://github.com/FORHU/fox-passport-republic-app/issues/382), closed (merged to staging), board status `Merged at staging`.
 - **Blockers and open questions:** none.

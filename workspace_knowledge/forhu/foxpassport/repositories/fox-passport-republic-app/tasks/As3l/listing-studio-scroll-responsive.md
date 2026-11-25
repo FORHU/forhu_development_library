@@ -20,7 +20,7 @@ owner: As3l
 - **Next steps:**
   1. In-app browser check, signed in as a creator: the steps to reproduce in deliverables.md, at desktop, tablet and phone widths. Also check the header fits at 390px.
   2. Review and merge, which is the owner's call. Rebase if #434 merges first.
-- **Working branches:** library: `docs/As3l-foxpassport-workspace` (pull request: none). `fox-passport-republic-app`: `fix/406-listing-studio-scroll-responsive`, from `origin/staging` (`59181ece`), pushed, PR #436 open, working tree clean.
+- **Working branches:** library: `docs/As3l-foxpassport-workspace` (pull request: [#178](https://github.com/FORHU/forhu_development_library/pull/178), merged into `staging` 2026-11-25). `fox-passport-republic-app`: `fix/406-listing-studio-scroll-responsive`, from `origin/staging` (`59181ece`), pushed, PR #436 open, working tree clean.
 - **PR mode:** `auto` (visibility: `ready`), from the project README.
 - **Issues:** `fox-passport-republic-app#406` (https://github.com/FORHU/fox-passport-republic-app/issues/406), board status `Dev - Done` (set on the board; checked 2026-11-25).
 - **Blockers and open questions:** Open PR #434 (#405) edits `create-service/page.tsx`, `ServiceEditClient.tsx` and `ListingStatusPanel.tsx`. Different lines, but whichever merges second may need a rebase.
