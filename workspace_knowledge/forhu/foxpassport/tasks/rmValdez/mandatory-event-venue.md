@@ -11,18 +11,24 @@ owner: rmValdez
 
 ## Status and resume point
 
-- **State:** in progress (audit of code done; privacy fix api#478 live on dev)
+- **State:** in progress (audit of code done; api#478 on the staging site; seed data api#480 in review)
 - **Done so far:**
   - Rule recorded, code and local data audited, epic and six tickets created (rmValdez, 2026-11-25).
   - api#478 implemented on `fix/approved-events-admin-only` with tests (rmValdez, 2026-11-25).
   - api#483 merged, delivered by api#485; signed-out `GET /event-requests` on dev answers 401; #478 closed (rmValdez, 2026-11-25).
+  - api#480 (seed data only) implemented on `fix/seed-event-venues`, all checks pass, PR open (rmValdez, 2026-11-25).
+  - api#489 (api#480) merged to `staging`; #480 closed; local database seeded, backup at `~/foxpassportrepublic-backup-2026-11-25.sql` (rmValdez, 2026-11-25).
+  - rmValdez accepted the four recommendations (2026-11-25): block booking a package without a venue but keep it visible; a person confirms each real record; no `events.venueId` column yet; a venue before a Foxer accepts a match.
+  - api#500 (7 wrong-city packages, `pnpm seed:venues` script) and api#498 (owner fields in public listings, PR api#499) implemented, PRs open (rmValdez, 2026-11-25).
+  - api#499 and api#502 merged and delivered (api#497); #498 and #500 closed (rmValdez, 2026-11-25).
 - **Next steps:**
-  1. rmValdez runs `audit.sql` on the shared dev database (api#479) and answers the four decisions.
-  2. rmValdez approves [seed-venue-draft.md](../../deliverables/rmValdez/2026-11-25-mandatory-event-venue/seed-venue-draft.md) (78 packages: 42 good, 23 acceptable, 13 with no suitable venue); then seed data (api#480), API enforcement (api#481; coordinate with eyyannnn on api#426 and epic api#458), web and mobile (app#427), constraints (api#482).
-- **Working branches:** library: `docs/rmValdez-foxpassport-workspace`; `fox-passport-republic-api`: `fix/approved-events-admin-only` from `staging` `7d8bef4` (merged, kept).
+  1. api#481 (publishing and booking rules): started 2026-11-25; agree with eyyannnn (draft api#426, epic api#458) before merging.
+  2. rmValdez runs `audit.sql`, then `pnpm seed:venues` (dry run first), on the shared staging database (api#479).
+  3. app#427, then api#482.
+- **Working branches:** library: `docs/rmValdez-foxpassport-workspace`; `fox-passport-republic-api`: `fix/approved-events-admin-only` from `staging` `7d8bef4` (merged, kept); `fix/seed-event-venues` from `staging` `06b1906` (pushed, clean).
 - **PR mode:** `auto` (visibility: `ready`, from the project README)
-- **Issues:** epic `fox-passport-republic-api#477` (`To-Do`); `#478` closed (`Merged at staging`); `#479` to `#482` and `fox-passport-republic-app#427` (`To-Do`).
-- **Blockers and open questions:** the dev audit and the four decisions block everything after api#478.
+- **Issues:** epic `fox-passport-republic-api#477` (`In progress`); `#478` closed (`Merged at staging`); `#480` closed (`Merged at staging`); `#498`, `#500` closed (`Merged at staging`); `#479`, `#481`, `#482` and `fox-passport-republic-app#427` (`To-Do`).
+- **Blockers and open questions:** the staging database audit and the four decisions block everything after api#480. `foxpassport.com` expired 2026-11-25; rmValdez chose to leave it for now.
 - **Last verified:** 2026-11-25
 
 ## Objective

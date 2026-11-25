@@ -1,6 +1,7 @@
 ---
 title: Static Things to know section on the venue page (api#433)
-status: active     # active until State is done, then archived
+status: done
+completed_at: 2026-11-25
 updated: 2026-11-25
 created_by: rmValdez
 updated_by: []
@@ -11,7 +12,7 @@ owner: rmValdez
 
 ## Status and resume point
 
-- **State:** in progress (app#423 merged; which area QA meant is unconfirmed)
+- **State:** done (on the staging site; #433 and #434 `QA Verified`)
 - **Done so far:**
   - Traced QA's "area is static"; `HouseRules` hardcoded safety equipment, rules and a refund promise the API doesn't honor (rmValdez, 2026-11-25).
   - Fixed in `VenueExtras.tsx`; `houseRules.test.tsx` added (rmValdez, 2026-11-25).
@@ -19,11 +20,11 @@ owner: rmValdez
   - `af75bff0`, [app#423](https://github.com/FORHU/fox-passport-republic-app/pull/423), CI passing, merged into `staging` 2026-11-25 (rmValdez, 2026-11-25).
   - Asked yzaBellaSP on #433 which area was meant (rmValdez, 2026-11-25).
 - **Next steps:**
-  1. Read QA's answer on #433: "Things to know" (fixed), the Policies panel, or the Service Area map. Then close #433 and #434, or scope the rest.
+  1. None.
 - **Working branches:** library: `docs/rmValdez-foxpassport-workspace`; `fox-passport-republic-app`: `fix/venue-static-things-to-know` from `staging` `f5480769` (merged, kept).
 - **PR mode:** `auto` (visibility: `ready`, from the project README)
-- **Issues:** `fox-passport-republic-api#433` (https://github.com/FORHU/fox-passport-republic-api/issues/433), open, board status moved from `Rejected` to `In progress`. Epic #434 left at `Rejected`.
-- **Blockers and open questions:** which area QA meant.
+- **Issues:** `fox-passport-republic-api#433` (https://github.com/FORHU/fox-passport-republic-api/issues/433), closed, board status `QA Verified`. Epic #434 left at `Rejected`.
+- **Blockers and open questions:** none. QA didn't say which area was meant.
 - **Last verified:** 2026-11-25
 
 ## Objective
