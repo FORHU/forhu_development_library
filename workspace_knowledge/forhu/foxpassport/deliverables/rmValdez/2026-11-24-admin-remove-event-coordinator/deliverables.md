@@ -12,4 +12,4 @@ Branch `fix/admin-remove-event-coordinator` in `fox-passport-republic-api` and `
 
 ## Phase 3: Checks and PRs
 - [x] API: `validate`, `validate:rbac`, `lint`, `test`, `build`. Web: `validate`, `type-check`, `lint`, `test`, `build`.
-- [ ] PRs to `staging` (`Closes #463`).
+- [x] PRs to `staging` (`Closes #463`).
