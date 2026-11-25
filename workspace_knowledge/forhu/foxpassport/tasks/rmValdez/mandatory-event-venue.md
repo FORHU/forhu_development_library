@@ -11,7 +11,7 @@ owner: rmValdez
 
 ## Status and resume point
 
-- **State:** in progress (audit of code done; api#478 on the staging site; seed data api#480 in review)
+- **State:** in progress (seed data and privacy fixes released; api#481 in draft PR api#504)
 - **Done so far:**
   - Rule recorded, code and local data audited, epic and six tickets created (rmValdez, 2026-11-25).
   - api#478 implemented on `fix/approved-events-admin-only` with tests (rmValdez, 2026-11-25).
@@ -27,10 +27,10 @@ owner: rmValdez
   2. Ask eyyannnn about api#426 and epic api#458; then mark api#504 ready and merge it.
   3. Decide how a Foxer adds a venue to a match request with no package (it can't be accepted now).
   4. app#427, then api#482.
-- **Working branches:** library: `docs/rmValdez-foxpassport-workspace`; `fox-passport-republic-api`: `fix/approved-events-admin-only` from `staging` `7d8bef4` (merged, kept); `fix/seed-event-venues` from `staging` `06b1906` (pushed, clean).
+- **Working branches:** library: `docs/rmValdez-foxpassport-workspace`; `fox-passport-republic-api`: `feat/event-venue-required` from `staging` `bd51168` (pushed, clean, draft PR #504); earlier branches merged and kept.
 - **PR mode:** `auto` (visibility: `ready`, from the project README)
-- **Issues:** epic `fox-passport-republic-api#477` (`In progress`); `#478` closed (`Merged at staging`); `#480` closed (`Merged at staging`); `#498`, `#500` closed (`Merged at staging`); `#479`, `#481`, `#482` and `fox-passport-republic-app#427` (`To-Do`).
-- **Blockers and open questions:** the staging database audit and the four decisions block everything after api#480. `foxpassport.com` expired 2026-11-25; rmValdez chose to leave it for now.
+- **Issues:** epic `fox-passport-republic-api#477` and `#481` (`In progress`); `#478`, `#480`, `#498`, `#500` closed (`Merged at staging`); `#479`, `#482` and `fox-passport-republic-app#427` (`To-Do`).
+- **Blockers and open questions:** the staging database venues and eyyannnn's answer block merging api#504. Open: how a Foxer adds a venue to a match request with no package.
 - **Last verified:** 2026-11-25
 
 ## Objective
