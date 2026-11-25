@@ -14,10 +14,10 @@ owner: eyyannnn
 - **State:** done (waiting for review and merge)
 - **Done so far:**
   - Issue api#506; branch `feat/listing-subcategories (stacked on feat/provider-category-groups)` (eyyannnn, 2026-11-25)
-  - PR [api#507](https://github.com/FORHU/fox-passport-republic-api/pull/507) → `staging`, linked, card in Dev - Done (eyyannnn, 2026-11-25)
+  - PR [api#507](https://github.com/FORHU/fox-passport-republic-api/pull/507) → `staging`, linked, card in Dev - Done, CI passed (eyyannnn, 2026-11-25)
 - **Next steps:**
   1. Merge after its base (api#505 / mobile#523); then move api#506 to To QA.
-- **Working branches:** library: `docs/eyyannnn-foxpassport-workspace`; `fox-passport-republic-api`: `feat/listing-subcategories (stacked on feat/provider-category-groups)` (pushed), clean
+- **Working branches:** library: `docs/eyyannnn-foxpassport-workspace` (library#180 merged to `staging`); `fox-passport-republic-api`: `feat/listing-subcategories (stacked on feat/provider-category-groups)` (pushed), clean
 - **PR mode:** `auto` (visibility: `ready`), from the project README
 - **Issues:** `fox-passport-republic-api#506` (https://github.com/FORHU/fox-passport-republic-api/issues/506), board status `Dev - Done`
 - **Blockers and open questions:** the category list still needs team agreement (api#503).
