@@ -18,35 +18,29 @@ Saved as `workspace_knowledge/forhu/mapanytime/tasks/rmValdez/open-items.md`. Co
   - Completed Phases 1–4 (P0–P3) across `mapanytime-api`, `mapanytime-market-web`, and `mapanytime-market-app` on `staging`: Pricing Engine single source of truth, Stripe + Xendit + PayMongo multi-gateway payments with failover & reconciliation sweeper (PRs #165–#167, #177), Better Auth migration (#123), SNS+SQS event bus (#127), Redis distributed rate limiting & client 429 cooldown, buyer loyalty rewards, seller incentive campaigns (#171), agent recruiter commissions (#173), in-app notification feed (#175), admin invitation flow (#179), analytics session deduplication & daily rollups (#158, #181), cron hygiene (#183), staging/prod container isolation (#185), web pricing-engine admin screens (#99), and mobile Map Pin → Storefront flow (#83) (rmValdez, 2026-10-27).
   - Onboarded `mapanytime` into `mapanytime_library`, cloned `mapanytime-api`, `mapanytime-market-web`, and `mapanytime-market-app` into `active_workspace/`, evaluated legacy `C:\Users\devrm\Documents\GitHub\marketPlace`, and documented repository guides and current state (rmValdez, 2026-11-09).
   - Completed [`board-32-and-spec-alignment.md`](board-32-and-spec-alignment.md): moved 14 already-merged issues on Project Board #32 to `Done`, updated `CLAUDE.md` in all 3 repositories to reference FORHU Project #32, synced `MASTER_EXECUTION_PLAN.md` and `REQUIREMENTS.md` with code-verified statuses, and opened CI-passing PRs [`FORHU/mapanytime-api#187`](https://github.com/FORHU/mapanytime-api/pull/187) and [`FORHU/mapanytime-market-web#105`](https://github.com/FORHU/mapanytime-market-web/pull/105) targeting `staging` (rmValdez, 2026-11-09).
-  - Completed [`product-and-store-reviews.md`](../repositories/mapanytime-market-app/tasks/rmValdez/product-and-store-reviews.md): wired `/v1/reviews` (`CAT-6` product reviews & `STO-6` store reviews) into `ProductDetailPage` and `StorefrontPage` in `mapanytime-market-app` with unit tests, and opened CI-passing PR [`FORHU/mapanytime-market-app#85`](https://github.com/FORHU/mapanytime-market-app/pull/85) targeting `staging` (rmValdez, 2026-11-09).
-  - Completed [`admin-invitations-ui.md`](../../repositories/mapanytime-market-web/tasks/rmValdez/admin-invitations-ui.md): implemented Admin Invitations client, modal, table with revoke action, public onboarding `/accept-invite`, bypass of `AdminAuthGate`, 374 unit tests passing, and opened CI-passing PR [`FORHU/mapanytime-market-web#107`](https://github.com/FORHU/mapanytime-market-web/pull/107) targeting `staging` (`Closes #106`) (rmValdez, 2026-11-10).
+  - Completed [`product-and-store-reviews.md`](../repositories/mapanytime-market-app/tasks/rmValdez/product-and-store-reviews.md): wired `/v1/reviews` (`CAT-6` product reviews & `STO-6` store reviews) into `ProductDetailPage` and `StorefrontPage` in `mapanytime-market-app` with unit tests; [PR #85](https://github.com/FORHU/mapanytime-market-app/pull/85) merged into `staging` (rmValdez, 2026-11-09).
+  - Completed [`admin-invitations-ui.md`](../../repositories/mapanytime-market-web/tasks/rmValdez/admin-invitations-ui.md): implemented Admin Invitations client, modal, table with revoke action, public onboarding `/accept-invite`, bypass of `AdminAuthGate`; [PR #107](https://github.com/FORHU/mapanytime-market-web/pull/107) merged into `staging` (`MA-1`) (rmValdez, 2026-11-10).
+  - Completed Admin Finance Settlement Overview & Endpoints: backend `GET /api/v1/settlements/admin/summary` & `sellers` ([api PR #195](https://github.com/FORHU/mapanytime-api/pull/195) merged) and frontend seller balances overview ([web PR #112](https://github.com/FORHU/mapanytime-market-web/pull/112) merged) (`MA-2`, `MA-3`) (rmValdez, 2026-11-11).
+  - Completed Recruiter Agent Commission Review: backend payout review and rejection endpoints ([api PR #196](https://github.com/FORHU/mapanytime-api/pull/196) merged) and frontend review console in `/admin/finance` ([web PR #113](https://github.com/FORHU/mapanytime-market-web/pull/113) merged) (`MA-4`, `MA-5`) (rmValdez, 2026-11-11).
+  - Completed Platform Activity & Security Audit Logging: backend query route and coverage ([api PR #197](https://github.com/FORHU/mapanytime-api/pull/197) merged) and frontend viewer console under `/admin/audit-logs` ([web PR #114](https://github.com/FORHU/mapanytime-market-web/pull/114) merged) (`MA-10`, `MA-11`) (rmValdez, 2026-11-12).
+  - Completed Production Pre-Deploy & Cloud Infrastructure: environment-scoped runtime policies (`ec2-app-runtime-policy-staging.json`, `ec2-app-runtime-policy-production.json`), S3 bucket isolation (`forhu-marketplace-prod`), event bus topology (`production-mapanytime-*`), worker nodemon fix documentation, and canonical launch checklist [`docs/specs/PRODUCTION_LAUNCH_CHECKLIST.md`](https://github.com/FORHU/mapanytime-api/blob/staging/docs/specs/PRODUCTION_LAUNCH_CHECKLIST.md); [api PR #198](https://github.com/FORHU/mapanytime-api/pull/198) merged into `staging` (`MA-12`–`MA-15`) (rmValdez, 2026-11-13).
+  - Completed Physical Device QA & Runtime Hardening: verified on Realme `RMX3231` (Android 11, API 30), validated Mapbox OpenGL rendering (`MA-6`), storefront catalog navigation (`MA-7`), customer reviews widget (`MA-8`), and background GPS lifecycle teardown (`MA-9`, #71); 230/230 Flutter unit/widget tests passing 100% green; issues #71, #86, #87, #88, #89 closed and moved to `Done` on Board #32 (rmValdez, 2026-11-25).
+  - Completed Track B - Feature 1: AWS SES Direct SDK Transporter (`feat/aws-ses-mailer`), eliminating static SMTP password dependence in cloud environments via EC2 IAM instance role credential provider chain; 19/19 tests passing; [api PR #200](https://github.com/FORHU/mapanytime-api/pull/200) open to `staging` (`Closes #199`) (rmValdez, 2026-11-25).
+  - Completed Track B - Feature 2: Driver Location History & Route Trail API (`feat/driver-location-history`), introducing 24-hour Redis sorted set breadcrumb caching and authenticated `GET /api/v1/mobility/vehicles/:id/trail` with time-range filtering and RBAC; 47/47 mobility tests passing; [api PR #202](https://github.com/FORHU/mapanytime-api/pull/202) open to `staging` (`Closes #201`) (rmValdez, 2026-11-25).
 - **Next steps:**
-  1. **Financial Settlements & Agent Payouts Oversight (`FIN-1`–`FIN-3`, `AGT-4` in `mapanytime-market-web` / `mapanytime-api`)**:
-     - Expose admin settlement/payout/agent-payout management and audit log inspection in `mapanytime-market-web`.
-  2. **Physical Phone Verification (`FORHU/mapanytime-market-app#71`)**:
-     - Connect physical device (`RMX3231`), log in with `dual@example.com` / `Password123!`, verify runtime hardening (#70) and Map Pin → Storefront flow (`StoreFloatingCard` distance badge + tap to open storefront), and close Issue #71 on Board #32.
-  3. **Production Pre-Deploy & Infrastructure Verification (`FORHU/mapanytime-api#115`, `#116`, `#134`)**:
-     - Configure production AWS SNS + SQS event bus (`api#134`) and SSM role / `/mapanytime/production/env` Parameter Store (`api#115`), verify S3 bucket isolation, and run production deploy (`api#116`).
+  1. **Track B — Feature 3: Web Admin Realtime God's Eye Vehicle Map Overlay (`mapanytime-market-web`)**:
+     - Connect to backend Socket.IO vehicle tracking gateway and render real-time vehicle markers, direction headings, and breadcrumb trails on the Mapbox admin console.
 - **Working branches:**
-  - Library: `docs/rmValdez-mapanytime-workspace` (auto-merged to `staging`)
-  - `mapanytime-api`: `docs/board-32-and-spec-alignment` (`3735aa3`, clean; [PR #187](https://github.com/FORHU/mapanytime-api/pull/187) open to `staging`, CI passed)
-  - `mapanytime-market-web`: `feat/admin-invitations-ui` (`cf80918`, clean; [PR #107](https://github.com/FORHU/mapanytime-market-web/pull/107) open to `staging`, CI passed)
-  - `mapanytime-market-app`: `feat/product-and-store-reviews` (`8bc2d7d`, clean; [PR #85](https://github.com/FORHU/mapanytime-market-app/pull/85) open to `staging`, CI passed)
+  - Library: `docs/rmValdez-mapanytime-workspace` (clean, synchronized with `staging`)
+  - `mapanytime-api`: `feat/driver-location-history` (clean, PR #202 open)
+  - `mapanytime-market-web`: `staging` (`f8370f4`, clean)
+  - `mapanytime-market-app`: `staging` (`5ffc8cf`, clean)
 - **Issues:**
   - Tracked on [FORHU Project #32 ("MapAnytime")](https://github.com/orgs/FORHU/projects/32):
-    - `FORHU/mapanytime-market-web#106` (`Done`, PR `#107` open to `staging`): Wire admin invitations flow into `/admin/users` and `/accept-invite` (`ID-5`)
-    - `FORHU/mapanytime-api#186` (`Done`, PR `#187` open to `staging`): Align `CLAUDE.md` to FORHU Project #32 and sync completed statuses in `MASTER_EXECUTION_PLAN` & `REQUIREMENTS`
-    - `FORHU/mapanytime-market-web#104` (`Done`, PR `#105` open to `staging`): Align `CLAUDE.md` to FORHU Project #32 ("MapAnytime")
-    - `FORHU/mapanytime-market-app#84` (`Done`, PR `#85` open to `staging`): Wire product and store reviews into mobile app (`CAT-6`, `STO-6`)
-    - `FORHU/mapanytime-market-app#71` (`To-Do`): Device check: runtime hardening (#70)
-    - `FORHU/mapanytime-api#115` (`To-Do`): F113: pre-deploy checks before the first deploy with a working worker
-    - `FORHU/mapanytime-api#116` (`To-Do`): Deploy staging to production (F107–F113)
-    - `FORHU/mapanytime-api#134` (`To-Do`): AWS: create the SNS + SQS event bus for staging and production
-    - `FORHU/mapanytime-api#135` (`To-Do` / blocked on decision): Choose a mail provider and configure it for staging and production
-- **Blockers and open questions:**
-  - Mail provider selection (`FORHU/mapanytime-api#135`) awaits owner decision.
-  - Production S3 bucket name and AWS IAM/SSM configuration on the production host required before running `deploy-production.yml`.
-- **Last verified:** 2026-11-09
+    - `FORHU/mapanytime-api#199` (In progress, PR #200)
+    - `FORHU/mapanytime-api#201` (In progress, PR #202)
+- **Blockers and open questions:** None.
+- **Last verified:** 2026-11-25
 
 ## Objective
 
