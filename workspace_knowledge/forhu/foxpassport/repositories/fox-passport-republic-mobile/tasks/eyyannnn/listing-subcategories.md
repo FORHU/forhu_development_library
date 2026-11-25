@@ -17,7 +17,7 @@ owner: eyyannnn
   - PR [mobile#525](https://github.com/FORHU/fox-passport-republic-mobile/pull/525) → `staging`, linked, card in Dev - Done (eyyannnn, 2026-11-25)
 - **Next steps:**
   1. Merge after its base (api#505 / mobile#523); then move mobile#524 to To QA.
-- **Working branches:** library: `docs/eyyannnn-foxpassport-workspace`; `fox-passport-republic-mobile`: `feat/listing-subcategories (stacked on feat/provider-category-groups)` (pushed), clean
+- **Working branches:** library: `docs/eyyannnn-foxpassport-workspace` (library#180 merged to `staging`); `fox-passport-republic-mobile`: `feat/listing-subcategories (stacked on feat/provider-category-groups)` (pushed), clean
 - **PR mode:** `auto` (visibility: `ready`), from the project README
 - **Issues:** `fox-passport-republic-mobile#524` (https://github.com/FORHU/fox-passport-republic-mobile/issues/524), board status `Dev - Done`
 - **Blockers and open questions:** the category list still needs team agreement (api#503).
