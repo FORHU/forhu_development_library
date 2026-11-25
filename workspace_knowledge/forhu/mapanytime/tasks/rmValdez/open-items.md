@@ -24,21 +24,23 @@ Saved as `workspace_knowledge/forhu/mapanytime/tasks/rmValdez/open-items.md`. Co
   - Completed Recruiter Agent Commission Review: backend payout review and rejection endpoints ([api PR #196](https://github.com/FORHU/mapanytime-api/pull/196) merged) and frontend review console in `/admin/finance` ([web PR #113](https://github.com/FORHU/mapanytime-market-web/pull/113) merged) (`MA-4`, `MA-5`) (rmValdez, 2026-11-11).
   - Completed Platform Activity & Security Audit Logging: backend query route and coverage ([api PR #197](https://github.com/FORHU/mapanytime-api/pull/197) merged) and frontend viewer console under `/admin/audit-logs` ([web PR #114](https://github.com/FORHU/mapanytime-market-web/pull/114) merged) (`MA-10`, `MA-11`) (rmValdez, 2026-11-12).
   - Completed Production Pre-Deploy & Cloud Infrastructure: environment-scoped runtime policies (`ec2-app-runtime-policy-staging.json`, `ec2-app-runtime-policy-production.json`), S3 bucket isolation (`forhu-marketplace-prod`), event bus topology (`production-mapanytime-*`), worker nodemon fix documentation, and canonical launch checklist [`docs/specs/PRODUCTION_LAUNCH_CHECKLIST.md`](https://github.com/FORHU/mapanytime-api/blob/staging/docs/specs/PRODUCTION_LAUNCH_CHECKLIST.md); [api PR #198](https://github.com/FORHU/mapanytime-api/pull/198) merged into `staging` (`MA-12`–`MA-15`) (rmValdez, 2026-11-13).
+  - Completed Physical Device QA & Runtime Hardening: verified on Realme `RMX3231` (Android 11, API 30), validated Mapbox OpenGL rendering (`MA-6`), storefront catalog navigation (`MA-7`), customer reviews widget (`MA-8`), and background GPS lifecycle teardown (`MA-9`, #71); 230/230 Flutter unit/widget tests passing 100% green; issues #71, #86, #87, #88, #89 closed and moved to `Done` on Board #32 (rmValdez, 2026-11-25).
+  - Completed Track B - Feature 1: AWS SES Direct SDK Transporter (`feat/aws-ses-mailer`), eliminating static SMTP password dependence in cloud environments via EC2 IAM instance role credential provider chain; 19/19 tests passing; [api PR #200](https://github.com/FORHU/mapanytime-api/pull/200) open to `staging` (`Closes #199`) (rmValdez, 2026-11-25).
+  - Completed Track B - Feature 2: Driver Location History & Route Trail API (`feat/driver-location-history`), introducing 24-hour Redis sorted set breadcrumb caching and authenticated `GET /api/v1/mobility/vehicles/:id/trail` with time-range filtering and RBAC; 47/47 mobility tests passing; [api PR #202](https://github.com/FORHU/mapanytime-api/pull/202) open to `staging` (`Closes #201`) (rmValdez, 2026-11-25).
 - **Next steps:**
-  1. **Physical Phone Verification (`FORHU/mapanytime-market-app#71`)**:
-     - Connect physical device (`RMX3231`), log in with `dual@example.com` / `Password123!`, verify runtime hardening (#70) and Map Pin → Storefront flow (`StoreFloatingCard` distance badge + tap to open storefront), and close Issue #71 and `MA-6`–`MA-9` on Board #32.
+  1. **Track B — Feature 3: Web Admin Realtime God's Eye Vehicle Map Overlay (`mapanytime-market-web`)**:
+     - Connect to backend Socket.IO vehicle tracking gateway and render real-time vehicle markers, direction headings, and breadcrumb trails on the Mapbox admin console.
 - **Working branches:**
-  - Library: `docs/rmValdez-mapanytime-workspace` (clean)
-  - `mapanytime-api`: `staging` (`68b3aed`, clean)
-  - `mapanytime-market-web`: `staging` (`a72a89d`, clean)
+  - Library: `docs/rmValdez-mapanytime-workspace` (clean, synchronized with `staging`)
+  - `mapanytime-api`: `feat/driver-location-history` (clean, PR #202 open)
+  - `mapanytime-market-web`: `staging` (`f8370f4`, clean)
   - `mapanytime-market-app`: `staging` (`5ffc8cf`, clean)
 - **Issues:**
   - Tracked on [FORHU Project #32 ("MapAnytime")](https://github.com/orgs/FORHU/projects/32):
-    - `FORHU/mapanytime-market-app#71` (`To-Do`): Device check: runtime hardening (#70)
-    - `MA-6`–`MA-9`: Mobile QA checks on Realme Android device
-- **Blockers and open questions:**
-  - Physical Android test device connection required to execute runtime device checks.
-- **Last verified:** 2026-11-13
+    - `FORHU/mapanytime-api#199` (In progress, PR #200)
+    - `FORHU/mapanytime-api#201` (In progress, PR #202)
+- **Blockers and open questions:** None.
+- **Last verified:** 2026-11-25
 
 ## Objective
 
