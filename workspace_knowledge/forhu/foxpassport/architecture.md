@@ -1,7 +1,7 @@
 ---
 title: FoxPassport Architecture & Stack
 status: active
-updated: 2026-11-24
+updated: 2026-11-25
 updated_by: [rmValdez, eyyannnn, Luwijiiiiiiii, As3l]
 ---
 
@@ -63,6 +63,11 @@ Feature-specific designs and plans live in their own `deliverables/<github-usern
 
 | Deliverable | Date | Developer | Scope | Architecture & Roadmap |
 | :--- | :--- | :--- | :--- | :--- |
+| Venue declines a booking with a reason and can block the day (mobile#511) | 2026-11-25 | eyyannnn | mobile | [architecture.md](deliverables/eyyannnn/2026-11-25-venue-decline-reasons/architecture.md), [deliverables.md](deliverables/eyyannnn/2026-11-25-venue-decline-reasons/deliverables.md), [diagrams.md](deliverables/eyyannnn/2026-11-25-venue-decline-reasons/diagrams.md) |
+| Profile Republic Activity interactions: reactions, inline comments and replies, emoji reactions on comments, profile post visibility (api#427) | 2026-11-25 | Luwijiiiiiiii | api, app | [architecture.md](deliverables/Luwijiiiiiiii/2026-11-25-profile-activity-interactions/architecture.md), [deliverables.md](deliverables/Luwijiiiiiiii/2026-11-25-profile-activity-interactions/deliverables.md), [diagrams.md](deliverables/Luwijiiiiiiii/2026-11-25-profile-activity-interactions/diagrams.md) |
+| Event Foxer package status: status line, status screen, Home "Packages waiting" (mobile#509) | 2026-11-25 | eyyannnn | mobile | [architecture.md](deliverables/eyyannnn/2026-11-25-package-status/architecture.md), [deliverables.md](deliverables/eyyannnn/2026-11-25-package-status/deliverables.md), [diagrams.md](deliverables/eyyannnn/2026-11-25-package-status/diagrams.md) |
+| Notification links that open the 404 page: booking, partnership and invoice links (app#383) | 2026-11-24 | Luwijiiiiiiii | api, app | [architecture.md](deliverables/Luwijiiiiiiii/2026-11-24-notification-link-404s/architecture.md), [deliverables.md](deliverables/Luwijiiiiiiii/2026-11-24-notification-link-404s/deliverables.md), [diagrams.md](deliverables/Luwijiiiiiiii/2026-11-24-notification-link-404s/diagrams.md) |
+| Admin-created accounts can sign in: credential account and verified email on POST /users (api#368) | 2026-11-24 | Luwijiiiiiiii | api | [architecture.md](repositories/fox-passport-republic-api/deliverables/Luwijiiiiiiii/2026-11-24-admin-create-user-sign-in/architecture.md), [deliverables.md](repositories/fox-passport-republic-api/deliverables/Luwijiiiiiiii/2026-11-24-admin-create-user-sign-in/deliverables.md), [diagrams.md](repositories/fox-passport-republic-api/deliverables/Luwijiiiiiiii/2026-11-24-admin-create-user-sign-in/diagrams.md) |
 | Fix Back Button Functionality in Preview Page (app#408) | 2026-11-24 | rmValdez | app | [architecture.md](deliverables/rmValdez/2026-11-24-preview-back-button-navigation/architecture.md), [deliverables.md](deliverables/rmValdez/2026-11-24-preview-back-button-navigation/deliverables.md), [diagrams.md](deliverables/rmValdez/2026-11-24-preview-back-button-navigation/diagrams.md) |
 | Provider application wizard, category tags and reviewed suggestions; same layout for Venue, Event and Event Coordinator (mobile#490, api#446) | 2026-11-23 | eyyannnn | api, mobile | [architecture.md](deliverables/eyyannnn/2026-11-23-provider-application-tags/architecture.md), [deliverables.md](deliverables/eyyannnn/2026-11-23-provider-application-tags/deliverables.md), [diagrams.md](deliverables/eyyannnn/2026-11-23-provider-application-tags/diagrams.md) |
 | Roles: Providers subsection, Event Manager & Event Coordinator naming, remove Venue Staffing coordinator (api#429, app#396, app#397) | 2026-11-23 | rmValdez | api, app, mobile | [architecture.md](deliverables/rmValdez/2026-11-23-roles-provider-event-manager-coordinator/architecture.md), [deliverables.md](deliverables/rmValdez/2026-11-23-roles-provider-event-manager-coordinator/deliverables.md), [diagrams.md](deliverables/rmValdez/2026-11-23-roles-provider-event-manager-coordinator/diagrams.md) |
