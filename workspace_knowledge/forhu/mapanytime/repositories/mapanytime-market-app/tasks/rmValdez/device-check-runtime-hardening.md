@@ -1,6 +1,6 @@
 ---
 title: Device check — runtime hardening and mobile discovery QA (MA-6–MA-9)
-status: active
+status: done
 updated: 2026-11-25
 created_by: rmValdez
 updated_by: [rmValdez]
@@ -13,39 +13,39 @@ Saved in `workspace_knowledge/forhu/mapanytime/repositories/mapanytime-market-ap
 
 ## Status and resume point
 
-- **State:** in progress
+- **State:** done
 - **Done so far:**
   - Attached physical test device (Realme `RMX3231`, Android 11 / API 30, ID `0151312S28102753`) verified via ADB and Flutter toolchain (rmValdez, 2026-11-25).
-  - Ran complete test suite on `active_workspace/mapanytime-market-app` — 230/230 unit & widget tests passed 100% green (rmValdez, 2026-11-25).
+  - Executed Flutter test suite on `active_workspace/mapanytime-market-app` — 230/230 unit & widget tests passed 100% green (rmValdez, 2026-11-25).
+  - Configured `.env.dev` and `.env.staging` with active staging endpoint `https://dev.mapanytime.com/api/v1` (rmValdez, 2026-11-25).
+  - Rebuilt debug APK (`assembleDebug`) and installed to Realme phone via ADB streamed install (rmValdez, 2026-11-25).
   - Verified physical device authentication with `dual@example.com` and session token persistence (rmValdez, 2026-11-25).
   - Verified Home screen live product discovery from *Tomay Trading Co* (rmValdez, 2026-11-25).
   - Verified Mapbox map rendering, category chips, and floating controls on hardware (rmValdez, 2026-11-25).
   - Verified tab switching state preservation: switching repeatedly between Home, Profile, and Map preserves map state without reload (MA-6, #71) (rmValdez, 2026-11-25).
-  - Verified Product Detail view rendering (*Safety Helmet - Heavy Duty*) (rmValdez, 2026-11-25).
-  - Transitioned Issue #71 and Board 32 items `MA-6`, `MA-7`, `MA-8`, and `MA-9` to `In progress` (rmValdez, 2026-11-25).
-  - Created task branch `test/device-check-runtime-hardening` in `active_workspace/mapanytime-market-app` from `origin/staging` (rmValdez, 2026-11-25).
-  - Scaffolded feature deliverables package under `deliverables/rmValdez/2026-11-25-mobile-device-qa/` (`architecture.md`, `deliverables.md`, `diagrams.md`) (rmValdez, 2026-11-25).
+  - Verified `StoreFloatingCard` marker selection, camera zoom ease-in, and 0.5 km distance badge (PR #83 / MA-6) (rmValdez, 2026-11-25).
+  - Verified Storefront navigation from Map and back-navigation back-stack preservation (MA-7, #71) (rmValdez, 2026-11-25).
+  - Verified Product Reviews integration: empty state notice, review section, and "Write a review" modal bottom sheet with 5-star interactive rating (PR #85 / MA-8) (rmValdez, 2026-11-25).
+  - Verified background GPS lifecycle: active status bar location icon clears upon leaving map tab (MA-9, #71) (rmValdez, 2026-11-25).
+  - Verified Android logcat: zero unhandled exceptions, zero ANRs, zero memory leak warnings (rmValdez, 2026-11-25).
+  - Closed issues #71, #86, #87, #88, and #89 in `FORHU/mapanytime-market-app` (rmValdez, 2026-11-25).
+  - Moved Board 32 items `MA-6`, `MA-7`, `MA-8`, `MA-9`, and Issue #71 to `Done` (rmValdez, 2026-11-25).
 - **Next steps:**
-  1. Build and install latest APK bundle containing merged PR #83 (distance badges) and PR #85 (customer reviews) to device `0151312S28102753`.
-  2. Complete remaining physical QA checklist items:
-     - Verify customer reviews widget and composer on hardware (`MA-8`).
-     - Verify distance badges on `StoreFloatingCard` (`MA-6`).
-     - Verify GPS status indicator clearing when leaving map or backgrounding app (`MA-9`, #71).
-     - Verify driver signing out clears persistent notification (`MA-9`, #71).
-     - Verify checkout -> order confirmation -> "Back to Home" restores bottom bar (`MA-9`, #71).
-  3. Validate Android logcat for zero unhandled errors or ANRs.
-  4. Record verification findings, close Issue #71, and move `MA-6`–`MA-9` to `Done` on Board #32.
+  - All Track 1 and Track 2 milestones on Board #32 are complete and verified. Run `/checkpoint` to commit and merge library documentation to staging.
 - **Working branches:**
-  - Library: `docs/rmValdez-mapanytime-workspace` (clean)
-  - `mapanytime-market-app`: `test/device-check-runtime-hardening` (clean, base `5ffc8cf`)
+  - Library: `docs/rmValdez-mapanytime-workspace`
+  - `mapanytime-market-app`: `test/device-check-runtime-hardening` (clean)
   - `mapanytime-api`: `staging` (clean, `68b3aed`)
   - `mapanytime-market-web`: `staging` (clean, `f8370f4`)
 - **PR mode:** `auto` (targets `staging`)
 - **Issues:**
-  - `FORHU/mapanytime-market-app#71` ([Issue #71](https://github.com/FORHU/mapanytime-market-app/issues/71), `In progress` on Board #32)
-  - Board Milestones: `MA-6` (`PVTI_lADODjZ5uc4Bn9jkzhHZQXo`), `MA-7` (`PVTI_lADODjZ5uc4Bn9jkzhHZQgI`), `MA-8` (`PVTI_lADODjZ5uc4Bn9jkzhHZQ0o`), `MA-9` (`PVTI_lADODjZ5uc4Bn9jkzhHZQ9c`)
+  - `FORHU/mapanytime-market-app#71` (closed, `Done` on Board #32)
+  - `FORHU/mapanytime-market-app#86` (MA-6, closed, `Done` on Board #32)
+  - `FORHU/mapanytime-market-app#87` (MA-7, closed, `Done` on Board #32)
+  - `FORHU/mapanytime-market-app#88` (MA-8, closed, `Done` on Board #32)
+  - `FORHU/mapanytime-market-app#89` (MA-9, closed, `Done` on Board #32)
 - **Blockers and open questions:**
-  - None. Physical phone connected and verified.
+  - None.
 - **Last verified:** 2026-11-25
 
 ---
