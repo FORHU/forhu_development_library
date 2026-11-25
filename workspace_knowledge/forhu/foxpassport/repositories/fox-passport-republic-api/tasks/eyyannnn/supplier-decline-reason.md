@@ -11,7 +11,7 @@ owner: eyyannnn
 
 ## Status and resume point
 
-- **State:** done (verified 2026-11-25; PR api#488 in review)
+- **State:** done (merged to `staging` 2026-11-25, card in To QA)
 - **Done so far:**
   - Issue api#476; branch; plan (eyyannnn, 2026-11-25)
   - Schema `SupplierDeclineReason` + `declineReason` / `declineNote` on the three transaction tables; migration `20261125100000_supplier_decline_reason` (checked: new type and nullable columns only) (eyyannnn, 2026-11-25)
@@ -23,7 +23,7 @@ owner: eyyannnn
   2. Mobile follow-up: send the reason and note from the decline sheet (add the note field); show them on the booked event.
 - **Working branches:** library: `docs/eyyannnn-foxpassport-workspace`; `fox-passport-republic-api`: `feat/supplier-decline-reason` (pushed, clean), PR api#488
 - **PR mode:** `auto` (visibility: `ready`), from the project README
-- **Issues:** `fox-passport-republic-api#476` (https://github.com/FORHU/fox-passport-republic-api/issues/476), board status `Dev - Done` (PR api#488 linked)
+- **Issues:** `fox-passport-republic-api#476` (https://github.com/FORHU/fox-passport-republic-api/issues/476), board status `To QA`, closed (merged to staging)
 - **Blockers and open questions:** none.
 - **Last verified:** 2026-11-25
 

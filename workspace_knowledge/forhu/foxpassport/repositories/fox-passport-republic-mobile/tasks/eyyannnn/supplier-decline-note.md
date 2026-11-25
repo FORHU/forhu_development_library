@@ -11,7 +11,7 @@ owner: eyyannnn
 
 ## Status and resume point
 
-- **State:** done (code and automated checks; waiting for review and merge)
+- **State:** done (merged to `staging` 2026-11-25, card in To QA)
 - **Done so far:**
   - Issue mobile#513 (board In progress); branch `feat/supplier-decline-note` from `feat/venue-decline-reasons` (#512 not merged yet) (eyyannnn, 2026-11-25)
   - Reason API spelling and `needsNote`; `BookingDecline.note` and `body`; note field in the decline sheet (required for Something else); both decline paths send `reason`/`note`; `BookedSupplier.declineReason`/`declineNote`; booked event shows them (eyyannnn, 2026-11-25)
@@ -21,7 +21,7 @@ owner: eyyannnn
   2. On merge, move #513 to To QA.
 - **Working branches:** library: `docs/eyyannnn-foxpassport-workspace`; `fox-passport-republic-mobile`: `feat/supplier-decline-note` (pushed, 227e44f), clean
 - **PR mode:** `auto` (visibility: `ready`), from the project README
-- **Issues:** `fox-passport-republic-mobile#513` (https://github.com/FORHU/fox-passport-republic-mobile/issues/513), board status `Dev - Done`
+- **Issues:** `fox-passport-republic-mobile#513` (https://github.com/FORHU/fox-passport-republic-mobile/issues/513), board status `To QA`, closed (merged to staging)
 - **Blockers and open questions:** none; merge order recorded above.
 - **Last verified:** 2026-11-25
 
