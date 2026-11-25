@@ -52,7 +52,7 @@ Already right: web create and mobile Event Studio require a venue to submit; dir
 
 `GET /event-requests` needs no sign-in and returns 112 events on dev with dates, guest counts, amounts, `clientId` and **the host's email**. No web or mobile code calls the list. It breaks the privacy rule, so it should be fixed first and separately.
 
-The code repositories are **public**, so issues and pull requests don't describe it. Same kind of exposure on dev, found 2026-11-25 and **not yet ticketed**: `GET /venues` and `GET /venues/:id` return the Mayor's email, and `GET /search` and `GET /event-templates/browse/:id` return the package owner's email, all without sign-in.
+The code repositories are **public**, so issues and pull requests don't describe it. Same kind of exposure on dev, found 2026-11-25 ticketed as api#498: `GET /venues` and `GET /venues/:id` return the Mayor's email, and `GET /search` and `GET /event-templates/browse/:id` return the package owner's email, all without sign-in.
 
 ## Tickets (2026-11-25)
 
@@ -76,7 +76,11 @@ Order matters: enforcing before the data is fixed would stop 78 of 88 public pac
 - **ADR 0010:** a venue that declines after booking has 48 hours to be replaced. The event keeps its booking meanwhile; it is "venue being replaced", not "no venue".
 - **Refunds:** removing a venue from a paid event stays a replacement, never a deletion.
 
-## Decisions needed (rmValdez)
+## Decisions (rmValdez, 2026-11-25: the recommended option of each)
+
+Block booking but keep packages visible; a person confirms each real record; no `events.venueId` column yet; a venue before a Foxer accepts a match.
+
+The questions were:
 
 1. **Existing public packages with no venue:** unpublish until fixed, or leave visible and block booking.
 2. **Existing events and stamps with no venue:** leave as legacy and report, or have a person confirm each one from its package's venue.

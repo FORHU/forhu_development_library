@@ -3,7 +3,7 @@ title: Profile Republic Activity interactions (api#427)
 status: done
 updated: 2026-11-25
 created_by: Luwijiiiiiiii
-updated_by: []
+updated_by: [Luwijiiiiiiii]
 owner: Luwijiiiiiiii
 ---
 
@@ -22,12 +22,11 @@ owner: Luwijiiiiiiii
   - Local dev and test databases migrated (`prisma migrate deploy`, 11 pending incl. this task's) (Luwijiiiiiiii, 2026-11-25)
   - Code review: fixed a double-notification race (previous comment reaction now read inside the repository transaction) and profile refetches not updating counts already in the shared store (`syncFromServer` with the request start time) (Luwijiiiiiiii, 2026-11-25)
   - Developer verified everything in the browser, including two accounts live. Committed, pushed, PRs opened to `staging` (not merged): api [#474](https://github.com/FORHU/fox-passport-republic-api/pull/474), app [#425](https://github.com/FORHU/fox-passport-republic-app/pull/425); CI "Lint, Build & Test" passed on both (Luwijiiiiiiii, 2026-11-25)
-- **Next steps:**
-  1. Repository owner reviews and merges api#474 first, then app#425 (we never merge).
-  2. After the merge, move api#427 on the board per the team's QA flow.
-- **Working branches:** library: `docs/Luwijiiiiiiii-foxpassport-workspace` (pull request: see below); `fox-passport-republic-api`: `feat/profile-activity-interactions`, pushed, clean; `fox-passport-republic-app`: `feat/profile-activity-interactions`, pushed, clean
+  - The owner merged api#474 and app#425 into `staging`; api#427 is closed and on `Merged at staging` (Luwijiiiiiiii, 2026-11-25)
+- **Next steps:** after `staging` reaches `main`, move api#427 to `To QA`.
+- **Working branches:** library: `docs/Luwijiiiiiiii-foxpassport-workspace` (pull request: [library#172](https://github.com/FORHU/forhu_development_library/pull/172), synced into `staging` by the repo's sync-workspace-knowledge workflow on push); `fox-passport-republic-api`: `feat/profile-activity-interactions`, pushed, clean; `fox-passport-republic-app`: `feat/profile-activity-interactions`, pushed, clean
 - **PR mode:** `auto` (visibility: `ready`), inherited from the project README
-- **Issues:** `fox-passport-republic-api#427` (https://github.com/FORHU/fox-passport-republic-api/issues/427), board status `Dev - Done`; PRs api#474, app#425 open to `staging`
+- **Issues:** `fox-passport-republic-api#427` (https://github.com/FORHU/fox-passport-republic-api/issues/427), closed (merged to staging), board status `Merged at staging`; PRs api#474, app#425 merged into `staging`
 - **Blockers and open questions:** none
 - **Last verified:** 2026-11-25
 

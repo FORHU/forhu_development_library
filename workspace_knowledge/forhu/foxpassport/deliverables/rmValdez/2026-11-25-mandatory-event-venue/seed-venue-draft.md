@@ -1,6 +1,6 @@
 ---
 title: Draft venues for the 78 seeded packages without one (api#480)
-status: draft
+status: active
 updated: 2026-11-25
 created_by: rmValdez
 updated_by: []
@@ -8,7 +8,7 @@ updated_by: []
 
 # Draft: a venue for each seeded package without one (api#480)
 
-**Not approved and not applied.** Seeded packages only, from the local database, using seeded venues that are available and in the same province. No real record is listed. `Bulk Test Venue` entries are left out (their province is the placeholder "State").
+**Go-ahead from rmValdez 2026-11-25; implemented in api#480 (PR to be reviewed), not run on the staging database.** Changes from this draft: Kids Wonderland Birthday uses Orchid Heritage Gardens (Partner Function Hall QC is seeded later), and the 13 without a match use 8 new sample venues. Seeded packages only, from the local database, using seeded venues that are available and in the same province. No real record is listed. `Bulk Test Venue` entries are left out (their province is the placeholder "State").
 
 **42 good, 23 acceptable, 13 with no suitable venue (78 in all).** Good: same place, suits the description. Acceptable: same or adjoining place, with the difference noted.
 
@@ -110,3 +110,9 @@ updated_by: []
 1. **Add sample venues** in the seeder that fit (Cebu beach, Cebu garden, Cebu outdoor grounds, Makati rooftop, Makati garden courtyard, Manila pool, Davao barn, Laguna resort): 8 venues cover all of them.
 2. Reword the package to fit a seeded venue in its city.
 3. Leave them as drafts (unpublished) in the seed data.
+
+## Found while implementing
+
+- A package's venue isn't reliable for its seeded events (the Tagaytay wedding's package is in Boracay), so each event has a venue in its own city.
+- **7 of the 10 packages that already had a venue are linked to one in another city** (not changed): Corporate Event (Pasig, Taguig venue), Family Reunion Fiesta (Cebu City, Manila), Community Fundraiser Bash (Quezon City, Manila), Charity Gala Night (Makati, Manila), Corporate Team Retreat (Baguio City, Manila), Custom Event (Manila, Taguig), Social Gathering (Cebu City, Manila).
+- `Bulk Test Venue` entries have the placeholder province "State" (not changed).
