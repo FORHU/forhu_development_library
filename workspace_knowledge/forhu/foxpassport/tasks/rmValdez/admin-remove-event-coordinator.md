@@ -1,7 +1,8 @@
 ---
 title: Remove Event Coordinator from Admin role assignment (api#463)
-status: active     # active until State is done, then archived
-updated: 2026-11-24
+status: done
+completed_at: 2026-11-24
+updated: 2026-11-25
 created_by: rmValdez
 updated_by: []
 owner: rmValdez
@@ -11,19 +12,20 @@ owner: rmValdez
 
 ## Status and resume point
 
-- **State:** in progress (checks and CI pass; PRs in review)
+- **State:** done (checks and CI pass; merged to `staging`)
 - **Done so far:**
   - Scope decided with rmValdez: Event Coordinator stays a live Provider role (applied for, with background clearance). It's removed from **admin assignment only** (rmValdez, 2026-11-24).
   - Branch `fix/admin-remove-event-coordinator` in API (`194a73a`) and web (`445e9df7`); api#463 moved from `QA Backlogs` to `In progress` (rmValdez, 2026-11-24).
   - API: `changeRoleTypes` refuses a newly added `organizer` (`not_admin_assignable`, audited). Web: no Event Coordinator button; an existing holder keeps it on save. Tests added in both repositories; all checks pass (rmValdez, 2026-11-24).
   - API `c531afe`, [api#470](https://github.com/FORHU/fox-passport-republic-api/pull/470); web `1c5dbcd0`, [app#421](https://github.com/FORHU/fox-passport-republic-app/pull/421). CI passing on both (rmValdez, 2026-11-24).
+  - Both merged into `staging` 2026-11-24 (09:37 UTC); #463 closed (rmValdez, 2026-11-25).
 - **Next steps:**
-  1. The owner reviews and merges api#470 and app#421; then close #463 (`Merged at staging`) and mark this task `done`.
-- **Working branches:** library: `docs/rmValdez-foxpassport-workspace`; `fox-passport-republic-api` and `fox-passport-republic-app`: `fix/admin-remove-event-coordinator` (pushed, clean, PRs #470 and #421).
+  1. Check by hand in the Admin page (not run): no Event Coordinator button, and an existing holder keeps the role on save. Reaches dev when `staging` is delivered to `main` (api#472, app#422, open 2026-11-25).
+- **Working branches:** library: `docs/rmValdez-foxpassport-workspace`; `fox-passport-republic-api` and `fox-passport-republic-app`: task branch `fix/admin-remove-event-coordinator` kept (merged).
 - **PR mode:** `auto` (visibility: `ready`, from the project README)
-- **Issues:** `fox-passport-republic-api#463` (https://github.com/FORHU/fox-passport-republic-api/issues/463), board status `In progress`.
+- **Issues:** `fox-passport-republic-api#463` (https://github.com/FORHU/fox-passport-republic-api/issues/463), closed (merged to staging), board status `Merged at staging`.
 - **Blockers and open questions:** none.
-- **Last verified:** 2026-11-24
+- **Last verified:** 2026-11-25
 
 ## Objective
 
