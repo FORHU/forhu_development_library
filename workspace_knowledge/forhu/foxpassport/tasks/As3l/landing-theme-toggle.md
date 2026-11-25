@@ -25,7 +25,7 @@ owner: As3l
   - Browser check (Edge): light survives a reload, no hydration errors, mobile menu stays open, shows on `/?location=`.
 - **Next steps:** none.
 - **Working branches:**
-  - library: `docs/As3l-foxpassport-workspace`
+  - library: `docs/As3l-foxpassport-workspace` (pull request: [#178](https://github.com/FORHU/forhu_development_library/pull/178), merged into `staging` 2026-11-25)
   - `fox-passport-republic-app`: `feat/380-landing-theme-toggle`, PR #431 merged into `staging` 2026-11-25; branch kept
   - Superseded: `feat/380-landing-events-toggle`, PR #430 (closed, not merged)
 - **PR mode:** `auto` (visibility: `ready`, from the project README)
