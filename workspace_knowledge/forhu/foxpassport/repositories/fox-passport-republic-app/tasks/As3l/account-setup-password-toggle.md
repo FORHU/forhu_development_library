@@ -20,7 +20,7 @@ owner: As3l
   1. CI on #438 passed (As3l, 2026-11-25).
   2. Manual browser check: `/account-setup` with a password-less Google account, on desktop and at mobile width.
   3. Review and merge, which is the owner's call.
-- **Working branches:** library: `docs/As3l-foxpassport-workspace` (pull request: none). `fox-passport-republic-app`: `fix/419-account-setup-password-toggle`, from `origin/staging`, pushed, working tree clean.
+- **Working branches:** library: `docs/As3l-foxpassport-workspace` (pull request: [#178](https://github.com/FORHU/forhu_development_library/pull/178), merged into `staging` 2026-11-25). `fox-passport-republic-app`: `fix/419-account-setup-password-toggle`, from `origin/staging`, pushed, working tree clean.
 - **PR mode:** `auto` (visibility: `ready`), from the project README.
 - **Issues:** `fox-passport-republic-app#419` (https://github.com/FORHU/fox-passport-republic-app/issues/419), board status `Dev - Done` (set on the board; checked 2026-11-25).
 - **Blockers and open questions:** none

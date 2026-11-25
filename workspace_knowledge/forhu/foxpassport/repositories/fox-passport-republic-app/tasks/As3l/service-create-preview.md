@@ -20,7 +20,7 @@ owner: As3l
 - **Next steps:**
   1. Browser check (see QA outcomes).
   2. Review and merge, which is the owner's call.
-- **Working branches:** library: `docs/As3l-foxpassport-workspace` (pull request: none). `fox-passport-republic-app`: `feat/service-create-preview`, from `origin/staging`, pushed, working tree clean.
+- **Working branches:** library: `docs/As3l-foxpassport-workspace` (pull request: [#178](https://github.com/FORHU/forhu_development_library/pull/178), merged into `staging` 2026-11-25). `fox-passport-republic-app`: `feat/service-create-preview`, from `origin/staging`, pushed, working tree clean.
 - **PR mode:** `auto` (visibility: `ready`), from the project README.
 - **Issues:** `fox-passport-republic-app#405` (https://github.com/FORHU/fox-passport-republic-app/issues/405), board status `Dev - Done` (set on the board; checked 2026-11-25).
 - **Blockers and open questions:** `pnpm build` stops at Next.js's post-build security-advisory gate for the installed Next 16.4.6. The build compiles and generates pages; the upgrade is out of scope and needs the owner's call.

@@ -42,7 +42,7 @@ owner: As3l
   1. Walk the catalogue cases not yet run: the paid-booking and Stripe flows (D4–D6, D10, D11), A7, C7, C8, the SQL-deadline cases (D1, D12) and E6, E8, E10–E13.
   2. Propose a mobile parity issue for the date-change card (don't create it without asking).
 - **Working branches:**
-  - library: `docs/As3l-foxpassport-workspace`;
+  - library: `docs/As3l-foxpassport-workspace` (pull request: [#178](https://github.com/FORHU/forhu_development_library/pull/178), merged into `staging` 2026-11-25)
   - `fox-passport-republic-api`: `feat/318-booked-event-edits`, PR [api#487](https://github.com/FORHU/fox-passport-republic-api/pull/487) merged into `staging` 2026-11-25; branch kept.
   - `fox-passport-republic-app`: `feat/318-booked-event-edits`, PR [app#429](https://github.com/FORHU/fox-passport-republic-app/pull/429) merged into `staging` 2026-11-25; branch kept.
 - **PR mode:** `manual`. The PRs were opened on request; never merged by an agent.
