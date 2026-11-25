@@ -1,7 +1,7 @@
 ---
 title: MapAnytime
 status: active
-updated: 2026-11-10
+updated: 2026-11-25
 updated_by: [rmValdez]
 ---
 
@@ -84,8 +84,8 @@ use; the name and role come from the developer, never guessed from the login.
 
 ## Current status
 
-- **Status:** active (Phases 1–4 / P0–P3 completed on `staging`; Week 46 milestones `MA-1` through `MA-5`, and `MA-10` through `MA-15` merged into `staging`).
-- **Blockers:** Physical Android test device connection required for manual device QA (`MA-6`–`MA-9` / `mapanytime-market-app#71`).
+- **Status:** active (Track 1 Realme Android Physical Device QA signed off; Track 2 Production Pre-Deploy & Cloud Infrastructure signed off; Track B Growth & Cloud Features 1–4 complete with PRs targeting `staging`).
+- **Blockers:** None.
 - **Current priorities:**
-  1. Physical device verification of runtime hardening and Map Pin → Storefront flow on Realme Android phone (`mapanytime-market-app#71`, `MA-6`–`MA-9`).
-  2. Final management launch review using [`PRODUCTION_LAUNCH_CHECKLIST.md`](https://github.com/FORHU/mapanytime-api/blob/staging/docs/specs/PRODUCTION_LAUNCH_CHECKLIST.md).
+  1. Team review and merge of open `staging` pull requests (`mapanytime-api` PRs #200, #202, #204; `mapanytime-market-web` PR #116).
+  2. Final management launch review using [`PRODUCTION_LAUNCH_CHECKLIST.md`](https://github.com/FORHU/mapanytime-api/blob/staging/docs/specs/PRODUCTION_LAUNCH_CHECKLIST.md) before production cutover (`staging` -> `main`).
