@@ -18,7 +18,7 @@ owner: rmValdez
   - api#483 merged, delivered by api#485; signed-out `GET /event-requests` on dev answers 401; #478 closed (rmValdez, 2026-11-25).
 - **Next steps:**
   1. rmValdez runs `audit.sql` on the shared dev database (api#479) and answers the four decisions.
-  2. Seed data (api#480), then API enforcement (api#481; coordinate with eyyannnn on api#426 and epic api#458), web and mobile (app#427), constraints (api#482).
+  2. rmValdez approves [seed-venue-draft.md](../../deliverables/rmValdez/2026-11-25-mandatory-event-venue/seed-venue-draft.md) (78 packages: 42 good, 23 acceptable, 13 with no suitable venue); then seed data (api#480), API enforcement (api#481; coordinate with eyyannnn on api#426 and epic api#458), web and mobile (app#427), constraints (api#482).
 - **Working branches:** library: `docs/rmValdez-foxpassport-workspace`; `fox-passport-republic-api`: `fix/approved-events-admin-only` from `staging` `7d8bef4` (merged, kept).
 - **PR mode:** `auto` (visibility: `ready`, from the project README)
 - **Issues:** epic `fox-passport-republic-api#477` (`To-Do`); `#478` closed (`Merged at staging`); `#479` to `#482` and `fox-passport-republic-app#427` (`To-Do`).
