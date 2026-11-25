@@ -1,7 +1,7 @@
 ---
 title: FoxPassport Architecture & Stack
 status: active
-updated: 2026-11-23
+updated: 2026-11-25
 updated_by: [rmValdez, eyyannnn, Luwijiiiiiiii, As3l]
 ---
 
@@ -63,6 +63,12 @@ Feature-specific designs and plans live in their own `deliverables/<github-usern
 
 | Deliverable | Date | Developer | Scope | Architecture & Roadmap |
 | :--- | :--- | :--- | :--- | :--- |
+| Password show/hide on Google account setup (app#419) | 2026-11-25 | As3l | app | [architecture.md](deliverables/As3l/2026-11-25-account-setup-password-toggle/architecture.md), [deliverables.md](deliverables/As3l/2026-11-25-account-setup-password-toggle/deliverables.md), [diagrams.md](deliverables/As3l/2026-11-25-account-setup-password-toggle/diagrams.md) |
+| Preview during service creation (app#405) | 2026-11-25 | As3l | app | [architecture.md](deliverables/As3l/2026-11-25-service-create-preview/architecture.md), [deliverables.md](deliverables/As3l/2026-11-25-service-create-preview/deliverables.md), [diagrams.md](deliverables/As3l/2026-11-25-service-create-preview/diagrams.md) |
+| Verified tag only for approved IDs (app#382) | 2026-11-25 | As3l | api, app | [architecture.md](deliverables/As3l/2026-11-25-verified-tag-identity-only/architecture.md), [deliverables.md](deliverables/As3l/2026-11-25-verified-tag-identity-only/deliverables.md), [diagrams.md](deliverables/As3l/2026-11-25-verified-tag-identity-only/diagrams.md) |
+| Listing Studio scroll lock and small-screen layout (app#406) | 2026-11-25 | As3l | app | [architecture.md](deliverables/As3l/2026-11-25-listing-studio-scroll-responsive/architecture.md), [deliverables.md](deliverables/As3l/2026-11-25-listing-studio-scroll-responsive/deliverables.md), [diagrams.md](deliverables/As3l/2026-11-25-listing-studio-scroll-responsive/diagrams.md) |
+| Light/dark theme switch in the landing header (app#380) | 2026-11-25 | As3l | app | [architecture.md](deliverables/As3l/2026-11-25-landing-theme-toggle/architecture.md), [deliverables.md](deliverables/As3l/2026-11-25-landing-theme-toggle/deliverables.md), [diagrams.md](deliverables/As3l/2026-11-25-landing-theme-toggle/diagrams.md) |
+| Booked-event decline, conflicts and edits on web, plus API date change (app#318) | 2026-11-25 | As3l | api, app | [architecture.md](deliverables/As3l/2026-11-25-booked-event-edits-web/architecture.md), [deliverables.md](deliverables/As3l/2026-11-25-booked-event-edits-web/deliverables.md), [diagrams.md](deliverables/As3l/2026-11-25-booked-event-edits-web/diagrams.md) |
 | Provider application wizard, category tags and reviewed suggestions; same layout for Venue, Event and Event Coordinator (mobile#490, api#446) | 2026-11-23 | eyyannnn | api, mobile | [architecture.md](deliverables/eyyannnn/2026-11-23-provider-application-tags/architecture.md), [deliverables.md](deliverables/eyyannnn/2026-11-23-provider-application-tags/deliverables.md), [diagrams.md](deliverables/eyyannnn/2026-11-23-provider-application-tags/diagrams.md) |
 | Roles: Providers subsection, Event Manager & Event Coordinator naming, remove Venue Staffing coordinator (api#429, app#396, app#397) | 2026-11-23 | rmValdez | api, app, mobile | [architecture.md](deliverables/rmValdez/2026-11-23-roles-provider-event-manager-coordinator/architecture.md), [deliverables.md](deliverables/rmValdez/2026-11-23-roles-provider-event-manager-coordinator/deliverables.md), [diagrams.md](deliverables/rmValdez/2026-11-23-roles-provider-event-manager-coordinator/diagrams.md) |
 | Remove "Open the full map" from the landing outro card (app#378) | 2026-11-23 | Luwijiiiiiiii | app | [architecture.md](repositories/fox-passport-republic-app/deliverables/Luwijiiiiiiii/2026-11-23-remove-landing-full-map-link/architecture.md), [deliverables.md](repositories/fox-passport-republic-app/deliverables/Luwijiiiiiiii/2026-11-23-remove-landing-full-map-link/deliverables.md), [diagrams.md](repositories/fox-passport-republic-app/deliverables/Luwijiiiiiiii/2026-11-23-remove-landing-full-map-link/diagrams.md) |
