@@ -14,7 +14,7 @@ updated_by: []
 
 ## Signing key mismatch (blocks the first upload)
 
-Play expects upload certificate SHA1 `9E:83:E0:B4:35:D2:2F:64:A4:89:A6:21:34:F0:03:AE:79:D8:2D:DA` (Joel Ralph Balignasay, Forhu, 2026-11-24). Our keystore is `5C:95:07:5B:CC:11:C1:58:7D:BF:B2:CD:09:A8:7D:28:1F:3F:22:71` (Fox Passport, 2026-11-25). Options: get Joel's keystore privately; Joel builds and uploads; or the Play account owner resets the key with `upload_certificate.pem` (ask Joel first).
+Play expects upload certificate SHA1 `9E:83:E0:B4:35:D2:2F:64:A4:89:A6:21:34:F0:03:AE:79:D8:2D:DA` (Joel Ralph Balignasay, Forhu, 2026-11-24). Our keystore is `5C:95:07:5B:CC:11:C1:58:7D:BF:B2:CD:09:A8:7D:28:1F:3F:22:71` (Fox Passport, 2026-11-25). Options: get Joel's keystore privately; Joel builds and uploads; or Joel, the Play Console admin, resets the key with `upload_certificate.pem` (already asked, per [playstore-release-configuration.md](../../../repositories/fox-passport-republic-mobile/tasks/rmValdez/playstore-release-configuration.md)).
 
 ## Security
 
