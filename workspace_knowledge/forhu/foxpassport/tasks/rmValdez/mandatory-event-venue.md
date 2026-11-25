@@ -21,10 +21,12 @@ owner: rmValdez
   - rmValdez accepted the four recommendations (2026-11-25): block booking a package without a venue but keep it visible; a person confirms each real record; no `events.venueId` column yet; a venue before a Foxer accepts a match.
   - api#500 (7 wrong-city packages, `pnpm seed:venues` script) and api#498 (owner fields in public listings, PR api#499) implemented, PRs open (rmValdez, 2026-11-25).
   - api#499 and api#502 merged and delivered (api#497); #498 and #500 closed (rmValdez, 2026-11-25).
+  - api#481 implemented on `feat/event-venue-required`, all checks pass, draft PR api#504 (rmValdez, 2026-11-25).
 - **Next steps:**
-  1. api#481 (publishing and booking rules): started 2026-11-25; agree with eyyannnn (draft api#426, epic api#458) before merging.
-  2. rmValdez runs `audit.sql`, then `pnpm seed:venues` (dry run first), on the shared staging database (api#479).
-  3. app#427, then api#482.
+  1. rmValdez runs `audit.sql`, then `pnpm seed:venues` (dry run first), on the shared staging database (api#479). api#504 must not reach `main` before this.
+  2. Ask eyyannnn about api#426 and epic api#458; then mark api#504 ready and merge it.
+  3. Decide how a Foxer adds a venue to a match request with no package (it can't be accepted now).
+  4. app#427, then api#482.
 - **Working branches:** library: `docs/rmValdez-foxpassport-workspace`; `fox-passport-republic-api`: `fix/approved-events-admin-only` from `staging` `7d8bef4` (merged, kept); `fix/seed-event-venues` from `staging` `06b1906` (pushed, clean).
 - **PR mode:** `auto` (visibility: `ready`, from the project README)
 - **Issues:** epic `fox-passport-republic-api#477` (`In progress`); `#478` closed (`Merged at staging`); `#480` closed (`Merged at staging`); `#498`, `#500` closed (`Merged at staging`); `#479`, `#481`, `#482` and `fox-passport-republic-app#427` (`To-Do`).
