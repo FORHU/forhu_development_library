@@ -11,7 +11,7 @@ owner: eyyannnn
 
 ## Status and resume point
 
-- **State:** done (code and automated checks; waiting for review and merge)
+- **State:** done (merged to `staging` 2026-11-25, card in To QA)
 - **Done so far:**
   - Issue mobile#511; branch; plan (eyyannnn, 2026-11-25)
   - `BookingDeclineReason` (cause, block default), `BookingDecline`, `VenueRequest.venueId`; `BookingDeclineSheet`; both decline paths on the requests page use it and block the day after (eyyannnn, 2026-11-25)
@@ -22,7 +22,7 @@ owner: eyyannnn
   2. Offer the API follow-up: store the reason and a note on decline and show them to the Event Foxer; then add the note field.
 - **Working branches:** library: `docs/eyyannnn-foxpassport-workspace`; `fox-passport-republic-mobile`: `feat/venue-decline-reasons` (pushed, c3ff7ef), clean
 - **PR mode:** `auto` (visibility: `ready`), from the project README
-- **Issues:** `fox-passport-republic-mobile#511` (https://github.com/FORHU/fox-passport-republic-mobile/issues/511), board status `Dev - Done`
+- **Issues:** `fox-passport-republic-mobile#511` (https://github.com/FORHU/fox-passport-republic-mobile/issues/511), board status `To QA`, closed (merged to staging)
 - **Blockers and open questions:** the reason isn't sent: the API's review endpoint takes only `cause: busy | other`.
 - **Last verified:** 2026-11-25
 
