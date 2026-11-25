@@ -24,7 +24,7 @@ owner: rmValdez
 - **Working branches:** library: `docs/rmValdez-foxpassport-workspace`; `fox-passport-republic-mobile`: `chore/play-internal-release` (merged to `staging`, kept; clone still on it, clean).
 - **PR mode:** `auto` (visibility: `ready`, from the project README)
 - **Issues:** `fox-passport-republic-mobile#518`, open, board status `In progress`.
-- **Blockers and open questions:** the upload key; the expired domain. No secrets in this file.
+- **Blockers and open questions:** the upload key; the domain (renewed 2026-11-25, nameservers still not answering). No secrets in this file.
 - **Last verified:** 2026-11-25
 
 ## Objective
