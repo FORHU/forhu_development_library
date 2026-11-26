@@ -15,17 +15,17 @@ Plan for [architecture.md](architecture.md), approved 2026-11-26. Phases follow 
 - [x] `CONTEXT.md` (#513, corrected by #516).
 - [x] Venue deletion protection (#509 + #515); stamp venue optional again (#515). Migrations applied locally and on the shared staging database.
 - [x] Epic api#517 and 14 issues created.
-- [ ] `/checkpoint`.
+- [x] `/checkpoint`.
 
-## Phase 1: Place foundation (API)
-- [ ] `places` table and module; creation, ownership, reuse (`/places`, `/places/mine`), archive.
-- [ ] Permission-based access; `canSeePlaceAddress` and the public Place shape.
-- [ ] Tests for access and privacy.
+## Phase 1: Place foundation (API) — PR #528
+- [x] `places` table and module; creation, ownership, reuse (`/places`, `/places/mine`), archive.
+- [x] Permission-based access; `canSeePlaceAddress` and the public Place shape.
+- [x] Tests for access and privacy.
 
-## Phase 2: Venue-or-Place event association
-- [ ] `placeId` on packages and events; exactly one location (API and DB).
-- [ ] Event creation and editing; booking and event APIs; direct venue bookings preserved and tested.
-- [ ] Location change requests and history.
+## Phase 2: Venue-or-Place event association — PRs #530, #531
+- [x] `placeId` on packages and events; exactly one location (API and DB).
+- [x] Event creation and editing; booking and event APIs; direct venue bookings preserved and tested.
+- [x] Location change requests and history.
 
 ## Phase 3: passport stamps
 - [ ] Stamp `eventId`, `placeId`, `locationType`, snapshot; exactly one of Venue/Place; unique (`passportId`, `eventId`).
