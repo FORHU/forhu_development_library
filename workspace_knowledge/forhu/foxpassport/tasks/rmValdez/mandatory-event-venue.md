@@ -26,15 +26,15 @@ owner: rmValdez
   - Backup of `venues`, `event_template_venues`, `event_venue_transactions`, `passport_stamps` at `~/foxpassport_dev-venues-backup-2026-11-26.sql` (rmValdez's machine); `SEED_VENUES_APPLY=foxpassport_dev pnpm seed:venues` applied: 78/110/19 → 0/0/0; audit re-run confirms; api#479 closed, board `Dev - Done` (rmValdez, 2026-11-26).
   - api#504, app#440 and mobile#528 merged to `staging`; api#481 and app#427 closed, board `Merged at staging` (rmValdez, 2026-11-26).
   - api#482 implemented: stamp `venueId` NOT NULL, RESTRICT on stamp and package-line venue FKs, hand-written migration `20261126120000_venue_rule_constraints` (fills only from the booking's approved venue, else stops), user deletion refused with 409 `VENUE_IN_USE` (rmValdez chose "block"). Migration replayed + empty diff; 3293 tests pass; PR #509 CI green (rmValdez, 2026-11-26).
+  - Decisions of 2026-11-26 recorded in [places-match-requests-stamps.md](../../requirements/places-match-requests-stamps.md); api#509 back to draft (on hold). Independent tasks: api#511 created, PRs api#512 and mobile#532; `CONTEXT.md` PR api#513; rebase comment on api#426. Found: direct venue bookings are live on web (decision says keep disabled; Q1) (rmValdez, 2026-11-26).
+  - api#512, mobile#532 and api#513 merged to `staging`; api#511 closed, `Merged at staging` (rmValdez, 2026-11-26).
 - **Next steps:**
-  1. api#482 in [PR #509](https://github.com/FORHU/fox-passport-republic-api/pull/509) (branch `feat/venue-db-constraints`), CI green; repository owner reviews and merges, then close #482 and epic #477.
-  2. Tell eyyannnn to rebase api#426 on `staging` (it touches `booking.service.ts` too; merges cleanly).
-  3. Decide how a Foxer adds a venue to a match request with no package (it can't be accepted now).
-  4. Follow-up: API package list sends the venue's `name`, so web event cards show it.
-- **Working branches:** library: `docs/rmValdez-foxpassport-workspace`; `fox-passport-republic-api`: `feat/event-venue-required` from `staging` `bd51168` (pushed, clean, PR #504, ready for review); earlier branches merged and kept.
+  1. Merge api#515 (stamp venue optional again; deletion protection kept). Migrations already applied locally and on the shared staging database.
+  2. #482 and this epic close only when api#522 (stamps per experience at a Venue or Place) is merged and verified; the Place work continues in [experiences-venue-or-place.md](experiences-venue-or-place.md) (epic api#517).
+- **Working branches:** library: `docs/rmValdez-foxpassport-workspace`; `fox-passport-republic-api`: `feat/venue-db-constraints` (PR #509, draft, on hold); earlier `feat/event-venue-required` from `staging` `bd51168` (pushed, clean, PR #504, ready for review); earlier branches merged and kept.
 - **PR mode:** `auto` (visibility: `ready`, from the project README)
 - **Issues:** epic `fox-passport-republic-api#477` (`In progress`); `#482` open, PR #509 (CI green); `#478`, `#480`, `#481`, `#498`, `#500` and `fox-passport-republic-app#427` closed (merged to staging, `Merged at staging`); `#479` closed (`Dev - Done`).
-- **Blockers and open questions:** none for api#482. Open: how a Foxer adds a venue to a match request with no package.
+- **Blockers and open questions:** none for api#482. Place design (who approves, what it stores, public display); api#509 on hold until then. Match-request issues drafted, not created (to include Place).
 - **Last verified:** 2026-11-25
 
 ## Objective
