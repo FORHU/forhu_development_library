@@ -17,7 +17,7 @@ owner: Luwijiiiiiiii
 - **Done so far (cont.):** CI `Lint, Build & Test` passed on api#501 (3m22s) plus Vercel; mergeable (CLEAN); api#362 moved to `Dev - Done` (Luwijiiiiiiii, 2026-11-25)
 - **Done so far (cont.):** the owner merged api#501 into `staging` (2026-11-26 02:17 UTC); api#362 closed (completed) and moved to `Merged at staging` (Luwijiiiiiiii, 2026-11-26)
 - **Next steps:** after `staging` reaches `main`, move api#362 to `To QA`; QA tests on dev
-- **Working branches:** library: `docs/Luwijiiiiiiii-foxpassport-workspace` (pull request: [library#177](https://github.com/FORHU/forhu_development_library/pull/177), synced into `staging` by the sync-workspace-knowledge workflow); `fox-passport-republic-api`: `fix/stripe-webhook-booking-states`, pushed, merged into `staging` via api#501
+- **Working branches:** library: `docs/Luwijiiiiiiii-foxpassport-workspace` (pull request: [library#183](https://github.com/FORHU/forhu_development_library/pull/183), CI green, not merged by us), synced into `staging` by the sync-workspace-knowledge workflow); `fox-passport-republic-api`: `fix/stripe-webhook-booking-states`, pushed, merged into `staging` via api#501
 - **PR mode:** `auto` (visibility: `ready`; project README default). Never merge (owner rule).
 - **Issues:** `fox-passport-republic-api#362` (https://github.com/FORHU/fox-passport-republic-api/issues/362), closed (merged to staging), board status `Merged at staging`
 - **Blockers and open questions:** none. Dev test is QA's (owner, 2026-11-25).
