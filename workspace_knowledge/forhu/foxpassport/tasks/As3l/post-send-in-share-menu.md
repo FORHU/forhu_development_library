@@ -27,7 +27,7 @@ owner: As3l
 - **Next steps:**
   1. Not done before the merge: a browser check on staging (see Testing requirements). CI passed on both PRs before the merge.
 - **Working branches:**
-  - library: `docs/As3l-foxpassport-workspace` (pull request: none);
+  - library: `docs/As3l-foxpassport-workspace` (pull request: https://github.com/FORHU/forhu_development_library/pull/182, merged into `staging`);
   - `fox-passport-republic-app`: `feat/post-send-in-share-menu`, pushed; PR https://github.com/FORHU/fox-passport-republic-app/pull/443 (Merged into `staging`);
   - `fox-passport-republic-api`: `feat/post-send-in-share-menu`, pushed; PR https://github.com/FORHU/fox-passport-republic-api/pull/514 (Merged into `staging`).
 - **PR mode:** `manual` for this task (overridden 2026-11-26: the developer asked for no automatic PRs; the project default is `auto`)

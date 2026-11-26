@@ -23,7 +23,7 @@ owner: As3l
   1. Not done before the merge: a browser check of the full flow on staging (see Testing requirements)
   2. Pass the mobile note to the mobile owner. Mobile still allows 0–100 with no CV
 - **Working branches:**
-  - library: `docs/As3l-foxpassport-workspace` (pull request: none)
+  - library: `docs/As3l-foxpassport-workspace` (pull request: https://github.com/FORHU/forhu_development_library/pull/182, merged into `staging`)
   - `fox-passport-republic-app`: `fix/experience-max-50`, commit `d4edcd0f`, PR https://github.com/FORHU/fox-passport-republic-app/pull/441 (Merged into `staging`)
   - `fox-passport-republic-api`: `fix/experience-max-50`, commit `8ac1895`, PR https://github.com/FORHU/fox-passport-republic-api/pull/508 (Merged into `staging`; includes migration `20261126120000_experience_claim_cv`)
 - **PR mode:** `manual` for this task. As3l first said not to open a PR, then asked for code review and PRs (2026-11-26). Both PRs are open and are never merged here.
