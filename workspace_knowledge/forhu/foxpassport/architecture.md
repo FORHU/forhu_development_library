@@ -1,7 +1,7 @@
 ---
 title: FoxPassport Architecture & Stack
 status: active
-updated: 2026-11-25
+updated: 2026-11-26
 updated_by: [rmValdez, eyyannnn, Luwijiiiiiiii, As3l]
 ---
 
@@ -36,6 +36,8 @@ The dead Supabase client helpers and `@supabase/*` dependencies were removed fro
 - **Realtime:** Socket.io pushes events (one private room per user); clients refetch through their normal API path, so the socket carries no data of its own. Without Redis no socket ticket can be issued and the web app falls back to polling.
 - **Background work:** Scheduled jobs (for example the daily 01:00 unattended-event check, ADR 0006) and an SQS queue.
 
+**Roles and how they work together:** [roles-and-relationships.md](roles-and-relationships.md) (every role, the relationship titles, the flows from application to payout, checked against `staging` on 2026-11-26).
+
 **Outdated sources in code repos:** Web app's `docs/ARCHITECTURE.md` (auth section) and the API's `README.md` (Auth model, `ACCESS_TOKEN_SECRET` / `REFRESH_TOKEN_SECRET`) still describe the JWT cookies (`fox_token`) removed on 21 Oct 2026. The API's `docs/BETTER-AUTH-CONSOLIDATION.md` is current: phases 1, 2, and 4 are done.
 
 ## Where the docs live
@@ -63,6 +65,7 @@ Feature-specific designs and plans live in their own `deliverables/<github-usern
 
 | Deliverable | Date | Developer | Scope | Architecture & Roadmap |
 | :--- | :--- | :--- | :--- | :--- |
+| Every event's venue is required on web and mobile (app#427) | 2026-11-26 | rmValdez | app, mobile | [architecture.md](deliverables/rmValdez/2026-11-26-event-venue-rule-clients/architecture.md), [deliverables.md](deliverables/rmValdez/2026-11-26-event-venue-rule-clients/deliverables.md), [diagrams.md](deliverables/rmValdez/2026-11-26-event-venue-rule-clients/diagrams.md) |
 | Listings take the Provider subcategories (api#506, mobile#524) | 2026-11-25 | eyyannnn | api, mobile | [architecture.md](deliverables/eyyannnn/2026-11-25-listing-subcategories/architecture.md), [deliverables.md](deliverables/eyyannnn/2026-11-25-listing-subcategories/deliverables.md), [diagrams.md](deliverables/eyyannnn/2026-11-25-listing-subcategories/diagrams.md) |
 | Provider categories: main categories with subcategories (api#503) | 2026-11-25 | eyyannnn | api | [architecture.md](deliverables/eyyannnn/2026-11-25-provider-category-groups/architecture.md), [deliverables.md](deliverables/eyyannnn/2026-11-25-provider-category-groups/deliverables.md), [diagrams.md](deliverables/eyyannnn/2026-11-25-provider-category-groups/diagrams.md) |
 | Provider application: one field per link (mobile#519) | 2026-11-25 | eyyannnn | mobile | [architecture.md](deliverables/eyyannnn/2026-11-25-provider-work-links/architecture.md), [deliverables.md](deliverables/eyyannnn/2026-11-25-provider-work-links/deliverables.md), [diagrams.md](deliverables/eyyannnn/2026-11-25-provider-work-links/diagrams.md) |
