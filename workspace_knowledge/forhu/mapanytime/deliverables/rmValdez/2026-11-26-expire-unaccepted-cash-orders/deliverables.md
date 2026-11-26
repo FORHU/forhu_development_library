@@ -4,7 +4,8 @@
 **Date:** 2026-11-26  
 **Target Repository:** `active_workspace/mapanytime-api` (`feat/expire-unaccepted-cash-orders`)  
 **Issue Reference:** [FORHU/mapanytime-api#205](https://github.com/FORHU/mapanytime-api/issues/205)  
-**Status:** In Progress  
+**Pull Request:** [FORHU/mapanytime-api#206](https://github.com/FORHU/mapanytime-api/pull/206)  
+**Status:** Completed (Verified)  
 
 ---
 
@@ -12,11 +13,11 @@
 
 | ID | Component | Description | Status | Verification Detail |
 | :--- | :--- | :--- | :--- | :--- |
-| **D1** | **Order Expiration Sweeper Method** | Add `OrderService.expireUnacceptedCashOrders(now?: Date)` querying `PENDING` cash orders past `pickupAt + 2h`. | **IN PROGRESS** | Cancels order, releases inventory hold, marks payment `FAILED`. |
-| **D2** | **Notification & Audit Integration** | Emit `order:cancelled` notification to buyer and log audit entry. | **PENDING** | Uses `emitNotificationToUser` and `AuditService.record`. |
-| **D3** | **Scheduler Job Registration** | Wire `expireUnacceptedCashOrders` into `src/infrastructure/scheduler/index.ts` with Redis locking. | **PENDING** | Scheduled every 5 minutes (`*/5 * * * *`) guarded by `withJobLock`. |
-| **D4** | **Unit Test Suite** | Add comprehensive unit tests in `tests/unit/order.service.expire-cash-orders.test.ts`. | **PENDING** | Tests expired cash orders, future pickup exclusion, non-cash exclusion, and already accepted order exclusion. |
-| **D5** | **CI Gate & Pull Request** | Run `npm run lint`, `npm run build`, `npm test`, commit, push, and open PR targeting `staging`. | **PENDING** | PR #205 linked to `staging` (`Closes #205`), all checks pass. |
+| **D1** | **Order Expiration Sweeper Method** | Add `OrderService.expireUnacceptedCashOrders(now?: Date)` querying `PENDING` cash orders past `pickupAt + 2h`. | **DONE** | Queries `PENDING` cash orders, cancels order atomically, releases inventory hold, marks payment `FAILED`. |
+| **D2** | **Notification & Audit Integration** | Emit `order:cancelled` notification to buyer and log audit entry. | **DONE** | Uses `emitNotificationToUser` and records `ORDER_EXPIRED_UNACCEPTED_CASH` in `AuditLogs`. |
+| **D3** | **Scheduler Job Registration** | Wire `expireUnacceptedCashOrders` into `src/infrastructure/scheduler/index.ts` with Redis locking. | **DONE** | Scheduled every 2 minutes (`*/2 * * * *`) in worker background scheduler. |
+| **D4** | **Unit Test Suite** | Add comprehensive unit tests in `tests/unit/order.service.expire-cash-orders.test.ts`. | **DONE** | 4/4 tests passing (100% green); verifies grace period calculation, concurrent state update handling, and side-effect executions. |
+| **D5** | **CI Gate & Pull Request** | Run `npm run lint`, `npm run build`, `npm test`, commit, push, and open PR targeting `staging`. | **DONE** | PR #206 open to `staging` (`Closes #205`), ESLint clean, `tsc` clean. |
 
 ---
 
