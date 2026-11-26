@@ -28,7 +28,7 @@ owner: As3l
   3. Tell the mobile owner that the Flutter app needs the same prefix and PH-mobile rule
   4. Once merged: backfill dry-run against staging, then the real run, with owner approval. Then mark the task done and run `/checkpoint`
 - **Working branches:**
-  - library: `docs/As3l-foxpassport-workspace` (pull request: none)
+  - library: `docs/As3l-foxpassport-workspace` (pull request: https://github.com/FORHU/forhu_development_library/pull/182, merged into `staging`; the next checkpoint opens a new one)
   - `fox-passport-republic-app`: `fix/contact-number-ph-prefix`, commit `b103feb0`, PR https://github.com/FORHU/fox-passport-republic-app/pull/446 (Open, awaiting review)
   - `fox-passport-republic-api`: `fix/contact-number-ph-prefix`, commit `acd9041`, PR https://github.com/FORHU/fox-passport-republic-api/pull/529 (Open, awaiting review)
 - **PR mode:** `auto` (visibility: `ready`), inherited from the project README
