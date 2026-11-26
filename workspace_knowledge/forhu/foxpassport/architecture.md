@@ -1,7 +1,7 @@
 ---
 title: FoxPassport Architecture & Stack
 status: active
-updated: 2026-11-25
+updated: 2026-11-26
 updated_by: [rmValdez, eyyannnn, Luwijiiiiiiii, As3l]
 ---
 
@@ -63,6 +63,8 @@ Feature-specific designs and plans live in their own `deliverables/<github-usern
 
 | Deliverable | Date | Developer | Scope | Architecture & Roadmap |
 | :--- | :--- | :--- | :--- | :--- |
+| Applicants can withdraw a pending role application (api#367) | 2026-11-26 | Luwijiiiiiiii | api, app, mobile | [architecture.md](deliverables/Luwijiiiiiiii/2026-11-26-withdraw-role-application/architecture.md), [deliverables.md](deliverables/Luwijiiiiiiii/2026-11-26-withdraw-role-application/deliverables.md), [diagrams.md](deliverables/Luwijiiiiiiii/2026-11-26-withdraw-role-application/diagrams.md) |
+| Service image not displaying in the Services list (app#437) | 2026-11-26 | Luwijiiiiiiii | app | [architecture.md](repositories/fox-passport-republic-app/deliverables/Luwijiiiiiiii/2026-11-26-service-list-image/architecture.md), [deliverables.md](repositories/fox-passport-republic-app/deliverables/Luwijiiiiiiii/2026-11-26-service-list-image/deliverables.md), [diagrams.md](repositories/fox-passport-republic-app/deliverables/Luwijiiiiiiii/2026-11-26-service-list-image/diagrams.md) |
 | Stripe webhook updates bookings for paid, failed and refunded payments (api#362) | 2026-11-25 | Luwijiiiiiiii | api | [architecture.md](deliverables/Luwijiiiiiiii/2026-11-25-stripe-webhook-booking-states/architecture.md), [deliverables.md](deliverables/Luwijiiiiiiii/2026-11-25-stripe-webhook-booking-states/deliverables.md), [diagrams.md](deliverables/Luwijiiiiiiii/2026-11-25-stripe-webhook-booking-states/diagrams.md) |
 | Uploaded service images not displaying in the overview (api#443) | 2026-11-25 | Luwijiiiiiiii | app, api (pending root cause) | [architecture.md](deliverables/Luwijiiiiiiii/2026-11-25-service-image-display/architecture.md), [deliverables.md](deliverables/Luwijiiiiiiii/2026-11-25-service-image-display/deliverables.md), [diagrams.md](deliverables/Luwijiiiiiiii/2026-11-25-service-image-display/diagrams.md) |
 | Send a Supplier's decline reason and note, and show them to the Event Foxer (mobile#513) | 2026-11-25 | eyyannnn | mobile | [architecture.md](deliverables/eyyannnn/2026-11-25-supplier-decline-note/architecture.md), [deliverables.md](deliverables/eyyannnn/2026-11-25-supplier-decline-note/deliverables.md), [diagrams.md](deliverables/eyyannnn/2026-11-25-supplier-decline-note/diagrams.md) |
