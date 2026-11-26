@@ -1,9 +1,9 @@
 ---
 title: Release to Google Play internal testing (mobile#518)
 status: active     # active until State is done, then archived
-updated: 2026-11-25
+updated: 2026-11-26
 created_by: rmValdez
-updated_by: []
+updated_by: [rmValdez]
 owner: rmValdez
 ---
 
@@ -11,13 +11,15 @@ owner: rmValdez
 
 ## Status and resume point
 
-- **State:** in progress (test through internal app sharing next; the internal testing track is blocked on the upload key)
+- **State:** blocked (Play refuses internal app sharing until the app has a published release; the internal testing track needs the upload key)
 - **Done so far:**
   - mobile#520 merged to `staging`; environment and one secret created; bundle 1.0.0 (10) built and refused by Play for its signing key (rmValdez, 2026-11-25).
   - Test APK and bundle (both 1.0.0, code 10, signed with our key) built and checked; neither installed on a phone (rmValdez, 2026-11-25).
-- **Next steps:**
-  1. **rmValdez, when back:** upload `foxpassport-1.0.0-10.aab` at https://play.google.com/apps/publish/internalappsharing and copy the link. Files: `Documents\foxpassport-release\` on rmValdez's machine. No upload key needed ([Google](https://support.google.com/googleplay/android-developer/answer/9844679): signed with any key, version codes reusable). Needs the "Release apps to testing tracks" permission, or an admin adds the uploader (Test and release, Setup, Internal app sharing).
-  2. Testers: Play Store, Menu, Settings, About, tap the version 7 times, turn on Internal app sharing, open the link. 100 people per link, 60 days. They need access to the store listing; if the link says not available, send `foxpassport-1.0.0-10-test.apk` instead. They uninstall it before the real Play release.
+  - Internal app sharing refused the test APK: "The app 'com.forhu.foxpassport' needs to be published before you can use internal app sharing." It is not a way around the upload key for this new app (rmValdez, 2026-11-26).
+  - App signing page: Play App Signing is on; **Request reset** for the upload key is greyed out for rmValdez ("You need to be an admin"). Agreed route: Joel adds his keystore (SHA-1 `9E:83…`) as `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD` to the mobile `play-store` environment; rmValdez adds `ENV_PROD` (rmValdez, 2026-11-26).
+- **Next steps:** waiting for rmValdez's word that Joel has added his keystore secrets (2026-11-26). Already in the `play-store` environment: `ENV_PROD`, `ANDROID_KEY_PASSWORD` (check it is Joel's key's), `PLAY_SERVICE_ACCOUNT_JSON`. The release workflow only runs once `release-android.yml` is on `main`.
+  1. Until Play works: send testers `foxpassport-1.0.0-10-test.apk` directly (Drive link or similar); they allow installing from unknown sources, and uninstall it before installing from Play (different signing key).
+  2. Internal app sharing becomes usable after the first release on the internal testing track; then: upload `foxpassport-1.0.0-10.aab` at https://play.google.com/apps/publish/internalappsharing. Testers turn on Internal app sharing (Play Store, Settings, About, tap the version 7 times).
   3. Check App signing in Play Console for **Request upload key reset**: is it pending, or can rmValdez request it? Otherwise ask Joel (Play Console admin) for the original keystore or the reset; see [playstore-release-configuration.md](playstore-release-configuration.md). Joel doesn't need to build.
   4. Replace the pasted service-account key (Mapvot uses it too), and add the five secrets for the key Play ends up with.
   5. Deliver mobile `staging` to `main`, then run the workflow.
@@ -25,11 +27,13 @@ owner: rmValdez
 - **PR mode:** `auto` (visibility: `ready`, from the project README)
 - **Issues:** `fox-passport-republic-mobile#518`, open, board status `In progress`.
 - **Blockers and open questions:** the upload key; the domain (renewed 2026-11-25, nameservers still not answering). No secrets in this file.
-- **Last verified:** 2026-11-25
+- **Last verified:** 2026-11-26
 
 ## Objective
 
 Release the Android app to Play internal testing from GitHub Actions.
+
+Not a production release (rmValdez, 2026-11-26): the build is for internal testers and talks to the staging site `dev.foxpassport.com`. FoxPassport has no production site yet.
 
 ## Affected repositories
 
