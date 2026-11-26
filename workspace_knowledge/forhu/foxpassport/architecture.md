@@ -1,7 +1,7 @@
 ---
 title: FoxPassport Architecture & Stack
 status: active
-updated: 2026-11-25
+updated: 2026-11-26
 updated_by: [rmValdez, eyyannnn, Luwijiiiiiiii, As3l]
 ---
 
@@ -63,6 +63,9 @@ Feature-specific designs and plans live in their own `deliverables/<github-usern
 
 | Deliverable | Date | Developer | Scope | Architecture & Roadmap |
 | :--- | :--- | :--- | :--- | :--- |
+| Venue Foxer contact number: fixed +63 prefix, PH mobile-only, E.164 (api#492) | 2026-11-26 | As3l | api, app | [architecture.md](deliverables/As3l/2026-11-26-contact-number-ph-prefix/architecture.md), [deliverables.md](deliverables/As3l/2026-11-26-contact-number-ph-prefix/deliverables.md), [diagrams.md](deliverables/As3l/2026-11-26-contact-number-ph-prefix/diagrams.md) |
+| Years of Experience capped at 30, with CV-verified claims up to 50 (api#423) | 2026-11-26 | As3l | api, app | [architecture.md](deliverables/As3l/2026-11-26-experience-max-50/architecture.md), [deliverables.md](deliverables/As3l/2026-11-26-experience-max-50/deliverables.md), [diagrams.md](deliverables/As3l/2026-11-26-experience-max-50/diagrams.md) |
+| Send a Republic post from the Share menu (app#385) | 2026-11-26 | As3l | app, api | [architecture.md](deliverables/As3l/2026-11-26-post-send-in-share-menu/architecture.md), [deliverables.md](deliverables/As3l/2026-11-26-post-send-in-share-menu/deliverables.md), [diagrams.md](deliverables/As3l/2026-11-26-post-send-in-share-menu/diagrams.md) |
 | Password show/hide on Google account setup (app#419) | 2026-11-25 | As3l | app | [architecture.md](deliverables/As3l/2026-11-25-account-setup-password-toggle/architecture.md), [deliverables.md](deliverables/As3l/2026-11-25-account-setup-password-toggle/deliverables.md), [diagrams.md](deliverables/As3l/2026-11-25-account-setup-password-toggle/diagrams.md) |
 | Preview during service creation (app#405) | 2026-11-25 | As3l | app | [architecture.md](deliverables/As3l/2026-11-25-service-create-preview/architecture.md), [deliverables.md](deliverables/As3l/2026-11-25-service-create-preview/deliverables.md), [diagrams.md](deliverables/As3l/2026-11-25-service-create-preview/diagrams.md) |
 | Verified tag only for approved IDs (app#382) | 2026-11-25 | As3l | api, app | [architecture.md](deliverables/As3l/2026-11-25-verified-tag-identity-only/architecture.md), [deliverables.md](deliverables/As3l/2026-11-25-verified-tag-identity-only/deliverables.md), [diagrams.md](deliverables/As3l/2026-11-25-verified-tag-identity-only/diagrams.md) |
