@@ -21,5 +21,5 @@ Branch `fix/venue-static-things-to-know` in `fox-passport-republic-app`.
 
 ## Phase 3: Delivery
 - [x] Owner confirms the no-refund wording.
-- [ ] QA confirms which area was meant.
+- [x] #433 and #434 `QA Verified`.
 - [x] PR app#423 to `staging`, CI passing, merged.
