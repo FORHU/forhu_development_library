@@ -1,7 +1,7 @@
 ---
 title: QA bugs: validation errors only after submit (#304, #375, #376) and password length (#377)
-status: active
-updated: 2026-11-16
+status: done
+updated: 2026-11-27
 created_by: eyyannnn
 updated_by: []
 owner: eyyannnn
@@ -10,6 +10,8 @@ owner: eyyannnn
 # QA bugs: validation errors only after submit, and password length
 
 ## Status and resume point
+
+- **Closed 2026-11-27 (eyyannnn):** status set to `done`. Every pull request below is merged into `staging` (checked on GitHub 2026-11-27). Phone checks and live-API checks are left to QA. Any follow-up ideas listed below are not part of this task.
 
 - **State:** in review, not merged. [mobile#440](https://github.com/FORHU/fox-passport-republic-mobile/pull/440) open to `staging` (commit `9f0d9b2`): closes #304, #375, #376; part of #377. Verified locally: format, analyze, isolation scan, full `flutter test` 1657 passed. Not run on a phone.
 - **Done so far:** (2026-11-16) the five auth forms (login, register, forgot password, reset password, verify email) show no errors while typing: a `_submitted` flag, `autovalidateMode` disabled until the first submit and `onUserInteraction` after. **#377 decided by the developer ("use the standard") and read as the existing policy, 12:** mobile now has one password policy matching the API and the web (`staging` `PASSWORD_MIN = 12`): 12 to 128 characters, upper, lower, digit and a special character (any non-letter, non-digit, non-whitespace); sign-up, change and reset share it; empty reads "Password is required" / "New password is required". Mobile had been 16 on sign-up and 8 on reset. The web-parity fixture was regenerated against the web's current `staging` schema for the two password rules only. (eyyannnn, 2026-11-16)

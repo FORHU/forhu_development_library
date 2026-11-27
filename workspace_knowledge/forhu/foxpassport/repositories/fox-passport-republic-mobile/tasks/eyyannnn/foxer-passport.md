@@ -1,7 +1,7 @@
 ---
 title: Foxer Passport inside each Foxer space, and the app's level-curve copy
-status: active
-updated: 2026-11-06
+status: done
+updated: 2026-11-27
 created_by: eyyannnn
 updated_by: []
 owner: eyyannnn
@@ -10,6 +10,8 @@ owner: eyyannnn
 # Foxer Passport inside each Foxer space, and the app's level-curve copy
 
 ## Status and resume point
+
+- **Closed 2026-11-27 (eyyannnn):** status set to `done`. Every pull request below is merged into `staging` (checked on GitHub 2026-11-27). Phone checks and live-API checks are left to QA. Any follow-up ideas listed below are not part of this task.
 
 - **State:** merged into `staging` (2026-11-06). Left: look at it on a phone.
 - **Issues and pull requests:**

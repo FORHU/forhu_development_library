@@ -1,7 +1,7 @@
 ---
 title: Hold Next on a venue step with required fields missing (mobile#392)
-status: in-progress
-updated: 2026-11-17
+status: done
+updated: 2026-11-27
 created_by: eyyannnn
 updated_by: []
 owner: eyyannnn
@@ -10,6 +10,8 @@ owner: eyyannnn
 # Hold Next on a venue step with required fields missing (mobile#392)
 
 ## Status and resume point
+
+- **Closed 2026-11-27 (eyyannnn):** status set to `done`. Every pull request below is merged into `staging` (checked on GitHub 2026-11-27). Phone checks and live-API checks are left to QA. Any follow-up ideas listed below are not part of this task.
 
 - **State:** in-progress. PR mobile#445 open against `staging`, not merged; waiting for review.
 - **Done so far:** Next and the step header are held while a step's required fields are empty; the fields get a red border, a Required line and an asterisk, and a banner names what is missing. Venue studio and navigation tests updated and extended (55 pass). Format, analyze and the related tests passed. (eyyannnn, 2026-11-17)

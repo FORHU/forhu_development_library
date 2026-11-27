@@ -1,7 +1,7 @@
 ---
 title: Apply to host events from a venue's page (mobile#390)
-status: in-progress
-updated: 2026-11-17
+status: done
+updated: 2026-11-27
 created_by: eyyannnn
 updated_by: []
 owner: eyyannnn
@@ -10,6 +10,8 @@ owner: eyyannnn
 # Apply to host events from a venue's page (mobile#390)
 
 ## Status and resume point
+
+- **Closed 2026-11-27 (eyyannnn):** status set to `done`. Every pull request below is merged into `staging` (checked on GitHub 2026-11-27). Phone checks and live-API checks are left to QA. Any follow-up ideas listed below are not part of this task.
 
 - **State:** in progress. PR fox-passport-republic-mobile#448 open against `staging`, not merged; waiting for review.
 - **Done so far:** New VenueApplyStrip on the venue page for Event Foxers: Apply to host events here (same confirm and API call as Partners), or the application status; none for others. Five new tests; full suite 1677 pass; analyze clean. (eyyannnn, 2026-11-17)

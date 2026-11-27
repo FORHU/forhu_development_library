@@ -1,7 +1,7 @@
 ---
 title: Space switcher on Home (mobile#387)
-status: in-progress
-updated: 2026-11-17
+status: done
+updated: 2026-11-27
 created_by: eyyannnn
 updated_by: []
 owner: eyyannnn
@@ -10,6 +10,8 @@ owner: eyyannnn
 # Space switcher on Home (mobile#387)
 
 ## Status and resume point
+
+- **Closed 2026-11-27 (eyyannnn):** status set to `done`. Every pull request below is merged into `staging` (checked on GitHub 2026-11-27). Phone checks and live-API checks are left to QA. Any follow-up ideas listed below are not part of this task.
 
 - **State:** in-progress. PR mobile#447 open against `staging`, not merged; waiting for review.
 - **Done so far:** Home header now has the space switcher (icon and chevron); Passport's shows the space name. New routing test switches to Event from Home. Format, analyze and the related tests passed. (eyyannnn, 2026-11-17)

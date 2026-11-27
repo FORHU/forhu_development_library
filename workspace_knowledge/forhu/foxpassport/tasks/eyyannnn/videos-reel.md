@@ -1,8 +1,8 @@
 ---
 title: Videos, 30 seconds, vertical 720p, and a TikTok-style page
-status: active
+status: done
 created: 2026-11-04
-updated: 2026-11-05
+updated: 2026-11-27
 created_by: eyyannnn
 updated_by: [eyyannnn]
 owner: eyyannnn
@@ -15,6 +15,8 @@ Saved in the owner's own folder: `workspace_knowledge/forhu/foxpassport/tasks/ey
 Goal: every uploaded video is limited to 30 seconds and shrunk on the server to a small vertical file (about 3MB, 720x1280), and the app plays videos in a full-screen swipeable page, to keep storage and streaming cost low.
 
 ## Status and resume point
+
+- **Closed 2026-11-27 (eyyannnn):** status set to `done`. Every pull request below is merged into `staging` (checked on GitHub 2026-11-27). Phone checks and live-API checks are left to QA. Any follow-up ideas listed below are not part of this task.
 
 - **State:** in progress. Delivered to `staging` (API #233 and mobile #322 merged); still to check on a phone.
 - **Repositories:** `fox-passport-republic-api` (server), `fox-passport-republic-mobile` (page).

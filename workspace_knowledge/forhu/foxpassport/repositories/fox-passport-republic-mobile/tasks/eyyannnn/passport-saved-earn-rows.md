@@ -1,7 +1,7 @@
 ---
 title: Passport Saved and Earn as a Foxer rows (mobile#82)
-status: active
-updated: 2026-11-18
+status: done
+updated: 2026-11-27
 created_by: eyyannnn
 updated_by: []
 owner: eyyannnn
@@ -10,6 +10,8 @@ owner: eyyannnn
 # Passport Saved and Earn as a Foxer rows (mobile#82)
 
 ## Status and resume point
+
+- **Closed 2026-11-27 (eyyannnn):** status set to `done`. Every pull request below is merged into `staging` (checked on GitHub 2026-11-27). Phone checks and live-API checks are left to QA. Any follow-up ideas listed below are not part of this task.
 
 - **State:** in progress. Built, checked and in review; waiting on merge.
 - **Done so far:**

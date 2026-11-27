@@ -1,7 +1,7 @@
 ---
 title: Booking: return the event's lat/lng on a confirmed booking
-status: active
-updated: 2026-11-18
+status: done
+updated: 2026-11-27
 created_by: eyyannnn
 updated_by: [eyyannnn]
 owner: eyyannnn
@@ -10,6 +10,8 @@ owner: eyyannnn
 # Booking: return the event's lat/lng on a confirmed booking
 
 ## Status and resume point
+
+- **Closed 2026-11-27 (eyyannnn):** status set to `done`. Every pull request below is merged into `staging` (checked on GitHub 2026-11-27). Phone checks and live-API checks are left to QA. Any follow-up ideas listed below are not part of this task.
 
 - **State:** in review. PR #387 to `staging` (`Closes #283`) opened 2026-11-18 after merging `staging` into the branch; CI (lint, build, test) passes. The two owner rules below are still assumptions, stated in the PR. (eyyannnn, 2026-11-18)
 - **Done so far:**

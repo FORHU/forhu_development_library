@@ -1,7 +1,7 @@
 ---
 title: Make email login case-insensitive (BUG-22)
-status: active
-updated: 2026-11-16
+status: done
+updated: 2026-11-27
 created_by: eyyannnn
 updated_by: []
 owner: eyyannnn
@@ -10,6 +10,8 @@ owner: eyyannnn
 # Make email login case-insensitive (BUG-22)
 
 ## Status and resume point
+
+- **Closed 2026-11-27 (eyyannnn):** status set to `done`. Every pull request below is merged into `staging` (checked on GitHub 2026-11-27). Phone checks and live-API checks are left to QA. Any follow-up ideas listed below are not part of this task.
 
 - **State:** in review, not merged. [api#369](https://github.com/FORHU/fox-passport-republic-api/pull/369) open to `staging` (`Closes #167`), commit `247d232`; GitHub CI passed. Verified locally: validate, rbac, lint, build, full `pnpm test` 2094 passed.
 - **Done so far:** issue linked, In progress on board 29; branch cut from `staging`; deliverables scaffolded; root cause confirmed; fix written (migration `20261116100000_lowercase_user_emails`, lowercase writes in `users.repository.ts`, spec `tests/auth.email-case.spec.ts`, 9 tests pass). (eyyannnn, 2026-11-16)
