@@ -21,11 +21,11 @@ owner: eyyannnn
   - Business registration optional (Provider, Venue, Event); tax document renamed "Tax ID document" with the note "A card, certificate or official letter is fine.", optional for a Venue whose tax country has `issuesTin: false`; review shows "N documents added"; ID, clearance, selfie and the Event Coordinator's documents stay required (commit `6f59f95`, full `flutter test` 1971 passed, CI passed) (eyyannnn, 2026-11-26)
   - Conflict with mobile#521 removed: `requiredDocuments` moved above `askedDocuments` so #530 no longer touches the lines #521 deletes; trial merges of #530 with #521, #523, #525 and #527 are clean (commit `2e15167`, CI passed) (eyyannnn, 2026-11-26)
 - **Next steps:**
-  1. Merged (mobile#530, 2026-11-26); #529 closed and in To QA. QA tests it on `staging`.
+  1. Merged (mobile#530, 2026-11-26); #529 closed, card in Merged at staging (QA moves it to To QA).
   2. Then remove the worktree (`git -C active_workspace/fox-passport-republic-mobile worktree remove ../fox-passport-republic-mobile-any-country`); the branch stays.
 - **Working branches:** library: `docs/eyyannnn-foxpassport-workspace`; `fox-passport-republic-mobile`: `fix/role-apply-any-country` (pushed, worktree), clean
 - **PR mode:** `auto` (visibility: `ready`), from the project README
-- **Issues:** `fox-passport-republic-mobile#529` (https://github.com/FORHU/fox-passport-republic-mobile/issues/529), board status `To QA`, closed (merged to staging)
+- **Issues:** `fox-passport-republic-mobile#529` (https://github.com/FORHU/fox-passport-republic-mobile/issues/529), board status `Merged at staging`, closed (merged to staging)
 - **Blockers and open questions:** none.
 - **Last verified:** 2026-11-26
 

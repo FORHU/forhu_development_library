@@ -17,11 +17,11 @@ owner: eyyannnn
   - `ProviderSpecialtyGroup`, `groupSpecialties`; step 2 headings with picked counts; flat list kept for an API without groups (eyyannnn, 2026-11-25)
   - PR [mobile#523](https://github.com/FORHU/fox-passport-republic-mobile/pull/523) → `staging`, linked to #522, card in Dev - Done (eyyannnn, 2026-11-25)
 - **Next steps:**
-  1. Merged (mobile#523, 2026-11-26); #522 closed and in To QA. QA tests it on `staging`.
+  1. Merged (mobile#523, 2026-11-26); #522 closed, card in Merged at staging (QA moves it to To QA).
   2. Follow-ups: grouped list in profile edit and search filters.
 - **Working branches:** library: `docs/eyyannnn-foxpassport-workspace`; `fox-passport-republic-mobile`: `feat/provider-category-groups` (pushed), clean
 - **PR mode:** `auto` (visibility: `ready`), from the project README
-- **Issues:** `fox-passport-republic-mobile#522` (https://github.com/FORHU/fox-passport-republic-mobile/issues/522), board status `To QA`, closed (merged to staging)
+- **Issues:** `fox-passport-republic-mobile#522` (https://github.com/FORHU/fox-passport-republic-mobile/issues/522), board status `Merged at staging`, closed (merged to staging)
 - **Blockers and open questions:** the category list still needs team agreement (see api#503).
 - **Last verified:** 2026-11-25
 
