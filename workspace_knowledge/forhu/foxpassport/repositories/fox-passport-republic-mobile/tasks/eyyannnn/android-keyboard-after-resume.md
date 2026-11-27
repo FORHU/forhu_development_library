@@ -1,7 +1,7 @@
 ---
 title: Android keyboard not appearing after switching apps (mobile#285)
-status: active
-updated: 2026-11-18
+status: done
+updated: 2026-11-27
 created_by: eyyannnn
 updated_by: []
 owner: eyyannnn
@@ -11,17 +11,19 @@ owner: eyyannnn
 
 ## Status and resume point
 
-- **State:** blocked on a device. Code read only; no change made, because the cause cannot be confirmed without reproducing it.
-- **Done so far:** read the app's lifecycle and focus code and the Android setup. (eyyannnn, 2026-11-18)
-  - Nothing in `lib/` touches the keyboard on resume: no `unfocus`, no `SystemChannels.textInput`. Resume handlers exist only in `main_layout.dart` (offers reward moments), `welcome_page.dart` and `videos_page.dart` (pause and play), and none touches focus.
-  - `MainActivity` extends `FlutterFragmentActivity` (needed for Stripe's payment sheet); manifest has `windowSoftInputMode="adjustResize"`, `launchMode="singleTop"`, `taskAffinity=""`, and the usual `configChanges`. Nothing unusual stands out.
-  - Not ruled out: the `FlutterFragmentActivity` host, `taskAffinity=""`, or a plugin that holds the window across a switch (`flutter_stripe`, `mobile_scanner`, `screen_brightness`, `webview_flutter`, social sign-in). None is a confirmed cause.
-- **Next steps:** (1) reproduce on an Android phone (issue steps) and note the phone, Android version and keyboard app; (2) try the same with a minimal screen to see whether any text field fails or only some; (3) test candidates one at a time (a resume hook that clears focus and the text input connection, then `FlutterFragmentActivity` vs `FlutterActivity` on a build without Stripe).
-- **Working branches:** mobile: `fix/android-keyboard-after-resume` (from `origin/staging`, no commits). Library: `docs/eyyannnn-foxpassport-workspace`.
+- **State:** done in code (PR open; the cause is not confirmed on a phone).
+- **Done so far:**
+  - Read the lifecycle, focus and Android setup; nothing in `lib/` touches focus or the keyboard on resume. `MainActivity` extends `FlutterFragmentActivity` (Stripe); manifest has `adjustResize`, `singleTop`, `taskAffinity=""` (eyyannnn, 2026-11-18)
+  - No phone or emulator available on 2026-11-27; eyyannnn chose to ship the likely fix and leave the confirmation to QA on a phone (eyyannnn, 2026-11-27)
+  - `ReleaseFocusOnBackground` at the app root clears focus on `hidden`/`paused`, Android only; `inactive` keeps it. 3 widget tests; `flutter analyze` clean; feature isolation OK (eyyannnn, 2026-11-27)
+  - `flutter test` 2010 passed; PR [mobile#557](https://github.com/FORHU/fox-passport-republic-mobile/pull/557) → `staging` (`Closes #285`), linked to #285; card in Dev - Done (eyyannnn, 2026-11-27)
+  - CI build_and_test passed on #557 (eyyannnn, 2026-11-27)
+- **Next steps:** (1) after merge: card to Merged at staging, remove the worktree; (3) QA reproduces on a phone; if it still fails, see "Not ruled out" in the architecture.
+- **Working branches:** mobile: `fix/android-keyboard-after-resume` (worktree `active_workspace/fox-passport-republic-mobile-keyboard`). Library: `docs/eyyannnn-foxpassport-workspace`.
 - **PR mode:** `auto`.
-- **Issues:** `fox-passport-republic-mobile#285`, board `In progress`.
-- **Blockers and open questions:** an Android device, and whether it happens on every phone or one keyboard app.
-- **Last verified:** 2026-11-18 (read-only).
+- **Issues:** `fox-passport-republic-mobile#285` (https://github.com/FORHU/fox-passport-republic-mobile/issues/285), board `Dev - Done`.
+- **Blockers and open questions:** the cause is not confirmed: not tried on a phone.
+- **Last verified:** 2026-11-27
 
 ## Objective
 
@@ -30,3 +32,9 @@ Tapping a text field after returning from another app shows the Android keyboard
 ## Affected repositories
 
 - `fox-passport-republic-mobile`.
+
+## Deliverables & Architecture Reference
+
+- **Architecture:** [`architecture.md`](../../../../deliverables/eyyannnn/2026-11-27-android-keyboard-after-resume/architecture.md)
+- **Deliverables:** [`deliverables.md`](../../../../deliverables/eyyannnn/2026-11-27-android-keyboard-after-resume/deliverables.md)
+- **Diagrams:** [`diagrams.md`](../../../../deliverables/eyyannnn/2026-11-27-android-keyboard-after-resume/diagrams.md)
