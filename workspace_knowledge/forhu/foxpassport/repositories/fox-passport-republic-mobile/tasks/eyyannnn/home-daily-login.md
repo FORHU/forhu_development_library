@@ -1,7 +1,7 @@
 ---
 title: RR-7 mobile: Daily login card and modals on Home
-status: active
-updated: 2026-11-16
+status: done
+updated: 2026-11-27
 created_by: eyyannnn
 updated_by: [eyyannnn]
 owner: eyyannnn
@@ -10,6 +10,8 @@ owner: eyyannnn
 # RR-7 mobile: Daily login card and modals on Home
 
 ## Status and resume point
+
+- **Closed 2026-11-27 (eyyannnn):** status set to `done`. Every pull request below is merged into `staging` (checked on GitHub 2026-11-27). Phone checks and live-API checks are left to QA. Any follow-up ideas listed below are not part of this task.
 
 - **Update 2026-11-16 (board):** mobile#425 is merged into `staging`; issue #424 moved to To QA and closed. Not checked end to end on a device.
 - **Update 2026-11-13:** #425 is merged to `staging`. Two follow-ups are merged too: [mobile#429](https://github.com/FORHU/fox-passport-republic-mobile/pull/429) removes the redundant "Not now" button from the sheet (the corner close stays) and adds the `no_attended_booking` block message (daily login unlocks after a paid booking is attended this month), and [mobile#430](https://github.com/FORHU/fox-passport-republic-mobile/pull/430) turns a 404 from `/milestones/me` into the empty state until RR-6 ships (remove that branch once api#350 is deployed). The week now shows a ramp (15, 25, ... 75), not a flat +15, because the API sends the cycle. Still not checked on a device.

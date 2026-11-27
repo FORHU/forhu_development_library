@@ -1,7 +1,7 @@
 ---
 title: Relax the login rate limits
-status: active
-updated: 2026-11-11
+status: done
+updated: 2026-11-27
 created_by: eyyannnn
 updated_by: []
 owner: eyyannnn
@@ -10,6 +10,8 @@ owner: eyyannnn
 # Relax the login rate limits
 
 ## Status and resume point
+
+- **Closed 2026-11-27 (eyyannnn):** status set to `done`. Every pull request below is merged into `staging` (checked on GitHub 2026-11-27). Phone checks and live-API checks are left to QA. Any follow-up ideas listed below are not part of this task.
 
 - **State:** in progress. PR [#305](https://github.com/FORHU/fox-passport-republic-api/pull/305) to `staging` is open. The failing specs are fixed and pushed (`4079d6d`, 2026-11-11); CI has to re-run and pass before it is ready for the owner to merge.
 - **Done so far:**

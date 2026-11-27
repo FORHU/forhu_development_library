@@ -1,7 +1,7 @@
 ---
 title: Organizer search also matches specialties (api#156)
-status: in-progress
-updated: 2026-11-17
+status: done
+updated: 2026-11-27
 created_by: eyyannnn
 updated_by: []
 owner: eyyannnn
@@ -10,6 +10,8 @@ owner: eyyannnn
 # Organizer search also matches specialties (api#156)
 
 ## Status and resume point
+
+- **Closed 2026-11-27 (eyyannnn):** status set to `done`. Every pull request below is merged into `staging` (checked on GitHub 2026-11-27). Phone checks and live-API checks are left to QA. Any follow-up ideas listed below are not part of this task.
 
 - **State:** in progress. PR fox-passport-republic-api#379 open against `staging`, not merged; waiting for review.
 - **Done so far:** The Organizer picker search now matches specialty names as well as name and city. Added a test, not run locally (module mocking fails on this machine). Then found the main Foxer search already matches name, username, city and event-category specialties, so the card was mostly covered; moved to To QA. (eyyannnn, 2026-11-17)

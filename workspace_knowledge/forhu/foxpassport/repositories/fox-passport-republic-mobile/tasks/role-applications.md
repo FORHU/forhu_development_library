@@ -1,7 +1,7 @@
 ---
 title: Remaining role applications in the mobile app
-status: active
-updated: 2026-11-16
+status: done
+updated: 2026-11-27
 created_by: eyyannnn
 updated_by: [eyyannnn]
 owner: eyyannnn
@@ -12,6 +12,8 @@ owner: eyyannnn
 Saved as `workspace_knowledge/forhu/foxpassport/repositories/fox-passport-republic-mobile/tasks/role-applications.md`.
 
 ## Status and resume point
+
+- **Closed 2026-11-27 (eyyannnn):** status set to `done`. Every pull request below is merged into `staging` (checked on GitHub 2026-11-27). Phone checks and live-API checks are left to QA. Any follow-up ideas listed below are not part of this task.
 
 - **State:** done in code; issue #281 checklist ticked, moved to To QA and closed on 2026-11-16 (eyyannnn). Venue (#283), Event (#292), Organizer (#295) and resubmission (#296) are merged into `staging`; Investor stays on the web by decision (3 Nov 2026). Not checked on a phone or against a live API: left to QA.
 - **Done so far:**

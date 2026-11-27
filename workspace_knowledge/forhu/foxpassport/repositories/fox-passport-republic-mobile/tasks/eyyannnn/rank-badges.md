@@ -1,7 +1,7 @@
 ---
 title: Rank badges, rank-up sheet and Getting started checklist on mobile
-status: active
-updated: 2026-11-16
+status: done
+updated: 2026-11-27
 created_by: eyyannnn
 updated_by: []
 owner: eyyannnn
@@ -10,6 +10,8 @@ owner: eyyannnn
 # Rank badges, rank-up sheet and Getting started checklist on mobile
 
 ## Status and resume point
+
+- **Closed 2026-11-27 (eyyannnn):** status set to `done`. Every pull request below is merged into `staging` (checked on GitHub 2026-11-27). Phone checks and live-API checks are left to QA. Any follow-up ideas listed below are not part of this task.
 
 - **Update 2026-11-16 (board):** issue #327 moved to To QA and closed so QA can test it; the phone check and Next steps below are still open.
 - **State:** merged into `staging` (mobile #349, #351, #352 and API #269, #277, #278, #279, 2026-11-09). Left: a check on a phone and the items under Next steps. (Issue #327 was closed on 2026-11-16 for QA, see the update above.)

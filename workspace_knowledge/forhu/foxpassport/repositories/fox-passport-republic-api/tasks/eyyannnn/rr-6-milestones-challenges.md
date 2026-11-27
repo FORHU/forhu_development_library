@@ -1,7 +1,7 @@
 ---
 title: RR-6 Milestones and challenges in the database, Big Spender
-status: active
-updated: 2026-11-16
+status: done
+updated: 2026-11-27
 created_by: eyyannnn
 updated_by: [eyyannnn]
 owner: eyyannnn
@@ -12,6 +12,8 @@ owner: eyyannnn
 Saved in `workspace_knowledge/forhu/foxpassport/repositories/fox-passport-republic-api/tasks/eyyannnn/rr-6-milestones-challenges.md`.
 
 ## Status and resume point
+
+- **Closed 2026-11-27 (eyyannnn):** status set to `done`. Every pull request below is merged into `staging` (checked on GitHub 2026-11-27). Phone checks and live-API checks are left to QA. Any follow-up ideas listed below are not part of this task.
 
 - **Update 2026-11-16 (board check):** api#350 is merged into `staging` (2026-11-16). The 'open' wording below is out of date. Issue #301 stays In progress: the marketing-pool limit and chargeback reversal still wait on the owner, and **staging needs `prisma migrate deploy` and `MILESTONES_LAUNCH_AT` set before the new code serves**; then remove the 404 fallback from mobile#430.
 - **Very next action (2026-11-13 checkpoint):** nothing to build that needs no decision. [api#350](https://github.com/FORHU/fox-passport-republic-api/pull/350) is open and green on its latest commit (`ff4e53f`); the next step is review and merge (yours), then on deploy run `prisma migrate deploy` and set `MILESTONES_LAUNCH_AT`, then remove the 404 fallback from mobile#430. Still to build once the owner answers: the marketing-pool limit (floor, delayed or lost when a slice runs out, what counts as fee revenue, who is alerted) and chargeback reversal (what a chargeback does to a booking). Branch `feat/rr-6-milestones-challenges` is pushed and the API clone's working tree was clean at this checkpoint.

@@ -1,7 +1,7 @@
 ---
 title: Role applications on the phone: honest apply button and camera capture
-status: active
-updated: 2026-11-16
+status: done
+updated: 2026-11-27
 created_by: eyyannnn
 updated_by: []
 owner: eyyannnn
@@ -10,6 +10,8 @@ owner: eyyannnn
 # Role applications on the phone: honest apply button and camera capture
 
 ## Status and resume point
+
+- **Closed 2026-11-27 (eyyannnn):** status set to `done`. Every pull request below is merged into `staging` (checked on GitHub 2026-11-27). Phone checks and live-API checks are left to QA. Any follow-up ideas listed below are not part of this task.
 
 - **State:** in review, not merged. [mobile#438](https://github.com/FORHU/fox-passport-republic-mobile/pull/438) open to `staging` (`Closes #437`), commit `e44848e`; CI `build_and_test` passed. Verified locally: format, gen-l10n, analyze, isolation scan, full `flutter test` 1664 passed. **Not run on a phone**, so the camera, front lens and denied-permission path are unverified on a device.
 - **Done so far:** (2026-11-16, after a phone look) a role already Active or Under review opened the sheet with "Apply": it now shows "You already have this role." or "Your application is in review..." with a single Close button, two tests added (full suite not re-run after this change, only `test/features/roles` and `cancel_and_roles_test.dart`: 53 passed, analyze clean); issue [mobile#437](https://github.com/FORHU/fox-passport-republic-mobile/issues/437) created, on board 29 as In progress; branch `fix/role-apply-camera` cut from `origin/staging`; role sheet button fixed; `PhotoCapture` with camera or gallery in `DocumentRow` (front lens for the selfie, plain messages when the camera is refused or missing); iOS camera purpose text widened; tests added. (eyyannnn, 2026-11-16)

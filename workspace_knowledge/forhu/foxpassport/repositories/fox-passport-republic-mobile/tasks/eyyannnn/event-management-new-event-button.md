@@ -1,7 +1,7 @@
 ---
 title: Make New event a filled button on Event Management (mobile#389)
-status: in-progress
-updated: 2026-11-17
+status: done
+updated: 2026-11-27
 created_by: eyyannnn
 updated_by: []
 owner: eyyannnn
@@ -10,6 +10,8 @@ owner: eyyannnn
 # Make New event a filled button on Event Management (mobile#389)
 
 ## Status and resume point
+
+- **Closed 2026-11-27 (eyyannnn):** status set to `done`. Every pull request below is merged into `staging` (checked on GitHub 2026-11-27). Phone checks and live-API checks are left to QA. Any follow-up ideas listed below are not part of this task.
 
 - **State:** in-progress. PR mobile#444 open against `staging`, not merged; waiting for review.
 - **Done so far:** New event is now a filled lime button with a plus icon, full width, and opens the event studio. Format, analyze and the related tests passed. (eyyannnn, 2026-11-17)
