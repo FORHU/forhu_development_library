@@ -1,7 +1,7 @@
 ---
 title: Every event has an assigned venue (epic api#477)
 status: active     # active until State is done, then archived
-updated: 2026-11-26
+updated: 2026-11-27
 created_by: rmValdez
 updated_by: [rmValdez]
 owner: rmValdez
@@ -29,7 +29,7 @@ owner: rmValdez
   - Decisions of 2026-11-26 recorded in [places-match-requests-stamps.md](../../requirements/places-match-requests-stamps.md); api#509 back to draft (on hold). Independent tasks: api#511 created, PRs api#512 and mobile#532; `CONTEXT.md` PR api#513; rebase comment on api#426. Found: direct venue bookings are live on web (decision says keep disabled; Q1) (rmValdez, 2026-11-26).
   - api#512, mobile#532 and api#513 merged to `staging`; api#511 closed, `Merged at staging` (rmValdez, 2026-11-26).
 - **Next steps:**
-  1. Merge api#515 (stamp venue optional again; deletion protection kept). Migrations already applied locally and on the shared staging database.
+  1. api#515 merged to `staging` 2026-11-26 (stamp venue optional again; deletion protection kept).
   2. #482 and this epic close only when api#522 (stamps per experience at a Venue or Place) is merged and verified; the Place work continues in [experiences-venue-or-place.md](experiences-venue-or-place.md) (epic api#517).
 - **Working branches:** library: `docs/rmValdez-foxpassport-workspace`; `fox-passport-republic-api`: `feat/venue-db-constraints` (PR #509, draft, on hold); earlier `feat/event-venue-required` from `staging` `bd51168` (pushed, clean, PR #504, ready for review); earlier branches merged and kept.
 - **PR mode:** `auto` (visibility: `ready`, from the project README)
