@@ -12,7 +12,7 @@ owner: rmValdez
 
 ## Status and resume point
 
-- **State:** blocked (upload key; mobile#514 merged)
+- **State:** in progress (original upload key recovered from Clyde, 2026-11-27; no reset needed unless his SHA-1 check fails. Release continues in [play-internal-release.md](play-internal-release.md))
 - **Done so far:**
   - Verified package name requirement on Google Play Console: updated `applicationId` and `namespace` to `com.forhu.foxpassport` (matching registered Play Console app entry).
   - Moved `MainActivity.kt` to `android/app/src/main/kotlin/com/forhu/foxpassport/MainActivity.kt` with package `com.forhu.foxpassport`.
@@ -25,15 +25,15 @@ owner: rmValdez
   - mobile#514 merged to `staging` and `main`. Bundle 1.0.0 (10) uploaded by hand and refused: Play expects SHA1 `9E:83:E0:B4…` (Joel, 2026-11-24), ours is `5C:95:07:5B…` (rmValdez, 2026-11-25).
   - Automated release: [play-internal-release.md](play-internal-release.md) (mobile#518).
 - **Next steps:**
-  1. Joel (Play Console admin) provides the original keystore from 2026-11-24, or resets the upload key with `upload_certificate.pem`.
-  2. Upload the bundle (same one after a reset; rebuilt with Joel's key otherwise).
+  1. Clyde confirms his keystore's SHA-1 starts `9E:83:E0:B4` and its alias (`keytool -list -v`). His key, set by him in `play-store` on 2026-11-27, stays the signing key; our `5C:95…` key is a fallback for an upload key reset only.
+  2. The first upload is the automated release (PR mobile#545, then `staging` to `main`); see [play-internal-release.md](play-internal-release.md).
 - **Working branches:**
   - Library: `docs/rmValdez-foxpassport-workspace`
   - Mobile: `chore/android-playstore-release-build` (merged, kept)
 - **PR mode:** `auto`
 - **Blockers and open questions:**
-  - Google Play upload key reset requires Admin permission on Google Play Console (Joel).
-- **Last verified:** 2026-11-25
+  - Clyde's SHA-1 and alias to confirm. An upload key reset (admin only) is needed only if his key isn't `9E:83…`.
+- **Last verified:** 2026-11-27
 
 ## Objective
 
