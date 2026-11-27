@@ -24,7 +24,7 @@ owner: rmValdez
 - **Next steps:**
   1. CI on PR #7 and api#534; the repository owners review and merge (never auto-merged); then #2 and api#533 close (merged to staging).
   2. Next issues, in order: #8 (Next 16 + Tailwind 4) and #9 (staging deploy, `republicevents.com`), then api#532, #3, #4, #5, #6 (table in epic #1).
-- **Working branches:** library: `docs/rmValdez-foxpassport-workspace`; `fox-passport-republic-partners-app`: `feat/template-foundation` (`569f1be`, pushed, clean, PR #7); `fox-passport-republic-api`: `docs/partners-role-model` (`b33e8c9`, pushed, clean, PR #534).
+- **Working branches:** library: `docs/rmValdez-foxpassport-workspace` (`f081cb4`, synced into `staging` by the library's `sync-workspace-knowledge` workflow as `a708315`; no library PR needed); `fox-passport-republic-partners-app`: `feat/template-foundation` (`569f1be`, pushed, clean, PR #7, CI passed); `fox-passport-republic-api`: `docs/partners-role-model` (`b33e8c9`, pushed, clean, PR #534).
 - **PR mode:** `auto` (visibility: `ready`, from the project README)
 - **Issues:** `fox-passport-republic-partners-app#2` (https://github.com/FORHU/fox-passport-republic-partners-app/issues/2) and `fox-passport-republic-api#533`, board `In progress`; epic #1 `In progress`; #3–#6, #8, #9, api#532 `To-Do`.
 - **Blockers and open questions:** none. One API, one database, one Better Auth confirmed (2026-11-27).
