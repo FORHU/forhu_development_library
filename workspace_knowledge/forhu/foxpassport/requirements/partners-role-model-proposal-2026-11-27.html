@@ -1,0 +1,1248 @@
+<!doctype html><html><head><!-- frame-runtime --><script>window.__FRAME_PREAMBLE={"v":1,"capabilities":{"artifact":"artifact.qX3cvjCP.js","assets":"assets.DblGe3uy.js","call":"call.CVoYmyGP.js","comments":"comments.JKEzJr0r.js","db":"db.DM2o29RC.js","desktop":"desktop.CXuIZ5Ts.js","dictation":"dictation.CVPpurMy.js","downloads":"downloads.D-I3pnXD.js","embed":"embed.vMwZNoAB.js","endpoints":"endpoints.BklHYiLS.js","files":"files.C9J360vx.js","mcp":"mcp.BUJKV3_8.js","network":"network.B5UA9Su4.js","paste":"paste.40xLJMHt.js","permissions":"permissions.D-Yk9Ucs.js","reads":"reads.B0yO7GRe.js","room":"room.DIwoe5_k.js","sample":"sample.D65_io2g.js","self":"artifact.qX3cvjCP.js","tts":"tts.qQVZyRWb.js","user":"user.BcLAVLEd.js"},"transforms":"_transforms.R35v8CiB.js","comments":"_comments.DDjwUq_M.js","translate":"_translate.C4pk4W1g.js"}                                                                                                                                                                        </script><script>(function(){"use strict";function or(t){return t==="cookie"||t==="query"?t:void 0}function ar(t){return typeof t=="number"&&Number.isSafeInteger(t)&&t>0?t:void 0}var Fn=3e5;function ir(t,e){try{const r=t("navigation")[0],o=[r.responseStart,r.redirectEnd-r.redirectStart,r.domContentLoadedEventStart,e(),r.connectEnd-r.domainLookupStart,r.responseStart-r.requestStart];r.requestStart>0||(o.length=4);for(let a=0;a<o.length;a++)if(o[a]>=0&&o[a]<=3e5)o[a]=o[a]|0;else{if(a<4)return;o.length=4}return o}catch{return}}var sr=["light","dark","system"];function lr(t){if(t===null||typeof t!="object")return!1;const e=t.__frame_init;return e!==null&&typeof e=="object"}function cr(t){return t!==null&&typeof t=="object"&&t.__frame_size_poke===!0}function ur(t){if(t===null||typeof t!="object")return!1;const e=t.__frame_host_visible;return e!==null&&typeof e=="object"&&typeof e.visible=="boolean"}function fr(t){if(t===null||typeof t!="object")return!1;const e=t.__frame_theme;if(e===null||typeof e!="object")return!1;const r=e.theme;return typeof r=="string"&&sr.includes(r)}var dr=["ok","empty","snapshot_error","snapshot_timeout","unclonable","oversize","unavailable","restore_error","withheld"],pr=["TypeError","RangeError","ReferenceError","SyntaxError","DataCloneError","QuotaExceededError","AbortError","TimeoutError","SecurityError","Error","other"];function hr(t){return typeof t=="string"&&pr.includes(t)?t:"other"}var mr=Object.freeze({until:null,now:!1}),vr="__claude_hot",yr="__claude_hot_in",_r=/^__claude_hot(?:_in)?(?::|$)/,tt=/^[0-9a-z]{1,32}$/,rt=t=>t===void 0?vr:"__claude_hot:"+t,Le=t=>t===void 0?yr:"__claude_hot_in:"+t;function gr(t,e){const r=[];for(let o=0;o<t.length;o++){const a=t.key(o);a!==null&&a!==e&&_r.test(a)&&r.push(a)}for(const o of r)t.removeItem(o)}function wr(t){try{const e=JSON.parse(t)?.tab;return typeof e=="string"&&tt.test(e)?e:void 0}catch{return}}function br(t){let e=null;try{e=Y(JSON.parse(t)?.hot)}catch{return null}return e===null||typeof e.k!="string"||!tt.test(e.k)?null:ye(e.g)?{k:e.k,g:e.g}:{k:e.k}}var In=262144,Er=5e3,St=/^[a-z0-9._:-]{1,64}$/,Sr=["none","hot-restart","hard-reload"],kr=["asset","doc","added","removed"],Rr=1500,Tr=/^[0-9a-f]{64}$/;function Y(t){return t!==null&&typeof t=="object"?t:null}function ye(t){return typeof t=="number"&&Number.isInteger(t)&&t>=0&&t<2**31}function kt(t){return t===void 0||typeof t=="number"&&Number.isFinite(t)}function Ar(t){return t===void 0||typeof t=="string"&&St.test(t)}function Rt(t){const e=Y(t);return e!==null&&(e.until===null||typeof e.until=="number"&&Number.isFinite(e.until))&&typeof e.now=="boolean"}function nt(t){const e=Y(t);return e!==null&&typeof e.ver=="string"&&e.ver.length<=128&&kt(e.seq)&&typeof e.handoff=="string"&&dr.includes(e.handoff)&&Ar(e.note)}function Tt(t){const e=Y(t);return e!==null&&ye(e.gen)&&(e.phase==="final"||e.phase==="pending")&&(e.from===null||nt(e.from))}function Or(t){const e=Y(t);return e!==null&&e.kv===1&&ye(e.gen)&&nt(e.from)&&Object.hasOwn(e,"data")}function Lr(t){const e=Y(t);return e!==null&&e.__frame_hot_snapshot===!0&&ye(e.gen)&&typeof e.timeoutMs=="number"&&e.timeoutMs>=0&&e.timeoutMs<=6e4&&(e.handoff===void 0||typeof e.handoff=="boolean")&&(e.deadline===void 0||Rt(e.deadline))&&kt(e.seq)&&(e.note===void 0||typeof e.note=="string")&&(e.key===void 0||typeof e.key=="string")}function Mr(t){const e=Y(t);return e!==null&&e.__frame_hot_start===!0&&ye(e.gen)&&nt(e.from)}function Pr(t){return typeof t=="string"&&t.length>=1&&t.length<=128}function At(t){return Y(t)!==null&&!Array.isArray(t)}function Nr(t){const e=Y(t);return e!==null&&e.__frame_cap_grant===!0&&typeof e.cap=="string"&&Pr(e.ver)&&(e.grant===void 0||At(e.grant))&&(e.budgets===void 0||At(e.budgets)&&Object.values(e.budgets).every(Number.isFinite))&&(e.brokerGen===void 0||ye(e.brokerGen))}function Cr(t){const e=Y(t);return e!==null&&e.__frame_cap_rewired===!0&&(e.caps===void 0||Array.isArray(e.caps)&&e.caps.every(r=>typeof r=="string"))&&(e.brokerGen===void 0||ye(e.brokerGen))}function Ke(t){const e=Y(t);return e!==null&&typeof e.ver=="string"&&e.ver.length<=128&&Number.isFinite(e.seq)}function Ot(t){if(t==null||typeof t=="string")return!0;const e=Y(t);return e!==null&&typeof e.doc=="string"&&typeof e.profile=="string"}function Fr(t){const e=Y(t);return e!==null&&typeof e.path=="string"&&kr.includes(e.kind)&&Ot(e.from)&&Ot(e.to)}function Ir(t){return t===null?null:Object.freeze(t.filter(Fr))}function Hr(t){const e=Y(t);return e!==null&&e.__frame_hot_update===!0&&Number.isFinite(e.id)&&Ke(e.from)&&Ke(e.to)&&(e.changed===null||Array.isArray(e.changed))&&Sr.includes(e.required)&&Rt(e.deadline)&&typeof e.verdictTimeoutMs=="number"&&e.verdictTimeoutMs>=0&&e.verdictTimeoutMs<=6e4&&(e.preflight===void 0||typeof e.preflight=="string"&&Tr.test(e.preflight))}function jr(t){const e=Y(t);return e!==null&&e.__frame_hot_readdress===!0&&Ke(e.from)&&Ke(e.to)}var _e=/^[\w.-]+\.js$/;function qr(t,e,r){return r?"inert":typeof e=="string"&&_e.test(e)?t?[e]:"inert":t?"inert":"framed"}var Lt=Object.freeze({[Symbol("claude.hot.restart")]:!0});function Mt(t,e){let r;try{r=t??sessionStorage}catch{return null}const o=rt(e?.k),a=Le(e?.k);let l=null;try{l=r.getItem(o)}catch{}try{r.removeItem(o)}catch{}try{gr(r,a)}catch{}let c=null;if(l!==null&&!(e!==null&&e.g===void 0))try{const d=JSON.parse(l);Or(d)&&(e===null||d.gen===e.g)&&(c=d)}catch{}if(c===null)try{r.removeItem(a)}catch{}return c}function Pt(){const t=/^\/_f\/([^/]{1,128})\//.exec(location.pathname);return t?t[1]:""}var Br=/^[^/\\?#]{1,128}$/,ot=t=>Br.test(t)&&t!=="."&&t!=="..";function Nt(t,e,r){const o=new URL(t),a="/_f/"+e+"/";if(!e||!o.pathname.startsWith(a)||!ot(r))return null;const l=o.search.slice(1).split("&").filter(c=>!/^__frame_t(?:=|$)/.test(c)).join("&");return o.origin+"/_f/"+r+"/"+o.pathname.slice(a.length)+(l?"?"+l:"")+o.hash}var ze="{}";function Me(t){if(!t)return null;const e={ver:t.ver,handoff:t.handoff};return t.seq!==void 0&&(e.seq=t.seq),t.note!==void 0&&(e.note=t.note),e}function Ct(t,e){return t!==null&&t.note===void 0&&e?.note!==void 0?{...t,note:e.note}:t}function Ft(t){const e=t?.k;return e!==null&&typeof e=="object"?e:void 0}function Dr(t,e,r,o=null){const a=setTimeout,l=clearTimeout,c=queueMicrotask,d=performance.now.bind(performance),N=new TextEncoder;let C=null,R=null;try{C=history,R=C.replaceState.bind(C)}catch{}const _=(...n)=>{try{console.warn(...n)}catch{}};let M=Pt(),A=null;try{A=sessionStorage}catch{}const w={storage:A,fetch:typeof fetch=="function"?fetch.bind(globalThis):null,entry:location.origin+location.pathname+location.search,ver:M,priors:[],key:o?.k};let I=o?.k;const H=typeof requestAnimationFrame=="function"?requestAnimationFrame:n=>a(()=>n(d()),16);let m=e?.data??{},Z=Me(e?.from),K=e?.gen??0,J=e!==null,B=!1,D=!1,W=null,ae=!1;const pe=new AbortController;let he=null,F=null,b=null,j=!1,z=()=>{};const $=new Promise(n=>{z=n});let ee=!1,be=!1,me=!1,s,h=null,g=null,T=!1,U=!1,q=!1,x=!1;const ie=n=>{for(const u of[rt(n),Le(n)])try{A?.removeItem(u)}catch{}},G=(n,u)=>{try{u!==null&&r.post(n,u)}catch{}},Ye=()=>q||=T&&(F===null||U),oe=()=>{const n={__frame_hot:!0,ready:F!==null,accept:b!==null,demand:!0};x=!q,x&&(n.booting=!0),ee&&(n.readData=!0),me&&(n.threw=!0),h?.assess&&(n.preflight=!0),G(n,W)};let Ie=!1,He=!1,ve=!1,se=0,je=!1;const qe=()=>{Ie||!ae||ve||(Ie=!0,G({__frame_reveal_hold:!0},"*"))},Be=()=>new Promise(n=>{let u,f=0;const y=O=>{if(u===void 0)u=O;else if(O!==u||++f>=8){n();return}try{H(y)}catch{n()}};try{H(y)}catch{n()}}),Ee=()=>{ve||(se=d()),ve=!0,G({__frame_reveal_ready:!0},"*")},Se=n=>{He||(He=!0,n.then(u=>{if(u===!1)return;let f=null;try{f=h?.settle?.()??null}catch{}return(f===null?Be():new Promise(y=>{a(y,50),Promise.resolve(f).then(y,y)}).then(Be)).then(Ee)}))},Je=()=>{if(je||!ve)return;je=!0;const n=()=>{try{h?.afterReveal?.()}catch{}};n(),Be().then(()=>{n(),Ee()})},ke=(n=!1)=>{if(j||F===null||!J||!D)return;j=!0;const u=F,f=m;c(()=>{let y;try{y=u(f)}catch(L){throw z(!1),L}let O=!1;try{O=typeof y?.then=="function"}catch{}if(!O){z(!0);return}Promise.resolve(y).then(()=>z(!0),L=>{z(!1),c(()=>{throw L})})}),Se(n?$:r.dcl.then(()=>$))},Re=n=>typeof n=="string"&&St.test(n)?n:void 0,le=n=>{const u={__frame_hot_restart:!0},f=Re(n?.note);f!==void 0&&(u.note=f),n?.required==="hard-reload"&&(u.required="hard-reload"),G(u,W)},De=Object.freeze({get data(){return D||(be=!0),!J&&!ee&&(ee=!0,D&&oe()),m},get from(){return Z},get gen(){return K},signal:pe.signal,snapshot(n){typeof n=="function"&&(he=n)},ready(n){typeof n!="function"||F!==null||(F=n,qe(),oe(),B&&G({__frame_hot_ready:!0,gen:K},W),ke())},accept(n){typeof n=="function"&&(b=n,oe())},restart(n){const u={note:n?.note,required:n?.required};if(D){le(u);return}const f=s;s={note:Re(f?.note)??u.note,required:f?.required==="hard-reload"||u.required==="hard-reload"?"hard-reload":void 0}}}),Ue=()=>{if(g===null||h===null||p>=0&&!re)return;const[n,u]=g;g=null;try{h.afterStart(n,u,ve?d()-se:void 0)}catch{}},Xe=(n,u,f)=>{n.then(y=>{y!==!1&&(g=[u,f],Ue())})},xe=n=>{e!==null&&be&&(ee=!0),m={},Z=null,K=0;try{A?.removeItem(Le(o?.k))}catch{}e!==null&&!n&&Se(r.dcl.then(()=>F!==null?$:void 0))},i=()=>{Se(r.dcl.then(()=>F!==null?$:void 0)),Xe(r.dcl,Ft(e),!1)};try{addEventListener("error",()=>{me||F!==null||(me=!0,oe())})}catch{}const v=()=>{a(()=>{!q&&Ye()&&x&&oe()},0)};try{T=document.readyState==="complete",T||addEventListener("load",()=>{T=!0,v()},{once:!0})}catch{T=!0}Ye(),$.then(()=>{U=!0,v()});let p=-1,E,te,V=!0,re=!1,_t,Qe=null;const gt=n=>{const u=Qe===null;Qe=V&&n[0]!=="withheld"?n:["withheld",n[1],ze];let f=n[0];if(V&&f!=="withheld"){const O={ver:M,handoff:f};E!==void 0&&(O.seq=E),te!==void 0&&(O.note=te);try{if(A===null)throw new Error("no storage");A.setItem(rt(I),'{"kv":1,"gen":'+p+',"from":'+JSON.stringify(O)+(_t!==void 0?',"k":'+JSON.stringify(_t):"")+',"data":'+(f==="ok"?n[2]:ze)+"}")}catch{f="unavailable"}}else{f="withheld",ie(I);try{h?.release?.()}catch{}}const y={__frame_hot_snapshotted:!0,gen:p,handoff:f,bytes:n[1]};n[3]!==void 0&&(y.errName=n[3]),G(y,W),u&&(f==="snapshot_error"||f==="unclonable"||f==="oversize")&&_("claude.hot: snapshot",f,n[3])},Te=n=>{try{return hr(n?.name)}catch{return"other"}},Ae=(n,u,f=0)=>gt(u===void 0?[n,f,ze]:[n,f,ze,Te(u)]),Rn=n=>{if(n.gen<=p)return;const u=p>=0;if(p=n.gen,E=n.seq,te=Re(n.note),typeof n.key=="string"&&tt.test(n.key)&&n.key!==I&&(ie(I),I=n.key),V&&=n.handoff!==!1,u){Qe!==null?gt(Qe):re&&G({__frame_hot_held:!0,gen:p},W);return}pe.abort();const f=Object.freeze({handoff:V,timeoutMs:n.timeoutMs,deadline:n.deadline??mr}),y=he,O=()=>{if(V)try{_t=h?.capture()}catch{}if(y===null){Ae("empty");return}let S=!1;const X=a(()=>{S||(S=!0,Ae("snapshot_timeout"))},Math.max(0,f.timeoutMs));Promise.resolve().then(()=>y(f)).then(Oe=>{if(S)return;S=!0,l(X);let ce;try{ce=JSON.stringify(Oe)}catch(wt){Ae("unclonable",wt);return}if(typeof ce!="string"){Ae("unclonable");return}let ue=ce.length;try{ue=N.encode(ce).length}catch{}if(ue>262144){Ae("oversize",void 0,ue);return}gt(["ok",ue,ce])},Oe=>{S||(S=!0,l(X),Ae("snapshot_error",Oe))})};let L=null;try{L=h?.holdForIme()??null}catch{}if(L===null)O();else{re=!0,G({__frame_hot_held:!0,gen:p},W);const S=()=>{re=!1,O()};L.then(S,S)}},Tn=n=>{if(!B||J||F===null||n.gen!==K)return;let u=null;try{u=Mt(A,o&&{k:o.k,g:n.gen})}catch{}if(u!==null&&u.gen!==n.gen){u=null;try{A?.removeItem(Le(o?.k))}catch{}}m=u?.data??{},Z=Ct(Me(u?.from??n.from),Me(n.from)),u!==null&&(K=u.gen),J=!0,B=!1,Xe($,Ft(u),!0),ke(!0)},er=n=>{const u=M,f=w.entry;let y="",O,L=null;try{if(y=location.href,O=C.state,L=Nt(y,u,n),L!==null)if(R(O,"",L),location.pathname.startsWith("/_f/"+n+"/"))L=location.href;else return{failed:"navigate event canceled"}}catch(S){return{failed:Te(S)}}M=w.ver=n,w.priors.push(u)>8&&w.priors.splice(1,1);try{w.entry=Nt(f,u,n)??f}catch{}return[L,u,f,y,O]},An=({from:n,to:u})=>{let f,y;if(!ot(u.ver))f="adopt_failed",y="not a version path segment";else if(u.ver===M)f="adopted";else if(!M||n.ver!==M)f="stale";else{const L=er(u.ver);"failed"in L?(f="adopt_failed",y=L.failed):f=L[0]===null?"adopt_skipped":"adopted"}y!==void 0&&_(`claude.hot: could not move this page's URL to its new version folder /_f/${u.ver}/ (${y})`);const O={__frame_hot_readdressed:!0,to:u.ver,at:M,outcome:f};G(O,W)};let Ze=0;const On=n=>{const u=b;if(u===null||n.id<=Ze)return;Ze=n.id;const f=h?.assess;if(n.preflight===void 0||f===void 0){tr(n,u);return}let y=!1;const O=X=>{y||(y=!0,l(S),n.id===Ze&&tr(n,u,X))},L=()=>O(f.timeout(n)),S=a(L,Rr+100);f.run(n,window).then(O,L)},tr=(n,u,f)=>{let y,O=!1,L=!1,S,X,Oe=null;const ce=P=>{if(L)return!1;if(S!==void 0&&S!==P)return _(`claude.hot: u.${P}() ignored - u.${S}() was called first`),!1;const fe=S===void 0;return S=P,fe},ue=P=>{S="restart",_(`claude.hot: ${P} - restarting`)},wt=()=>{if(!ce("adopt")||n.id!==Ze)return;const P=n.to.ver;if(et.required!=="none"){ue(`u.adopt() needs required 'none', it is '${et.required}'`);return}if(!ot(P)){ue("u.adopt() cannot address this version");return}if(!M||P===M)return;const fe=er(P);if("failed"in fe){X="adopt_failed",ue(`adopt_failed ${fe.failed}; URL not changed`);return}const[ne,Et,Pn,nr,Nn]=fe;ne===null?(X="adopt_skipped",_(`claude.hot: adopt_skipped - page already left /_f/${Et}/; URL not changed, update still applied`)):X="adopted",Oe=()=>{if(M===P){if(ne!==null)try{if(location.href!==ne)_("claude.hot: adopt_revert_skipped - update not applied; URL left where the page navigated");else{if(R(Nn,"",nr),location.href!==nr){_("claude.hot: adopt_revert_failed navigate event canceled - URL still at the new version");return}X="adopt_reverted",_("claude.hot: adopt_reverted - adopt() was called but the handler threw; URL restored")}}catch(Cn){_(`claude.hot: adopt_revert_failed ${Te(Cn)} - URL still at the new version`);return}M=w.ver=Et,w.entry=Pn,w.priors[w.priors.length-1]===Et&&w.priors.pop(),ne===null&&(X=void 0)}}},et=Object.freeze({from:{ver:n.from.ver,seq:n.from.seq},to:{ver:n.to.ver,seq:n.to.seq},changed:Ir(n.changed),required:n.required,deadline:n.deadline,adopt:wt,defer(){return ce("defer")&&et.deadline.now&&ue("u.defer() past the deadline"),Lt},restart(P){return ce("restart"),S==="restart"&&!L&&(y??=Re(P?.note),O||=P?.required==="hard-reload"),Lt},...f?.update}),Ln=(P,fe)=>{L=!0,P==="threw"?(Oe?.(),y??=Te(fe).toLowerCase()):S===void 0&&_(P==="timeout"?"claude.hot: accept handler did not answer in time - restarting":"claude.hot: accept handler settled without defer/restart/adopt - restarting");const ne={__frame_hot_verdict:!0,id:n.id};ne.verdict=P==="threw"||S===void 0||S==="restart"?"restart":S==="adopt"?"applied":"deferred",ne.verdict==="restart"&&(O&&(ne.required="hard-reload"),y!==void 0&&(ne.note=y)),X!==void 0&&(ne.verdict==="applied"||X!=="adopted")&&(ne.adopt=X),G(Object.assign(ne,f?.verdict),W)};let rr=!1;const bt=(P,fe)=>rr?!1:(rr=!0,l(Mn),Ln(P,fe),!0),Mn=a(()=>bt("timeout"),n.verdictTimeoutMs);Promise.resolve().then(()=>u(et)).then(()=>bt("settled"),P=>{!bt("threw",P)&&S==="adopt"&&le({note:Te(P).toLowerCase()}),_("claude.hot: accept",Te(P))})};try{t.hot===void 0&&Object.defineProperty(t,"hot",{value:De,writable:!1,configurable:!1,enumerable:!1})}catch{}return{hot:De,boot:w,afterConnect(){ae=!0,(e!==null||F!==null)&&qe()},onInit(n,u){W=u,D=!0;const f=Tt(n)?n:null;f?.phase==="final"&&e!==null&&e.gen===f.gen?(J=!0,Z=Ct(Z,Me(f.from)),i()):(B=f?.phase==="pending",xe(B),J=!B,K=f?.gen??0,Z=Me(f?.from)),oe(),x&&a(()=>{q||(q=!0,oe())},Er),B&&F!==null&&G({__frame_hot_ready:!0,gen:K},u),s!==void 0&&(le(s),s=void 0),ke()},onNoInit(){D=!0,xe(!1),J=!0,ke()},onShell(n){return n?.__frame_revealed===!0?(Je(),!1):Lr(n)?(Rn(n),!0):Mr(n)?(Tn(n),!0):Hr(n)?(On(n),!0):jr(n)?(An(n),!0):!1},attachExtras(n){h=n,Ue(),n.assess&&oe()},inSlot:()=>Le(I)}}var Ur=256;function at(t,e,r){for(const o of t)r(o)&&t.delete(o);t.size>=Ur&&!t.has(e)&&t.delete(t.values().next().value),t.add(e)}function Pe(t,e,r,o){try{const a=t[e];if(typeof a!="function")return;t[e]=function(...l){if(o){let d;try{d=o(this)}catch{}if(d!==void 0)return d}const c=a.apply(this,l);try{r?.(this)}catch{}return c}}catch{}}var xr=()=>{},it;function Kr(){if(it)return it;const t={media:new Set,contexts:new Set,wakeLocks:new Set,gate:null,refuse:null,onStart:null,onStop:null};it=t;const e=c=>t.gate?.(c),r=c=>{t.onStop?.(c)},o=window.HTMLMediaElement?.prototype;o&&(Pe(o,"play",c=>{at(t.media,c,d=>d.paused),t.onStart?.(c)},e),Pe(o,"pause",r));const a=window.AudioContext,l=window.AudioNode?.prototype;a&&l&&(Pe(l,"connect",c=>{const d=c.context;d instanceof a&&(at(t.contexts,d,N=>N.state==="closed"),t.onStart?.(d))}),Pe(a.prototype,"resume",void 0,e),Pe(a.prototype,"suspend",r));try{const c=window.WakeLock?.prototype,d=c?.request;c&&typeof d=="function"&&(c.request=function(...N){if(t.refuse)return t.refuse();const C=d.apply(this,N);return Promise.resolve(C).then(R=>{at(t.wakeLocks,R,_=>_.released),t.onStart?.(R)},xr),C})}catch{}return t}function zr(t){let e=window;for(let r=0;e.parent&&e.parent!==e&&r<8;r++)if(e=e.parent,t(e))return!0;return!1}function Wr(){let t=null;const e=()=>t??parent,r=o=>t?o===t:zr(a=>a===o);return{post(o,a){if(t){e().postMessage(o,a);return}let l=parent;for(let c=0;c<8&&(l.postMessage(o,a),!(!l.parent||l.parent===l));c++)l=l.parent},on(o){const a=l=>{const c=l.source;r(c)&&o(l.data,l.origin,l.isTrusted,()=>{t??=c})};return addEventListener("message",a),()=>removeEventListener("message",a)},port:o=>({post(a,l){if(l?.activation){e().postMessage(a,{targetOrigin:o,includeUserActivation:!0,...l.transfer&&{transfer:l.transfer}});return}if(l?.transfer){e().postMessage(a,o,l.transfer);return}e().postMessage(a,o)},on(a,l){const c=d=>{r(d.source)&&d.origin===o&&a(d.data,d)};return addEventListener("message",c,l),()=>removeEventListener("message",c,l)}})}}function $r(){const t={post:()=>{},on:()=>()=>{}};return{...t,port:()=>t}}var Gr=500,Vr=2e4,Yr="data-token-reads",Jr="data-frame-refused-watch",Xr="data-frame-unsupported",Qr=/(?:^|\s)stylesheet(?:\s|$)/i;function Zr(t,e){let r="";if(t instanceof HTMLScriptElement?r=t.src:t instanceof HTMLLinkElement&&Qr.test(t.rel)&&(r=t.href),!r)return null;try{const o=new URL(r);return o.origin===location.origin&&o.pathname.startsWith(e)?o.origin+o.pathname:null}catch{return null}}function en(t,e,r){if(!t||e!=="query")return;const o="/_f/"+t+"/";document.documentElement.setAttribute(Jr,"");const a=location.href,l=fetch,c=setTimeout,d={method:"HEAD",cache:"no-store",credentials:"same-origin"},N=w=>w.ok||w.status===304;let C=!1,R=!1;const _=()=>removeEventListener("error",A,!0),M=async w=>{const I=await l(w,d);if(N(I))R=!0;else if(I.status===403){const H=await l(a,d);if(N(H)){const m=(await l(w,d)).status;m===403?(R=!0,document.documentElement.setAttribute(Xr,""),r()):m<500&&(R=!0)}else H.status>=400&&H.status<500&&(R=!0)}},A=w=>{if(R||C)return;if(document.documentElement.hasAttribute(Yr)){R=!0,_();return}const I=Zr(w.target,o);I&&(C=!0,c(()=>{M(I).catch(()=>{}).finally(()=>{C=!1,R&&_()})},Gr))};addEventListener("error",A,!0),addEventListener("load",_,{once:!0}),c(_,Vr)}var It="__frame_scroll",Ht="__frame_scroll_framed",tn=150,rn=310,nn=160,on=3e4,jt="p,h1,h2,h3,h4,h5,h6,li,pre,blockquote,tr,dt,dd,figcaption,summary",qt=()=>innerWidth<=rn&&innerHeight<=nn,Bt=t=>{const e=document.createTreeWalker(t,NodeFilter.SHOW_TEXT);let r="";for(;r.length<600&&e.nextNode();)r+=e.currentNode.nodeValue.slice(0,600-r.length);const o=r.replace(/\s+/g," ").trim().slice(0,120);let a=2166136261;for(let l=0;l<o.length;l++)a=Math.imul(a^o.charCodeAt(l),16777619);return o.length>11?a>>>0||1:0},Dt=t=>{for(let e=t;e&&e!==document.scrollingElement;e=e.parentElement){const r=getComputedStyle(e).position;if(r==="fixed"||r==="sticky"||e!==t&&e.scrollTop)return!1}return!0},an=()=>{const t=[],e=[];try{for(let r=0;r<16;r++){const o=document.elementFromPoint(innerWidth/(r%2?4:2),innerHeight*(r>>1)/8+1);let a=o?.closest(jt)??o;for(;a&&!a.matches(jt)&&![...a.childNodes].some(c=>c.nodeType===3&&c.nodeValue?.trim());)a=a.parentElement;const l=a&&!e.includes(a)?Bt(a):0;l&&!t.some(c=>c[0]===l&&c[2]===a.tagName)&&Dt(a)&&(e.push(a),t.push([l,Math.round(a.getBoundingClientRect().top),a.tagName]))}}catch{}return t.sort((r,o)=>+(r[1]<0)-+(o[1]<0)),t.length?t.slice(0,3):void 0},sn=t=>{try{for(const[e,r,o]of t.a??[]){const a=document.getElementsByTagName(o);let l;for(let d=0;d<a.length&&a.length<5e3;d++)Bt(a[d])===e&&(l=l===void 0||l?.contains(a[d])?a[d]:null);const c=l?.getBoundingClientRect();if(c?.height&&l.checkVisibility?.()!==!1&&Dt(l)&&isFinite(r))return Math.max(0,Math.round(scrollY+c.top-r))}}catch{}return t.y};function ln(){try{const t=location.ancestorOrigins;return t&&(origin==="null"||t[0]!==origin)?{frame:null}:{frame:frameElement??null,nested:t&&t[1]===origin}}catch{return{frame:null}}}function cn(t){const e=t===void 0?It:It+":"+t,{frame:r,nested:o}=ln(),a=r!==null,l=()=>{try{return r.inert===!0||(o??!!r?.ownerDocument.defaultView?.frameElement)}catch{return!0}};let c;const d=()=>{if(c===void 0)try{c=location.pathname.replace(/^\/_f\/[^/]{1,128}\//,"")}catch{c=null}return c};let N;try{N=/^\/_f\/[^/]+\/(.*?)(index\.html)?$/.exec(location.pathname)?.[1]||void 0}catch{}let C=0,R=!1,_=!1,M=!1,A={y:0},w=null;const I=b=>{try{if(!a){sessionStorage.setItem(e,JSON.stringify({...b,p:N}));return}const j=d();j!==null&&!l()&&sessionStorage.setItem(Ht,JSON.stringify({...b,p:j}))}catch{}},H=b=>{if(clearTimeout(C),w===null)return;const j=w;w=null,I({y:j,a:b&&j>0?an():void 0})},m=()=>{if(R){R=!1;return}_=!0,w=scrollY,clearTimeout(C),C=setTimeout(H,tn,!0)};try{addEventListener("scroll",m,{passive:!0}),addEventListener("pagehide",()=>H())}catch{}let Z=!1;const K=()=>{if(a&&l())return null;const b=a?Ht:e;let j;try{j=sessionStorage.getItem(b)}catch{return null}if(j===null)return null;let z;try{z=JSON.parse(j)}catch{z=null}const{y:$,a:ee,p:be}=z??{};if(!(typeof $=="number"&&Number.isFinite($)&&$>=0)){try{sessionStorage.removeItem(b)}catch{}return null}if(be!==(a?d():N))return Z=!0,null;const me=s=>Array.isArray(s)&&typeof s[0]=="number"&&Number.isFinite(s[1])&&typeof s[2]=="string";return{y:$,a:Array.isArray(ee)&&ee.length<4&&ee.every(me)?ee:void 0}};let J=!1,B=-1;const D=b=>{try{const j=scrollY,z=sn(b);scrollTo({top:z,left:0,behavior:"instant"}),A=qt()?b:{y:z,a:b.a},M=!0,clearTimeout(C),w=null,I(A),B=scrollY,B!==j&&(R=!0);const $=z!==b.y&&document.readyState!=="complete";(B!==z||$)&&!J&&(J=!0,addEventListener("load",()=>{try{scrollY===B&&D(K()??A)}catch{}},{once:!0}))}catch{}},W=()=>{try{return!!location.hash}catch{return!0}};let ae=!1;const pe=()=>{try{if(ae||!qt())return;ae=!0;const b=Date.now(),j=()=>{try{removeEventListener("resize",j)}catch{}Date.now()-b>on||_||W()||D(K()??A)};addEventListener("resize",j)}catch{}};let he=!1,F=!1;return{short:()=>J,restore(){if(he)return;if(he=!0,!a&&!innerHeight&&addEventListener("resize",()=>document.readyState==="complete"&&document.querySelector(":target")?.scrollIntoView({behavior:"instant"}),{once:!0}),K()===null&&(a||Z)){I({y:0});return}if(W())return;const b=K();b!==null&&(D(b),pe())},promoted(){if(F||(F=!0,W()))return;const b=K();b!==null?(D(b),pe()):M&&D(A)}}}function un(t,e,r,o){let a=null;try{a=window.trustedTypes?.createPolicy("frame-runtime",{createScriptURL:N=>N})??null}catch{}const l=window.Worker,c=l?.prototype,d=Object.freeze({Worker:l,workerOn:c?.addEventListener,workerPost:c?.postMessage,workerTerminate:c?.terminate,fetch:window.fetch.bind(window),preventDefault:Event.prototype.preventDefault,now:Date.now,policy:a,origins:e});r(t).then(N=>N?.bootTopLevel?N.bootTopLevel(d,o):o.settle()).catch(()=>o.settle())}var Hn="modulepreload",jn=function(t){return"/"+t},qn={},Bn=function(e){return e.pathname.endsWith(".css")},Dn=function(e,r,o){if(r in e)return e[r];const a=o();if(!a){e[r]=void 0;return}const l=a.then(()=>{e[r]=void 0},c=>{throw e[r]=void 0,c});return e[r]=l,l},fn=function(e,r,o){let a=Promise.resolve();function l(c){const d=new Event("vite:preloadError",{cancelable:!0});if(d.payload=c,window.dispatchEvent(d),!d.defaultPrevented)throw c}return a.then(c=>{for(const d of c||[])d.status==="rejected"&&l(d.reason);return e().catch(l)})},dn=window===top,Ut=Object.getOwnPropertyDescriptor(window,"claude"),We=qr(dn,window.__FRAME_PREAMBLE?.topLevel,Ut?.writable===!1),st=typeof We=="object"&&We[0],k=st?$r():Wr();(function(){const t=Object.defineProperty,e=globalThis,r=["RTCPeerConnection","webkitRTCPeerConnection","RTCDataChannel","RTCIceCandidate","RTCSessionDescription","RTCRtpSender","RTCRtpReceiver"];let o=0;for(let a=0;a<r.length;a++){const l=r[a];try{t(e,l,{value:void 0,writable:!1,configurable:!1})}catch{try{delete e[l]}catch{}try{t(e,l,{value:void 0,writable:!1,configurable:!0})}catch{}}typeof e[l]=="function"&&o++}if(o&&We==="framed")try{k.post({__frame_rtc_lockdown_failed:o},"*")}catch{}})();var xt=1e4,pn=35e3,hn=2e3,lt=2e3,ct=Object.freeze([...window.__FRAME_PREAMBLE?.origins??["https://claude.ai","https://preview.claude.ai"]]),mn="https://*.";function Kt(t){for(const e of ct)if(e.endsWith(":*"))try{const r=new URL(t);if(`${r.protocol}//${r.hostname}:*`===e)return!0}catch{}else if(e.startsWith(mn)){if(vn(e.slice(10),t))return!0}else if(t===e)return!0;return!1}function vn(t,e){if(!/^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(t))return!1;let r;try{r=new URL(e)}catch{return!1}if(r.protocol!=="https:"||r.port!==""||r.origin!==e)return!1;const o=r.hostname;if(!o.endsWith(`.${t}`))return!1;const a=o.slice(0,o.length-t.length-1);return/^[a-z0-9-]+$/.test(a)}var Ne=Object.freeze({...window.__FRAME_PREAMBLE?.capabilities}),Ce=window.__FRAME_PREAMBLE?.transforms,ut=window.__FRAME_PREAMBLE?.comments,ft=window.__FRAME_PREAMBLE?.translate,$e=or(window.__FRAME_PREAMBLE?.cred),zt=(()=>{try{const[t]=performance.getEntriesByType("navigation"),e=t?.serverTiming?.find(r=>r.name==="frame-cred-exp");return e!==void 0&&/^\d{1,15}$/.test(e.description)?ar(Number(e.description)):void 0}catch{return}})();function Wt(t){return fn(()=>import("/_runtime/"+t),void 0)}var Ge=new Set,$t=setTimeout,yn=fetch,_n=AbortController,gn=800+800*Math.random(),wn=3e3,Ve=null,Gt=new Map;function bn(t,e){let r=Gt.get(t);return r||Gt.set(t,r=En(t,e)),r}function En(t,e){if(Ve?.has(t))return Promise.resolve("csp");if(navigator.onLine===!1)return Promise.resolve("offline");const r=new _n;let o=!1;return $t(()=>{o=!0,r.abort()},wn),yn("/_runtime/"+t,{signal:r.signal}).then(a=>(r.abort(),a.ok?/javascript/i.test(a.headers.get("content-type")??"")?e instanceof Error&&/:\d+:\d+\)?$/m.test(e.stack??"")?"eval":"served":"mime":"http"),()=>o?"timeout":Ve?.has(t)?"csp":"net")}function ge(t){if(!Ve){const e=Ve=new Set;try{document.addEventListener("securitypolicyviolation",r=>{const o=/\/_runtime\/([^/?#]+)/.exec(r.blockedURI);o&&r.disposition!=="report"&&e.add(o[1])})}catch{}}return Wt(t).catch(()=>new Promise(e=>$t(e,gn)).then(()=>Wt(t+"?r=1")).then(e=>(e!==void 0&&Ge.add(t),e)))}function Vt(t,e,r){return{contract:t.contract,changes:new Set(t.changes??[]),flags:new Set(t.flags??[]),capabilities:t.capabilities??{},capBudgets:t.capBudgets??{},brokerGen:t.brokerGen,transforms:new Map,shellOrigin:e,shell:r,mount:yt,pipe:()=>({wrap:(o,a)=>(...l)=>{try{return a(...l)}catch(c){return Promise.reject(c)}}})}}var we=null,Q=null;function Yt(t,e,r){try{Object.defineProperty(t,e,{value:r,writable:!1,configurable:!1,enumerable:!0})}catch{try{Object.defineProperty(t,e,{value:r,writable:!1,configurable:!0,enumerable:!0})}catch{}}}var dt=!1;function Jt(t){if(t.hostBackground===!0)return 0;const e=t.hostBackgroundPaceMs;return typeof e=="number"&&e>0&&e<1/0?e:void 0}function Xt(t){const e=document.documentElement;t==="light"||t==="dark"?(e.dataset.theme=t,e.style.colorScheme=t,dt=!0):dt&&(delete e.dataset.theme,e.style.colorScheme="",dt=!1)}var de=new Map,Sn=(t,e)=>Array.isArray(t)&&t.includes(e),pt=null;function ht(){let t;const e={u:new Promise(r=>{t=r}),r:r=>{e.done=!0,t(r)},done:!1,nulled:!1};return e}function Fe(t,e){t.nulled=!0,t.ver=e,t.r(null)}function mt(t,e){for(const[r,o]of de)o.done||(e&&o.asked?e(r,o):Fe(o,t))}function Qt(){for(const t of de.values())if(t.asked&&!t.done)return!0;return!1}var kn=Object.freeze(Object.assign(Object.create(null),{call:Function.prototype.call,apply:Function.prototype.apply,bind:Function.prototype.bind})),vt=!1,yt=(t,e)=>{let r=de.get(t);if(r?.nulled&&vt)r=ht(),de.set(t,r);else if(!r||r.done){r?.nulled&&Q&&k.post({__frame_cap_telemetry:{kind:"cap-load-error",cap:t,phase:"install"}},Q);return}const o=typeof e=="function"?Object.setPrototypeOf(e,kn):Object.assign(Object.create(null),e);typeof o.then=="function"&&delete o.then,r.want=void 0,r.r(Object.freeze(o))};function Zt(){const t=Ut?.value??{};Yt(window,"claude",t);for(const e of Object.keys(Ne)){if(t[e]!==void 0){Yt(t,e,t[e]);continue}de.set(e,ht())}if(t.use===void 0){const e=r=>{if(typeof r!="string"||!Object.hasOwn(Ne,r))return Promise.resolve(null);let o=de.get(r);return o?(pt&&(o.nulled||o.want!==void 0)&&(o=pt(r,o)),o.asked=!0,o.u):Promise.resolve(t[r]??null)};try{Object.defineProperty(t,"use",{value:e,writable:!0,configurable:!0,enumerable:!1})}catch{}}return t}if(We==="framed"){let t;const e=Ce&&_e.test(Ce)?ge(Ce).catch(s=>{t={f:Ce,e:s}}):Promise.resolve(void 0),r=s=>{if(s.type==="auxclick"&&s.button!==1)return;const h=s.target,g=h&&h.closest?h.closest("a[href],area[href]"):null;if(!g)return;const T=g.getAttribute("href");if(!T)return;let U;try{U=new URL(T,document.baseURI)}catch{return}if((U.protocol==="http:"||U.protocol==="https:")&&U.origin!==location.origin){s.preventDefault();const q=(g.getAttribute("target")??"").toLowerCase(),x=s.type==="auxclick"||s.metaKey||s.ctrlKey||s.shiftKey||s.altKey||!["","_self","_top","_parent"].includes(q);k.post({__frame_nav:!0,url:U.href,newTab:x},"*")}};addEventListener("click",r,!0),addEventListener("auxclick",r,!0);const o={},a=s=>{s.isTrusted&&(o.pointer=!0)},l=s=>{s.isTrusted&&(o.click=!0)};addEventListener("pointermove",a,{capture:!0,passive:!0}),addEventListener("click",l,{capture:!0,passive:!0});const c={cb:null};addEventListener("keydown",s=>c.cb?.(s),!0);const d={cb:null};addEventListener("keydown",s=>d.cb?.(s));const N=Kr();e.then(s=>s?.installEscapeForward?.(c,h=>{Q&&k.post(h,Q)})),e.then(s=>{try{s?.installFocusKeep?.()}catch{}}),e.then(s=>{try{s?.installLightDark?.()}catch{}}),e.then(s=>{if(!s?.wireNav)return;const h=k.port("*");s.wireNav(h,()=>m&&Object.hasOwn(m,"nativeNewTab")?m.nativeNewTab:void 0),removeEventListener("click",r,!0),removeEventListener("auxclick",r,!0),removeEventListener("pointermove",a,!0),removeEventListener("click",l,!0),s.wireEngagement?.(o,h,N)});let C=null;try{C=cn(wr(window.name))}catch{}const R=document.readyState==="loading"?new Promise(s=>document.addEventListener("DOMContentLoaded",()=>s(),{once:!0})):Promise.resolve();let _="dcl",M=!1;R.then(()=>{M=!0});let A=null,w=null;try{w=br(window.name),A=Mt(null,w)}catch{}const I=Zt();let H=null;try{H=Dr(I,A,{post:(s,h)=>k.post(s,h),dcl:R},w)}catch{}e.then(s=>{try{H&&s?.installHotExtras?.(H)}catch{}});let m=null,Z=null,K=0;const J=k.on((s,h,g,T)=>{Kt(h)&&lr(s)&&(T(),m=s.__frame_init,Q=h,J(),clearTimeout(K),Z?.())});if($e){const s=zt===void 0?{__frame_cred:$e}:{__frame_cred:$e,exp:zt};for(const h of ct)try{h.includes("*")||k.post(s,h)}catch{}}k.post({__frame_connect:!0},"*");try{H?.afterConnect()}catch{}const B=setTimeout,D=clearTimeout,W=()=>new Promise(s=>B(s,0));let ae=()=>NaN,pe=()=>[];try{ae=performance.now.bind(performance),pe=performance.getEntriesByType.bind(performance)}catch{}let he=0,F=null;const b=()=>{try{k.post({__frame_alive:!0},"*"),F&&!m&&!M&&!Qt()&&ae()<pn&&(F(),k.post({__frame_init_wait:!0},"*"))}catch{}he=B(b,hn)},j=()=>D(he);addEventListener("load",j,{once:!0});const z=new Promise(s=>{Z=s,F=()=>{D(K),K=B(()=>{F=null,J(),s()},xt)},F()});b();const $=new WeakSet;addEventListener("error",s=>{s.target&&$.add(s.target)},!0);try{en(Pt(),$e,()=>{e.then(s=>{try{s?.drawRefusedNotice?.()}catch{}})})}catch{}const ee=()=>{let s=[];try{s=[...document.querySelectorAll("link[rel~=stylesheet]:not([rel~=alternate])")].filter(g=>!g.sheet&&!g.disabled&&!$.has(g)&&g.getAttribute("href")&&URL.canParse(g.href)&&(!g.media||matchMedia(g.media).matches))}catch{}let h=s.length;return h===0?Promise.resolve():new Promise(g=>{try{const T=lt-ae();T>0&&(_="sheets");const U=B(g,T>0?T<lt?T:lt:0),q=()=>{--h===0&&(D(U),g())};for(const x of s)x.addEventListener("load",q,{once:!0}),x.addEventListener("error",q,{once:!0})}catch{g()}})};R.then(()=>{try{C?.restore()}catch{}});const be=Promise.all([z,R,e]).then(s=>{if(!m||!Q)return;const h=Jt(m),g=m.hostOverlays===!0;if(!g&&!h)return;const T=s[2],U=ie=>{try{return ie?.()===!0}catch{return!1}},q={cover:U(T?.declaresCover),...m.hostSides===!0&&{sides:U(T?.declaresSides)},...T?.answerLayoutCheck&&{checks:!0},...U(T?.declaresNoJump)&&{noJump:!0}};if(g&&k.post({__frame_layout:q},Q),h===void 0)return;const x=Q;return W().then(ee).then(()=>{try{T?.watchBackground?.(ie=>k.post({__frame_layout:{...q,background:ie}},x),h)}catch{}})}),me={cb:null};k.on((s,h)=>{if(Kt(h)&&cr(s)){try{C?.promoted()}catch{}me.cb?.()}}),z.then(async()=>{if(!m||!Q){mt();try{H?.onNoInit()}catch{}return}if(Xt(m.theme),m.hostVisible===!1&&e.then(i=>i?.applyHostVisible?.(!1,N)),m.hostKeys!==void 0){const i=Q,v=m.hostKeys;e.then(p=>p?.installHostKeyForward?.(d,v,E=>k.post(E,i),k.port(i)))}try{H?.onInit(m.hot,Q)}catch{}const s=Q,h=k.port(s),g=(i,v)=>k.post({__frame_cap_telemetry:{kind:"cap-load-error",cap:i,phase:v}},s),T=(i,v,p)=>{new Promise(E=>E(bn(v,p))).then(E=>g(i,E),()=>g(i))},U=i=>k.post({__frame_cap_recovered:{cap:i}},s);let q=m.brokerGen;const x=()=>H?.boot.ver??"",ie=x(),G=(i,v)=>{const p=x();D(v.t),v.sent=!0,v.want=p,v.t=B(()=>{v.done||(v.sent=!1,Fe(v,p))},xt),k.post({__frame_cap_want:!0,cap:i,ver:p},s)},Ye=(i,v)=>{const p=de.get(i.cap),E=Ne[i.cap];if(!v||!p||p.done||p.want!==i.ver||!_e.test(E))return;if(D(p.t),p.want=void 0,q=i.brokerGen??q,i.ver!==x()){G(i.cap,p);return}if(!i.grant||i.cap==="network"){Fe(p,i.ver);return}const te=we,V=we={...te,capabilities:{...te.capabilities,[i.cap]:i.grant},capBudgets:{...te.capBudgets,[i.cap]:{...te.capBudgets[i.cap],...i.budgets}}};ge(E).then(re=>{Ge.has(E)&&U(i.cap),V.brokerGen=q,vt=!0;try{re?.install?.(V)}catch{g(i.cap,"install")}finally{vt=!1}},re=>T(i.cap,E,re)).then(()=>{p.done||Fe(p,i.ver)})};let oe=!1,Ie=!1;k.on((i,v,p)=>{if(v!==s)return;try{if(H?.onShell(i))return}catch{}if(fr(i)&&Xt(i.__frame_theme.theme),Nr(i)&&Ye(i,p),p&&Cr(i)&&(q=i.brokerGen??q),ur(i)){const V=i.__frame_host_visible.visible;e.then(re=>re?.applyHostVisible?.(V,N))}i?.__frame_native_new_tab_off&&delete m?.nativeNewTab,i?.__frame_layout_check&&e.then(V=>V?.answerLayoutCheck?.(i,re=>k.post({__frame_layout_verdict:re},s)));const E=i?.__fc_mode;E&&typeof E=="object"&&!oe&&ut&&_e.test(ut)&&(oe=!0,ge(ut).then(V=>V.install?.(s,E.on===!0,h)).catch(()=>{}));const te=i?.__ft_cmd;te&&typeof te=="object"&&!Ie&&ft&&_e.test(ft)&&(Ie=!0,ge(ft).then(V=>V.install?.(s,te,h)).catch(()=>{}))});const He=Object.keys(m.capabilities??{}),ve=He.filter(i=>Object.hasOwn(Ne,i)).map(i=>[i,Ne[i]]).filter(i=>typeof i[1]=="string"&&_e.test(i[1])),se=s;let je=!1,qe=()=>{};const Be=new Promise(i=>{qe=()=>{je=!0,i()}}),Ee=()=>(je||(_="caps"),Be),Se=A!==null||Tt(m.hot)||m.hostVisible===!1||m.hostOverlays===!0;M&&(_="init");const Je=Jt(m)!==void 0,ke=R.then(()=>(Je&&Ee(),Je?be:void 0)).then(()=>Se?Ee():W()).then(ee).then(()=>{let i=!0;try{i=Se||Qt()}catch{}return i?Ee():void 0}).then(()=>{j();const i=ir(pe,ae);let v=!1;try{v=!C?.short()&&!location.hash&&!document.querySelector("iframe,video,object,embed")&&![...document.querySelectorAll("script")].some(p=>p.src&&p.async)&&[...document.querySelectorAll("img")].every(p=>p.complete)}catch{}k.post(i?{__frame_ready:!0,nav:i,gate:_,steady:v}:{__frame_ready:!0,gate:_,steady:v},se),e.then(p=>{p?.installSizeReporter?.(se,me,h),p?.installPaintReporter?.(h),p?.installDrawnReporter?.(h,m?.drawnAtRest===!0)}),e.then(p=>{try{p?.installTabStop?.(E=>k.post(E,se))}catch{}})}),Re=await Promise.allSettled(ve.map(([,i])=>ge(i))),le=await e;if(le?.buildBoot||(t?T("_transforms",t.f,t.e):g("_transforms")),le?.buildBoot)try{we=le.buildBoot(m,le.TRANSFORMS??{},{shellOrigin:se,mount:yt,shell:h},i=>k.post({__frame_cap_telemetry:i},se))}catch{g("_transforms","install"),we=Vt(m,se,h)}else we=Vt(m,se,h);le?.buildBoot&&Ge.has(Ce??"")&&U("_transforms");const De=we;De.brokerGen=q;try{le?.installAnchorMirror?.(h)}catch{}Re.forEach((i,v)=>{const[p,E]=ve[v];if(i.status!=="fulfilled"){T(p,E,i.reason);return}Ge.has(E)&&U(p);try{i.value?.install?.(De)}catch{g(p,"install")}});const Ue=m.capWants===!0,Xe=m.usable,xe=i=>!!x()&&Sn(Xe,i)&&!He.includes(i);Ue&&(pt=(i,v)=>{const p=x();if(!p)return v;if(!v.nulled)return v.want!==p&&G(i,v),v;if(p===v.ver&&(v.sent||!xe(i)))return v;const E=ht();return de.set(i,E),G(i,E),E}),mt(ie,Ue?(i,v)=>x()!==ie||xe(i)?G(i,v):Fe(v,ie):void 0),qe(),await ke})}else st&&(Zt(),un(st,ct,ge,{settle:mt,mount:yt}))})();</script><!-- /frame-runtime --><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Partners Role Model</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: an engineering spec sheet. One swimlane per role on a drafting stage, an inspector beside it, a current/proposed switch, reference tables below. */
+:root {
+  --bg: #F3F5F8;
+  --surface: #FFFFFF;
+  --ink: #17202C;
+  --muted: #566273;
+  --faint: #7D8A9C;
+  --line: #CDD4DE;
+  --grid: #DFE4EB;
+  --wire: #6A7789;
+  --add: #0E7490;
+  --add-bg: #DDF3F8;
+  --c-cit: #4A5A70;
+  --c-venue: #2563B8;
+  --c-event: #B03A68;
+  --c-prov: #0B7A70;
+  --c-coord: #6B4BB8;
+  --c-inv: #A35F00;
+  --c-admin: #3E4654;
+  --c-money: #2E7D32;
+  --risk: #B9361F;
+  --risk-bg: #FBE8E3;
+  --warn: #8A5A00;
+  --warn-bg: #FCF1DC;
+  --f-sans: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0E131A; --surface: #151C26; --ink: #E3E9F1; --muted: #9AA7B8; --faint: #6F7C8E;
+    --line: #2E3A4B; --grid: #1C2530; --wire: #8391A4; --add: #22D3EE; --add-bg: #0F2F38;
+    --c-cit: #A6B5CA; --c-venue: #74A2EE; --c-event: #EE7DA8; --c-prov: #43C3B5; --c-coord: #A994F2;
+    --c-inv: #F2AA45; --c-admin: #B4BDCA; --c-money: #6CC673;
+    --risk: #F2806A; --risk-bg: #3A1D18; --warn: #F2C46A; --warn-bg: #33270F;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0E131A; --surface: #151C26; --ink: #E3E9F1; --muted: #9AA7B8; --faint: #6F7C8E;
+  --line: #2E3A4B; --grid: #1C2530; --wire: #8391A4; --add: #22D3EE; --add-bg: #0F2F38;
+  --c-cit: #A6B5CA; --c-venue: #74A2EE; --c-event: #EE7DA8; --c-prov: #43C3B5; --c-coord: #A994F2;
+  --c-inv: #F2AA45; --c-admin: #B4BDCA; --c-money: #6CC673;
+  --risk: #F2806A; --risk-bg: #3A1D18; --warn: #F2C46A; --warn-bg: #33270F;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--f-sans); font-size: 15px; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 40px 64px;
+}
+.wrap { max-width: 1120px; margin: 0 auto; display: grid; gap: 56px; }
+.wide { max-width: 1720px; margin: 0 auto; width: 100%; }
+h1, h2, h3, h4 { margin: 0; text-wrap: balance; }
+p { margin: 0; }
+code, .mono { font-family: var(--f-mono); font-size: 0.9em; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--c-venue); outline-offset: 2px; }
+
+.t-cit { --tone: var(--c-cit); } .t-venue { --tone: var(--c-venue); } .t-event { --tone: var(--c-event); }
+.t-prov { --tone: var(--c-prov); } .t-coord { --tone: var(--c-coord); } .t-inv { --tone: var(--c-inv); }
+.t-admin { --tone: var(--c-admin); } .t-money { --tone: var(--c-money); }
+
+/* ---------- Header ---------- */
+.eyebrow { font-family: var(--f-mono); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px 14px; }
+.eyebrow span + span::before { content: "/"; margin-right: 14px; color: var(--faint); }
+header.top { display: grid; gap: 14px; }
+header.top h1 { font-size: clamp(28px, 4vw, 40px); font-weight: 600; letter-spacing: -0.015em; line-height: 1.15; }
+header.top .lede { max-width: 70ch; color: var(--muted); font-size: 16px; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.fact { padding: 18px 20px 20px 0; display: grid; gap: 6px; align-content: start; min-width: 0; }
+.fact + .fact { padding-left: 20px; border-left: 1px solid var(--line); }
+.fact .k { font-family: var(--f-mono); font-size: 11.5px; color: var(--faint); letter-spacing: 0.05em; }
+.fact h3 { font-size: 16.5px; font-weight: 600; }
+.fact p { color: var(--muted); font-size: 14px; }
+@media (max-width: 1040px) { .fact + .fact { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); } }
+
+/* ---------- Sections ---------- */
+.sec { display: grid; gap: 18px; }
+.sec-head { display: grid; gap: 6px; }
+.sec-head .num { font-family: var(--f-mono); font-size: 12px; color: var(--faint); letter-spacing: 0.06em; text-transform: uppercase; }
+.sec-head h2 { font-size: 22px; font-weight: 600; letter-spacing: -0.01em; }
+.sec-head p { color: var(--muted); max-width: 74ch; font-size: 14.5px; }
+
+/* ---------- Mode switch ---------- */
+.modebar { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; padding: 12px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+.modebar .seg button { padding: 10px 16px; font-size: 14px; }
+.modebar .seg button[data-m="proposed"][aria-pressed="true"] { background: var(--add-bg); color: var(--add); }
+.modebar p { font-size: 13.5px; color: var(--muted); flex: 1 1 320px; min-width: 0; }
+.modebar p b { color: var(--ink); font-weight: 600; }
+
+/* ---------- Toolbar ---------- */
+.toolbar { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; }
+.tool-group { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.tool-group .lbl { font-family: var(--f-mono); font-size: 11.5px; color: var(--faint); text-transform: uppercase; letter-spacing: 0.06em; }
+.seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: var(--surface); }
+.seg button { font: 500 13px/1 var(--f-sans); color: var(--muted); background: transparent; border: 0; padding: 9px 12px; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; }
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button[aria-pressed="true"] { color: var(--ink); background: color-mix(in srgb, var(--ink) 8%, var(--surface)); }
+.seg button .sw { width: 9px; height: 9px; border-radius: 2px; background: var(--tone); }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 12.5px; color: var(--muted); align-items: center; }
+.legend .it { display: inline-flex; align-items: center; gap: 8px; }
+.legend svg { overflow: visible; }
+.legend .p-only { display: none; }
+body.proposed .legend .p-only { display: inline-flex; }
+
+/* ---------- Explorer ---------- */
+.explorer { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 16px; align-items: start; }
+@media (max-width: 1080px) { .explorer { grid-template-columns: minmax(0, 1fr); } }
+.stage { border: 1px solid var(--line); border-radius: 8px; background: var(--bg); overflow: auto; position: relative; max-height: 86vh; min-width: 0; }
+body.proposed .stage { border-color: color-mix(in srgb, var(--add) 55%, var(--line)); }
+.sizer { position: relative; }
+.canvas { position: absolute; left: 0; top: 0; transform-origin: 0 0; background-image: radial-gradient(var(--grid) 1.1px, transparent 1.2px); background-size: 18px 18px; }
+.band { position: absolute; left: 0; right: 0; background: color-mix(in srgb, var(--tone) 5%, transparent); border-top: 1px dashed color-mix(in srgb, var(--tone) 30%, transparent); }
+.lane-tag { position: absolute; left: 0; width: 44px; display: grid; place-items: center; }
+.lane-tag span { writing-mode: vertical-rl; transform: rotate(180deg); font-family: var(--f-mono); font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--tone); white-space: nowrap; }
+.family { position: absolute; left: 4px; border: 2px dashed var(--add); border-radius: 10px; pointer-events: none; }
+.family span { position: absolute; top: -13px; right: 18px; background: var(--add-bg); color: var(--add); font: 600 11.5px/1 var(--f-mono); padding: 6px 9px; border-radius: 4px; letter-spacing: 0.03em; }
+.colhead { position: absolute; top: 18px; font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--faint); border-bottom: 1px dashed var(--line); padding-bottom: 6px; }
+svg.wires { position: absolute; inset: 0; overflow: visible; pointer-events: none; }
+.wire path.ln { fill: none; stroke: var(--wire); stroke-width: 1.15; opacity: .7; }
+.wire.dep path.ln { stroke-dasharray: 6 4; }
+.wire path.hd { fill: none; stroke: var(--wire); stroke-width: 1.15; stroke-linejoin: round; opacity: .7; }
+.wire path.tri { fill: var(--surface); stroke: var(--wire); stroke-width: 1.4; stroke-linejoin: round; }
+.wire path.dm { fill: var(--wire); stroke: var(--wire); stroke-width: 1; opacity: .8; }
+.wire.add path.ln, .wire.add path.hd { stroke: var(--add); stroke-width: 2; opacity: 1; }
+.wire.add path.tri { stroke: var(--add); stroke-width: 2; }
+.wire.gone path.ln, .wire.gone path.hd { stroke: var(--risk); stroke-dasharray: 3 4; opacity: .5; }
+.wire.gone path.dm { fill: none; stroke: var(--risk); opacity: .5; }
+.wl, .wm { position: absolute; font-family: var(--f-mono); white-space: nowrap; pointer-events: none; line-height: 1.25; opacity: 0; }
+.wl { font-size: 11px; background: var(--surface); color: var(--ink); padding: 1px 5px; border-radius: 3px; border: 1px solid var(--line); }
+.wl.add { opacity: 1; color: var(--add); border-color: color-mix(in srgb, var(--add) 50%, var(--line)); background: var(--add-bg); font-weight: 600; }
+.wm { font-size: 10.5px; color: var(--muted); }
+
+.cls { position: absolute; width: 248px; background: var(--surface); border: 1px solid color-mix(in srgb, var(--tone) 45%, var(--line)); border-radius: 3px; font-size: 12px; cursor: pointer; transition: opacity .18s ease, box-shadow .18s ease; box-shadow: 0 1px 0 color-mix(in srgb, var(--ink) 6%, transparent); }
+.cls.chg { border: 2px solid var(--add); }
+.cls.ret { opacity: .55; border: 2px dashed var(--risk); }
+.cls.ret .badge { background: var(--risk); }
+.cls.hot, .cls.sel { box-shadow: 0 0 0 2px color-mix(in srgb, var(--tone) 60%, transparent); }
+.cls:focus-visible { outline: 2px solid var(--tone); outline-offset: 2px; }
+.cls header { position: relative; padding: 7px 10px; text-align: center; display: grid; gap: 1px; background: color-mix(in srgb, var(--tone) 12%, var(--surface)); border-bottom: 1px solid color-mix(in srgb, var(--tone) 35%, var(--line)); }
+.cls.role header { background: color-mix(in srgb, var(--tone) 24%, var(--surface)); }
+.badge { position: absolute; top: -9px; right: 8px; font: 600 9.5px/1 var(--f-mono); letter-spacing: 0.06em; padding: 4px 6px; border-radius: 3px; background: var(--add); color: var(--surface); }
+.cls .st { font-family: var(--f-mono); font-size: 10.5px; color: var(--tone); }
+.cls h3 { font-size: 14px; font-weight: 600; line-height: 1.25; overflow-wrap: anywhere; }
+.cls .sub { font-size: 11px; color: var(--muted); line-height: 1.35; }
+.cp { padding: 6px 10px 8px; display: grid; gap: 3px; }
+.cp + .cp { border-top: 1px solid var(--line); }
+.cp h4 { font-family: var(--f-mono); font-size: 9.5px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--faint); }
+.cp ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 1px; }
+.cp li { font-family: var(--f-mono); font-size: 11px; line-height: 1.5; display: flex; gap: 6px; align-items: baseline; }
+.cp li .tx { min-width: 0; overflow-wrap: anywhere; }
+.cp li .n { color: var(--ink); }
+.cp li .t { color: var(--muted); }
+.cp li.more { color: var(--faint); font-family: var(--f-sans); font-size: 11px; }
+.cp li.nw .n, .cp li.nw .t { color: var(--add); }
+.cp.perm li::before { content: "+"; color: var(--tone); font-weight: 600; }
+.cp.perm li.inh::before { content: "\21B3"; color: var(--add); }
+.cp.perm li.inh { color: var(--add); }
+.cp .none { font-size: 11.5px; color: var(--muted); }
+.cp.con { background: color-mix(in srgb, var(--risk) 6%, var(--surface)); }
+.cp.con p { font-family: var(--f-mono); font-size: 11px; color: var(--risk); }
+.flag { display: inline-grid; place-items: center; min-width: 16px; height: 16px; padding: 0 3px; border-radius: 3px; font: 600 10.5px/1 var(--f-mono); text-decoration: none; flex: none; align-self: center; color: var(--risk); background: var(--risk-bg); border: 1px solid color-mix(in srgb, var(--risk) 45%, transparent); }
+.flag.lo { color: var(--warn); background: var(--warn-bg); border-color: color-mix(in srgb, var(--warn) 45%, transparent); }
+
+.canvas.focusing .cls:not(.on) { opacity: 0.16; }
+.canvas.focusing .wire:not(.on) { opacity: 0.06; }
+.canvas.focusing .wire.on path.ln, .canvas.focusing .wire.on path.hd { stroke: var(--ink); stroke-width: 1.7; opacity: 1; }
+.canvas.focusing .wire.add.on path.ln, .canvas.focusing .wire.add.on path.hd, .canvas.focusing .wire.add.on path.tri { stroke: var(--add); stroke-width: 2.2; }
+.canvas.focusing .wire.on path.dm { fill: var(--ink); stroke: var(--ink); opacity: 1; }
+.canvas.focusing .wl.on, .canvas.focusing .wm.on { opacity: 1; }
+.canvas.focusing .wl.add:not(.on) { opacity: 0.08; }
+.wire, .wl, .wm { transition: opacity .18s ease; }
+
+/* Inspector */
+.insp { position: sticky; top: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; max-height: 86vh; overflow: auto; min-width: 0; }
+.insp-in { padding: 16px 18px 20px; display: grid; gap: 14px; }
+.insp .kick { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-family: var(--f-mono); font-size: 11px; color: var(--faint); }
+.insp .chip { display: inline-flex; align-items: center; gap: 6px; color: var(--tone); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+.insp .chip::before { content: ""; width: 8px; height: 8px; border-radius: 2px; background: var(--tone); }
+.insp .chip.add { color: var(--add); }
+.insp .chip.add::before { background: var(--add); }
+.insp h3 { font-size: 19px; font-weight: 600; letter-spacing: -0.01em; overflow-wrap: anywhere; }
+.insp .sub { color: var(--muted); font-size: 13.5px; }
+.insp .note { font-size: 13.5px; color: var(--ink); background: color-mix(in srgb, var(--tone) 8%, var(--surface)); border-left: 3px solid var(--tone); padding: 8px 10px; border-radius: 0 4px 4px 0; }
+.insp .delta { font-size: 13.5px; color: var(--ink); background: var(--add-bg); border-left: 3px solid var(--add); padding: 8px 10px; border-radius: 0 4px 4px 0; }
+.insp .delta b { color: var(--add); }
+.insp .con { font-size: 13px; color: var(--risk); background: var(--risk-bg); padding: 8px 10px; border-radius: 4px; }
+.insp h4 { font-family: var(--f-mono); font-size: 10.5px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--faint); margin-bottom: 6px; }
+.insp table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.insp td { padding: 4px 0; border-bottom: 1px solid var(--line); vertical-align: top; font-family: var(--f-mono); }
+.insp td:first-child { color: var(--ink); padding-right: 10px; overflow-wrap: anywhere; width: 48%; }
+.insp td:last-child { color: var(--muted); overflow-wrap: anywhere; }
+.insp tr.nw td { color: var(--add); }
+.insp ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 5px; font-size: 13px; }
+.insp ul.codes li { font-family: var(--f-mono); font-size: 12px; }
+.insp ul.codes li.inh { color: var(--add); }
+.insp ul.rels li { display: block; line-height: 1.5; padding: 6px 8px; border: 1px solid var(--line); border-radius: 4px; }
+.insp ul.rels li.add { border-color: color-mix(in srgb, var(--add) 55%, var(--line)); background: var(--add-bg); }
+.insp ul.rels .mult { font-family: var(--f-mono); font-size: 11px; color: var(--faint); margin-left: 4px; }
+.insp ul.rels .tag { font: 600 10px/1 var(--f-mono); color: var(--add); margin-left: 6px; letter-spacing: 0.05em; }
+.insp .lnk { background: none; border: 0; padding: 0; cursor: pointer; color: var(--tone, var(--ink)); text-decoration: underline; text-underline-offset: 2px; font-weight: 600; }
+.insp .roles { display: grid; gap: 8px; }
+.insp .roles button { text-align: left; border: 1px solid var(--line); background: var(--surface); border-radius: 6px; padding: 9px 11px; cursor: pointer; display: grid; gap: 2px; }
+.insp .roles button:hover { border-color: var(--tone); }
+.insp .roles b { color: var(--tone); font-size: 13.5px; }
+.insp .roles span { font-size: 12.5px; color: var(--muted); }
+.insp .clear { justify-self: start; border: 1px solid var(--line); background: var(--surface); border-radius: 6px; padding: 6px 10px; cursor: pointer; font-size: 12.5px; color: var(--muted); }
+.hint { font-size: 12.5px; color: var(--faint); }
+
+/* ---------- Changes ---------- */
+.changes td:nth-child(1) { font-family: var(--f-mono); color: var(--faint); white-space: nowrap; }
+.changes td:nth-child(2) { font-weight: 600; min-width: 180px; }
+.changes td { font-size: 13px; min-width: 200px; }
+.changes td:nth-child(1) { min-width: 0; }
+.src-tag { display: inline-block; font: 600 10.5px/1 var(--f-mono); padding: 4px 6px; border-radius: 3px; white-space: nowrap; }
+.src-tag.team { color: var(--add); background: var(--add-bg); }
+.src-tag.sug { color: var(--warn); background: var(--warn-bg); }
+.qs { display: grid; gap: 10px; margin: 0; padding-left: 20px; font-size: 14px; }
+.qs li::marker { color: var(--faint); font-family: var(--f-mono); }
+.qs li span { color: var(--muted); }
+
+/* ---------- Specialty tree ---------- */
+.tree { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+.grp { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; min-width: 0; --tone: var(--c-prov); }
+.grp header { padding: 9px 12px; border-bottom: 1px solid var(--line); display: grid; gap: 1px; background: color-mix(in srgb, var(--tone) 7%, var(--surface)); }
+.grp header b { font-size: 14px; }
+.grp header code { font-size: 11px; color: var(--faint); }
+.grp ul { list-style: none; margin: 0; padding: 8px 12px 10px; display: grid; gap: 3px; font-size: 13px; }
+.grp li { display: flex; justify-content: space-between; gap: 10px; }
+.grp li code { font-size: 11px; color: var(--faint); overflow-wrap: anywhere; text-align: right; }
+.grp.retired { --tone: var(--faint); }
+.tree-path { font-family: var(--f-mono); font-size: 12.5px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.tree-path b { color: var(--ink); font-weight: 500; }
+
+/* ---------- Tables ---------- */
+.tbl-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+table.data { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+table.data th, table.data td { text-align: left; padding: 9px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+table.data tbody tr:last-child td { border-bottom: 0; }
+table.data thead th { font-weight: 600; font-size: 12.5px; color: var(--muted); background: color-mix(in srgb, var(--ink) 3%, var(--surface)); white-space: nowrap; }
+.matrix th.role { text-align: center; }
+.matrix th.role i { display: block; height: 3px; border-radius: 2px; background: var(--tone); margin-bottom: 6px; }
+.matrix th.role span { display: block; font-family: var(--f-mono); font-weight: 400; font-size: 10.5px; color: var(--faint); }
+.matrix td.c { text-align: center; }
+.matrix td.c .y { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--tone); }
+.matrix td.c .r { display: inline-block; width: 11px; height: 11px; border-radius: 50%; border: 2px solid var(--add); }
+.matrix td.c .no { color: var(--line); }
+.matrix td code { white-space: nowrap; }
+.matrix tr.grp-row td { background: color-mix(in srgb, var(--ink) 3%, var(--surface)); font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.07em; text-transform: uppercase; color: var(--faint); padding-block: 6px; }
+.mkey { display: flex; gap: 18px; flex-wrap: wrap; font-size: 12.5px; color: var(--muted); align-items: center; }
+.mkey span { display: inline-flex; gap: 6px; align-items: center; }
+.mkey .y { width: 10px; height: 10px; border-radius: 50%; background: var(--c-prov); display: inline-block; }
+.mkey .r { width: 11px; height: 11px; border-radius: 50%; border: 2px solid var(--add); display: inline-block; }
+.mkey .p-only { display: none; }
+body.proposed .mkey .p-only { display: inline-flex; }
+.notes { display: grid; gap: 6px; font-size: 13px; color: var(--muted); padding-left: 18px; margin: 0; }
+.map td:first-child { font-weight: 600; white-space: nowrap; }
+.map td code { font-size: 12px; }
+.tk { font-family: var(--f-mono); font-size: 12px; color: var(--muted); white-space: nowrap; }
+
+/* ---------- Issues ---------- */
+.issues { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+.issue { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 16px 18px; display: grid; gap: 8px; align-content: start; min-width: 0; scroll-margin-top: 24px; }
+.issue:target { box-shadow: 0 0 0 2px var(--risk); }
+.issue .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.pill { font: 600 11px/1 var(--f-mono); padding: 4px 7px; border-radius: 4px; letter-spacing: 0.03em; }
+.pill.hi { color: var(--risk); background: var(--risk-bg); }
+.pill.md { color: var(--warn); background: var(--warn-bg); }
+.pill.lo { color: var(--muted); background: color-mix(in srgb, var(--ink) 7%, var(--surface)); }
+.issue .id { font-family: var(--f-mono); font-size: 12px; color: var(--faint); }
+.issue h3 { font-size: 15.5px; font-weight: 600; }
+.issue p { font-size: 13.5px; color: var(--muted); }
+.issue .src { font-family: var(--f-mono); font-size: 11.5px; color: var(--faint); overflow-wrap: anywhere; }
+
+/* ---------- Enums ---------- */
+.enums { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+.enum { background: var(--surface); border: 1px solid var(--line); border-radius: 3px; min-width: 0; }
+.enum header { padding: 7px 10px; border-bottom: 1px solid var(--line); display: grid; }
+.enum header .st { font-family: var(--f-mono); font-size: 10px; color: var(--faint); }
+.enum header b { font-size: 13px; font-weight: 600; }
+.enum ul { list-style: none; margin: 0; padding: 7px 10px 9px; font-family: var(--f-mono); font-size: 11.5px; color: var(--muted); display: grid; gap: 1px; overflow-wrap: anywhere; }
+
+footer.src { font-size: 12.5px; color: var(--faint); display: grid; gap: 6px; border-top: 1px solid var(--line); padding-top: 18px; }
+footer.src code { font-size: 11.5px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="eyebrow"><span>fox-passport-republic-api</span><span>staging @ 8269225</span><span>27 Nov 2026</span></div>
+    <h1>Partners Role Model</h1>
+    <p class="lede">Every FoxPassport role, the records each one owns, and how they connect. Switch between what the API does today on <code>staging</code> and the team's proposed role model, where Provider becomes the parent of Investor and Event Coordinator.</p>
+  </header>
+
+  <div class="facts">
+    <div class="fact"><span class="k">Accounts</span><h3>Everyone starts as a Citizen</h3><p>One account per person. Each approved application adds a role on top, and the account keeps all of them.</p></div>
+    <div class="fact"><span class="k">Supply</span><h3>Venue Foxers and Providers supply</h3><p>Venue Foxers list Venues. Providers list Assets and Services under one or more specialties.</p></div>
+    <div class="fact"><span class="k">Events</span><h3>Event Foxers assemble, Citizens book</h3><p>An Event Foxer builds an Event from a Venue, Assets and Services. Citizens book it, and each supplier is paid through a transaction.</p></div>
+    <div class="fact"><span class="k">Proposed</span><h3>Provider becomes a parent role</h3><p>Investor and Event Coordinator would inherit everything a Provider has. Event Foxers could ask Investors for funds or services.</p></div>
+  </div>
+</div>
+
+<section class="sec wide" style="margin-top:56px" aria-labelledby="d-h">
+  <div class="sec-head" style="max-width:1120px;margin:0 auto;width:100%">
+    <span class="num">Class diagram</span>
+    <h2 id="d-h">All roles and the records they own</h2>
+    <p>One row per role, read left to right: how someone applies, the role and its permissions, what they list, what they do around Events, and how money moves. Click any box to read all its fields and relationships in the panel.</p>
+  </div>
+
+  <div class="modebar">
+    <div class="seg" role="group" aria-label="Model version" id="mode-btns">
+      <button type="button" data-m="current" aria-pressed="true">Current · staging</button>
+      <button type="button" data-m="proposed" aria-pressed="false">Proposed · team</button>
+    </div>
+    <p id="mode-desc"></p>
+  </div>
+
+  <div class="toolbar">
+    <div class="tool-group">
+      <span class="lbl">Show</span>
+      <div class="seg" role="group" aria-label="Highlight a role" id="lane-btns"></div>
+    </div>
+    <div class="tool-group">
+      <span class="lbl">Zoom</span>
+      <div class="seg" role="group" aria-label="Zoom">
+        <button type="button" data-z="fit" aria-pressed="true">Fit</button>
+        <button type="button" data-z="0.75" aria-pressed="false">75%</button>
+        <button type="button" data-z="1" aria-pressed="false">100%</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="legend" aria-label="Legend">
+    <span class="it"><svg width="44" height="10"><path d="M2 5 H40" stroke="var(--wire)" stroke-width="1.4"/><path d="M34 1 L41 5 L34 9" fill="none" stroke="var(--wire)" stroke-width="1.4"/></svg>association, read in arrow direction</span>
+    <span class="it"><svg width="44" height="10"><path d="M2 5 L9 1 L16 5 L9 9 Z" fill="var(--wire)"/><path d="M16 5 H42" stroke="var(--wire)" stroke-width="1.4"/></svg>composition: the part lives inside the whole</span>
+    <span class="it"><svg width="44" height="10"><path d="M2 5 H40" stroke="var(--wire)" stroke-width="1.4" stroke-dasharray="6 4"/><path d="M34 1 L41 5 L34 9" fill="none" stroke="var(--wire)" stroke-width="1.4"/></svg>dependency: grants, reviews or creates</span>
+    <span class="it p-only"><svg width="44" height="14"><path d="M2 7 H30" stroke="var(--add)" stroke-width="2"/><path d="M30 1 L42 7 L30 13 Z" fill="var(--surface)" stroke="var(--add)" stroke-width="2"/></svg>is a: the child inherits the parent</span>
+    <span class="it p-only"><svg width="44" height="10"><path d="M2 5 H42" stroke="var(--add)" stroke-width="2.4"/></svg>new or changed in the proposal</span>
+    <span class="it p-only"><svg width="44" height="10"><path d="M2 5 H42" stroke="var(--risk)" stroke-width="1.4" stroke-dasharray="3 4"/></svg>removed in the proposal</span>
+    <span class="it"><span class="mono">×3</span>&nbsp;models with the same fields, drawn as one</span>
+    <span class="it"><span class="flag">1</span>&nbsp;known problem</span>
+  </div>
+
+  <div class="explorer">
+    <div class="stage" id="stage">
+      <div class="sizer" id="sizer">
+        <div class="canvas" id="canvas">
+          <div id="bands"></div>
+          <svg class="wires" id="wires" aria-hidden="true"></svg>
+          <div id="labels"></div>
+        </div>
+      </div>
+    </div>
+    <aside class="insp" id="insp" aria-live="polite"></aside>
+  </div>
+  <p class="hint">Relationship names appear when you pick a role or point at a box; in the proposed view, new relationships are always labelled. Press Esc to clear a selection.</p>
+</section>
+
+<div class="wrap" style="margin-top:64px">
+
+  <section class="sec" aria-labelledby="c-h" id="changes">
+    <div class="sec-head">
+      <span class="num">Proposed changes</span>
+      <h2 id="c-h">What the team's proposal changes</h2>
+      <p>From the team meeting sketch: Provider is the parent; Event Coordinator and Investor are its children and get all of its attributes and functions. <span class="src-tag team">TEAM</span> marks the team's decisions. <span class="src-tag sug">SUGGESTED</span> marks how the API could store them, which is still open for discussion.</p>
+    </div>
+    <div class="tbl-wrap">
+      <table class="data changes">
+        <thead><tr><th>#</th><th>Change</th><th>Today on staging</th><th>Proposed</th><th>What the API would need</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Investor becomes a child of Provider <span class="src-tag team">TEAM</span></td><td>Its own <code>investor</code> role. Shown under Provider in the partners app only (ADR 0012).</td><td>Investor is a Provider. It gets every Provider permission, can list Assets and Services in every specialty, and keeps <code>partnership:propose</code>. Investors can supply anything an event needs, cash or services.</td><td>A new ADR replacing ADR 0012. Investor grants include all Provider grants in <code>ROLE_TYPE_GRANTS</code>, or approval also adds <code>providerFoxer</code>. A decision on what an investor application must include.</td></tr>
+          <tr><td>2</td><td>Event Coordinator becomes a Provider with the <code>event_coordinators</code> specialty <span class="src-tag team">TEAM</span> <span class="src-tag team">DECIDED: OPTION C</span></td><td>A separate <code>organizer</code> role with no permissions of its own. Every right comes from an Appointment, and Coordinators are paid privately (ADR 0005). Moving it under Provider as a specialty was approved on 26 Nov and is not built.</td><td>The <code>organizer</code> role is retired. A Coordinator is a Provider Foxer holding the <code>event_coordinators</code> specialty, with every Provider permission. They apply to an Event Foxer and, once accepted, act like an Event Foxer on that one Event through an Appointment. They can sell coordination as a paid Service.</td><td>Build the 26 Nov move: existing organizers become Providers with the specialty, keeping accounts, Appointments and history. Appointment eligibility checks the specialty instead of the role. An update to ADR 0005. <span class="src-tag sug">SUGGESTED</span> Ask for a background clearance when an applicant picks <code>event_coordinators</code>, as the Organizer application did.</td></tr>
+          <tr><td>3</td><td>Event Foxers can ask Investors for funds or services <span class="src-tag team">TEAM</span></td><td>Only an investor can start a partnership proposal.</td><td>An Event Foxer who is short of money, for example to cover a Venue Foxer's price, asks Investors for funds or services.</td><td><span class="src-tag sug">SUGGESTED</span> A new <code>FundingRequest</code> record tied to the Event. Investors answer with a <code>PartnershipProposal</code> that points back to it (<code>fundingRequestId</code>).</td></tr>
+          <tr><td>4</td><td>Investors back Venue Foxers with land or property <span class="src-tag team">TEAM</span></td><td>A <code>venue_equity</code> PartnerInvestment can carry a revenue share on any Venue, with no consent from its Mayor (problem 1).</td><td>An Investor puts land or property into a Venue that a Venue Foxer runs, and earns a profit share from it.</td><td><span class="src-tag sug">SUGGESTED</span> The Mayor or Event Owner accepts the investment (<code>ownerAcceptedAt</code>) before any revenue share applies. An accepted proposal carries its revenue share (fixes problems 1 and 2).</td></tr>
+          <tr><td>5</td><td>Venue Foxers and Event Foxers cannot become Investors <span class="src-tag team">TEAM</span></td><td>One account may hold any mix of roles.</td><td>An account cannot hold <code>investor</code> together with <code>venueFoxer</code> or <code>eventFoxer</code>.</td><td>A check in <code>POST /v1/role-requests/apply</code>, and a decision for any account that already holds both. That needs a database check.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="sec-head" style="margin-top:6px">
+      <h2 style="font-size:17px">Open questions for the team</h2>
+    </div>
+    <ol class="qs">
+      <li>Does the rule in change 5 work both ways? <span>The sketch's "can be" arrow from Investor to Venue Foxer could mean an Investor may also become a Venue Foxer, or that an Investor's property lets someone else become one. The diagram draws the second.</span></li>
+      <li>What must an investor application include now that it unlocks Provider permissions? <span>Today it needs only an amount and interests. Providers submit IDs, NBI, TIN, BIR and specialties.</span></li>
+      <li>Does "all types of providers" mean an Investor can list in every specialty without declaring any? <span>Specialties drive search, leaderboards and earned badges.</span></li>
+      <li>When an Event Foxer books a Coordinator's coordination Service, does that also create the Appointment? <span>Suggested: yes, so the paid booking and the rights on the Event start together. Today the two are separate.</span></li>
+      <li>Should picking <code>event_coordinators</code> require a background clearance? <span>The Organizer application asked for one, because Coordinators see guest lists and sales. The Provider application does not.</span></li>
+      <li>Do Coordinators still help run Venues? <span>Today a Mayor can also appoint them to a Venue. The team's description mentions only Event Foxers.</span></li>
+      <li>Is a funding request open to all Investors, or sent to one Investor?</li>
+      <li>Who owns the API side? <span>This replaces ADR 0012, accepted on 27 Nov by rmValdez, and needs a ticket for the API work.</span></li>
+    </ol>
+  </section>
+
+  <section class="sec" aria-labelledby="t-h">
+    <div class="sec-head">
+      <span class="num">Provider sub-categories</span>
+      <h2 id="t-h">The specialty tree</h2>
+      <p>Stored as <code>Category</code> rows (migration <code>20261127100000_provider_category_groups</code>, api#503). A Provider picks specialties from it, and they are saved as <code>FoxerSpecialization</code> tags. Specialties grant no permissions.</p>
+    </div>
+    <div class="tree-path"><b>listing</b><span>→</span><b>main category</b><span>(isGroup = true)</span><span>→</span><b>specialty</b><span>· nothing goes deeper</span></div>
+    <div class="tree" id="tree"></div>
+    <ol class="notes">
+      <li><code>Asset.category</code> stores a Category slug. <code>Service.category</code> still uses the <code>ServiceCategory</code> enum; the catalog table does not replace the enums yet.</li>
+      <li>A specialty an applicant asks for that is missing becomes a <code>ProviderSpecialtySuggestion</code>. It becomes a real specialty only when someone with <code>categories:manage</code> approves it.</li>
+      <li>Event Coordinator is also a specialty slug (<code>event_coordinators</code>). In the proposal (option C), Event Coordinator is this specialty: the <code>organizer</code> role is retired and its holders move here.</li>
+    </ol>
+  </section>
+
+  <section class="sec" aria-labelledby="m-h">
+    <div class="sec-head">
+      <span class="num">Permissions</span>
+      <h2 id="m-h">Who can do what</h2>
+      <p>From <code>ROLE_TYPE_GRANTS</code> and <code>GRANTS</code> in <code>src/types/permissions.ts</code>. A user's permissions are everything granted by their <code>systemRole</code> plus every value in their <code>roleType</code> list. This table follows the Current / Proposed switch above.</p>
+    </div>
+    <div class="mkey"><span><i class="y"></i>granted today</span><span class="p-only"><i class="r"></i>inherited from Provider (proposed)</span></div>
+    <div class="tbl-wrap">
+      <table class="data matrix">
+        <thead><tr id="matrix-head"></tr></thead>
+        <tbody id="matrix-body"></tbody>
+      </table>
+    </div>
+    <ol class="notes">
+      <li>A Citizen has no granted permissions. Booking, match requests, Places and reviews only need a signed-in account and ownership of the record.</li>
+      <li>Today Event Coordinator grants nothing on its own. Every right comes from an Appointment to one Venue or Event (ADR 0005).</li>
+      <li>Registering an investment is checked by role in <code>InvestmentSvc.createInvestment</code>, not by a permission. Accepting a proposal is checked by ownership: the target Venue's Mayor or the target Event's owner.</li>
+      <li>Admin holds about 20 more platform permissions (users, payments, refunds, fees, moderation). Only the ones that touch this model are shown.</li>
+    </ol>
+  </section>
+
+  <section class="sec" aria-labelledby="p-h">
+    <div class="sec-head">
+      <span class="num">Partners app</span>
+      <h2 id="p-h">What each partners app screen will call</h2>
+      <p>The partners app keeps no data of its own. Providers and Investors work there; Event Coordinator is shown under Provider. Every screen planned under epic #1 reads and writes through these routes.</p>
+    </div>
+    <div class="tbl-wrap">
+      <table class="data map">
+        <thead><tr><th>Screen</th><th>Ticket</th><th>Who sees it</th><th>API</th></tr></thead>
+        <tbody>
+          <tr><td>Sign in</td><td class="tk">#3</td><td>Any FoxPassport account</td><td><code>/api/auth/*</code> (Better Auth), passed through the app's own server</td></tr>
+          <tr><td>Menus per role</td><td class="tk">#4</td><td>Everyone signed in</td><td><code>roleType[]</code> and <code>systemRole</code> from the session; Investor and Coordinator grouped under Provider</td></tr>
+          <tr><td>Apply as Provider or Investor</td><td class="tk">#5</td><td>Any signed-in user</td><td><code>POST /v1/role-requests/apply</code>; specialties from <code>/v1/categories</code></td></tr>
+          <tr><td>My applications</td><td class="tk">#5</td><td>Applicants</td><td><code>GET /v1/role-requests/my</code>, <code>PATCH /:id/withdraw</code>, <code>PATCH /:id/resubmit-documents</code></td></tr>
+          <tr><td>Provider workspace</td><td class="tk">#6</td><td><code>providerFoxer</code></td><td><code>/v1/asset</code>, <code>/v1/service</code>, <code>/v1/bids</code>, <code>/v1/package-applications</code>, <code>/v1/promotions/mine</code>, payouts</td></tr>
+          <tr><td>Investment section</td><td class="tk">#6</td><td><code>investor</code></td><td><code>/v1/investments</code>, <code>/v1/partnerships/proposals</code>, <code>/v1/stripe-connect</code>, <code>/v1/payouts</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="i-h">
+    <div class="sec-head">
+      <span class="num">Known problems</span>
+      <h2 id="i-h">What the API code shows</h2>
+      <p>Found by reading the code on <code>staging</code> at 8269225. Nothing was run. The numbers match the flags in the diagram.</p>
+    </div>
+    <div class="issues">
+      <article class="issue" id="issue-1">
+        <div class="row"><span class="flag">1</span><span class="pill hi">HIGH</span><span class="id">money</span></div>
+        <h3>An investor can take an owner's income without their consent</h3>
+        <p><code>POST /v1/investments</code> accepts any <code>targetVenueId</code> or <code>targetEventId</code> together with <code>revenueSharePercent</code> from 0 to 100. Nothing checks that the Venue's Mayor or the Event's owner agreed. <code>resolveInvestorSplit</code> then cuts that share out of the owner's payouts, up to 100%.</p>
+        <p class="src">investment.controller.ts:82 · InvestmentSvc.createInvestment · payout.service.ts:702</p>
+      </article>
+      <article class="issue" id="issue-2">
+        <div class="row"><span class="flag">2</span><span class="pill md">MEDIUM</span><span class="id">logic</span></div>
+        <h3>The path the owner agrees to pays nothing</h3>
+        <p>Accepting an investment proposal creates a <code>financial_capital</code> PartnerInvestment without a <code>revenueSharePercent</code>, so it never produces a revenue share. Only the unchecked direct path in problem 1 can set one.</p>
+        <p class="src">PartnershipSvc.acceptProposal (partnership.service.ts:215)</p>
+      </article>
+      <article class="issue" id="issue-3">
+        <div class="row"><span class="flag lo">3</span><span class="pill lo">LOW</span><span class="id">spec</span></div>
+        <h3>Investor application differs from ticket #5</h3>
+        <p>The API stores <code>investmentRange</code> as one amount, not a range. <code>proofFileId</code> is optional, and the apply endpoint has no proof-of-funds upload field, so the file must be uploaded first. Which upload endpoint to use is still to be confirmed.</p>
+        <p class="src">InvestorApplication · role-request.routes.ts (applicationFiles) · role-request.controller.ts:113</p>
+      </article>
+      <article class="issue" id="issue-4">
+        <div class="row"><span class="flag lo">4</span><span class="pill lo">TO CONFIRM</span><span class="id">privacy</span></div>
+        <h3>Investment reads are public</h3>
+        <p><code>GET /v1/investments</code>, <code>/map</code> and <code>/:id</code> need no sign-in and return the partner's id and amounts. This is probably intended for the inventory map, but it should be confirmed before the partners app shows it.</p>
+        <p class="src">investment.routes.ts</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="e-h">
+    <div class="sec-head">
+      <span class="num">Enumerations</span>
+      <h2 id="e-h">The allowed values</h2>
+      <p>The fixed lists that the fields in the diagram use, as they are today.</p>
+    </div>
+    <div class="enums" id="enums"></div>
+  </section>
+
+  <footer class="src">
+    <span>Current view: <code>fox-passport-republic-api</code> on <code>staging</code>, read from <code>prisma/schema/{identity, catalog, category, event, booking, appointment, venue-affiliation, place, passport, investment, money, common}.prisma</code> · <code>prisma/migrations/20261127100000_provider_category_groups</code> · <code>src/types/permissions.ts</code> · <code>src/routes/index.ts</code> · <code>src/modules/{role-request, investment, partnership, payout}</code> · <code>docs/adr/0005, 0008, 0012</code> · <code>CONTEXT.md</code>.</span>
+    <span>Proposed view: the team meeting sketch and notes. Nothing in it is built or decided in the API yet.</span>
+    <span>Not shown: about 80 other models (feed, messaging, rewards, reviews, payments plumbing, sign-in tables) that no role owns directly.</span>
+  </footer>
+</div>
+
+<script>
+(function () {
+  const BW = 248, GX = 140, GY = 96, X0 = 150, TAG_W = 44, NCOL = 5, STACK_GAP = 26;
+  const colX = (c) => X0 + c * (BW + GX);
+  const CANVAS_W = colX(NCOL - 1) + BW + GX;
+  const COL_NAMES = ["Apply", "Role", "Lists and owns", "Events and deals", "Bookings and money"];
+  const PROVIDER_PERMS = ["asset:manage", "service:manage", "performer:manage", "bid:submit-asset", "bid:submit-service", "promotions:manage-own", "payouts:onboard"];
+
+  const LANES = [
+    { id: "cit", name: "Citizen", tone: "cit", code: "every account", sum: "Every account. Books Events, Services and Assets, sends match requests, saves Places and collects Passport stamps." },
+    { id: "venue", name: "Venue Foxer", tone: "venue", code: "venueFoxer", sum: "Lists Venues and is their Mayor. Earns when a Venue is booked into an Event or booked directly.", psum: "Lists Venues and is their Mayor. Can be backed by an Investor's land or property. Cannot also be an Investor." },
+    { id: "event", name: "Event Foxer", tone: "event", code: "eventFoxer", sum: "Builds Event Templates from Venues, Assets and Services, owns the Events, and earns a commission.", psum: "Builds and owns Events. Can ask Investors for funds or services. Cannot also be an Investor." },
+    { id: "prov", name: "Provider", tone: "prov", code: "providerFoxer", sum: "Lists Assets and Services under one or more specialties, bids on Events, and is paid per booking.", psum: "The parent role. Lists Assets and Services, bids on Events, is paid per booking. Event Coordinator and Investor inherit all of it." },
+    { id: "coord", name: "Coordinator", tone: "coord", code: "organizer", sum: "Event Coordinator. Helps run a Venue or Event once its Mayor or Event Owner appoints them.", psum: "A Provider with the event_coordinators specialty. Applies to Event Foxers and works like one on their Event through an Appointment; can sell coordination as a paid Service." },
+    { id: "inv", name: "Investor", tone: "inv", code: "investor", sum: "Funds Venues and Events through investments and proposals, and can earn a revenue share.", psum: "Child of Provider: everything a Provider can do, plus funding Events and backing Venue Foxers with land or property." },
+  ];
+  const L = Object.fromEntries(LANES.map((l, i) => [l.id, i]));
+  const DOCS5 = "validId1, NBI, TIN, BIR, selfie";
+
+  // key = shown in the box; all = shown in the panel (defaults to key).
+  // prop = overrides in the proposed view; only = shown in one view only.
+  const BOXES = [
+    // ---- Citizen lane ----
+    { id: "admin", lane: "cit", col: 0, tone: "admin", st: "«SystemRole»", name: "Admin", sub: "systemRole = admin or admin_secretary", role: true,
+      perms: ["roles:manage", "categories:manage", "investments:manage", "queue:read · queue:decide", "admin:access"],
+      note: "Reviews every role application and approves new specialty suggestions. admin_secretary holds only the queue and admin:access permissions; admin holds about 20 more platform permissions." },
+    { id: "roleRequest", lane: "cit", col: 0, tone: "cit", st: "«entity»", name: "RoleRequest", sub: "one application for one role",
+      key: [["userId", "→ User"], ["roleType", "RoleType"], ["status", "RequestStatus"], ["reviewedBy?", "→ User (admin)"]],
+      all: [["id", "String"], ["userId", "→ User"], ["roleType", "RoleType"], ["status", "RequestStatus = pending"], ["reviewedBy?", "→ User (admin)"], ["reviewedAt?", "DateTime"], ["rejectionReason?", "String"], ["flaggedDocuments", "String[]"], ["revisionNote?", "String"]],
+      api: ["POST /v1/role-requests/apply", "GET /v1/role-requests/my", "PATCH /v1/role-requests/:id/withdraw", "PATCH /v1/role-requests/:id/resubmit-documents", "GET /v1/role-requests/list (roles:manage)", "PATCH /v1/role-requests/review/:id (roles:manage)"],
+      note: "Holds exactly one application, matching its roleType. Approval adds that role to the User's roleType list.",
+      prop: { constraint: "Refuses investor for an account holding venueFoxer or eventFoxer", delta: "<b>Changed:</b> applying refuses the investor role for an account that holds venueFoxer or eventFoxer (change 5)." } },
+    { id: "user", lane: "cit", col: 1, tone: "cit", st: "«entity» · Citizen", name: "User", sub: "one FoxPassport account for every app", role: true,
+      key: [["id", "String"], ["email", "String (unique)"], ["name", "String"], ["systemRole", "SystemRole = user"], ["roleType", "RoleType[]"]],
+      all: [["id", "String"], ["email", "String (unique)"], ["name", "String"], ["username?", "String (unique)"], ["systemRole", "SystemRole = user"], ["roleType", "RoleType[], empty for a Citizen"], ["isEmailVerified", "Boolean"]],
+      none: "No granted permissions. A Citizen acts by being signed in and owning the record.",
+      can: ["Book an Event", "Book a Service or rent an Asset", "Send a match request to a Foxer", "Save Places", "Collect Passport stamps"],
+      api: ["/v1/bookings", "/v1/service/bookings · /v1/asset/bookings", "/v1/matches", "/v1/places", "/v1/passport"],
+      note: "A Citizen is a User whose roleType is empty. Every role is added on top, and the account stays a Citizen." },
+    { id: "place", lane: "cit", col: 2, tone: "cit", st: "«entity»", name: "Place", sub: "a private, non-commercial location",
+      key: [["creatorId", "→ User"], ["name", "String"], ["addressLine", "String"], ["city", "String"], ["lat, lng", "Float"]],
+      all: [["id", "String"], ["creatorId", "→ User"], ["name", "String"], ["addressLine", "String"], ["city", "String"], ["state?", "String"], ["country", "String = Philippines"], ["lat, lng", "Float"], ["notes?", "String"], ["archivedAt?", "DateTime"]],
+      api: ["/v1/places"], note: "A home, garden or park. No price, no Mayor and no bookings of its own." },
+    { id: "passport", lane: "cit", col: 3, tone: "cit", st: "«entity» ×2", name: "Passport · PassportStamp", sub: "a Citizen's record of attended events",
+      key: [["Passport.userId", "→ User"], ["Passport.coins", "Int"], ["Stamp.bookingId", "→ Booking (unique)"], ["Stamp.venueId?", "→ Venue"], ["Stamp.xpEarned", "Int"]],
+      all: [["Passport.id", "String"], ["Passport.userId", "→ User"], ["Passport.coins", "Int"], ["Passport.perks", "String[]"], ["Stamp.id", "String"], ["Stamp.passportId", "→ Passport"], ["Stamp.bookingId", "→ Booking (unique)"], ["Stamp.eventName", "String"], ["Stamp.eventDate", "DateTime"], ["Stamp.location?", "String"], ["Stamp.venueId?", "→ Venue"], ["Stamp.xpEarned", "Int"], ["Stamp.imageUrl?", "String"]],
+      api: ["/v1/passport"], note: "Today there is one stamp per attended booking." },
+    { id: "booking", lane: "cit", col: 4, tone: "cit", st: "«entity»", name: "Booking", sub: "a Citizen's place at an Event",
+      key: [["eventId", "→ Event"], ["userId", "→ User (Citizen)"], ["guestCount", "Int"], ["totalAmount", "Decimal(12,2)"], ["status", "BookingStatus"], ["checkedIn", "Boolean"]],
+      all: [["id", "String"], ["eventId", "→ Event"], ["userId", "→ User (Citizen)"], ["guestCount", "Int"], ["totalAmount", "Decimal(12,2)"], ["hostMarkup", "Decimal"], ["platformFee", "Decimal"], ["processingFee", "Decimal"], ["stripePaymentId?", "String (unique)"], ["status", "BookingStatus = pending"], ["startAt, endAt", "DateTime"], ["expiresAt?", "DateTime"], ["ticketCode?", "String (unique)"], ["checkedIn", "Boolean"], ["isGuestListLocked", "Boolean"], ["hasReview", "Boolean"]],
+      api: ["/v1/bookings"], note: "Guests the Citizen invites are BookingAttendee rows." },
+    { id: "itemBooking", lane: "cit", col: 4, tone: "cit", st: "«entity» ×2", name: "ServiceBooking · AssetBooking", sub: "booking one listing without an Event",
+      key: [["serviceId | assetId", "→ Service | Asset"], ["userId", "→ User (Citizen)"], ["totalAmount", "Decimal(12,2)"], ["status", "ItemBookingStatus"], ["paymentStatus", "PaymentStatus"]],
+      all: [["id", "String"], ["serviceId | assetId", "→ Service | Asset"], ["userId", "→ User (Citizen)"], ["scheduledDate | startDate", "DateTime"], ["endDate", "DateTime"], ["guestCount, location", "service only"], ["quantity, fulfillmentType", "asset only (pickup by default)"], ["deliveryAddress?", "String (asset only)"], ["totalAmount", "Decimal(12,2)"], ["platformFeeAmount", "Decimal"], ["discountAmount", "Decimal"], ["voucherId?", "String"], ["status", "ItemBookingStatus"], ["paymentStatus", "PaymentStatus"], ["providerCancelledAt?", "DateTime"], ["providerCancelReason?", "String"]],
+      api: ["/v1/service/bookings", "/v1/asset/bookings"] },
+
+    // ---- Venue Foxer lane ----
+    { id: "vfApp", lane: "venue", col: 0, tone: "venue", st: "«entity»", name: "VenueFoxerApplication", sub: "when roleType = venueFoxer",
+      key: [["requestId", "→ RoleRequest"], ["businessName", "String"], ["contactNumber", "String"], ["address", "String"], ["tinNumber", "String"], ["specializations", "String[]"]],
+      all: [["requestId", "→ RoleRequest"], ["businessName", "String"], ["contactNumber", "String"], ["address", "String"], ["tinNumber", "String"], ["tinCountry?", "String"], ["description?", "String"], ["specializations", "String[]"], ["5 document files?", DOCS5]],
+      note: "The API requires businessName, contactNumber, address, tinNumber and specializations." },
+    { id: "venueFoxer", lane: "venue", col: 1, tone: "venue", st: "«RoleType» venueFoxer", name: "Venue Foxer", sub: "the Mayor of each Venue they list", role: true,
+      perms: ["venue:manage", "promotions:manage-own", "payouts:onboard"],
+      api: ["/v1/venues", "/v1/venue-affiliations", "/v1/appointments"],
+      note: "Lists Venues and does not assemble Events. Earns when an Event Foxer books the Venue into an Event, or when a Citizen books the Venue directly. Only the Mayor sets the Venue's prices and appoints Coordinators to it.",
+      prop: { constraint: "Cannot also hold investor", delta: "<b>Changed:</b> an Investor can back a Venue Foxer with land or property and earn a profit share from it (change 4). A Venue Foxer cannot become an Investor (change 5)." } },
+    { id: "venue", lane: "venue", col: 2, tone: "venue", st: "«entity»", name: "Venue", sub: "a commercial event location",
+      key: [["mayorId", "→ User (Venue Foxer)"], ["name", "String"], ["category", "String (slug)"], ["capacity", "Int"], ["price", "Decimal(12,2)"], ["billingRate", "BillingRate"], ["status", "VenueStatus"]],
+      all: [["id", "String"], ["mayorId", "→ User (Venue Foxer)"], ["category", "String (slug)"], ["name", "String"], ["description", "String"], ["capacity", "Int"], ["price", "Decimal(12,2)"], ["extraGuestRate?", "Decimal(12,2)"], ["billingRate", "BillingRate"], ["address, city, country", "String"], ["state?, district?", "String"], ["lat?, lng?", "Float"], ["status", "VenueStatus = draft"], ["rejectionReason?", "String"], ["spaceType, amenities, techAv", "String[]"], ["staffing, policies, facilities", "String[]"], ["operatingHours?", "Json"], ["blockedDates", "DateTime[]"], ["minBookingTime?", "Int (hours)"], ["acceptsOrganizerRequests", "Boolean"], ["cancellationPolicyId?", "→ CancellationPolicy"], ["recommendedAssets", "Asset[]"], ["recommendedServices", "Service[]"]],
+      api: ["/v1/venues"], note: "Also stores floor plans, seating layouts, parking, accessibility and entrance details." },
+    { id: "venuePackage", lane: "venue", col: 2, tone: "venue", st: "«entity»", name: "VenuePackage", sub: "a fixed bundle a Venue sells",
+      key: [["venueId", "→ Venue"], ["name", "String"], ["durationHours", "Int"], ["price", "Decimal(12,2)"], ["includedItems", "String[]"]],
+      all: [["id", "String"], ["venueId", "→ Venue"], ["name", "String"], ["description", "String"], ["durationHours", "Int"], ["price", "Decimal(12,2)"], ["includedItems", "String[]"]] },
+    { id: "affiliation", lane: "venue", col: 3, tone: "venue", st: "«entity»", name: "VenueEventFoxerAffiliation", sub: "a Venue and an Event Foxer working together",
+      key: [["venueId", "→ Venue"], ["eventFoxerId", "→ User (Event Foxer)"], ["initiatedBy", "AffiliationInitiator"], ["status", "AffiliationStatus"], ["permissions", "String[]"], ["agreedPrice?", "Decimal(12,2)"]],
+      all: [["id", "String"], ["venueId", "→ Venue"], ["eventFoxerId", "→ User (Event Foxer)"], ["initiatedBy", "AffiliationInitiator"], ["status", "AffiliationStatus = pending"], ["permissions", "String[] (starts with template:attach)"], ["agreedPrice?", "Decimal(12,2)"], ["reviewedById?", "→ User"], ["reviewedAt?", "DateTime"], ["rejectionReason?", "String"]],
+      api: ["/v1/venue-affiliations"] },
+
+    // ---- Event Foxer lane ----
+    { id: "efApp", lane: "event", col: 0, tone: "event", st: "«entity»", name: "EventFoxerApplication", sub: "when roleType = eventFoxer",
+      key: [["requestId", "→ RoleRequest"], ["bio?", "String"], ["experience?", "String"], ["location?", "String"], ["specializations", "String[]"], ["portfolioUrls", "String[]"]],
+      all: [["requestId", "→ RoleRequest"], ["bio?", "String"], ["experience?", "String"], ["claimedExperience?", "Int"], ["location?", "String"], ["specializations", "String[]"], ["portfolioUrls", "String[]"], ["6 document files?", DOCS5 + ", portfolio"]],
+      note: "The API requires specializations." },
+    { id: "eventFoxer", lane: "event", col: 1, tone: "event", st: "«RoleType» eventFoxer", name: "Event Foxer", sub: "the Event Owner of each Event they create", role: true,
+      perms: ["template:manage", "bid:manage", "booking:check-in", "payouts:onboard"],
+      api: ["/v1/event-templates", "/v1/event-requests", "/v1/events", "/v1/bids", "/v1/venue-affiliations"],
+      note: "Assembles Events from a Venue plus Assets and Services, coordinates the suppliers, and earns a commission on each supplier's price. In code the Event Owner is Event.organizerId, a legacy name.",
+      prop: { constraint: "Cannot also hold investor", delta: "<b>Changed:</b> can ask Investors for funds or services, for example when short of money to cover a Venue Foxer's price (change 3). An Event Foxer cannot become an Investor (change 5)." } },
+    { id: "template", lane: "event", col: 2, tone: "event", st: "«entity»", name: "EventTemplate", sub: "a reusable event plan",
+      key: [["ownerId", "→ User (Event Foxer)"], ["name", "String"], ["category", "EventCategory"], ["status", "EventTemplateStatus"], ["isPublic", "Boolean"], ["maxAttendees?", "Int"]],
+      all: [["id", "String"], ["ownerId", "→ User (Event Foxer)"], ["name", "String"], ["description", "String"], ["category", "EventCategory"], ["status", "EventTemplateStatus = draft"], ["rejectionReason?", "String"], ["isPublic", "Boolean"], ["targetCity?, targetState?", "String"], ["targetCountry?", "String = Philippines"], ["lat?, lng?", "Float"], ["hostMarkupPct", "Float = 0"], ["platformFeePct", "Float = 0.05"], ["maxAttendees?", "Int"], ["publicOpenAt?", "DateTime"], ["placeId?", "→ Place"], ["cancellationPolicyId?", "→ CancellationPolicy"]],
+      api: ["/v1/event-templates"] },
+    { id: "templateItems", lane: "event", col: 2, tone: "event", st: "«entity» ×3", name: "EventTemplateVenue · Asset · Service", sub: "one line per thing the template needs",
+      key: [["templateId", "→ EventTemplate"], ["venueId | assetId | serviceId?", "→ listing"], ["agreedPrice", "Decimal = 0"], ["isOptional", "Boolean"], ["matchRequestStatus", "MatchRequestStatus"]],
+      all: [["id", "String"], ["templateId", "→ EventTemplate"], ["venueId | assetId | serviceId?", "→ Venue | Asset | Service"], ["description?", "String"], ["quantity", "Int (asset only)"], ["currency", "String = PHP"], ["agreedPrice", "Decimal = 0"], ["isOptional", "Boolean"], ["date?", "DateTime"], ["matched", "Boolean"], ["matchedAt?", "DateTime"], ["matchConstraint", "MatchConstraint = NONE"], ["matchRequestStatus", "MatchRequestStatus = pending"], ["declineReason?", "MatchDeclineReason"], ["declineNote?", "String"], ["requestedAt, respondedAt?, remindedAt?", "DateTime"]],
+      note: "Three models with the same fields. The supplier of each line accepts or declines the request." },
+    { id: "event", lane: "event", col: 3, tone: "event", st: "«entity»", name: "Event", sub: "a dated event people book",
+      key: [["organizerId", "→ User (Event Owner)"], ["clientId", "→ User (Citizen)"], ["templateId?", "→ EventTemplate"], ["startAt, endAt", "DateTime"], ["guestCount", "Int"], ["totalAmount", "Decimal(12,2)"], ["eventStatus", "EventStatus"], ["requestStatus", "RequestStatus"]],
+      all: [["id", "String"], ["clientId", "→ User (Citizen)"], ["organizerId", "→ User (Event Owner)"], ["templateId?", "→ EventTemplate"], ["name", "String"], ["description", "String"], ["eventCategory", "EventCategory"], ["startAt, endAt", "DateTime"], ["guestCount", "Int"], ["totalAmount", "Decimal(12,2)"], ["itemsTotal", "Decimal"], ["hostMarkupAmount", "Decimal"], ["platformFeeAmount, processingFeeAmount", "Decimal"], ["commissionPct?", "Decimal(5,2)"], ["discountAmount", "Decimal"], ["voucherId?", "String"], ["eventStatus", "EventStatus = pending"], ["requestStatus", "RequestStatus = pending"], ["rejectionReason?", "String"], ["targetCity?, targetState?, targetCountry?", "String"], ["placeId?", "→ Place"], ["acceptsOrganizerRequests", "Boolean"], ["reviewFlaggedAt?", "DateTime"]],
+      api: ["/v1/events", "/v1/event-requests"],
+      note: "An admin approves the Event through requestStatus. clientId is the Citizen who asked for it, for example through a match request." },
+    { id: "fundingRequest", lane: "event", col: 3, tone: "event", only: "proposed", isNew: true, st: "«entity» · suggested", name: "FundingRequest", sub: "an Event Foxer asking Investors for funds or services",
+      key: [["requesterId", "→ User (Event Foxer)"], ["eventId", "→ Event"], ["needs", "funds | services | both"], ["amountNeeded?", "Decimal(12,2)"], ["servicesNeeded", "String[] (specialty slugs)"], ["status", "open | answered | closed"]],
+      all: [["id", "String"], ["requesterId", "→ User (Event Foxer)"], ["eventId", "→ Event"], ["purpose", "String, e.g. the Venue's price"], ["needs", "funds | services | both"], ["amountNeeded?", "Decimal(12,2)"], ["servicesNeeded", "String[] (specialty slugs)"], ["status", "open | answered | closed"], ["createdAt", "DateTime"]],
+      note: "A suggested way to store change 3. Fields are a draft for discussion. Investors answer it with a PartnershipProposal that points back to the request.",
+      delta: "<b>New:</b> nothing like this exists today; only investors can start a proposal." },
+    { id: "transactions", lane: "event", col: 4, tone: "event", st: "«entity» ×3", name: "EventVenue · Asset · ServiceTransaction", sub: "what each supplier is paid for one Event",
+      key: [["eventId", "→ Event"], ["venueId | assetId | serviceId", "→ listing"], ["providerId", "→ User (supplier)"], ["agreedPrice", "Decimal(12,2)"], ["status", "TransactionStatus"], ["commissionAmount?", "Decimal(12,2)"]],
+      all: [["id", "String"], ["eventId", "→ Event"], ["bookingId?", "→ Booking"], ["venueId | assetId | serviceId", "→ Venue | Asset | Service"], ["providerId", "→ User (supplier)"], ["quantity", "Int (asset only)"], ["status", "TransactionStatus = pending"], ["agreedPrice", "Decimal(12,2)"], ["category?", "String"], ["commissionPct?, commissionAmount?", "Decimal"], ["platformFeePct?, platformFeeAmount?", "Decimal"], ["processingFeeAmount?", "Decimal"], ["included", "Boolean"], ["currency", "String = PHP"], ["stripeTransferId?", "String (unique)"], ["disputeReason?, disputeAt?", "dispute details"], ["lockedAt?, releasedAt?", "DateTime"], ["confirmationDeadline?", "DateTime"], ["declineReason?", "SupplierDeclineReason"], ["declineNote?", "String(300)"]],
+      api: ["/v1/event-transactions"],
+      note: "providerId is whoever supplies the line: the Venue Foxer for the venue line, a Provider for asset and service lines." },
+
+    // ---- Provider lane ----
+    { id: "pfApp", lane: "prov", col: 0, tone: "prov", st: "«entity»", name: "ProviderFoxerApplication", sub: "when roleType = providerFoxer",
+      key: [["requestId", "→ RoleRequest"], ["businessName?", "String"], ["mainSpecialty?", "String (slug)"], ["specializations", "String[] (slugs)"], ["assetTypes, serviceTypes", "String[]"], ["travelRange?", "ProviderTravelRange"]],
+      all: [["requestId", "→ RoleRequest"], ["businessName?", "String"], ["mainSpecialty?", "String (slug)"], ["specializations", "String[] (slugs)"], ["specialtyDetails", "Specialty[] with photos"], ["assetTypes", "String[]"], ["serviceTypes", "String[]"], ["portfolioUrls", "String[]"], ["experience?", "Int"], ["claimedExperience?", "Int"], ["basedIn?", "String (+ lat/lng)"], ["travelRange?", "city | province | anywhere"], ["tinNumber?, nbiClearanceIdNumber?", "String"], ["6 document files?", DOCS5 + ", CV"]],
+      note: "Specialties are checked against the Category tree by ProviderSpecialtySvc.",
+      prop: { addKey: [["backgroundClearanceFileId?", "→ File (suggested, for event_coordinators)"]],
+        delta: "<b>Changed:</b> Coordinators now apply here by picking the event_coordinators specialty (option C). Suggested: ask for the background clearance the Organizer application required when that specialty is picked." } },
+    { id: "provider", lane: "prov", col: 1, tone: "prov", st: "«RoleType» providerFoxer", name: "Provider Foxer", sub: "supplies Assets and Services", role: true,
+      perms: PROVIDER_PERMS,
+      api: ["/v1/asset", "/v1/service", "/v1/bids", "/v1/package-applications", "/v1/promotions/mine", "/v1/payouts"],
+      note: "One role for all supply: gear, services and performers. Replaced Gear, Talent and Performer Foxer (ADR 0008). Investor and Event Coordinator are shown under Provider in the partners app but stay their own roles (ADR 0012).",
+      prop: { st: "«RoleType» providerFoxer · parent", sub: "parent of Event Coordinator and Investor",
+        note: "One role for all supply: gear, services and performers (ADR 0008). In the proposal it is the parent role: Event Coordinator and Investor inherit every attribute, permission and specialty it has.",
+        delta: "<b>Changed:</b> becomes the parent of Event Coordinator and Investor (changes 1 and 2). Its own permissions do not change." } },
+    { id: "spec", lane: "prov", col: 1, tone: "prov", st: "«entity»", name: "FoxerSpecialization", sub: "a specialty tag on a Foxer",
+      key: [["userId", "→ User"], ["roleType", "RoleType"], ["category", "String (Category slug)"], ["source", "declared | earned"]],
+      all: [["id", "String"], ["userId", "→ User"], ["roleType", "RoleType"], ["category", "String (Category slug)"], ["source", "declared | earned"]],
+      note: "A tag only, it grants no permissions. Declared when applying (up to 3 per role), or earned after 3 completed bookings in that category with a 4.0+ rating." },
+    { id: "category", lane: "prov", col: 1, tone: "prov", st: "«entity»", name: "Category", sub: "the catalog tree of specialties",
+      key: [["slug", "String (unique)"], ["name", "String"], ["isGroup", "Boolean"], ["parentCategoryId?", "→ Category"], ["retiredAt?", "DateTime"]],
+      all: [["id", "String"], ["slug", "String (unique, never changes)"], ["name", "String"], ["description?", "String"], ["icon?", "String"], ["isGroup", "Boolean (a main category)"], ["retiredAt?", "DateTime"], ["parentCategoryId?", "→ Category"]],
+      api: ["/v1/categories"],
+      note: "listing → main category → specialty. 9 main categories and 38 specialties; see the tree below the diagram." },
+    { id: "asset", lane: "prov", col: 2, tone: "prov", st: "«entity»", name: "Asset", sub: "equipment a Provider rents out",
+      key: [["ownerId", "→ User (Provider)"], ["category", "String (slug)"], ["name", "String"], ["quantity", "Int"], ["price", "Decimal(12,2)"], ["billingRate", "BillingRate"], ["status", "AssetStatus"]],
+      all: [["id", "String"], ["ownerId", "→ User (Provider)"], ["category", "String (Category slug)"], ["name", "String"], ["description", "String"], ["quantity", "Int = 1"], ["price", "Decimal(12,2)"], ["currency", "String = USD"], ["billingRate", "BillingRate"], ["condition", "AssetCondition = good"], ["status", "AssetStatus = available"], ["rejectionReason?", "String"], ["city?, state?, country?", "String"], ["lat?, lng?", "Float"], ["cancellationPolicyId?", "→ CancellationPolicy"], ["deletedAt?", "DateTime"]],
+      api: ["/v1/asset", "/v1/asset/bookings"] },
+    { id: "service", lane: "prov", col: 2, tone: "prov", st: "«entity»", name: "Service", sub: "work a Provider performs",
+      key: [["ownerId", "→ User (Provider)"], ["category", "ServiceCategory"], ["name", "String"], ["price", "Decimal(12,2)"], ["billingRate", "BillingRate"], ["status", "ServiceStatus"]],
+      all: [["id", "String"], ["ownerId", "→ User (Provider)"], ["category", "ServiceCategory"], ["name", "String"], ["description", "String"], ["city", "String"], ["state?", "String"], ["country", "String"], ["lat?, lng?", "Float"], ["isWillingToTravel", "Boolean"], ["tags", "String[]"], ["price", "Decimal(12,2)"], ["currency", "String = USD"], ["billingRate", "BillingRate"], ["status", "ServiceStatus = draft"], ["rejectionReason?", "String"], ["cancellationPolicyId?", "→ CancellationPolicy"], ["deletedAt?", "DateTime"]],
+      api: ["/v1/service", "/v1/service/bookings"], note: "Performer categories (photography, DJ, live band, MC) need performer:manage; the rest need service:manage. A Provider holds both." },
+    { id: "bids", lane: "prov", col: 3, tone: "prov", st: "«entity» ×2", name: "EventAssetBid · EventServiceBid", sub: "a Provider offering to fill an Event's need",
+      key: [["eventId", "→ Event"], ["providerId", "→ User (Provider)"], ["proposedAssetId | ServiceId", "→ Asset | Service"], ["proposedPrice", "Decimal(12,2)"], ["status", "BidStatus"]],
+      all: [["id", "String"], ["eventId", "→ Event"], ["eventTemplateAssetId | eventTemplateServiceId", "→ template line"], ["providerId", "→ User (Provider)"], ["proposedAssetId | proposedServiceId", "→ Asset | Service"], ["proposedPrice", "Decimal(12,2)"], ["proposedQuantity", "Int (asset only)"], ["message?", "String"], ["status", "BidStatus = pending"]],
+      api: ["/v1/bids"], note: "The Event Foxer manages the bids on their own Events (bid:manage)." },
+    { id: "packageApp", lane: "prov", col: 3, tone: "prov", st: "«entity»", name: "PackageApplication", sub: "a supplier asking to add a listing to a template",
+      key: [["templateId", "→ EventTemplate"], ["applicantId", "→ User"], ["kind", "asset | service | venue"], ["listingId", "String"], ["status", "PackageApplicationStatus"]],
+      all: [["id", "String"], ["templateId", "→ EventTemplate"], ["applicantId", "→ User"], ["kind", "PackageLineKind"], ["listingId", "String"], ["message?", "String"], ["status", "PackageApplicationStatus = pending"], ["declineReason?", "MatchDeclineReason"], ["declineNote?", "String"], ["respondedAt?", "DateTime"]],
+      api: ["/v1/package-applications"], note: "Venue Foxers apply here too, with kind = venue." },
+    { id: "promotion", lane: "prov", col: 4, tone: "prov", st: "«entity»", name: "Promotion", sub: "a discount on listings",
+      key: [["providerId?", "→ User (owner)"], ["assetId? | serviceId? | venueId?", "→ listing"], ["discountType", "String"], ["discountValue", "Decimal"], ["active", "Boolean"]],
+      all: [["id", "String"], ["name", "String"], ["description?", "String"], ["transactionType?", "String"], ["category?, subcategory?", "String"], ["providerId?", "→ User (owner)"], ["assetId?, serviceId?, venueId?", "→ listing"], ["discountType", "String"], ["discountValue", "Decimal"], ["minSubtotal?, maxDiscount?", "Decimal"], ["active", "Boolean"], ["startDate?, endDate?", "DateTime"], ["autoApply", "Boolean"], ["usageLimit?, perUserLimit?", "Int"]],
+      api: ["/v1/promotions/mine", "/v1/admin/promotions"], note: "Without a providerId it is a platform-wide promotion from an admin. Venue Foxers can run their own too (promotions:manage-own)." },
+
+    // ---- Coordinator lane ----
+    { id: "orgApp", lane: "coord", col: 0, tone: "coord", st: "«entity»", name: "OrganizerApplication", sub: "when roleType = organizer",
+      key: [["requestId", "→ RoleRequest"], ["bio", "String"], ["experience", "Int"], ["location", "String"], ["specializations", "String[]"]],
+      all: [["requestId", "→ RoleRequest"], ["bio", "String"], ["experience", "Int"], ["claimedExperience?", "Int"], ["location", "String"], ["specializations", "String[]"], ["4 document files?", "validId1, background clearance, selfie, portfolio"]],
+      prop: { retired: true, delta: "<b>Removed (option C):</b> Coordinators apply through ProviderFoxerApplication and pick the event_coordinators specialty. Suggested: keep its background-clearance check there." } },
+    { id: "coordinator", lane: "coord", col: 1, tone: "coord", st: "«RoleType» organizer", name: "Event Coordinator", sub: "shown under Provider", role: true,
+      none: "None. Every right comes from an accepted Appointment.",
+      api: ["/v1/appointments"],
+      note: "Holding the role only makes someone eligible to be appointed (ADR 0005). Approved but not built: becoming a Provider specialty (event_coordinators), keeping accounts and appointments.",
+      prop: { st: "«specialty» event_coordinators", sub: "a Provider Foxer with the event_coordinators specialty", none: null, inherits: true, perms: ["Event-Foxer-like rights on one Event from each Appointment"],
+        note: "Decided: option C. An Event Coordinator is a Provider Foxer who holds the event_coordinators specialty, not a separate role. As a Provider they can list Assets and Services, sell coordination as a paid Service, and be paid through the platform. To coordinate an Event they apply to its Event Foxer, and the accepted Appointment gives them Event-Foxer-like rights on that one Event.",
+        delta: "<b>Changed:</b> the organizer role is retired (change 2). Existing organizers move to Provider with the event_coordinators specialty, keeping their accounts, Appointments and history. This is the move the API team approved on 26 Nov and has not built yet." } },
+    { id: "appointment", lane: "coord", col: 3, tone: "coord", st: "«entity»", name: "Appointment", sub: "a Coordinator named to one Venue or Event",
+      key: [["userId", "→ User (Coordinator)"], ["appointedById", "→ User (Mayor or Owner)"], ["eventId? | venueId?", "→ Event | Venue"], ["kind", "AppointmentKind"], ["status", "AppointmentStatus"], ["permissions", "String[] (fixed set per kind)"]],
+      all: [["id", "String"], ["kind", "organizer | check_in_helper"], ["status", "AppointmentStatus"], ["eventId?", "→ Event"], ["venueId?", "→ Venue"], ["userId", "→ User (Coordinator)"], ["appointedById", "→ User (Mayor or Event Owner)"], ["permissions", "String[] (fixed set per kind, copied onto the row)"], ["expiresAt?, respondedAt?", "DateTime"], ["endedAt?", "DateTime"], ["endedById?", "→ User"], ["endReason?", "AppointmentEndReason"]],
+      can: ["On an Event: check guests in, accept bookings, message guests and suppliers, see and reject bids, view sales", "On a Venue: check guests in, block dates, approve affiliations without a price, reply to guests, edit the description and photos, view bookings", "Never: prices, payouts, accepting bids, editing the Event, refunds, appointing others"],
+      api: ["/v1/appointments"], note: "How a Coordinator works like an Event Foxer on someone else's Event. Either side can start it: the Event Foxer or Mayor invites, or the Coordinator asks to join one that accepts requests. It grants nothing until the other side accepts, and either side can end it (ADR 0005).",
+      prop: { delta: "<b>Changed:</b> who can be appointed. Today, anyone holding the organizer role. Proposed, a Provider holding the event_coordinators specialty. The rights an Appointment gives do not change." } },
+    { id: "payout", lane: "coord", col: 4, tone: "money", st: "«entity»", name: "Payout", sub: "money sent to someone with payouts:onboard",
+      key: [["providerId", "→ User (recipient)"], ["sourceType", "PayoutSourceType"], ["sourceId", "String"], ["payoutAmount", "Decimal(12,2)"], ["status", "PayoutStatus"]],
+      all: [["id", "String"], ["providerId", "→ User (recipient)"], ["sourceType", "PayoutSourceType"], ["sourceId", "String"], ["allocationAmount", "Decimal(12,2)"], ["platformFeeAmount, gatewayFeeAmount", "Decimal(12,2)"], ["payoutAmount", "Decimal(12,2)"], ["status", "PayoutStatus = pending"], ["providerReference?", "Stripe transfer id"], ["paidAt?", "DateTime"], ["sourceChargeId?", "String"]],
+      api: ["/v1/payouts", "/v1/stripe-connect"],
+      note: "providerId means the recipient, of any role. Coordinators are not paid through the platform today. An investor's revenue share comes out of the Venue or Event owner's payout." },
+
+    // ---- Investor lane ----
+    { id: "invApp", lane: "inv", col: 0, tone: "inv", st: "«entity»", name: "InvestorApplication", sub: "when roleType = investor",
+      key: [["requestId", "→ RoleRequest"], ["companyName?", "String"], ["investmentRange", "Decimal(12,2)", "3"], ["interests", "String[]"], ["proofFileId?", "→ File (proof of funds)", "3"]],
+      note: "The API requires investmentRange and interests.",
+      prop: { delta: "<b>Open question:</b> approval would unlock every Provider permission, so this application may need the Provider checks too: IDs, NBI, TIN, BIR and specialties." } },
+    { id: "investor", lane: "inv", col: 1, tone: "inv", st: "«RoleType» investor", name: "Investor", sub: "shown as Partner Foxer, under Provider", role: true,
+      perms: ["partnership:propose", "payouts:onboard"],
+      extra: "Registering an investment is a role check in InvestmentSvc, not a permission.",
+      api: ["/v1/investments", "/v1/partnerships/proposals", "/v1/stripe-connect", "/v1/payouts"],
+      note: "Hidden from role pickers in the web and mobile apps since 23 Nov 2026. Offered under Provider in the partners app. Collecting investment money is out of scope (ADR 0012).",
+      prop: { st: "«RoleType» investor · child of Provider", sub: "is a Provider that also funds", inherits: true, perms: ["partnership:propose", "answer FundingRequests (suggested)"],
+        constraint: "Not with venueFoxer or eventFoxer",
+        note: "Child of Provider: inherits every Provider attribute and permission, and can list in every specialty. Investors can supply anything an event needs, cash or services. They fund Event Foxers on request and back Venue Foxers with land or property for a profit share.",
+        delta: "<b>Changed:</b> today Investor is its own role, grouped under Provider only in the interface (ADR 0012). In the proposal it is a real child of Provider (change 1)." } },
+    { id: "pi", lane: "inv", col: 2, tone: "inv", st: "«entity»", name: "PartnerInvestment", sub: "equipment hub, capital, equity or sponsorship",
+      key: [["partnerId", "→ User (investor)"], ["type", "InvestmentType"], ["monetaryValue", "Decimal(12,2)"], ["revenueSharePercent?", "Float, 0 to 100", "1"], ["targetVenueId?", "→ Venue"], ["targetEventId?", "→ Event"], ["status", "active | allocated | depleted"]],
+      all: [["id", "String"], ["partnerId", "→ User (investor)"], ["type", "InvestmentType"], ["title", "String"], ["description", "Text"], ["monetaryValue", "Decimal(12,2) = 0"], ["revenueSharePercent?", "Float, 0 to 100", "1"], ["usageTerms?", "String"], ["dailyRentalRate?", "Decimal(12,2)"], ["inventoryCategory?", "InventoryCategory"], ["quantityTotal?, quantityAvailable?", "Int"], ["itemCondition?", "String"], ["address?, city?, state?", "String"], ["country?", "String = Philippines"], ["lat?, lng?", "Float"], ["deliveryRadiusKm?", "Float = 25"], ["transportPolicy?", "TransportPolicy"], ["targetVenueId?", "→ Venue"], ["targetEventId?", "→ Event"], ["status", "active | allocated | depleted"], ["mediaUrls", "String[]"]],
+      api: ["POST /v1/investments (investor role) [1]", "GET /v1/investments · /map · /:id (public) [4]", "GET /v1/investments/nearby-for-venue/:venueId (public)", "PATCH /v1/investments/:id · /cancel · /archive", "DELETE /v1/investments/:id"],
+      prop: { addKey: [["ownerAcceptedAt?", "DateTime (suggested)"]],
+        note: "Land or property an Investor puts into a Venue is a venue_equity investment. Suggested: the Mayor or Event Owner accepts it (ownerAcceptedAt) before any revenue share applies.",
+        delta: "<b>Changed (suggested):</b> an owner-acceptance step, so a revenue share needs the Mayor's or Event Owner's consent. This fixes problem 1." } },
+    { id: "proposal", lane: "inv", col: 3, tone: "inv", st: "«entity»", name: "PartnershipProposal", sub: "an investor's offer to a Venue or Event owner",
+      key: [["partnerId", "→ User (investor)"], ["targetVenueId? | targetEventId?", "{xor} → Venue | Event"], ["partnershipType", "PartnershipType"], ["proposedAmount?", "Decimal(12,2)"], ["status", "ProposalStatus"]],
+      all: [["id", "String"], ["partnerId", "→ User (investor)"], ["targetVenueId?", "→ Venue"], ["targetEventId?", "→ Event"], ["partnershipType", "PartnershipType"], ["title", "String"], ["description", "Text"], ["proposedAmount?", "Decimal(12,2)"], ["proposedContribution?", "Text"], ["proposedBenefits?", "Text"], ["status", "ProposalStatus = pending"]],
+      api: ["POST /v1/partnerships/proposals (partnership:propose)", "GET /v1/partnerships/proposals · /:id (sender or target owner)", "PATCH /:id/accept · /:id/reject (target owner) [2]", "PATCH /:id/withdraw (sender)"],
+      note: "Targets exactly one Venue or Event. After a sponsorship is accepted, the investor pays it through Stripe checkout.",
+      prop: { addKey: [["fundingRequestId?", "→ FundingRequest (suggested)"]],
+        delta: "<b>Changed (suggested):</b> can answer an Event Foxer's FundingRequest. An accepted investment proposal carries its revenue share, which fixes problem 2." } },
+  ];
+
+  // [id, from, to, kind, label, multFrom, multTo, side-for-same-column, only]
+  const CONNS_ALL = [
+    ["k1", "user", "roleRequest", "assoc", "submits", "1", "0..*"],
+    ["k2", "admin", "roleRequest", "dep", "reviews"],
+    ["k3", "roleRequest", "vfApp", "comp", "holds", "1", "0..1", "left"],
+    ["k4", "roleRequest", "efApp", "comp", "holds", "1", "0..1", "left"],
+    ["k5", "roleRequest", "pfApp", "comp", "holds", "1", "0..1", "left"],
+    ["k6", "roleRequest", "orgApp", "comp", "holds", "1", "0..1", "left"],
+    ["k7", "roleRequest", "invApp", "comp", "holds", "1", "0..1", "left"],
+    ["k8", "vfApp", "venueFoxer", "dep", "approval grants"],
+    ["k9", "efApp", "eventFoxer", "dep", "approval grants"],
+    ["k10", "pfApp", "provider", "dep", "approval grants"],
+    ["k11", "orgApp", "coordinator", "dep", "approval grants"],
+    ["k12", "invApp", "investor", "dep", "approval grants"],
+    ["k13", "user", "venueFoxer", "assoc", "can also be", "1", "0..1", "left"],
+    ["k14", "user", "eventFoxer", "assoc", "can also be", "1", "0..1", "left"],
+    ["k15", "user", "provider", "assoc", "can also be", "1", "0..1", "left"],
+    ["k16", "user", "coordinator", "assoc", "can also be", "1", "0..1", "left"],
+    ["k17", "user", "investor", "assoc", "can also be", "1", "0..1", "left"],
+    ["k18", "venueFoxer", "venue", "assoc", "lists, as Mayor", "1", "0..*"],
+    ["k19", "venue", "venuePackage", "comp", "offers", "1", "0..*"],
+    ["k20", "venue", "affiliation", "assoc", "affiliates", "1", "0..*"],
+    ["k21", "eventFoxer", "affiliation", "assoc", "affiliates with a Venue", "1", "0..*"],
+    ["k22", "eventFoxer", "template", "assoc", "builds", "1", "0..*"],
+    ["k23", "template", "templateItems", "comp", "lists what it needs", "1", "0..*"],
+    ["k24", "templateItems", "venue", "assoc", "requests", "0..*", "0..1", "right"],
+    ["k25", "templateItems", "asset", "assoc", "requests", "0..*", "0..1", "right"],
+    ["k26", "templateItems", "service", "assoc", "requests", "0..*", "0..1", "right"],
+    ["k27", "template", "event", "assoc", "becomes", "0..1", "0..*"],
+    ["k28", "eventFoxer", "event", "assoc", "owns, as Event Owner", "1", "0..*"],
+    ["k29", "event", "transactions", "comp", "pays each supplier through", "1", "0..*"],
+    ["k30", "transactions", "payout", "assoc", "releases", "1", "0..*", "right"],
+    ["k31", "user", "place", "assoc", "saves", "1", "0..*"],
+    ["k32", "user", "booking", "assoc", "books", "1", "0..*"],
+    ["k33", "booking", "event", "assoc", "is for", "0..*", "1"],
+    ["k34", "booking", "passport", "assoc", "earns a stamp in", "1", "0..1"],
+    ["k35", "user", "itemBooking", "assoc", "books directly", "1", "0..*"],
+    ["k36", "itemBooking", "service", "assoc", "books", "0..*", "1"],
+    ["k37", "itemBooking", "asset", "assoc", "rents", "0..*", "1"],
+    ["k38", "user", "event", "assoc", "requests, as client", "1", "0..*"],
+    ["k39", "provider", "spec", "assoc", "has specialties", "1", "1..*"],
+    ["k40", "spec", "category", "assoc", "is a slug of", "0..*", "1"],
+    ["k41", "provider", "asset", "assoc", "lists", "1", "0..*"],
+    ["k42", "provider", "service", "assoc", "lists", "1", "0..*"],
+    ["k43", "provider", "bids", "assoc", "submits", "1", "0..*"],
+    ["k44", "bids", "event", "assoc", "bids on", "0..*", "1", "right"],
+    ["k45", "provider", "packageApp", "assoc", "applies with a listing", "1", "0..*"],
+    ["k46", "packageApp", "template", "assoc", "asks to join", "0..*", "1"],
+    ["k47", "provider", "promotion", "assoc", "runs own", "1", "0..*"],
+    ["k48", "provider", "payout", "assoc", "is paid by", "1", "0..*"],
+    ["k49", "coordinator", "appointment", "assoc", "is appointed through", "1", "0..*"],
+    ["k50", "appointment", "event", "assoc", "helps run", "0..*", "0..1", "right"],
+    ["k51", "appointment", "venue", "assoc", "helps run", "0..*", "0..1"],
+    ["k52", "investor", "pi", "assoc", "registers", "1", "0..*"],
+    ["k53", "investor", "proposal", "assoc", "proposes", "1", "0..*"],
+    ["k54", "proposal", "pi", "dep", "creates on accept"],
+    ["k55", "pi", "venue", "assoc", "pledged to", "0..*", "0..1", "right"],
+    ["k56", "pi", "event", "assoc", "pledged to", "0..*", "0..1"],
+    ["k57", "proposal", "venue", "assoc", "targets", "0..*", "0..1"],
+    ["k58", "proposal", "event", "assoc", "targets", "0..*", "0..1", "right"],
+    ["k59", "investor", "payout", "assoc", "gets revenue share from", "1", "0..*"],
+    ["k60", "appointment", "eventFoxer", "assoc", "accepted by the Event Owner", "0..*", "0..1"],
+    ["k61", "appointment", "venueFoxer", "assoc", "accepted by the Mayor", "0..*", "0..1"],
+    // ---- Proposed only ----
+    ["p1", "coordinator", "provider", "gen", "is a Provider (event_coordinators)", "", "", "left", "proposed"],
+    ["p2", "investor", "provider", "gen", "is a Provider", "", "", "left", "proposed"],
+    ["p3", "eventFoxer", "investor", "assoc", "can ask for funds or services", "1", "0..*", "right", "proposed"],
+    ["p4", "investor", "venueFoxer", "assoc", "backs with land or property, for a profit share", "0..*", "0..*", "right", "proposed"],
+    ["p5", "eventFoxer", "fundingRequest", "assoc", "posts", "1", "0..*", "", "proposed"],
+    ["p6", "fundingRequest", "event", "assoc", "is for", "0..*", "1", "", "proposed"],
+    ["p7", "proposal", "fundingRequest", "assoc", "answers", "0..*", "0..1", "right", "proposed"],
+    ["p8", "coordinator", "service", "assoc", "sells coordination as", "1", "0..*", "", "proposed"],
+  ].map(([id, a, b, kind, label, ma, mb, side, only]) => ({ id, a, b, kind, label, ma, mb, side: side || undefined, only }));
+  // Relationships that exist today but go away in the proposal (option C retires the organizer role).
+  ["k6", "k11", "k16"].forEach(id => { CONNS_ALL.find(c => c.id === id).gone = "proposed"; });
+
+  const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const flagHtml = (f) => f ? `<a class="flag${f === "3" || f === "4" ? " lo" : ""}" href="#issue-${f}" title="Known problem ${f}">${f}</a>` : "";
+  const apiFlag = (s) => esc(s).replace(/\[(\d)\]/g, (_, n) => flagHtml(n));
+
+  // ---------- Mode ----------
+  let mode = "current";
+  try { if (location.hash === "#proposed") mode = "proposed"; } catch (e) {}
+  let BX = {}, ACTIVE = [], CONNS = [];
+  function effective() {
+    ACTIVE = BOXES.filter(b => !b.only || b.only === mode).map(b => {
+      if (mode !== "proposed" || !b.prop) return Object.assign({}, b, { changed: !!b.isNew && mode === "proposed" });
+      const e = Object.assign({}, b, b.prop, { changed: true });
+      if (b.prop.addKey) { e.key = (b.key || []).concat(b.prop.addKey.map(f => [f[0], f[1], null, true])); e.all = (b.all || b.key || []).concat(b.prop.addKey.map(f => [f[0], f[1], null, true])); }
+      return e;
+    });
+    BX = Object.fromEntries(ACTIVE.map(b => [b.id, b]));
+    CONNS = CONNS_ALL.filter(c => !c.only || c.only === mode);
+  }
+
+  // ---------- Render boxes ----------
+  const canvas = document.getElementById("canvas");
+  let el = {};
+  function permsHtml(b, inBox) {
+    if (b.inherits) {
+      const inh = inBox ? `<li class="inh"><span class="tx">all ${PROVIDER_PERMS.length} Provider permissions</span></li>` : PROVIDER_PERMS.map(p => `<li class="inh">↳ ${esc(p)} (from Provider)</li>`).join("");
+      const own = (b.perms || []).map(p => inBox ? `<li><span class="tx">${esc(p)}</span></li>` : `<li>+ ${esc(p)}</li>`).join("");
+      return inh + own;
+    }
+    return (b.perms || []).map(p => inBox ? `<li><span class="tx">${esc(p)}</span></li>` : `<li>+ ${esc(p)}</li>`).join("");
+  }
+  function buildBoxes() {
+    canvas.querySelectorAll(".cls").forEach(n => n.remove());
+    el = {};
+    ACTIVE.forEach(b => {
+      const a = document.createElement("article");
+      a.className = `cls t-${b.tone}${b.role ? " role" : ""}${b.changed ? (b.retired ? " ret" : " chg") : ""}`;
+      a.tabIndex = 0;
+      a.setAttribute("role", "button");
+      a.setAttribute("aria-label", `${b.name}. ${b.sub || ""}${b.changed ? ". Changed in the proposal" : ""}. Open details`);
+      let h = `<header>${b.changed ? `<span class="badge">${b.isNew ? "NEW" : b.retired ? "REMOVED" : "CHANGED"}</span>` : ""}<span class="st">${esc(b.st)}</span><h3>${esc(b.name)}</h3>${b.sub ? `<span class="sub">${esc(b.sub)}</span>` : ""}</header>`;
+      if (b.perms || b.inherits) h += `<section class="cp perm"><h4>Permissions granted</h4><ul>${permsHtml(b, true)}</ul></section>`;
+      if (b.none) h += `<section class="cp"><h4>Permissions granted</h4><p class="none">${esc(b.none)}</p></section>`;
+      if (b.constraint) h += `<section class="cp con"><h4>Constraint</h4><p>{${esc(b.constraint)}}</p></section>`;
+      if (b.key) {
+        const all = b.all || b.key;
+        h += `<section class="cp"><h4>Key fields</h4><ul>${b.key.map(f => `<li class="${f[3] ? "nw" : ""}"><span class="tx"><span class="n">${esc(f[0])}</span><span class="t">: ${esc(f[1])}</span></span>${flagHtml(f[2])}</li>`).join("")}`;
+        if (all.length > b.key.length) h += `<li class="more">+ ${all.length - b.key.length} more fields in the panel</li>`;
+        h += `</ul></section>`;
+      }
+      a.innerHTML = h;
+      canvas.appendChild(a);
+      el[b.id] = a;
+      a.addEventListener("mouseenter", () => { hoverId = b.id; applyFocus(); });
+      a.addEventListener("mouseleave", () => { hoverId = ""; applyFocus(); });
+      a.addEventListener("click", (e) => { if (e.target.closest("a")) return; select(selId === b.id ? "" : b.id); });
+      a.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(b.id); } });
+    });
+  }
+
+  COL_NAMES.forEach((t, c) => {
+    const d = document.createElement("div");
+    d.className = "colhead"; d.style.left = colX(c) + "px"; d.style.width = BW + "px"; d.textContent = t;
+    canvas.appendChild(d);
+  });
+
+  // ---------- Layout ----------
+  const R = {};
+  const laneTop = [], laneBot = [];
+  function layout() {
+    Object.keys(R).forEach(k => delete R[k]);
+    let y = 50 + GY;
+    LANES.forEach((lane, li) => {
+      laneTop[li] = y;
+      let bottom = y;
+      for (let c = 0; c < NCOL; c++) {
+        let cy = y;
+        ACTIVE.filter(b => L[b.lane] === li && b.col === c).forEach(b => {
+          const h = el[b.id].offsetHeight, x = colX(c);
+          R[b.id] = { l: x, r: x + BW, t: cy, b: cy + h, w: BW, h, cx: x + BW / 2, cy: cy + h / 2 };
+          el[b.id].style.left = x + "px"; el[b.id].style.top = cy + "px";
+          cy += h + STACK_GAP;
+        });
+        bottom = Math.max(bottom, cy - STACK_GAP);
+      }
+      laneBot[li] = bottom;
+      y = bottom + GY;
+    });
+    const H = laneBot[LANES.length - 1] + GY + 10;
+    canvas.style.width = CANVAS_W + "px";
+    canvas.style.height = H + "px";
+
+    const bandTop = (i) => i === 0 ? laneTop[0] - GY / 2 : (laneBot[i - 1] + laneTop[i]) / 2;
+    const bandBot = (i) => i === LANES.length - 1 ? laneBot[i] + GY / 2 : (laneBot[i] + laneTop[i + 1]) / 2;
+    let html = LANES.map((lane, i) => {
+      const top = bandTop(i), bot = bandBot(i);
+      return `<div class="band t-${lane.tone}" style="top:${top}px;height:${bot - top}px"></div>` +
+        `<div class="lane-tag t-${lane.tone}" style="top:${top}px;height:${bot - top}px"><span>${esc(lane.name)}</span></div>`;
+    }).join("");
+    if (mode === "proposed") {
+      const t = bandTop(L.prov) + 6, b = bandBot(L.inv) - 4;
+      html += `<div class="family" style="top:${t}px;height:${b - t}px;width:${CANVAS_W - 10}px"><span>PROVIDER ROLES · Provider is the parent of Event Coordinator and Investor</span></div>`;
+    }
+    document.getElementById("bands").innerHTML = html;
+    return H;
+  }
+
+  // ---------- Routing ----------
+  const NL = LANES.length;
+  function colGutter(g) {
+    if (g === 0) return [TAG_W + 8, X0];
+    if (g === NCOL) return [colX(NCOL - 1) + BW, colX(NCOL - 1) + BW + GX];
+    return [colX(g - 1) + BW, colX(g)];
+  }
+  function rowGutter(r) {
+    if (r === 0) return [laneTop[0] - GY, laneTop[0]];
+    if (r === NL) return [laneBot[NL - 1], laneBot[NL - 1] + GY];
+    return [laneBot[r - 1], laneTop[r]];
+  }
+  function route() {
+    const ends = {};
+    const colUse = Array.from({ length: NCOL + 1 }, () => []);
+    const rowUse = Array.from({ length: NL + 1 }, () => []);
+    CONNS.forEach(c => {
+      const A = BX[c.a], B = BX[c.b], la = L[A.lane], lb = L[B.lane];
+      c.gx = {};
+      if (la === lb && A.col === B.col) {
+        const down = R[c.a].t < R[c.b].t;
+        c.sa = down ? "bottom" : "top"; c.sb = down ? "top" : "bottom"; c.plan = { type: "stack" };
+      } else if (A.col === B.col) {
+        const s = c.side || "right";
+        c.sa = c.sb = s;
+        const g = s === "right" ? A.col + 1 : A.col;
+        c.plan = { type: "side", g }; colUse[g].push(c);
+      } else {
+        const dir = Math.sign(B.col - A.col);
+        c.sa = dir > 0 ? "right" : "left"; c.sb = dir > 0 ? "left" : "right";
+        const gA = dir > 0 ? A.col + 1 : A.col, gB = dir > 0 ? B.col : B.col + 1;
+        if (gA === gB) { c.plan = { type: "side", g: gA }; colUse[gA].push(c); }
+        else {
+          const rg = lb > la ? lb : lb < la ? lb + 1 : la + 1;
+          c.plan = { type: "route", gA, gB, rg };
+          colUse[gA].push(c); colUse[gB].push(c); rowUse[rg].push(c);
+        }
+      }
+      (ends[c.a + "|" + c.sa] = ends[c.a + "|" + c.sa] || []).push({ c, end: "pa", other: c.b });
+      (ends[c.b + "|" + c.sb] = ends[c.b + "|" + c.sb] || []).push({ c, end: "pb", other: c.a });
+    });
+    Object.entries(ends).forEach(([k, list]) => {
+      const [id, side] = k.split("|"), r = R[id];
+      if (side === "left" || side === "right") {
+        list.sort((p, q) => R[p.other].cy - R[q.other].cy);
+        const top = r.t + 22, span = Math.max(10, r.h - 34);
+        list.forEach((e, i) => { e.c[e.end] = [side === "left" ? r.l : r.r, top + span * (i + 0.5) / list.length]; });
+      } else {
+        list.sort((p, q) => R[p.other].cx - R[q.other].cx);
+        list.forEach((e, i) => { e.c[e.end] = [r.l + r.w * (i + 1) / (list.length + 1), side === "top" ? r.t : r.b]; });
+      }
+      list.forEach(e => { e.c[e.end + "n"] = list.length; });
+    });
+    colUse.forEach((list, g) => {
+      const [gl, gr] = colGutter(g), pad = 10;
+      list.sort((p, q) => Math.min(p.pa[1], p.pb[1]) - Math.min(q.pa[1], q.pb[1]));
+      list.forEach((c, i) => { c.gx[g] = gl + pad + (gr - gl - 2 * pad) * (i + 0.5) / list.length; });
+    });
+    rowUse.forEach((list, rg) => {
+      const [gt, gb] = rowGutter(rg), pad = 10;
+      list.forEach((c, i) => { c.gy = gt + pad + (gb - gt - 2 * pad) * (i + 0.5) / list.length; });
+    });
+    CONNS.forEach(c => {
+      const a = c.pa.slice(), b = c.pb.slice();
+      if (c.plan.type === "stack") { b[0] = a[0]; c.pts = [a, b]; return; }
+      if (c.plan.type === "side") {
+        if (c.sa !== c.sb) {
+          const A = R[c.a], B = R[c.b];
+          if (c.pan === 1 && b[1] > A.t + 16 && b[1] < A.b - 10) a[1] = b[1];
+          else if (c.pbn === 1 && a[1] > B.t + 16 && a[1] < B.b - 10) b[1] = a[1];
+        }
+        const x = c.gx[c.plan.g];
+        c.pts = Math.abs(a[1] - b[1]) < 0.5 && c.sa !== c.sb ? [a, b] : [a, [x, a[1]], [x, b[1]], b];
+        return;
+      }
+      const x1 = c.gx[c.plan.gA], x2 = c.gx[c.plan.gB], y = c.gy;
+      c.pts = [a, [x1, a[1]], [x1, y], [x2, y], [x2, b[1]], b];
+    });
+  }
+
+  // ---------- Draw ----------
+  const svg = document.getElementById("wires"), labels = document.getElementById("labels"), NS = "http://www.w3.org/2000/svg";
+  const unit = (p, q) => { const dx = q[0] - p[0], dy = q[1] - p[1], l = Math.hypot(dx, dy) || 1; return [dx / l, dy / l]; };
+  function addPath(g, d, cls) { const p = document.createElementNS(NS, "path"); p.setAttribute("d", d); p.setAttribute("class", cls); g.appendChild(p); }
+  function addLabel(html, x, y, tf, cls, cid) {
+    const d = document.createElement("div"); d.className = cls; d.dataset.c = cid;
+    d.style.left = x + "px"; d.style.top = y + "px"; d.style.transform = tf; d.innerHTML = html; labels.appendChild(d);
+  }
+  function draw() {
+    svg.innerHTML = ""; labels.innerHTML = "";
+    svg.setAttribute("width", canvas.style.width); svg.setAttribute("height", canvas.style.height);
+    CONNS.forEach(c => {
+      const pts = c.pts, n = pts.length, isAdd = c.only === "proposed";
+      const g = document.createElementNS(NS, "g");
+      g.setAttribute("class", "wire " + c.kind + (isAdd ? " add" : "") + (c.gone === mode ? " gone" : "")); g.dataset.c = c.id;
+      addPath(g, "M" + pts.map(p => p.join(" ")).join(" L"), "ln");
+      if (c.kind === "gen") {
+        const p = pts[n - 1], [ux, uy] = unit(pts[n - 2], p), bx = p[0] - ux * 13, by = p[1] - uy * 13, px = -uy * 7, py = ux * 7;
+        addPath(g, `M${p[0]} ${p[1]} L${bx + px} ${by + py} L${bx - px} ${by - py} Z`, "tri");
+      } else if (c.kind !== "comp") {
+        const p = pts[n - 1], [ux, uy] = unit(pts[n - 2], p), bx = p[0] - ux * 8, by = p[1] - uy * 8, px = -uy * 4.5, py = ux * 4.5;
+        addPath(g, `M${bx + px} ${by + py} L${p[0]} ${p[1]} L${bx - px} ${by - py}`, "hd");
+      } else {
+        const p = pts[0], [ux, uy] = unit(p, pts[1]), px = -uy * 5, py = ux * 5;
+        addPath(g, `M${p[0]} ${p[1]} L${p[0] + ux * 8 + px} ${p[1] + uy * 8 + py} L${p[0] + ux * 16} ${p[1] + uy * 16} L${p[0] + ux * 8 - px} ${p[1] + uy * 8 - py} Z`, "dm");
+      }
+      svg.appendChild(g);
+      if (c.ma || c.mb) {
+        [[pts[0], pts[1], c.ma, c.kind === "comp" ? 20 : 6], [pts[n - 1], pts[n - 2], c.mb, 10]].forEach(([p, q, t, gap]) => {
+          if (!t) return;
+          const [ux, uy] = unit(p, q);
+          if (Math.abs(ux) > Math.abs(uy)) addLabel(esc(t), p[0] + ux * gap, p[1] + 3, ux > 0 ? "translate(0,0)" : "translate(-100%,0)", "wm", c.id);
+          else addLabel(esc(t), p[0] - 6, p[1] + uy * gap, uy > 0 ? "translate(-100%,0)" : "translate(-100%,-100%)", "wm", c.id);
+        });
+      }
+      let best = 0, bl = -1;
+      for (let i = 0; i < n - 1; i++) { const l = Math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1]); if (l > bl) { bl = l; best = i; } }
+      const p = pts[best], q = pts[best + 1], mx = (p[0] + q[0]) / 2, my = (p[1] + q[1]) / 2;
+      const vertical = Math.abs(q[0] - p[0]) < 1;
+      addLabel(esc(c.label), mx + (vertical ? 6 : 0), my - (vertical ? 0 : 5), vertical ? "translate(0,-50%)" : "translate(-50%,-100%)", "wl" + (isAdd ? " add" : ""), c.id);
+    });
+    applyFocus();
+  }
+
+  // ---------- Focus, selection, inspector ----------
+  let laneFocus = "", hoverId = "", selId = "";
+  const neighbours = (id) => { const s = new Set([id]); CONNS.forEach(c => { if (c.a === id) s.add(c.b); if (c.b === id) s.add(c.a); }); return s; };
+  function applyFocus() {
+    const focusId = hoverId || selId;
+    let boxes = null, conns = new Set();
+    if (focusId && BX[focusId]) {
+      boxes = neighbours(focusId);
+      CONNS.forEach(c => { if (c.a === focusId || c.b === focusId) conns.add(c.id); });
+    } else if (laneFocus) {
+      const li = L[laneFocus];
+      const core = new Set(ACTIVE.filter(b => L[b.lane] === li).map(b => b.id));
+      boxes = new Set(core);
+      CONNS.forEach(c => { if (core.has(c.a) || core.has(c.b)) { conns.add(c.id); boxes.add(c.a); boxes.add(c.b); } });
+    }
+    canvas.classList.toggle("focusing", !!boxes);
+    Object.entries(el).forEach(([id, node]) => {
+      node.classList.toggle("on", !!boxes && boxes.has(id));
+      node.classList.toggle("hot", id === hoverId);
+      node.classList.toggle("sel", id === selId);
+    });
+    canvas.querySelectorAll("[data-c]").forEach(n => n.classList.toggle("on", conns.has(n.dataset.c)));
+  }
+
+  const insp = document.getElementById("insp");
+  const laneOf = (b) => LANES[L[b.lane]];
+  function inspectorHome() {
+    const prop = mode === "proposed";
+    insp.innerHTML = `<div class="insp-in">
+      <div class="kick">${prop ? `<span class="chip add">Proposed view</span>` : "How to read this"}</div>
+      <h3>${prop ? "Provider becomes a parent role" : "Six roles, one account"}</h3>
+      <p class="sub">${prop
+        ? "Boxes outlined in colour and labelled CHANGED or NEW differ from staging; dashed red boxes and lines are removed. Coloured lines are new relationships. The hollow arrowheads mean “is a”: Event Coordinator and Investor are Providers and have everything a Provider has."
+        : "Every person has one User account and starts as a Citizen. Each row of the diagram is a role they can add. Pick a role to see what it owns and who it works with, or click any box for its full details."}</p>
+      <div class="roles">${LANES.map(l => `<button type="button" class="t-${l.tone}" data-lane="${l.id}"><b>${esc(l.name)}</b><span><code>${esc(l.code)}</code> · ${esc(prop && l.psum ? l.psum : l.sum)}</span></button>`).join("")}</div>
+    </div>`;
+    insp.querySelectorAll("[data-lane]").forEach(btn => btn.addEventListener("click", () => setLane(btn.dataset.lane)));
+  }
+  function relHtml(id) {
+    const rows = CONNS.filter(c => c.a === id || c.b === id).map(c => {
+      const A = BX[c.a], B = BX[c.b];
+      const nameA = c.a === id ? `<b>${esc(A.name)}</b>` : `<button type="button" class="lnk t-${A.tone}" data-go="${A.id}">${esc(A.name)}</button>`;
+      const nameB = c.b === id ? `<b>${esc(B.name)}</b>` : `<button type="button" class="lnk t-${B.tone}" data-go="${B.id}">${esc(B.name)}</button>`;
+      const mult = c.ma ? `<span class="mult">${esc(c.ma)} to ${esc(c.mb)}</span>` : "";
+      const tag = c.only === "proposed" ? `<span class="tag">NEW</span>` : "";
+      return `<li class="${c.only === "proposed" ? "add" : ""}">${nameA} ${esc(c.label)} ${nameB}${mult}${tag}</li>`;
+    });
+    return rows.length ? `<div><h4>Relationships (${rows.length})</h4><ul class="rels">${rows.join("")}</ul></div>` : "";
+  }
+  function inspectorBox(id) {
+    const b = BX[id], lane = laneOf(b), fields = b.all || b.key;
+    let h = `<div class="insp-in t-${b.tone}">
+      <div class="kick"><span class="chip t-${lane.tone}">${esc(lane.name)} row</span><span>${esc(b.st)}</span></div>
+      <div><h3>${esc(b.name)}</h3>${b.sub ? `<p class="sub">${esc(b.sub)}</p>` : ""}</div>`;
+    if (mode === "proposed" && b.delta) h += `<p class="delta">${b.delta}</p>`;
+    if (b.note) h += `<p class="note">${esc(b.note)}</p>`;
+    if (b.constraint) h += `<p class="con">{${esc(b.constraint)}}</p>`;
+    if (b.perms || b.inherits) h += `<div><h4>Permissions granted</h4><ul class="codes">${permsHtml(b, false)}</ul>${b.extra ? `<p class="sub" style="margin-top:6px">${esc(b.extra)}</p>` : ""}</div>`;
+    if (b.none) h += `<div><h4>Permissions granted</h4><p class="sub">${esc(b.none)}</p></div>`;
+    if (b.can) h += `<div><h4>Can do</h4><ul>${b.can.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>`;
+    if (fields) h += `<div><h4>All fields (${fields.length})</h4><table>${fields.map(f => `<tr class="${f[3] ? "nw" : ""}"><td>${esc(f[0])} ${flagHtml(f[2])}</td><td>${esc(f[1])}</td></tr>`).join("")}</table></div>`;
+    if (b.api) h += `<div><h4>API routes</h4><ul class="codes">${b.api.map(x => `<li>${apiFlag(x)}</li>`).join("")}</ul></div>`;
+    h += relHtml(id);
+    h += `<button type="button" class="clear" id="insp-clear">Clear selection</button></div>`;
+    insp.innerHTML = h;
+    insp.scrollTop = 0;
+    insp.querySelectorAll("[data-go]").forEach(btn => btn.addEventListener("click", () => select(btn.dataset.go, true)));
+    insp.querySelector("#insp-clear").addEventListener("click", () => select(""));
+  }
+  function select(id, scroll) {
+    selId = id && BX[id] ? id : "";
+    if (selId) { inspectorBox(selId); if (scroll) scrollToBox(selId); } else inspectorHome();
+    applyFocus();
+  }
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && (selId || laneFocus)) { setLane(""); select(""); } });
+
+  // Lane buttons
+  const laneBtns = document.getElementById("lane-btns");
+  laneBtns.innerHTML = `<button type="button" data-l="" aria-pressed="true">Everything</button>` +
+    LANES.map(l => `<button type="button" class="t-${l.tone}" data-l="${l.id}" aria-pressed="false"><span class="sw"></span>${esc(l.name)}</button>`).join("");
+  function setLane(id) {
+    laneFocus = id; selId = ""; inspectorHome();
+    laneBtns.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.l === id)));
+    applyFocus();
+  }
+  laneBtns.querySelectorAll("button").forEach(b => b.addEventListener("click", () => setLane(b.dataset.l)));
+
+  // ---------- Zoom ----------
+  const stage = document.getElementById("stage"), sizer = document.getElementById("sizer");
+  let H = 0, zoom = "fit";
+  const scale = () => zoom === "fit" ? Math.min(1, (stage.clientWidth - 2) / CANVAS_W) : Number(zoom);
+  function applyZoom() {
+    const s = scale();
+    canvas.style.transform = `scale(${s})`;
+    sizer.style.width = CANVAS_W * s + "px"; sizer.style.height = H * s + "px";
+    document.querySelectorAll("[data-z]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.z === zoom)));
+  }
+  function scrollToBox(id) {
+    const s = scale(), r = R[id];
+    if (!r) return;
+    stage.scrollTo({ left: Math.max(0, r.cx * s - stage.clientWidth / 2), top: Math.max(0, r.cy * s - stage.clientHeight / 2), behavior: "smooth" });
+  }
+  document.querySelectorAll("[data-z]").forEach(b => b.addEventListener("click", () => { zoom = b.dataset.z; applyZoom(); if (selId) scrollToBox(selId); }));
+
+  // ---------- Mode switch ----------
+  const modeDesc = document.getElementById("mode-desc");
+  function setMode(m, fromHash) {
+    mode = m;
+    document.body.classList.toggle("proposed", m === "proposed");
+    document.querySelectorAll("[data-m]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.m === m)));
+    modeDesc.innerHTML = m === "proposed"
+      ? "<b>Proposed:</b> the team's role model. Provider is the parent of Investor; Event Coordinator becomes a Provider with the event_coordinators specialty (option C); Event Foxers can ask Investors for funds or services; Investors back Venue Foxers with land or property. Nothing here is built yet. <a href=\"#changes\">See every change</a>."
+      : "<b>Current:</b> what the API does today on <code>staging</code> (8269225). Investor and Event Coordinator are their own roles, shown under Provider only in the partners app.";
+    if (!fromHash) { try { history.replaceState(null, "", m === "proposed" ? "#proposed" : "#current"); } catch (e) {} }
+    effective();
+    buildBoxes();
+    render();
+    renderMatrix();
+    if (selId && BX[selId]) inspectorBox(selId); else { selId = ""; inspectorHome(); }
+    applyFocus();
+  }
+  document.querySelectorAll("[data-m]").forEach(b => b.addEventListener("click", () => setMode(b.dataset.m)));
+  window.addEventListener("hashchange", () => {
+    const m = location.hash === "#proposed" ? "proposed" : location.hash === "#current" ? "current" : null;
+    if (m && m !== mode) setMode(m, true);
+  });
+
+  function render() { H = layout(); route(); draw(); applyZoom(); }
+
+  // ---------- Permission matrix ----------
+  const ROLES = [["Citizen", "user", "cit"], ["Venue Foxer", "venueFoxer", "venue"], ["Event Foxer", "eventFoxer", "event"], ["Provider", "providerFoxer", "prov"], ["Coordinator", "organizer", "coord"], ["Investor", "investor", "inv"], ["Admin secretary", "admin_secretary", "admin"], ["Admin", "admin", "admin"]];
+  const MATRIX = [
+    ["Supply"],
+    ["venue:manage", "List and manage Venues", ["venueFoxer"]],
+    ["asset:manage", "Create and edit gear listings", ["providerFoxer"]],
+    ["service:manage", "Create and edit service listings", ["providerFoxer"]],
+    ["performer:manage", "Performer service categories", ["providerFoxer"]],
+    ["promotions:manage-own", "Discounts on own listings", ["venueFoxer", "providerFoxer"]],
+    ["Events"],
+    ["template:manage", "Build Event Templates", ["eventFoxer"]],
+    ["bid:manage", "Manage bids on own Events", ["eventFoxer"]],
+    ["bid:submit-asset", "Bid gear on an Event", ["providerFoxer"]],
+    ["bid:submit-service", "Bid services on an Event", ["providerFoxer"]],
+    ["booking:check-in", "Check guests in", ["eventFoxer", "admin"]],
+    ["Partnerships and money"],
+    ["partnership:propose", "Send a PartnershipProposal", ["investor"]],
+    ["payouts:onboard", "Set up Stripe Connect to be paid", ["venueFoxer", "eventFoxer", "providerFoxer", "investor"]],
+    ["investments:manage", "Register investments without the investor role", ["admin"]],
+    ["Administration"],
+    ["admin:access", "Open the admin area", ["admin_secretary", "admin"]],
+    ["queue:read · queue:decide", "Work the review queues", ["admin_secretary", "admin"]],
+    ["roles:manage", "Review role applications", ["admin"]],
+    ["categories:manage", "Approve new specialties", ["admin"]],
+  ];
+  const CHILDREN = ["organizer", "investor"];
+  function renderMatrix() {
+    document.getElementById("matrix-head").innerHTML = `<th>Permission</th>` + ROLES.map(([n, code, t]) => {
+      const shown = mode === "proposed" && code === "organizer" ? "event_coordinators specialty" : code;
+      return `<th class="role t-${t}"><i></i>${esc(n)}<span>${esc(shown)}</span></th>`;
+    }).join("");
+    document.getElementById("matrix-body").innerHTML = MATRIX.map(r => {
+      if (r.length === 1) return `<tr class="grp-row"><td colspan="${ROLES.length + 1}">${esc(r[0])}</td></tr>`;
+      return `<tr><td><code>${esc(r[0])}</code><div style="font-size:12px;color:var(--muted)">${esc(r[1])}</div></td>` +
+        ROLES.map(([, code, t]) => {
+          if (r[2].includes(code)) return `<td class="c t-${t}"><span class="y" role="img" aria-label="granted"></span></td>`;
+          if (mode === "proposed" && CHILDREN.includes(code) && r[2].includes("providerFoxer")) return `<td class="c"><span class="r" role="img" aria-label="inherited from Provider"></span></td>`;
+          return `<td class="c"><span class="no" aria-label="not granted">·</span></td>`;
+        }).join("") + `</tr>`;
+    }).join("");
+  }
+
+  // ---------- Start ----------
+  setMode(mode, true);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(render);
+  let rt; window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(applyZoom, 80); });
+
+  // ---------- Specialty tree ----------
+  const TREE = [
+    ["Sound & Lights", "sound_lights", [["Sound system", "sound_system"], ["Lighting", "lighting"], ["LED screens & projectors", "led_screens"], ["Stage & truss", "stage_truss"], ["Special effects", "special_effects"]]],
+    ["Photo & Video", "photo_video", [["Photography", "photography"], ["Videography", "videography"], ["Photo booth", "photo_booth"], ["Drone coverage", "drone_coverage"], ["Live streaming", "live_streaming"]]],
+    ["Music & Entertainment", "music_entertainment", [["DJ", "dj"], ["Live band", "live_band"], ["MC & host", "mc"], ["Solo / acoustic performer", "solo_performer"], ["Dancers", "dancers"], ["Magician & kids' entertainers", "kids_entertainers"]]],
+    ["Food & Drinks", "food_drinks", [["Catering", "catering"], ["Cakes & desserts", "cakes_desserts"], ["Mobile bar & drinks", "mobile_bar"], ["Food carts", "food_carts"]]],
+    ["Styling & Décor", "styling_decor", [["Event styling", "decorations"], ["Invitations & signage", "design"], ["Flowers", "flowers"], ["Balloons", "balloons"], ["Backdrops & props", "backdrops_props"]]],
+    ["Rentals", "rentals", [["Tables & chairs", "furnitures"], ["Tents", "tents"], ["Linens & tableware", "linens_tableware"], ["Generators & power", "generators_power"]]],
+    ["Event Staff", "event_staff", [["Waiters & service staff", "service_staff"], ["Event coordinators", "event_coordinators"], ["Ushers", "ushers"], ["Security", "security"], ["Cleaning", "cleaning"]]],
+    ["Beauty & Attire", "beauty_attire", [["Hair & makeup", "hair_makeup"], ["Gowns & suits", "gowns_suits"]]],
+    ["Transport", "transport", [["Bridal & VIP cars", "bridal_cars"], ["Guest shuttles", "guest_shuttles"]]],
+  ];
+  document.getElementById("tree").innerHTML = TREE.map(([name, slug, kids]) =>
+    `<div class="grp"><header><b>${esc(name)}</b><code>${esc(slug)} · ${kids.length} specialties</code></header><ul>${kids.map(([n, s]) => `<li><span>${esc(n)}</span><code>${esc(s)}</code></li>`).join("")}</ul></div>`).join("") +
+    `<div class="grp retired"><header><b>Retired</b><code>no longer offered</code></header><ul><li><span>Equipment</span><code>equipment</code></li><li><span>Entertainment</span><code>entertainment</code></li></ul><p style="padding:0 12px 10px;font-size:12px;color:var(--muted)">Still valid for Providers who hold them and for listings that carry them.</p></div>`;
+
+  // ---------- Enumerations ----------
+  const ENUMS = [
+    ["RoleType", ["venueFoxer", "eventFoxer", "providerFoxer", "organizer", "investor"]],
+    ["SystemRole", ["user", "admin_secretary", "admin"]],
+    ["RequestStatus", ["pending", "approved", "rejected", "revision_requested", "withdrawn"]],
+    ["VenueStatus", ["draft", "pending", "available", "archived", "rejected"]],
+    ["AssetStatus", ["draft", "pending", "available", "reserved", "archived", "rejected"]],
+    ["ServiceStatus", ["draft", "pending", "available", "paused", "archived", "rejected"]],
+    ["BillingRate", ["hourly", "daily", "weekly", "monthly", "yearly", "one_time"]],
+    ["EventCategory", ["corporate", "birthday", "wedding", "social", "other"]],
+    ["EventStatus", ["draft", "pending", "ongoing", "completed", "cancelled"]],
+    ["BookingStatus", ["pending", "confirmed", "active", "cancelled", "completed", "disputed"]],
+    ["PackageLineKind", ["asset", "service", "venue"]],
+    ["AffiliationStatus", ["pending", "approved", "rejected", "revoked"]],
+    ["AppointmentKind", ["organizer", "check_in_helper"]],
+    ["ProviderTravelRange", ["city", "province", "anywhere"]],
+    ["InvestmentType", ["physical_inventory", "financial_capital", "venue_equity", "event_sponsorship"]],
+    ["PartnershipType", ["investment", "sponsorship", "resource_contribution", "business_partnership"]],
+    ["PartnershipProposalStatus", ["pending", "accepted", "rejected", "withdrawn"]],
+    ["PayoutSourceType", ["event_asset_transaction", "event_service_transaction", "event_venue_transaction", "event_host_markup", "sponsorship", "investor_revenue_share"]],
+    ["TransportPolicy", ["self_pickup", "partner_delivers_free", "partner_delivers_fee"]],
+    ["InventoryCategory", ["furniture_seating", "tables_staging", "audio_visual", "lighting_rigging", "power_climate", "decor_props", "other"]],
+  ];
+  document.getElementById("enums").innerHTML = ENUMS.map(([n, vals]) =>
+    `<div class="enum"><header><span class="st">«enumeration»</span><b>${esc(n)}</b></header><ul>${vals.map(v => `<li>${esc(v)}</li>`).join("")}</ul></div>`).join("");
+})();
+</script>
+
+</body></html>
