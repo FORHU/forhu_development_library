@@ -12,4 +12,4 @@ updated_by: []
 2. [x] Reopening, and the same rules for closing.
 3. [x] HTTP tests for each kind of caller (11 of 13 fail without the change).
 4. [x] Full checks; PR api#551 (`Closes #550`); review and merge after api#542.
-5. [ ] Mobile: close the list and show it to the host (mobile#563).
+5. [x] Mobile: close the list and show it to the host (mobile#564).
