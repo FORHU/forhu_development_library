@@ -11,7 +11,7 @@ owner: rmValdez
 
 ## Status and resume point
 
-- **State:** in progress (phases 0–2 merged to `staging`; phase 3: api#522 merged to `staging` (PR api#541, 2026-12-01), not yet on `main` or the shared database; api#523 and api#524 next)
+- **State:** in progress (phases 0–2 merged to `staging`; phase 3: api#522 merged to `staging` (PR api#541), not yet on `main` or the shared database; api#523 in [PR api#544](https://github.com/FORHU/fox-passport-republic-api/pull/544), CI passing, waiting for review; api#524 next)
 - **Done so far:**
   - Product decisions recorded and architecture approved (rmValdez, 2026-11-26): [requirements](../../requirements/places-match-requests-stamps.md), [architecture](../../deliverables/rmValdez/2026-11-26-places-and-match-requests/architecture.md).
   - Phase 0: `CONTEXT.md` (api#513, corrected by api#516); venue deletion protection (api#509 merged; api#515 makes the stamp venue optional again); both migrations applied to the local and shared staging databases; epic api#517 and 14 issues created (rmValdez, 2026-11-26).
@@ -20,14 +20,16 @@ owner: rmValdez
   - Code review found held Tokens (milestones, challenges) treated "has its own stamp" as attended, which one-stamp-per-event would break for a second booking and for admin-reviewed ones; fixed: attended = checked in or stamped (`milestone.repository.ts`), with a test (rmValdez, 2026-12-01).
   - `.env.test.local` created (gitignored) for `foxpassportrepublic_test`; migration applied locally, `prisma migrate diff` empty; `pnpm test` 3474/3475 (the failure, `favorite.integration.test.ts` race test, is intermittent and untouched: 3 reruns pass); validate, rbac, lint, build pass. Committed `4a8227b`, [PR api#541](https://github.com/FORHU/fox-passport-republic-api/pull/541) to `staging` (`Closes #522`), CI passing (rmValdez, 2026-12-01).
   - PR api#541 merged to `staging` by rmValdez (04:21 UTC); api#522 closed, board `Dev - Done` (rmValdez, 2026-12-01).
+  - **api#523** on `feat/place-milestones` (`f25691f`), [PR api#544](https://github.com/FORHU/fox-passport-republic-api/pull/544) "Part of #523": cities count the stamp's `locationCity` at Venues and Places (case/spacing-insensitive, shared `src/utils/stamp-cities.ts`, also used by achievements); venues = Venues only (seeded name becomes "Commercial venues visited"); new `places` counter and `private_places` milestone (tiers 1/5/10/25/50, 0 Tokens until an admin sets them). Migrations `20261201110000_milestone_places_counter` (enum value alone) and `20261201110100_private_places_milestone`. Checks: validate, rbac, lint, build pass; `pnpm test` 3489/3489; CI passing. #523 stays open for its seeded-exclusion criterion (api#524). Mobile shows a plain number for the new counter until phase 6 labels it. Migrations also applied to rmValdez's local `foxpassportrepublic` database (rmValdez, 2026-12-01).
+  - **api#524** on `feat/seed-marker` (`f13aaa5`, pushed, stacked on `feat/place-milestones` because PR #544 was still open): `isSeed` on User, Venue, EventTemplate ("package"), Event, Booking; migration `20261201120000_seed_marker` marks `seed-` ids only, never users; `withSeedMarker` marks what the seeders create; `pnpm seed:mark-users` (dry run by default) marks existing seeded accounts, leaving any with app-made bookings for a person to check. One rule (`src/utils/seed-activity.ts`, `SeedRepo.isRealActivity`): no Tokens (`RewardService.grant`), stamps or badges; excluded from milestones, achievements, Foxer score, leaderboard, organizer analytics and admin booking totals. Checks: validate, rbac, lint (0 errors), build pass; `pnpm test` 3503/3503. Local `foxpassportrepublic` migrated; mark-users dry run: 153 candidates, 153 would be marked, rolled back (rmValdez, 2026-12-01).
 - **Next steps:**
-  1. #482 and epic #477 close once api#522 is verified on the shared database.
-  2. Before the next delivery to `main` (the dev deploy applies the migration to the shared database): count stamps without a location and duplicate Citizen/event pairs on `foxpassport_dev` (read-only), back up `passport_stamps`, apply.
-  3. Then api#523 milestones and api#524 seed marker.
+  1. Merge PR api#544 (still open at 2026-12-01 ~09:00 UTC), then open the api#524 PR to `staging` (`Closes #524`; also closes #523's seeded criterion).
+  2. Before the next delivery to `main`: on `foxpassport_dev` (read-only) count stamps without a location and duplicate Citizen/event pairs, back up `passport_stamps`; after the deploy, dry-run `pnpm seed:mark-users` there and have a person check the list before applying (QA accounts on `@example.com`/`@foxers.ph` stop earning rewards and leave the leaderboard once marked).
+  3. #482 and epic #477 close once api#522 is verified on the shared database.
   4. Phases 4–7 ([plan](../../deliverables/rmValdez/2026-11-26-places-and-match-requests/deliverables.md)).
-- **Working branches:** library: `docs/rmValdez-foxpassport-workspace`; `fox-passport-republic-api`: `feat/place-stamps` (`4a8227b`, merged via PR #541, kept).
+- **Working branches:** library: `docs/rmValdez-foxpassport-workspace`; `fox-passport-republic-api`: `feat/seed-marker` (`f13aaa5`, pushed, clean, PR not yet opened); `feat/place-milestones` (PR #544 open); `feat/place-stamps` (merged via PR #541, kept).
 - **PR mode:** `auto` (visibility: `ready`, from the project README)
-- **Issues:** epic `fox-passport-republic-api#517` (https://github.com/FORHU/fox-passport-republic-api/issues/517) and children api#518–#521 closed (merged to staging, `Merged at staging`); api#522 closed (merged to staging, `Dev - Done`); api#523–#527, app#444–#445, mobile#533–#534 `To-Do`.
+- **Issues:** epic `fox-passport-republic-api#517` (https://github.com/FORHU/fox-passport-republic-api/issues/517) and children api#518–#521 closed (merged to staging, `Merged at staging`); api#522 closed (merged to staging, `Dev - Done`); api#524 `In progress`; api#523, api#525–#527, app#444–#445, mobile#533–#534 `To-Do`.
 - **Blockers and open questions:** none.
 - **Last verified:** 2026-12-01
 
