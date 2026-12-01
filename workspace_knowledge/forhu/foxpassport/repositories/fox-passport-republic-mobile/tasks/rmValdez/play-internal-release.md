@@ -1,7 +1,7 @@
 ---
 title: Release to Google Play internal testing (mobile#518)
 status: active     # active until State is done, then archived
-updated: 2026-11-27
+updated: 2026-12-01
 created_by: rmValdez
 updated_by: [rmValdez]
 owner: rmValdez
@@ -26,18 +26,17 @@ owner: rmValdez
   - How Clyde did Airanggo (`com.forhu.airanggo`, 2026-11-25): own key in GitHub first, six failed runs, first success run #7 (manual) at 08:08 UTC, 16 successful runs since. His key was used for the app's first upload (rmValdez, 2026-11-27).
   - Decision (superseded the same day, see below): new Play app `com.forhu.foxpassport.app` (rmValdez, 2026-11-27). `play-store` secrets `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_PASSWORD` set from our key (07:53 UTC), replacing Clyde's. [PR mobile#554](https://github.com/FORHU/fox-passport-republic-mobile/pull/554) (`b94f4e4`) changes `applicationId` and the workflow's package (namespace unchanged); CI `build_and_test` passed. First bundle 1.0.0 (1), signed `5C:95…`, package checked: `C:\Users\devrm\Desktop\foxpassport-play\foxpassport-1.0.0-1.aab` (rmValdez's machine) (rmValdez, 2026-11-27).
   - **Joel (`mamoyko`) took over the key:** ran the release by hand from `main` (run #2, 08:09 UTC, failed at the build on Maven Central's rate limit, 429); merged [PR mobile#556](https://github.com/FORHU/fox-passport-republic-mobile/pull/556) to `staging` (Gradle cache in the release workflow, not yet on `main`); replaced the three keystore secrets at 09:06 UTC with his key; run [#3 45966974473](https://github.com/FORHU/fox-passport-republic-mobile/actions/runs/45966974473) passed every step: Play accepted version code 1003 on the internal track as a draft, artifact `app-release-3` kept, tag `v1.0.0` pushed. So Joel's key is the registered `9E:83…` (not confirmed with `keytool` yet) (rmValdez, 2026-11-27).
+  - Joel's stale run #2 (`45963568978`, version code 1002) cancelled and PR mobile#554 closed with a note, branch kept (rmValdez, 2026-12-01).
+  - **Rolled out:** internal testing release 1.0.0 (1003) reviewed ("Ready to release", no errors; 23 MB, API 24+, target SDK 36) and published in Play Console by rmValdez; `play-store` variable `PLAY_RELEASE_STATUS=completed` set, so later releases from `main` go straight to testers (rmValdez, 2026-12-01).
 - **Next steps:**
-  1. Play Console, foxpassport, Internal testing: open the draft 1.0.0 (1003); App content, Advertising ID, "No"; Testers tab, email list; Save and publish; send testers the opt-in link.
-  2. Cancel Joel's queued run #2 (`45963568978`, waiting for approval; version code 1002 would be refused) and close PR mobile#554. Both need rmValdez's OK (asked 2026-11-27, not answered).
-  3. After the first rollout: set the `play-store` variable `PLAY_RELEASE_STATUS=completed`.
-  4. Install from Play on a phone and check Google sign-in (Android client: `com.forhu.foxpassport`, app signing SHA-1 `34:20:1F…`); add a debug-key client if `flutter run` sign-in fails.
-  5. Ask Joel to confirm his key's SHA-1 and keep a backup of it; delete the unused `foxpassport-republic@` service account, its key file in Downloads, and `C:\Users\devrm\Desktop\foxpassport-play\`.
-  6. Deliver mobile#556 (Gradle cache) to `main` with the next release.
-- **Working branches:** library: `docs/rmValdez-foxpassport-workspace`; `fox-passport-republic-mobile`: `chore/play-app-package` (`b94f4e4`, pushed, clean, PR #554 open, to close); `chore/release-android-like-cheapest-go` (merged, kept).
+  1. Send testers the opt-in link (Internal testing, Testers tab). Install from Play on a phone and check Google sign-in (Android client: `com.forhu.foxpassport`, app signing SHA-1 `34:20:1F…`); add a debug-key client if `flutter run` sign-in fails.
+  2. Ask Joel to confirm his key's SHA-1 and keep a backup of it; delete the unused `foxpassport-republic@` service account, its key file in Downloads, and `C:\Users\devrm\Desktop\foxpassport-play\`.
+  3. Merge the delivery [PR mobile#558](https://github.com/FORHU/fox-passport-republic-mobile/pull/558) (`staging` to `main`, 16 PRs, CI passing, opened 2026-12-01; it carries mobile#556) and approve its `play-store` run: the first release that goes straight to testers. Was: deliver mobile#556 (Gradle cache) to `main` with the next release.
+- **Working branches:** library: `docs/rmValdez-foxpassport-workspace`; `fox-passport-republic-mobile`: `chore/play-app-package` (`b94f4e4`, pushed, clean, PR #554 closed unmerged, kept); `chore/release-android-like-cheapest-go` (merged, kept).
 - **PR mode:** `auto` (visibility: `ready`, from the project README)
 - **Issues:** `fox-passport-republic-mobile#518`, open, board status `In progress`.
 - **Blockers and open questions:** none blocking. Joel's key SHA-1 not confirmed with `keytool` (Play's acceptance shows it matches). No secrets in this file.
-- **Last verified:** 2026-11-27
+- **Last verified:** 2026-12-01
 
 ## Objective
 
