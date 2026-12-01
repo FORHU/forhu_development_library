@@ -1,7 +1,7 @@
 ---
 title: Service errors never carry Prisma's text (api#139)
-status: in-progress
-updated: 2026-11-17
+status: done
+updated: 2026-11-27
 created_by: eyyannnn
 updated_by: []
 owner: eyyannnn
@@ -10,6 +10,8 @@ owner: eyyannnn
 # Service errors never carry Prisma's text (api#139)
 
 ## Status and resume point
+
+- **Closed 2026-11-27 (eyyannnn):** status set to `done`. Every pull request below is merged into `staging` (checked on GitHub 2026-11-27). Phone checks and live-API checks are left to QA. Any follow-up ideas listed below are not part of this task.
 
 - **State:** in progress. PR fox-passport-republic-api#380 open against `staging`, not merged; waiting for review.
 - **Done so far:** The six service controller catch blocks go through one helper: AppError or Prisma errors get safe messages (unknown image id gives Record not found, 404); plain service messages and statuses are unchanged. Two tests; lint and typecheck clean. Other specs fail locally because module mocking does not work on this machine. (eyyannnn, 2026-11-17)

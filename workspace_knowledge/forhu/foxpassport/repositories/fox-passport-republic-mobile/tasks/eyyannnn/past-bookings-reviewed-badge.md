@@ -1,7 +1,7 @@
 ---
 title: Reviewed label on past bookings (mobile#379)
-status: in-progress
-updated: 2026-11-17
+status: done
+updated: 2026-11-27
 created_by: eyyannnn
 updated_by: []
 owner: eyyannnn
@@ -10,6 +10,8 @@ owner: eyyannnn
 # Reviewed label on past bookings (mobile#379)
 
 ## Status and resume point
+
+- **Closed 2026-11-27 (eyyannnn):** status set to `done`. Every pull request below is merged into `staging` (checked on GitHub 2026-11-27). Phone checks and live-API checks are left to QA. Any follow-up ideas listed below are not part of this task.
 
 - **State:** in-progress. PR mobile#446 open against `staging`, not merged; waiting for review.
 - **Done so far:** A past booking you already reviewed shows a check and Reviewed instead of Leave a review (uses the API's per-user hasReview). Ticket tests pass (75). Format, analyze and the related tests passed. (eyyannnn, 2026-11-17)

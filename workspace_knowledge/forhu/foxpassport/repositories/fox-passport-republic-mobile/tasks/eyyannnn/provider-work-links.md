@@ -18,11 +18,11 @@ owner: eyyannnn
   - PR [mobile#521](https://github.com/FORHU/fox-passport-republic-mobile/pull/521) → `staging`, linked to #519, card in Dev - Done, CI passed (eyyannnn, 2026-11-25)
   - Icons in the link fields sat at the top (`FaIcon` is a bare `RichText` stretched by `prefixIconConstraints`); centred in a 48px box, with a test that each keeps its 18px height and is centred. Commit `9553a0b` on mobile#521; full `flutter test` 1968 passed, analyze clean, CI passed (eyyannnn, 2026-11-26)
 - **Next steps:**
-  1. Merged (mobile#521, 2026-11-26); #519 closed and in To QA. QA tests it on `staging`.
+  1. Merged (mobile#521, 2026-11-26); #519 closed, card in Merged at staging (QA moves it to To QA).
   2. Optional: the same fields in the other role applications (Venue, Event, Organizer).
 - **Working branches:** library: `docs/eyyannnn-foxpassport-workspace`; `fox-passport-republic-mobile`: `feat/provider-work-links` (pushed), clean
 - **PR mode:** `auto` (visibility: `ready`), from the project README
-- **Issues:** `fox-passport-republic-mobile#519` (https://github.com/FORHU/fox-passport-republic-mobile/issues/519), board status `To QA`, closed (merged to staging)
+- **Issues:** `fox-passport-republic-mobile#519` (https://github.com/FORHU/fox-passport-republic-mobile/issues/519), board status `Merged at staging`, closed (merged to staging)
 - **Blockers and open questions:** none.
 - **Last verified:** 2026-11-26
 

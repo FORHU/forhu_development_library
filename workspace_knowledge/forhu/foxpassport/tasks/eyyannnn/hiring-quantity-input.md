@@ -1,7 +1,7 @@
 ---
 title: Type the gear booking quantity, 1 to 999 (mobile#382)
-status: active
-updated: 2026-11-16
+status: done
+updated: 2026-11-27
 created_by: eyyannnn
 updated_by: []
 owner: eyyannnn
@@ -12,6 +12,8 @@ owner: eyyannnn
 Saved at the project level because it touches two repositories.
 
 ## Status and resume point
+
+- **Closed 2026-11-27 (eyyannnn):** status set to `done`. Every pull request below is merged into `staging` (checked on GitHub 2026-11-27). Phone checks and live-API checks are left to QA. Any follow-up ideas listed below are not part of this task.
 
 - **State:** in review, not merged. Two PRs, both part of #382 (neither closes it alone): [mobile#441](https://github.com/FORHU/fox-passport-republic-mobile/pull/441) (commit `d5400ec`) and [api#376](https://github.com/FORHU/fox-passport-republic-api/pull/376) (commit `aec05b6`). Both verified locally. Not run on a phone.
 - **Done so far:** (2026-11-16) issue #382 moved to In progress; **API:** the asset booking create and price-preview endpoints now refuse a quantity that is not a whole number from 1 to 999 (one shared rule, `bookingQuantity()`), 18 tests; **mobile:** the gear quantity on `ItemBookingPage` is now a tappable field with a numeric keyboard, whole numbers 1 to 999, refusing letters, decimals, a minus sign and anything above 999 as you type, an empty or zero entry shows "Enter a number from 1 to 999" and leaving the field restores the real quantity, plus and minus stay (plus disabled at 999), 4 new widget tests. (eyyannnn, 2026-11-16)

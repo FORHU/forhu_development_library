@@ -1,7 +1,7 @@
 ---
 title: Chat: several photos per message, and open a sent photo (mobile#286, #287)
-status: in-progress
-updated: 2026-11-17
+status: done
+updated: 2026-11-27
 created_by: eyyannnn
 updated_by: []
 owner: eyyannnn
@@ -10,6 +10,8 @@ owner: eyyannnn
 # Chat: several photos per message, and open a sent photo (mobile#286, #287)
 
 ## Status and resume point
+
+- **Closed 2026-11-27 (eyyannnn):** status set to `done`. Every pull request below is merged into `staging` (checked on GitHub 2026-11-27). Phone checks and live-API checks are left to QA. Any follow-up ideas listed below are not part of this task.
 
 - **State:** in progress. PR mobile#449 open against `staging`, CI passed, not merged; waiting for review.
 - **Done so far:** the attach button picks several photos (up to 10, the API's limit) through a new `MultiPhotoPicker`; chosen photos show as thumbnails with a close button each; send uploads them in order and sends one message with all attachment URLs. Sent photos show larger (one) or as a grid (several) and open in the existing full-screen viewer on tap. Two new tests; full suite 1674 pass; analyze clean. (eyyannnn, 2026-11-17)

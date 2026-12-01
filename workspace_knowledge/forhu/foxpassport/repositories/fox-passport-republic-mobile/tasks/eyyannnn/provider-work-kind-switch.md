@@ -17,11 +17,11 @@ owner: eyyannnn
   - `ApplyRoleSwitch` asks "What kind of work do you do?" with "Gear & services" / "Event coordination" (l10n `applyWorkKindQuestion`, `applyWorkKindGear`, `applyWorkKindCoordination`); the Event Coordinator intro keeps the "Provider Foxer" eyebrow; tests on both intros (eyyannnn, 2026-11-26)
   - PR [mobile#527](https://github.com/FORHU/fox-passport-republic-mobile/pull/527) → `staging` (`Closes #526`), card in Dev - Done, CI `build_and_test` passed (eyyannnn, 2026-11-26)
 - **Next steps:**
-  1. Merged (mobile#527, 2026-11-26); #526 closed and in To QA. QA tests it on `staging`.
+  1. Merged (mobile#527, 2026-11-26); #526 closed, card in Merged at staging (QA moves it to To QA).
   2. Then remove the worktree (`git -C active_workspace/fox-passport-republic-mobile worktree remove ../fox-passport-republic-mobile-work-kind`); the branch stays.
 - **Working branches:** library: `docs/eyyannnn-foxpassport-workspace`; `fox-passport-republic-mobile`: `fix/provider-work-kind-switch` (pushed, worktree), clean
 - **PR mode:** `auto` (visibility: `ready`), from the project README
-- **Issues:** `fox-passport-republic-mobile#526` (https://github.com/FORHU/fox-passport-republic-mobile/issues/526), board status `To QA`, closed (merged to staging)
+- **Issues:** `fox-passport-republic-mobile#526` (https://github.com/FORHU/fox-passport-republic-mobile/issues/526), board status `Merged at staging`, closed (merged to staging)
 - **Blockers and open questions:** none.
 - **Last verified:** 2026-11-26
 

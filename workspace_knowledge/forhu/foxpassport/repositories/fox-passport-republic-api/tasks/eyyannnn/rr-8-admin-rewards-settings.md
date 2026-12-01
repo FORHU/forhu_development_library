@@ -1,7 +1,7 @@
 ---
 title: RR-8 Admin settings endpoints and audit log for rewards
 status: active
-updated: 2026-11-16
+updated: 2026-11-27
 created_by: eyyannnn
 updated_by: []
 owner: eyyannnn
@@ -10,6 +10,8 @@ owner: eyyannnn
 # RR-8 Admin settings endpoints and audit log for rewards
 
 ## Status and resume point
+
+- **Checked 2026-11-27 (eyyannnn): slice A and slice B are both on `staging`.** api#370 (slice A) merged 2026-11-17. api#373 (slice B) merged into the slice A branch 6 seconds after that branch had merged, so its own commit `716a30d` never reached `staging`. The same work went in as api#404 (commit `f774158`, merged 2026-11-18); its `reward-admin` files and tests are identical to `716a30d`. Slices C to E are still to do.
 
 - **Update 2026-11-16 (slice B):** built and verified locally, uncommitted, on branch `feat/rr-8-admin-rewards-content` (cut from the slice A branch). Admin routes at `/v1/admin/rewards` (rules, milestones and tiers, challenges, catalogue, history), all `rewards:manage`, all audited. Keys, a milestone counter, a challenge window and a reward type are immutable; tier targets must grow; a tier that has paid cannot be deleted; nothing is deleted (switch off). 26 tests in `tests/reward-admin.integration.test.ts`; `tsc`, validate, validate:rbac, lint, build and the full `pnpm test` (171 files, 2320 passed) are clean. Pushed in PR #373. Note for the owner: lowering a tier target after launch can pay existing citizens newly eligible for it.
 - **State:** in progress. Slice A is in review: [api#370](https://github.com/FORHU/fox-passport-republic-api/pull/370) (commit `7d320b2`, CI passed, clean). Slice B is in review: [api#373](https://github.com/FORHU/fox-passport-republic-api/pull/373) (commit `716a30d`), **stacked on #370**: its base is the slice A branch; retarget it to `staging` after #370 merges. Both are part of #303 and do not close it. Slices C, D and E not started.

@@ -1,7 +1,7 @@
 ---
 title: Token perks, citizen side (api#389)
-status: active
-updated: 2026-11-18
+status: done
+updated: 2026-11-27
 created_by: eyyannnn
 updated_by: []
 owner: eyyannnn
@@ -10,6 +10,8 @@ owner: eyyannnn
 # Token perks, citizen side (api#389)
 
 ## Status and resume point
+
+- **Closed 2026-11-27 (eyyannnn):** status set to `done`. Every pull request below is merged into `staging` (checked on GitHub 2026-11-27). Phone checks and live-API checks are left to QA. Any follow-up ideas listed below are not part of this task.
 
 - **State:** in review. PR api#391 to `staging` (`Closes #389`), CI pending when last checked. (eyyannnn, 2026-11-18)
 - **Done so far:** `perks` and `perk_redemptions` tables with a hand-written migration `20261118100000_add_token_perks` (new tables only, not applied anywhere); `GET /perks`, `GET /perks/:id`, `POST /perks/:id/redeem`, `GET /perks/mine`, `GET /perks/redemptions/:id/code`; the 30-second live code (HMAC of a per-redemption secret); an hourly job that returns the Tokens of perks that expired or whose booking was cancelled. A host perk is tied to an event package (`templateId`), not one booked event; this was corrected on the PR's branch after first using `eventId`. 23 unit tests. (eyyannnn, 2026-11-18)

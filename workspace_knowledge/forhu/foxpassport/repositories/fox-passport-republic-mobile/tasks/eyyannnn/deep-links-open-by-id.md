@@ -1,7 +1,7 @@
 ---
 title: Deep links: open a venue, event or booking by id (mobile#110)
-status: active
-updated: 2026-11-18
+status: done
+updated: 2026-11-27
 created_by: eyyannnn
 updated_by: []
 owner: eyyannnn
@@ -10,6 +10,8 @@ owner: eyyannnn
 # Deep links: open a venue, event or booking by id (mobile#110)
 
 ## Status and resume point
+
+- **Closed 2026-11-27 (eyyannnn):** status set to `done`. Every pull request below is merged into `staging` (checked on GitHub 2026-11-27). Phone checks and live-API checks are left to QA. Any follow-up ideas listed below are not part of this task.
 
 - **State:** in review. Id routes built 2026-11-18 as PR #459 (`Closes #110`): `/venue/<id>`, `/event/<id>`, `/foxer/<id>` load the row by id (`CatalogRepository.byId`, `OpenByIdPage`). `flutter analyze` clean, full suite passes (1710), 8 new tests, not tried on a phone. (eyyannnn, 2026-11-18)
 - **Done so far:** found that `/venue`, `/event` and `/foxer` need the item passed in memory, so a bare link falls back to Search; an event page only needs an id to load, so id routes (`/venue/<id>`, `/event/<id>`, `/foxer/<id>`) are a small, safe first step. The API sends `/event/<id>` for one notification, and it is unclear whether that is a template id or a booked event's id. (eyyannnn, 2026-11-17)

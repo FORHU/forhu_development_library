@@ -3,7 +3,7 @@ title: Partners app role model and module boundaries
 status: approved
 updated: 2026-11-27
 created_by: rmValdez
-updated_by: []
+updated_by: [rmValdez]
 ---
 
 # Partners app role model and module boundaries
@@ -73,3 +73,44 @@ is not shared. Same account, separate sign-in:
    return URLs (api#532).
 
 Single sign-on across both domains is not in scope.
+
+## Proposed changes under review (2026-11-27)
+
+A team proposal, published as the page
+[Partners Role Model](https://claude.ai/artifact/JfMeDWvg7UKQd3Cb2BHYZp#proposed) (copy saved
+here as [partners-role-model-proposal-2026-11-27.html](partners-role-model-proposal-2026-11-27.html)), would make
+**Provider the parent role**, with Investor and Event Coordinator as its children inheriting
+every Provider permission. **Nothing here is decided or built**; Option B above stays in force
+until the team decides. Follow-up: [event-coordinator-provider-specialty](../tasks/rmValdez/event-coordinator-provider-specialty.md).
+
+| # | Change | Status on the page | Effect |
+| :--- | :--- | :--- | :--- |
+| 1 | Investor becomes a child of Provider, with every Provider permission and every specialty | Team decision | Replaces ADR 0012 (Option B) |
+| 2 | Event Coordinator becomes a Provider with the `event_coordinators` specialty; `organizer` retired | Approved 2026-11-26 (Option C), not built | Updates ADR 0005; api#527 |
+| 3 | Event Foxers ask Investors for funds or services (`FundingRequest`, answered by a `PartnershipProposal`) | Suggested | New records |
+| 4 | Investors back Venue Foxers with land or property; the Mayor or Event Owner accepts before any revenue share | Suggested | Consent step |
+| 5 | Venue Foxers and Event Foxers can't also be Investors | Suggested | Check in role-request apply; decide for existing accounts |
+
+**Checked against `staging` (2026-11-27):** Event Coordinator is still its own `organizer`
+RoleType; `event_coordinators` is only a `ServiceCategory` value with no permissions.
+
+**Open questions:**
+
+- What an investor application must include, now that it would unlock Provider permissions.
+- Whether Investors must declare specialties.
+- Whether booking a Coordinator's Service also creates an Appointment, and whether picking
+  `event_coordinators` needs a background clearance.
+- Whether Coordinators can still help run Venues.
+- Whether funding requests go to every Investor or one.
+- Whether change 5 also applies the other way round.
+- Who owns the API work, and its ticket.
+
+**Problems the page reports in the current API code** (not verified; the page says nothing was
+run):
+
+| Severity | Finding |
+| :--- | :--- |
+| High | An investor can take up to 100% of a Venue's or Event's payouts without the owner's consent. |
+| Medium | Accepting an investment proposal creates no revenue share, so the path owners agree to pays nothing. |
+| Low | The investor application differs from partners-app ticket #5: one amount instead of a range; proof of funds optional. |
+| To confirm | Investment read endpoints are public and return partner IDs and amounts. |
