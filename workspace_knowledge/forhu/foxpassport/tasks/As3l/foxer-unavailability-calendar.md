@@ -37,13 +37,12 @@ owner: As3l
     - Full `pnpm test`: 38 failures, Blocked. These are DB-backed auth, milestone, referral, passport and rbac-http specs; no `.env.test.local` / `_test` database here. None touch this change.
   - **App:** `validate`, `type-check`, `lint` (0 errors), `build`: Passed. `pnpm test` 1441/1442; the one failure is `permissions.test.ts`, pre-existing drift (`rewards:manage` is missing from the app list on `staging`).
 - **Next steps:**
-  1. Watch CI on api#557 and app#453.
-  2. Finish the browser check (deliverables.md Phase 4). The migration is already applied locally and Days off has been checked.
-  3. Ask the owner for review. PRs are merged by hand, never by the agent.
+  1. Finish the browser check (deliverables.md Phase 4). The migration is already applied locally and Days off has been checked.
+  2. Ask the owner for review. PRs are merged by hand, never by the agent.
 - **Working branches:**
   - library: `docs/As3l-foxpassport-workspace` (pull request: none)
-  - `fox-passport-republic-api`: `feat/foxer-unavailability-calendar` (from `origin/staging` 9a4bcaa), commit `c036b2f`, pushed. PR [api#557](https://github.com/FORHU/fox-passport-republic-api/pull/557): Open (Awaiting review), CI running.
-  - `fox-passport-republic-app`: `feat/foxer-unavailability-calendar` (from `origin/staging` 7c33616a), commit `086bc71c`, pushed. PR [app#453](https://github.com/FORHU/fox-passport-republic-app/pull/453): Open (Awaiting review), CI running.
+  - `fox-passport-republic-api`: `feat/foxer-unavailability-calendar` (from `origin/staging` 9a4bcaa), commit `c036b2f`, pushed. PR [api#557](https://github.com/FORHU/fox-passport-republic-api/pull/557): Open (Awaiting review), CI passed.
+  - `fox-passport-republic-app`: `feat/foxer-unavailability-calendar` (from `origin/staging` 7c33616a), commit `086bc71c`, pushed. PR [app#453](https://github.com/FORHU/fox-passport-republic-app/pull/453): Open (Awaiting review), CI passed.
 - **PR mode:** `auto` (visibility: `ready`), inherited from the project README.
 - **Issues:** none. The developer chose not to create one (2026-12-01).
 - **Blockers and open questions:**
