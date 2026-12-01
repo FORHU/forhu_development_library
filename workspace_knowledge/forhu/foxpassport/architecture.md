@@ -1,7 +1,7 @@
 ---
 title: FoxPassport Architecture & Stack
 status: active
-updated: 2026-11-26
+updated: 2026-12-01
 updated_by: [rmValdez, eyyannnn, Luwijiiiiiiii, As3l]
 ---
 
@@ -66,6 +66,9 @@ Feature-specific designs and plans live in their own `deliverables/<github-usern
 | Deliverable | Date | Developer | Scope | Architecture & Roadmap |
 | :--- | :--- | :--- | :--- | :--- |
 | User menu Log out hidden behind the mobile bottom nav (no issue) | 2026-11-27 | As3l | app | [architecture.md](deliverables/As3l/2026-11-27-user-menu-bottom-nav-overlap/architecture.md), [deliverables.md](deliverables/As3l/2026-11-27-user-menu-bottom-nav-overlap/deliverables.md), [diagrams.md](deliverables/As3l/2026-11-27-user-menu-bottom-nav-overlap/diagrams.md) |
+| Profile Passport Hub link in the tab row (no issue) | 2026-12-01 | As3l | app | [architecture.md](deliverables/As3l/2026-12-01-profile-passport-hub-link/architecture.md), [deliverables.md](deliverables/As3l/2026-12-01-profile-passport-hub-link/deliverables.md), [diagrams.md](deliverables/As3l/2026-12-01-profile-passport-hub-link/diagrams.md) |
+| Foxer unavailability on booking calendars and service on/off (no issue) | 2026-12-01 | As3l | api, app | [architecture.md](deliverables/As3l/2026-12-01-foxer-unavailability-calendar/architecture.md), [deliverables.md](deliverables/As3l/2026-12-01-foxer-unavailability-calendar/deliverables.md), [diagrams.md](deliverables/As3l/2026-12-01-foxer-unavailability-calendar/diagrams.md) |
+| Match page View Details dead on Provider cards (no issue) | 2026-12-01 | As3l | app | [architecture.md](deliverables/As3l/2026-12-01-match-view-details/architecture.md), [deliverables.md](deliverables/As3l/2026-12-01-match-view-details/deliverables.md), [diagrams.md](deliverables/As3l/2026-12-01-match-view-details/diagrams.md) |
 | Back button loops between public passport and Account settings / My Passport (no issue) | 2026-11-27 | As3l | app | [architecture.md](deliverables/As3l/2026-11-27-back-button-history-loop/architecture.md), [deliverables.md](deliverables/As3l/2026-11-27-back-button-history-loop/deliverables.md), [diagrams.md](deliverables/As3l/2026-11-27-back-button-history-loop/diagrams.md) |
 | Venue Foxer contact number: fixed +63 prefix, PH mobile-only, E.164 (api#492) | 2026-11-26 | As3l | api, app | [architecture.md](deliverables/As3l/2026-11-26-contact-number-ph-prefix/architecture.md), [deliverables.md](deliverables/As3l/2026-11-26-contact-number-ph-prefix/deliverables.md), [diagrams.md](deliverables/As3l/2026-11-26-contact-number-ph-prefix/diagrams.md) |
 | Years of Experience capped at 30, with CV-verified claims up to 50 (api#423) | 2026-11-26 | As3l | api, app | [architecture.md](deliverables/As3l/2026-11-26-experience-max-50/architecture.md), [deliverables.md](deliverables/As3l/2026-11-26-experience-max-50/deliverables.md), [diagrams.md](deliverables/As3l/2026-11-26-experience-max-50/diagrams.md) |
