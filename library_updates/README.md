@@ -4,12 +4,12 @@ The development library functions as both the team's shared source of truth and 
 
 A published library update is not considered successfully communicated until every relevant developer has been notified and has explicitly acknowledged it.
 
-Synchronizing files via `git pull` or `/sync-library` does not constitute acknowledgment. Developers must be explicitly informed about important updates, new specifications, approved plans, task assignments, and architectural changes before beginning or continuing their work.
+Synchronizing files via `git pull` or `/sync-workspace` does not constitute acknowledgment. Developers must be explicitly informed about important updates, new specifications, approved plans, task assignments, and architectural changes before beginning or continuing their work.
 
 - **One file per update:** `library_updates/YYYY-MM-DD-<short-title>.md`, from
   [templates/library-update-template.md](../templates/library-update-template.md), written in
   the same pull request as the change that needs it.
-- **Mandatory Awareness Gate:** Whenever running `/resume`, `/sync-library`, or `/start-task`, the
+- **Mandatory Awareness Gate:** Whenever running `/resume` or `/start-task`, the
   workflow inspects active updates in `library_updates/` against the developer's acknowledged records.
 - **Notification Banner:** If unacknowledged updates exist, the workflow halts and displays the
   standardized **NEW PROJECT UPDATE** notification banner detailing the affected project, what changed,
