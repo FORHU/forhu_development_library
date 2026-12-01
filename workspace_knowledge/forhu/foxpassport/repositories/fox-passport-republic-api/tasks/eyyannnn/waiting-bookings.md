@@ -21,7 +21,7 @@ owner: eyyannnn
 - **Working branches:** library: `docs/eyyannnn-foxpassport-workspace`; `fox-passport-republic-api`: `fix/waiting-bookings` (`204cfbd`, pushed), clean
 - **PR mode:** `auto` (visibility: `ready`), from the project README
 - **Issues:** `fox-passport-republic-api#539` (https://github.com/FORHU/fox-passport-republic-api/issues/539), board status `Dev - Done`
-- **Blockers and open questions:** is 24 hours to pay right? One-off fix for dates already stuck. Paid cancellations don't free their lines either (read, not reproduced).
+- **Blockers and open questions:** 24 hours to pay confirmed by eyyannnn (2026-12-01). One-off fix for dates already stuck: count first (read-only), needs access. Paid cancellations don't free their lines either: reproduced, api#545.
 - **Last verified:** 2026-12-01
 
 ## Objective
