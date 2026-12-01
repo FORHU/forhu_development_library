@@ -3,8 +3,8 @@ title: Partners app (Republic Events) handed to Luwijiiiiiiii
 status: active
 updated: 2026-11-27
 created_by: rmValdez
-updated_by: []
-applied_by: [rmValdez]
+updated_by: [Luwijiiiiiiii]
+applied_by: [rmValdez, Luwijiiiiiiii]
 ---
 
 # Partners app (Republic Events) handed to Luwijiiiiiiii
