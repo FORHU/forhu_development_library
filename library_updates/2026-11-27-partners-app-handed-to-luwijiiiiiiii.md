@@ -4,7 +4,7 @@ status: active
 updated: 2026-11-27
 created_by: rmValdez
 updated_by: [Luwijiiiiiiii]
-applied_by: [rmValdez, Luwijiiiiiiii]
+applied_by: [rmValdez, Luwijiiiiiiii, eyyannnn]
 ---
 
 # Partners app (Republic Events) handed to Luwijiiiiiiii

@@ -1,7 +1,7 @@
 ---
 title: RR-7 API: Daily login claim and status
 status: active
-updated: 2026-11-16
+updated: 2026-12-01
 created_by: eyyannnn
 updated_by: [eyyannnn]
 owner: eyyannnn
@@ -13,6 +13,7 @@ Saved in `workspace_knowledge/forhu/foxpassport/repositories/fox-passport-republ
 
 ## Status and resume point
 
+- **Checked 2026-12-01 (eyyannnn):** board card for #302 is `Merged at staging`; the issue itself is still open. api#341, #348, #351 and #352 are all merged into `staging`, so the older notes below that call them open are out of date. Referral payouts and abuse controls (#302 scope) are not built as far as this record shows; whether they are dropped or become a new issue is the developer's decision. Task left `active` until then.
 - **Update 2026-11-16 (later):** api#352 had a conflict in `prisma/schema/reward.prisma` (staging added the milestone models at the same spot); resolved by merging `origin/staging` into the branch and keeping both blocks (merge commit `22976d5`, pushed). GitHub CI passed and the PR is mergeable. Still: run the referrals migration before it serves.
 - **Update 2026-11-16 (board check):** api#351 (badges) is merged into `staging` (2026-11-16); api#352 (referral codes) is still open: run the referrals migration before it serves. Issue #302 stays In progress: referral payouts, the phone check and abuse controls wait on the owner.
 - **Very next action (2026-11-13 checkpoint):** review and merge api#351 (badges) and api#352 (referral codes), both open and green; run the referrals migration before the new code serves. The referral payout cannot start until the owner gives the referrer and friend amounts and the monthly cap, and decides whether the missing verified-phone field blocks launch. Branches `feat/rr-7-badges` and `feat/rr-7-referral-codes` are pushed and clean; the API clone is on `feat/rr-6-milestones-challenges`.

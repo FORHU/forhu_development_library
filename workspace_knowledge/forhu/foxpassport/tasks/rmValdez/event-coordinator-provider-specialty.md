@@ -1,17 +1,18 @@
 ---
 title: Event Coordinator becomes a Provider specialty (api#527), and the partner roles proposal
 status: active     # active until State is done, then archived
-updated: 2026-11-27
+updated: 2026-12-01
 created_by: rmValdez
-updated_by: []
-owner: rmValdez
+updated_by: [rmValdez]
+owner: Luwijiiiiiiii     # Luigi's task (rmValdez, 2026-12-01)
 ---
 
 # Event Coordinator becomes a Provider specialty (api#527), and the partner roles proposal
 
 ## Status and resume point
 
-- **State:** planned (to tackle later; not started)
+- **State:** planned (not started)
+- **Owner:** Luwijiiiiiiii (Luigi); rmValdez confirmed it is their task on 2026-12-01, and api#527 is assigned to them. The notes below are rmValdez's research, kept for them. To keep the record in your own folder, create it in `tasks/Luwijiiiiiiii/` and mark this one `deprecated`.
 - **Done so far:**
   - Decision exists, build doesn't: Event Coordinator as a Provider specialty was approved on 2026-11-26 (Option C, api `CONTEXT.md` line 58), but on `staging` it is still its own `organizer` RoleType (`prisma/schema/common.prisma`: `venueFoxer`, `eventFoxer`, `investor`, `organizer`, `providerFoxer`). `event_coordinators` exists only as a `ServiceCategory` value (`prisma/schema/catalog.prisma`), grants no permissions and isn't used in `src/` (rmValdez, 2026-11-27).
   - The API issue already exists: [api#527](https://github.com/FORHU/fox-passport-republic-api/issues/527) "BE - Event Coordinator as a Provider Foxer Specialty", opened by rmValdez 2026-11-26, phase 5 of epic api#517, board `To-Do`, no PR (rmValdez, 2026-11-27).

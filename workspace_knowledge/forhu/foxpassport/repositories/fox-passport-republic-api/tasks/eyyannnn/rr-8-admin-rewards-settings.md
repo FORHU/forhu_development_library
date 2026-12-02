@@ -1,9 +1,9 @@
 ---
 title: RR-8 Admin settings endpoints and audit log for rewards
 status: active
-updated: 2026-11-27
+updated: 2026-12-01
 created_by: eyyannnn
-updated_by: []
+updated_by: [eyyannnn]
 owner: eyyannnn
 ---
 
@@ -11,6 +11,7 @@ owner: eyyannnn
 
 ## Status and resume point
 
+- **Checked 2026-12-01 (eyyannnn):** board card for #303 is `Merged at staging`; the issue itself is still open. Slices A (api#370) and B (api#404) are on `staging`. A search of `src/modules` on `staging` finds no freeze code, so slice C is not built; D and E are not built as far as this record shows. Whether they are dropped or become a new issue is the developer's decision. Task left `active` until then.
 - **Checked 2026-11-27 (eyyannnn): slice A and slice B are both on `staging`.** api#370 (slice A) merged 2026-11-17. api#373 (slice B) merged into the slice A branch 6 seconds after that branch had merged, so its own commit `716a30d` never reached `staging`. The same work went in as api#404 (commit `f774158`, merged 2026-11-18); its `reward-admin` files and tests are identical to `716a30d`. Slices C to E are still to do.
 
 - **Update 2026-11-16 (slice B):** built and verified locally, uncommitted, on branch `feat/rr-8-admin-rewards-content` (cut from the slice A branch). Admin routes at `/v1/admin/rewards` (rules, milestones and tiers, challenges, catalogue, history), all `rewards:manage`, all audited. Keys, a milestone counter, a challenge window and a reward type are immutable; tier targets must grow; a tier that has paid cannot be deleted; nothing is deleted (switch off). 26 tests in `tests/reward-admin.integration.test.ts`; `tsc`, validate, validate:rbac, lint, build and the full `pnpm test` (171 files, 2320 passed) are clean. Pushed in PR #373. Note for the owner: lowering a tier target after launch can pay existing citizens newly eligible for it.
