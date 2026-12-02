@@ -30,7 +30,7 @@ owner: Luwijiiiiiiii
 - **Next steps:**
   1. Wait for review and merge (owner merges; API first). On merge to `staging`, #527 closes itself; move it to `Merged at staging`.
   2. Step 2 (later ticket): drop `organizer` from `RoleType`, the apply flow and admin screens once the new mobile build is out.
-- **Working branches:** library: `docs/Luwijiiiiiiii-foxpassport-workspace` (pull request: none); `fox-passport-republic-api`, `fox-passport-republic-app`, `fox-passport-republic-mobile`: `feat/527-coordinator-provider-specialty`, pushed, clean
+- **Working branches:** library: `docs/Luwijiiiiiiii-foxpassport-workspace` (pull request: FORHU/forhu_development_library#191 to `staging`, CI green, not merged); `fox-passport-republic-api`, `fox-passport-republic-app`, `fox-passport-republic-mobile`: `feat/527-coordinator-provider-specialty`, pushed, clean
 - **PR mode:** `auto` (visibility: `ready`; inherits from the project README)
 - **Issues:** `fox-passport-republic-api#527` (https://github.com/FORHU/fox-passport-republic-api/issues/527), board status `Dev - Done` (2026-12-02); part of api#537
 - **Blockers and open questions:** The Event Coordinator application now serves existing Providers only (the way they ask for the specialty with a clearance); confirm this with the team.

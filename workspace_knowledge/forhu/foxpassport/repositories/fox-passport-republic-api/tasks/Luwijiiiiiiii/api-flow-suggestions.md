@@ -25,7 +25,7 @@ owner: Luwijiiiiiiii
 - **Next steps:**
   1. Wait for review and merge of api#564, app#454, mobile#567 (owner merges, API first).
   2. Follow-ups on #537: rule 2 CHECK constraint after settling existing Investor + Venue/Event Foxer accounts; decide what an Investor application must include; owner-consent and funding-request screens in the Partners app; product questions (owner can't revoke an accepted share; Coordinator application for existing Providers only).
-- **Working branches:** library: `docs/Luwijiiiiiiii-foxpassport-workspace` (pull request: none); `fox-passport-republic-api`: `feat/527-coordinator-provider-specialty` (pushed, PR #564; `feat/537-api-flow-suggestions` local only, its commit is included)
+- **Working branches:** library: `docs/Luwijiiiiiiii-foxpassport-workspace` (pull request: FORHU/forhu_development_library#191 to `staging`, CI green, not merged); `fox-passport-republic-api`: `feat/527-coordinator-provider-specialty` (pushed, PR #564; `feat/537-api-flow-suggestions` local only, its commit is included)
 - **PR mode:** `auto` (visibility: `ready`; inherits from the project README)
 - **Issues:** `fox-passport-republic-api#537` (https://github.com/FORHU/fox-passport-republic-api/issues/537), board status `Dev - Done` (2026-12-02), open for follow-ups
 - **Blockers and open questions:** existing revenue shares stop paying until owners accept, and owners have no screen yet.
