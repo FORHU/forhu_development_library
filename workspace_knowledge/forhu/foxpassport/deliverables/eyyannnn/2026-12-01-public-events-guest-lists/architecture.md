@@ -1,7 +1,7 @@
 ---
 title: Public events and guest lists, design decisions (proposal)
 status: active
-updated: 2026-12-01
+updated: 2026-12-02
 created_by: eyyannnn
 updated_by: []
 ---
@@ -25,6 +25,8 @@ Design (private canvas, 28 mobile screens, not checked as rendered): https://cla
 Joining is free and instant; the host sets the open spots within the booked guests; the full address shows after joining; reminder at 12 hours, owner, host and payment deadlines of 24 hours each.
 
 ## Issue drafts on hold
+
+Created 2026-12-02 (list and join, behind a `PUBLIC_EVENTS` setting, off until the owner agreement exists): api#566 (list and join), mobile#568 (find and join). The web issue waits, to go with the mobile-to-web handoff.
 
 API: public or private events; agreement before payment; list and join; ask people who joined when an event turns private. Mobile: who can come and guest list; agreement; find and join; manage guests. First fix api#539 and api#540.
 
