@@ -1,7 +1,7 @@
 ---
 title: API Flow Suggestions (api#537) - owner consent, Investor is a Provider, funding requests
 status: active     # active until State is done, then archived
-updated: 2026-12-01
+updated: 2026-12-02
 created_by: Luwijiiiiiiii
 updated_by: []
 owner: Luwijiiiiiiii
@@ -11,7 +11,7 @@ owner: Luwijiiiiiiii
 
 ## Status and resume point
 
-- **State:** in progress (implemented and committed locally; DB-backed tests not run locally)
+- **State:** in progress: phases 1, 2, 4 (and 3 via #527) in PR FORHU/fox-passport-republic-api#564 to `staging`, CI green, board `Dev - Done`; epic stays open for follow-ups (Luwijiiiiiiii, 2026-12-02)
 - **Done so far:**
   - Proposal studied and checked in code; epic api#537 created (board In progress, Size XL); decisions recorded: option B, Investor needs Provider first, block new Investor + Venue/Event Foxer mixes only, revenue shares pause until the owner accepts, funding requests open to every Investor (Luwijiiiiiiii, 2026-12-01).
   - Phase 1, owner consent: `ownerAcceptedAt`/`ownerAcceptedById`, `resolveInvestorSplit` counts only accepted investments, `GET /v1/investments/incoming`, `PATCH /:id/accept|decline`, proposals carry `revenueSharePercent` (Luwijiiiiiiii, 2026-12-01).
@@ -20,15 +20,16 @@ owner: Luwijiiiiiiii
   - Committed locally as `5553fa2` on `feat/537-api-flow-suggestions` (not pushed) (Luwijiiiiiiii, 2026-12-01).
   - Checks: lint pass (6 pre-existing warnings in `venue.controller.ts`), validate pass, validate:rbac pass, build pass, all no-DB unit tests pass; DB-backed tests blocked locally (Docker Desktop off: Postgres 5433 and Redis 6378 unreachable) (Luwijiiiiiiii, 2026-12-01).
   - Tested against the local API: phases 1, 2 and 4 pass the manual checklist (owner consent, payout split, role rules, funding requests); fixes found while testing were made on the stacked `feat/527-coordinator-provider-specialty` branch and belong with this work too (see [coordinator-provider-specialty](../../../../tasks/Luwijiiiiiiii/coordinator-provider-specialty.md)) (Luwijiiiiiiii, 2026-12-01).
+  - Full API suite against `foxpassportrepublic_test` (all migrations applied, incl. the 4 new ones) on `feat/527-coordinator-provider-specialty`: 3,518 of 3,519 tests pass, 256 of 257 files; the one failure (`password-policy.spec.ts`, "refuses sign-up without a special character") timed out at 15 s under full-suite load and passes alone (14/14); the new owner-consent, funding-request, partnership, payout-split and role-rule integration tests pass (Luwijiiiiiiii, 2026-12-02).
+  - Shipped together with #527 on `feat/527-coordinator-provider-specialty` (includes `5553fa2`): API PR #564 ("Part of #537"), web app#454, mobile mobile#567; CI green on all three; not merged (Luwijiiiiiiii, 2026-12-02).
 - **Next steps:**
-  1. Finish frontend testing with Luwijiiiiiiii (blocked on the `investor@example.com` web sign-in problem); create and migrate the test DB (`foxpassportrepublic_test`) and run the DB tests, or rely on CI.
-  2. `/code-reviewer`, push, PR to `staging` ("Part of #537"), CI green, card to Dev - Done; do not merge.
-  3. Follow-ups: owner accept screen and funding-request screens in the web and Partners apps; settle existing investor + Venue/Event Foxer accounts, then add rule 2's constraint.
-- **Working branches:** library: `docs/Luwijiiiiiiii-foxpassport-workspace` (pull request: none); `fox-passport-republic-api`: `feat/537-api-flow-suggestions` (commit `5553fa2`, clean); phase 3 stacked on it as `feat/527-coordinator-provider-specialty`
+  1. Wait for review and merge of api#564, app#454, mobile#567 (owner merges, API first).
+  2. Follow-ups on #537: rule 2 CHECK constraint after settling existing Investor + Venue/Event Foxer accounts; decide what an Investor application must include; owner-consent and funding-request screens in the Partners app; product questions (owner can't revoke an accepted share; Coordinator application for existing Providers only).
+- **Working branches:** library: `docs/Luwijiiiiiiii-foxpassport-workspace` (pull request: none); `fox-passport-republic-api`: `feat/527-coordinator-provider-specialty` (pushed, PR #564; `feat/537-api-flow-suggestions` local only, its commit is included)
 - **PR mode:** `auto` (visibility: `ready`; inherits from the project README)
-- **Issues:** `fox-passport-republic-api#537` (https://github.com/FORHU/fox-passport-republic-api/issues/537), board status `In progress`
+- **Issues:** `fox-passport-republic-api#537` (https://github.com/FORHU/fox-passport-republic-api/issues/537), board status `Dev - Done` (2026-12-02), open for follow-ups
 - **Blockers and open questions:** existing revenue shares stop paying until owners accept, and owners have no screen yet.
-- **Last verified:** 2026-12-01
+- **Last verified:** 2026-12-02
 
 ## Objective
 

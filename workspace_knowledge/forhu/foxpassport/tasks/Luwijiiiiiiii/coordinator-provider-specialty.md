@@ -1,7 +1,7 @@
 ---
 title: Event Coordinator becomes a Provider specialty (api#527, phase 3 of api#537)
-status: active     # active until State is done, then archived
-updated: 2026-12-01
+status: done
+updated: 2026-12-02
 created_by: Luwijiiiiiiii
 updated_by: []
 owner: Luwijiiiiiiii
@@ -11,7 +11,7 @@ owner: Luwijiiiiiiii
 
 ## Status and resume point
 
-- **State:** in progress (step 1 implemented in api, web and mobile; uncommitted)
+- **State:** done: PRs api#564, app#454, mobile#567 open to `staging`, CI green, no conflicts; board `Dev - Done`; not merged (Luwijiiiiiiii, 2026-12-02)
 - **Done so far:**
   - Took over api#527 from rmValdez (assignee added; board moved to In progress). rmValdez's planning record stays in `tasks/rmValdez/event-coordinator-provider-specialty.md` (Luwijiiiiiiii, 2026-12-01).
   - Decisions: two steps (now: migrate and switch checks, keep `organizer` for old app builds; later: drop it from the enum); background clearance required for `event_coordinators`; "supplier lines record the specialty" stays a #527 follow-up (Luwijiiiiiiii, 2026-12-01).
@@ -22,17 +22,19 @@ owner: Luwijiiiiiiii
   - Local dev DB unblocked: backup `C:\Users\USER\foxpassport-backup-2026-12-01.sql`; 19 seeded stamps given `seed-venue-aura-rooftop-lounge`; failed `20261126120000_venue_rule_constraints` marked rolled back; all migrations applied, including the 4 new ones (Luwijiiiiiiii, 2026-12-01).
   - Manual run against the local API: 33 of 34 checklist steps passed (payout split 650 / 200 + 150 confirmed); helper `~/fp-test.sh` signs in the seeded accounts (Luwijiiiiiiii, 2026-12-01).
   - Fixes from testing: API checks `whyCannotApply` before fields and uploads (a non-Provider Coordinator application is refused at once); investment and funding-request target ids accept seeded (non-UUID) ids; notifications carry `metadata.link` (owner: `/creator-dashboard/partnerships?tab=investments`, investor: `/republic/investments`) (Luwijiiiiiiii, 2026-12-01).
+  - `investor@example.com` signs in on the web again: lands on Creator Studio as "Provider Foxer +1" with Provider Console, Partner Foxer Hub and Foxers dashboards (Luwijiiiiiiii, 2026-12-02).
   - New web screens on Partnerships: "Investments to Review" (accept/decline), "Funding Requests" (Event Foxer posts and closes; Investor answers with a proposal), revenue-share field on the proposal form, wizard success message fixed. Web type-check, lint (0 errors), validate, build pass; related tests pass (Luwijiiiiiiii, 2026-12-01).
+  - Full API suite against `foxpassportrepublic_test` (all migrations applied, incl. the 4 new ones) on `feat/527-coordinator-provider-specialty`: 3,518 of 3,519 tests pass, 256 of 257 files; the one failure (`password-policy.spec.ts`, "refuses sign-up without a special character") timed out at 15 s under full-suite load and passes alone (14/14); the new owner-consent, funding-request, partnership, payout-split and role-rule integration tests pass (Luwijiiiiiiii, 2026-12-02).
+  - Review fixes: removing only the legacy `organizer` role in admin no longer ends a Provider-with-specialty's Appointments (Luwijiiiiiiii chose to keep them a Coordinator); mobile Coordinator wizard opens the Provider application with Event coordinators picked; tests added for both (Luwijiiiiiiii, 2026-12-02).
+  - Committed, merged `origin/staging` (no conflicts), CI mirrored locally: API lint/validate/validate:rbac/build pass, tests 3,645/3,647 (2 brute-force auth tests timed out under load, pass alone 22/22); web lint 0 errors, validate, build pass, tests 1,437/1,439 (`permissions.test.ts` fails on staging too, skipped in CI; one timeout passes alone); mobile gen-l10n, format, analyze, isolation pass, tests 2,168/2,168. PRs: FORHU/fox-passport-republic-api#564 (Closes #527, part of #537), FORHU/fox-passport-republic-app#454, FORHU/fox-passport-republic-mobile#567; GitHub CI green on all three (Luwijiiiiiiii, 2026-12-02).
 - **Next steps:**
-  1. Find why `investor@example.com` can't sign in on the web: API sign-in works (200) and the failed-sign-in counters are 0; ask Luwijiiiiiiii for the exact error / console output, then fix.
-  2. Luwijiiiiiiii runs the frontend checklist (owner consent, revenue share on proposals, funding requests, Coordinator checks).
-  3. `/code-reviewer` in all three repos, then commit, push and open PRs to `staging` ("Closes #527" on the API PR; web and mobile reference it); PR descriptions list the extra scope (owner-consent and funding-request screens, revenue-share field, wizard message, application check order).
-  4. Step 2 (later ticket): drop `organizer` from `RoleType`, the apply flow and admin screens once the new mobile build is out.
-- **Working branches:** library: `docs/Luwijiiiiiiii-foxpassport-workspace` (pull request: none); `fox-passport-republic-api`, `fox-passport-republic-app`, `fox-passport-republic-mobile`: `feat/527-coordinator-provider-specialty` (API stacked on `feat/537-api-flow-suggestions`; web and mobile from `origin/staging`), uncommitted changes in all three
+  1. Wait for review and merge (owner merges; API first). On merge to `staging`, #527 closes itself; move it to `Merged at staging`.
+  2. Step 2 (later ticket): drop `organizer` from `RoleType`, the apply flow and admin screens once the new mobile build is out.
+- **Working branches:** library: `docs/Luwijiiiiiiii-foxpassport-workspace` (pull request: none); `fox-passport-republic-api`, `fox-passport-republic-app`, `fox-passport-republic-mobile`: `feat/527-coordinator-provider-specialty`, pushed, clean
 - **PR mode:** `auto` (visibility: `ready`; inherits from the project README)
-- **Issues:** `fox-passport-republic-api#527` (https://github.com/FORHU/fox-passport-republic-api/issues/527), board status `In progress`; part of api#537
-- **Blockers and open questions:** `investor@example.com` can't sign in on the web (cause unknown yet). The Event Coordinator application now serves existing Providers only (the way they ask for the specialty with a clearance); confirm this with the team.
-- **Last verified:** 2026-12-01
+- **Issues:** `fox-passport-republic-api#527` (https://github.com/FORHU/fox-passport-republic-api/issues/527), board status `Dev - Done` (2026-12-02); part of api#537
+- **Blockers and open questions:** The Event Coordinator application now serves existing Providers only (the way they ask for the specialty with a clearance); confirm this with the team.
+- **Last verified:** 2026-12-02
 
 ## Objective
 

@@ -1,7 +1,7 @@
 ---
 title: Username and password setup after Google sign-in (api#419)
-status: active     # active until State is done, then archived
-updated: 2026-11-20
+status: done
+updated: 2026-12-02
 created_by: Luwijiiiiiiii
 updated_by: []
 owner: Luwijiiiiiiii
@@ -11,7 +11,7 @@ owner: Luwijiiiiiiii
 
 ## Status and resume point
 
-- **State:** in progress: manual test passed; PRs api#424, app#375, mobile#478 open to `staging`; board `Dev - Done`; awaiting review and merge
+- **State:** done: PRs api#424, app#375, mobile#478 merged to `staging` 2026-11-23; issue closed and card moved to `Merged at staging` (Luwijiiiiiiii, 2026-12-02)
 - **Done so far:** scope decided (API + web + mobile, Google only) by Luwijiiiiiiii; board To-Do → `In progress`; branches `feat/google-credential-setup` created from `origin/staging` (API `c5001df`, web `b46c6fd3`, mobile `fce63a7`); deliverables package written (Luwijiiiiiiii, 2026-11-20)
 - **Done so far (code, 2026-11-20):** API: `GET /profile` adds `hasPassword`, `needsCredentialSetup` (read in the same query; the hash is never selected, matched with `password: { not: null }`); `GET /profile/username-availability`; `POST /profile/credentials` (username first, then `auth.api.setPassword` on the caller's session; 409 when not needed or a password exists); RBAC allow-list entries (baseline stays 179). Web: `/account-setup` page (`AccountSetupForm`, live availability), `CredentialSetupGate` in the root layout, Google callback → setup (`?then=onboarding` for a first sign-in), `/account-setup` in `PROTECTED_ROUTES`. Mobile: `UserEntity`/`UserModel` fields, `/profile` read after social sign-in, `isUsernameAvailable`/`setUpCredentials` (datasource → repository → controller), `/account-setup` page, router redirect before onboarding, `RouterNotifier` listens for the flag, `Validators.username`, l10n (Luwijiiiiiiii, 2026-11-20)
 - **Done so far (delivery, 2026-11-20):** Luwijiiiiiiii's manual test with a real Google account (web and phone) passed. At their request: API `451110a`, web `c44af1e0`, mobile `276cacf` committed and pushed; PRs [api#424](https://github.com/FORHU/fox-passport-republic-api/pull/424) (`Closes #419`), [app#375](https://github.com/FORHU/fox-passport-republic-app/pull/375), [mobile#478](https://github.com/FORHU/fox-passport-republic-mobile/pull/478) (Part of api#419); api#419 board `In progress` → `Dev - Done` (Luwijiiiiiiii, 2026-11-20)
@@ -20,9 +20,9 @@ owner: Luwijiiiiiiii
   2. After merge: close api#419 → `To QA`; mark this task done.
 - **Working branches:** library: `docs/Luwijiiiiiiii-foxpassport-workspace` (library [PR #167](https://github.com/FORHU/forhu_development_library/pull/167) merged into `staging` 2026-11-20 10:00 UTC); `feat/google-credential-setup` in API (`451110a`), web (`c44af1e0`), mobile (`276cacf`), all pushed
 - **PR mode:** `auto` (visibility: `ready`; project README)
-- **Issues:** `fox-passport-republic-api#419` (https://github.com/FORHU/fox-passport-republic-api/issues/419), board status `Dev - Done`
+- **Issues:** `fox-passport-republic-api#419` (https://github.com/FORHU/fox-passport-republic-api/issues/419), closed (merged to staging), board `Merged at staging`
 - **Blockers and open questions:** none.
-- **Last verified:** 2026-11-20
+- **Last verified:** 2026-12-02
 
 ## Objective
 
