@@ -1,7 +1,7 @@
 ---
 title: A booking's payment follows its server total (drafted)
-status: active
-updated: 2026-12-01
+status: done
+updated: 2026-12-02
 created_by: eyyannnn
 updated_by: []
 owner: eyyannnn
@@ -11,18 +11,20 @@ owner: eyyannnn
 
 ## Status and resume point
 
-- **State:** planned (issue drafted on 2026-12-01, not created; nothing written)
+- **State:** done (merged into `staging` in api#561, 2026-12-02)
 - **Done so far:**
-  - Read in code, not reproduced: the payment amount and currency come from the app and are not compared with the booking's total. Keep details out of public issues, PRs, commits and branch names (eyyannnn, 2026-12-01)
-  - Every booking payment found in web and mobile asks for the full total; no deposit screen found (eyyannnn, 2026-12-01)
+  - Decided by eyyannnn (2026-12-02): currency of the event's country; a listing priced in another currency can't be paid (no exchange rates); a gear or service booking on its own uses the listing's country
+  - Issue api#559; reproduced in a new HTTP spec on the test database (15 of 16 failed before the change: strangers and any amount could start a payment, a 50-peso webhook payment confirmed a 100-peso booking, pesos accepted for USD gear, yen read divided by 100) (eyyannnn, 2026-12-02)
+  - Built: `utils/currency.ts` (country to currency, zero-decimal amounts), `PayableRepo`, `createPaymentIntent` checks owner, open, due amount and currency with an idempotency key; coverage check on the client confirm and the webhook (short payments kept, flagged, not confirmed); `verifyItemPayment` expects the country's currency; match passes no amount (eyyannnn, 2026-12-02)
+  - validate, validate:rbac, lint (0 errors), build, tsc pass; new spec 18 tests; full suite passed in CI after fixing `booking.status-rules` fixtures; PR [api#561](https://github.com/FORHU/fox-passport-republic-api/pull/561) → `staging`, `Closes #559` (eyyannnn, 2026-12-02)
 - **Next steps:**
-  1. eyyannnn answers: create the issue as drafted? Pesos everywhere, or does the team decide?
-  2. Create the issue (`bug`, assigned to eyyannnn, To-Do), reproduce on a throwaway database with Stripe mocked, then branch on top of `fix/booking-status-rules` (api#556) and scaffold the deliverables.
-- **Working branches:** library: `docs/eyyannnn-foxpassport-workspace`; `fox-passport-republic-api`: none yet
+  1. Try web and mobile checkout against it (web keeps its own total; in the web handoff).
+  2. Reprice USD gear and services in the Philippines (separate).
+- **Working branches:** library: `docs/eyyannnn-foxpassport-workspace`; `fox-passport-republic-api`: `fix/booking-payment-total` (worktree `active_workspace/fox-passport-republic-api-payment-total`, `ab4ca79`, pushed, clean)
 - **PR mode:** `auto` (visibility: `ready`), from the project README
-- **Issues:** none yet
-- **Blockers and open questions:** currency is Pending: the API's balance and web use pesos, mobile sends the listing's currency, and gear and services default to USD in the database. Deposits: draft requires the full total unless the team plans them. A wrong amount is refused, compared in centavos.
-- **Last verified:** 2026-12-01
+- **Issues:** `fox-passport-republic-api#559` (https://github.com/FORHU/fox-passport-republic-api/issues/559), board status `Merged at staging`, closed (merged to staging)
+- **Blockers and open questions:** not tried with a real Stripe payment or in the apps. Web checkout may send a total that differs from the booking's (now refused with the amount to pay). A short payment followed by a top-up leaves the original pending payment at the full amount. Venues have no currency field. The test database on 5433 was migrated to `staging` for the run.
+- **Last verified:** 2026-12-02
 
 ## Objective
 
@@ -42,3 +44,9 @@ The server decides what a booking's payment is for and how much it is, for event
 
 - `fox-passport-republic-api`
 - `fox-passport-republic-mobile`: only if the currency rule changes what it sends (Pending)
+
+## Deliverables & Architecture Reference
+
+- **Architecture:** [`architecture.md`](../../../../deliverables/eyyannnn/2026-12-02-booking-payment-total/architecture.md)
+- **Deliverables:** [`deliverables.md`](../../../../deliverables/eyyannnn/2026-12-02-booking-payment-total/deliverables.md)
+- **Diagrams:** [`diagrams.md`](../../../../deliverables/eyyannnn/2026-12-02-booking-payment-total/diagrams.md)
