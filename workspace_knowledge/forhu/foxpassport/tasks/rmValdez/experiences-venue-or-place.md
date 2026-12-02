@@ -30,7 +30,7 @@ owner: rmValdez
   - rmValdez chose to keep the 3 as normal QA accounts: applied `SEED_USERS_APPLY=foxpassport_dev` with `SEED_USERS_SKIP=admin@example.com,multirole@example.com,user@example.com`; 150 accounts marked `isSeed` (undo: `UPDATE users SET "isSeed" = false WHERE ...`) (rmValdez, 2026-12-02).
 - **Next steps:**
   1. Phase 3 is fully delivered. Next: phases 4–7 ([plan](../../deliverables/rmValdez/2026-11-26-places-and-match-requests/deliverables.md)).
-- **Working branches:** library: `docs/rmValdez-foxpassport-workspace`; `fox-passport-republic-api`: `feat/seed-marker` (merged via PR #555, kept); `feat/place-milestones` (merged via PR #544, kept); `feat/place-stamps` (merged via PR #541, kept).
+- **Working branches:** library: `docs/rmValdez-foxpassport-workspace` (checkpoint 2026-12-02: [library PR #189](https://github.com/FORHU/forhu_development_library/pull/189) merged to `staging`, CI passing); `fox-passport-republic-api`: `feat/seed-marker` (merged via PR #555, kept); `feat/place-milestones` (merged via PR #544, kept); `feat/place-stamps` (merged via PR #541, kept).
 - **PR mode:** `auto` (visibility: `ready`, from the project README)
 - **Issues:** epic `fox-passport-republic-api#517` (https://github.com/FORHU/fox-passport-republic-api/issues/517) and children api#518–#521 closed (merged to staging, `Merged at staging`); api#522 closed (merged to staging, `Dev - Done`); api#523, api#524 closed (merged to staging, `Dev - Done`); api#525–#527, app#444–#445, mobile#533–#534 `To-Do`.
 - **Blockers and open questions:** none.
