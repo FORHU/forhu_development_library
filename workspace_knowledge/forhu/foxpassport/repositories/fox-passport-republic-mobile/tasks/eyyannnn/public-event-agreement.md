@@ -11,7 +11,7 @@ owner: eyyannnn
 
 ## Status and resume point
 
-- **State:** done (local checks passed; CI on mobile#576 running at checkpoint; waiting for review and merge)
+- **State:** done (merged into `staging` in mobile#576, 2026-12-03)
 - **Done so far:**
   - Stacked on mobile#575 (C), as for C (eyyannnn, 2026-12-02)
   - Found: the booking flow paid first and saved who can come after, so a public booking would be paid before any owner was asked; changed so it sends a request instead (eyyannnn, 2026-12-02)
@@ -23,7 +23,7 @@ owner: eyyannnn
   1. CI on mobile#576; review; merge after mobile#573, mobile#575 and api#582.
 - **Working branches:** library: `docs/eyyannnn-foxpassport-workspace`; `fox-passport-republic-mobile`: `feat/public-event-agreement` (worktree `active_workspace/fox-passport-republic-mobile-agreement`, from `origin/feat/public-event-people`, `09ca73f`, pushed)
 - **PR mode:** `auto` (visibility: `ready`), from the project README
-- **Issues:** `fox-passport-republic-mobile#571` (https://github.com/FORHU/fox-passport-republic-mobile/issues/571), board status `Dev - Done`
+- **Issues:** `fox-passport-republic-mobile#571` (https://github.com/FORHU/fox-passport-republic-mobile/issues/571), board status `Merged at staging`, closed (merged to staging)
 - **Blockers and open questions:** merge order mobile#573, mobile#575, then this; API api#582. Owners reach requests only through notifications (no menu entry yet). Not tried on a phone.
 - **Last verified:** 2026-12-03
 

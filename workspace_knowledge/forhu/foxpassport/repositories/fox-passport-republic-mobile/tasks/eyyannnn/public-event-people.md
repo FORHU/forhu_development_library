@@ -1,9 +1,9 @@
 ---
 title: Turning a public event private, and the people who joined (mobile#570)
 status: done
-updated: 2026-12-02
+updated: 2026-12-03
 created_by: eyyannnn
-updated_by: []
+updated_by: [eyyannnn]
 owner: eyyannnn
 ---
 
@@ -11,7 +11,7 @@ owner: eyyannnn
 
 ## Status and resume point
 
-- **State:** done (code and automated checks; waiting for review and merge)
+- **State:** done (merged into `staging` in mobile#575, 2026-12-03)
 - **Done so far:**
   - Stacked on mobile#573's branch by the developer's choice, before mobile#573 and api#581 merged (eyyannnn, 2026-12-02)
   - Built: guest and visibility data, host section (public card, make private, answers), still-going card for people who joined, house rules, notification opens the event (eyyannnn, 2026-12-02)
@@ -22,7 +22,7 @@ owner: eyyannnn
   2. Then E (mobile#571) on api#582.
 - **Working branches:** library: `docs/eyyannnn-foxpassport-workspace`; `fox-passport-republic-mobile`: `feat/public-event-people` (worktree `active_workspace/fox-passport-republic-mobile-people`, from `origin/feat/public-events-join`, `b2c199e`, pushed)
 - **PR mode:** `auto` (visibility: `ready`), from the project README
-- **Issues:** `fox-passport-republic-mobile#570` (https://github.com/FORHU/fox-passport-republic-mobile/issues/570), board status `Dev - Done`
+- **Issues:** `fox-passport-republic-mobile#570` (https://github.com/FORHU/fox-passport-republic-mobile/issues/570), board status `Merged at staging`, closed (merged to staging)
 - **Blockers and open questions:** merge order mobile#573 then this; API api#581. The design's "Left" count isn't possible (the API removes people who leave). Not tried on a phone.
 - **Last verified:** 2026-12-02
 

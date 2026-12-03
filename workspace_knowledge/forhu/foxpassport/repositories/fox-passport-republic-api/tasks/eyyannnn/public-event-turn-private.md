@@ -1,9 +1,9 @@
 ---
 title: Public event turned private, people who joined stay or leave (api#577)
 status: done
-updated: 2026-12-02
+updated: 2026-12-03
 created_by: eyyannnn
-updated_by: []
+updated_by: [eyyannnn]
 owner: eyyannnn
 ---
 
@@ -11,7 +11,7 @@ owner: eyyannnn
 
 ## Status and resume point
 
-- **State:** done (code and automated checks; waiting for review and merge)
+- **State:** done (merged into `staging` in api#581, 2026-12-03)
 - **Done so far:**
   - Started after api#567 merged (branch from `staging` `ffffd63`); api#566 closed (eyyannnn, 2026-12-02)
   - Built: migration, ask on turning private (once each, notification), answer endpoint, private event readable by people who joined, answers on the host's booking; booking cache retired on join, leave, answer and ask (missed in api#567) (eyyannnn, 2026-12-02)
@@ -22,7 +22,7 @@ owner: eyyannnn
   2. Then C (mobile#570).
 - **Working branches:** library: `docs/eyyannnn-foxpassport-workspace`; `fox-passport-republic-api`: `feat/public-event-turn-private` (worktree `active_workspace/fox-passport-republic-api-turn-private`)
 - **PR mode:** `auto` (visibility: `ready`), from the project README
-- **Issues:** `fox-passport-republic-api#577` (https://github.com/FORHU/fox-passport-republic-api/issues/577), board status `Dev - Done`
+- **Issues:** `fox-passport-republic-api#577` (https://github.com/FORHU/fox-passport-republic-api/issues/577), board status `Merged at staging`, closed (merged to staging)
 - **Blockers and open questions:** no phone push in the API (in-app and socket only). Notification dates use Philippine time. Not tried in the apps.
 - **Last verified:** 2026-12-02
 

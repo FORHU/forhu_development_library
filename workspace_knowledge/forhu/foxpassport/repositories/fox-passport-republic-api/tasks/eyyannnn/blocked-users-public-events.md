@@ -3,7 +3,7 @@ title: Blocked people can't find or join each other's public events (api#592)
 status: done
 updated: 2026-12-03
 created_by: eyyannnn
-updated_by: []
+updated_by: [eyyannnn]
 owner: eyyannnn
 ---
 
@@ -11,7 +11,7 @@ owner: eyyannnn
 
 ## Status and resume point
 
-- **State:** done (code and automated checks; waiting for review and merge)
+- **State:** done (merged into `staging` in api#593, 2026-12-03)
 - **Done so far:**
   - Found in a loophole review: blocks were checked in messages and follows, not public events, so a blocked person could find, open and join the citizen's event (eyyannnn, 2026-12-03)
   - Issue api#592 created and on board 29, with the developer's approval of the draft (no automatic removal on block) (eyyannnn, 2026-12-03)
@@ -22,7 +22,7 @@ owner: eyyannnn
   1. CI on api#593; review and merge (manual).
 - **Working branches:** library: `docs/eyyannnn-foxpassport-workspace`; `fox-passport-republic-api`: `fix/blocked-users-public-events` from `origin/staging` (worktree `active_workspace/fox-passport-republic-api-public-events`, which held api#591's branch before; both pushed)
 - **PR mode:** `auto` (visibility: `ready`), from the project README
-- **Issues:** `fox-passport-republic-api#592` (https://github.com/FORHU/fox-passport-republic-api/issues/592), board status `Dev - Done`
+- **Issues:** `fox-passport-republic-api#592` (https://github.com/FORHU/fox-passport-republic-api/issues/592), board status `Merged at staging`, closed (merged to staging)
 - **Blockers and open questions:** someone who joined before a block keeps their place unless the host removes them. Not tried in the apps.
 - **Last verified:** 2026-12-03
 
