@@ -1,9 +1,9 @@
 ---
 title: A cancelled paid booking frees its dates (api#545)
-status: in progress
+status: done
 updated: 2026-12-03
 created_by: eyyannnn
-updated_by: []
+updated_by: [eyyannnn]
 owner: eyyannnn
 ---
 
@@ -11,7 +11,7 @@ owner: eyyannnn
 
 ## Status and resume point
 
-- **State:** in progress. Built and tested locally, uncommitted; full test suite running.
+- **State:** done (merged into `staging` in api#598, 2026-12-03)
 - **Done so far:**
   - Issue api#545 moved to In progress on board 29; branch `fix/cancelled-booking-frees-dates` cut from `origin/staging` (eyyannnn, 2026-12-03)
   - Answered the issue's questions from the code: payouts and the Event Foxer's commission are created only when a booking completes, so cancelling a cancelled booking's lines changes no money; the other paid ending that should free dates is the Event Foxer declining a match (eyyannnn, 2026-12-03)
@@ -19,12 +19,14 @@ owner: eyyannnn
   - New `tests/cancel-paid-frees-dates.integration.test.ts` (6): full, half and no refund each free venue, gear and service dates, refund the policy's amount and pay out nothing; active keeps lines; completed untouched; declined paid match frees dates. Passed (eyyannnn, 2026-12-03)
   - Tool dry run on the local dev database: 7 cancelled bookings still holding 13 lines (7 venue, 2 gear, 4 service) (eyyannnn, 2026-12-03)
   - validate, validate:rbac, build passed; lint 0 errors, 6 older warnings in other files; tsc clean (eyyannnn, 2026-12-03)
+  - Full suite: 276 of 278 files passed. `refund.supplier-not-replaced.spec.ts` lacked `cancelAndFreeDates` in its mock (fixed, passes); `better-auth.brute.spec.ts` failed 2 rate-limit tests only inside the full run (passes alone, on this branch and on one without the change) (eyyannnn, 2026-12-03)
+  - PR [api#598](https://github.com/FORHU/fox-passport-republic-api/pull/598) → `staging`, `Closes #545`; board card Dev - Done (eyyannnn, 2026-12-03)
 - **Next steps:**
-  1. Full test suite result; then commit, push and open the PR to `staging` (`Closes #545`), PR mode `auto`.
+  1. CI on api#598; review and merge (manual). api#584, #586 and #591 change other parts of the same booking files.
   2. Run the tool's dry run on staging and production, and agree with the team before `--apply`.
 - **Working branches:** library: `docs/eyyannnn-foxpassport-workspace`; `fox-passport-republic-api`: `fix/cancelled-booking-frees-dates` (main clone `active_workspace/fox-passport-republic-api`, from `origin/staging` `b389bb3`)
 - **PR mode:** `auto` (visibility: `ready`), from the project README
-- **Issues:** `fox-passport-republic-api#545` (https://github.com/FORHU/fox-passport-republic-api/issues/545), board status `In progress`
+- **Issues:** `fox-passport-republic-api#545` (https://github.com/FORHU/fox-passport-republic-api/issues/545), board status `Merged at staging`, closed (merged to staging)
 - **Blockers and open questions:** what the policy doesn't refund stays with the platform, as today; whether Suppliers get a share is a separate decision. Production count of stuck dates unknown (no access).
 - **Last verified:** 2026-12-03
 

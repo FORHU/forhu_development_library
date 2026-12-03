@@ -11,7 +11,7 @@ owner: eyyannnn
 
 ## Status and resume point
 
-- **State:** done (code and automated checks; waiting for review and merge)
+- **State:** done (merged into `staging` in api#582, 2026-12-03)
 - **Done so far:**
   - Started from `staging` (api#567 and api#561 merged; api#559 closed) while C waits on api#581 and mobile#573 (eyyannnn, 2026-12-02)
   - Built: migration and models, parties, request on save, agree/decline/counter, accept terms (others re-asked), listing/joining/payment wait for agreement, lapse hold, 5-minute sweep (reminder, expiry, time to pay) (eyyannnn, 2026-12-02)
@@ -23,7 +23,7 @@ owner: eyyannnn
   2. C (mobile#570) once api#581 and mobile#573 merge; E (mobile#571) after this merges.
 - **Working branches:** library: `docs/eyyannnn-foxpassport-workspace`; `fox-passport-republic-api`: `feat/public-event-agreement` (worktree `active_workspace/fox-passport-republic-api-agreement`)
 - **PR mode:** `auto` (visibility: `ready`), from the project README
-- **Issues:** `fox-passport-republic-api#578` (https://github.com/FORHU/fox-passport-republic-api/issues/578), board status `Dev - Done`
+- **Issues:** `fox-passport-republic-api#578` (https://github.com/FORHU/fox-passport-republic-api/issues/578), board status `Merged at staging`, closed (merged to staging)
 - **Blockers and open questions:** overlaps api#581 in the public-event and visibility files (second to merge needs a merge). Timings are the unconfirmed defaults (24 h answer, 12 h reminder, 24 h to pay), as env settings. No phone push. Not tried in the apps.
 - **Last verified:** 2026-12-03
 

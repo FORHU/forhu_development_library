@@ -3,7 +3,7 @@ title: Tell a booking's guests when its date changes (api#588)
 status: done
 updated: 2026-12-03
 created_by: eyyannnn
-updated_by: []
+updated_by: [eyyannnn]
 owner: eyyannnn
 ---
 
@@ -11,7 +11,7 @@ owner: eyyannnn
 
 ## Status and resume point
 
-- **State:** done (code and automated checks; waiting for review and merge, after api#586)
+- **State:** done (merged into `staging` in api#589, 2026-12-03)
 - **Done so far:**
   - Found in a loophole review: a booking moving to a new date told only the citizen, host and Suppliers, so guests and people who joined could turn up on the old date (eyyannnn, 2026-12-03)
   - Two paths move a booking's date: a venue approving an edit request on a direct venue booking (`BookingEditRequestSvc.applyChange`) and a citizen accepting a package event's reschedule (`EventRescheduleSvc.accept`) (eyyannnn, 2026-12-03)
@@ -23,7 +23,7 @@ owner: eyyannnn
   1. Merge api#586 first, then review and merge api#589 (manual).
 - **Working branches:** library: `docs/eyyannnn-foxpassport-workspace`; `fox-passport-republic-api`: `fix/tell-guests-new-date` from `fix/tell-guests-when-cancelled` (worktree `active_workspace/fox-passport-republic-api-door-seeder`; pushed)
 - **PR mode:** `auto` (visibility: `ready`), from the project README
-- **Issues:** `fox-passport-republic-api#588` (https://github.com/FORHU/fox-passport-republic-api/issues/588), board status `Dev - Done`
+- **Issues:** `fox-passport-republic-api#588` (https://github.com/FORHU/fox-passport-republic-api/issues/588), board status `Merged at staging`, closed (merged to staging)
 - **Blockers and open questions:** guests with only a name can't be reached. Emails not sent for real (mocked). No phone push. Not tried in the apps.
 - **Last verified:** 2026-12-03
 
