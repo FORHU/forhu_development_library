@@ -1,7 +1,7 @@
 ---
 title: FoxPassport Architecture & Stack
 status: active
-updated: 2026-12-02
+updated: 2026-12-03
 updated_by: [rmValdez, eyyannnn, Luwijiiiiiiii, As3l]
 ---
 
@@ -66,6 +66,7 @@ Feature-specific designs and plans live in their own `deliverables/<github-usern
 | Deliverable | Date | Developer | Scope | Architecture & Roadmap |
 | :--- | :--- | :--- | :--- | :--- |
 | Guest Management: invitations, accept or decline, per-guest check-in and passport stamps (draft) | 2026-12-02 | rmValdez | api, app, mobile | [architecture.md](deliverables/rmValdez/2026-12-02-guest-management/architecture.md), [deliverables.md](deliverables/rmValdez/2026-12-02-guest-management/deliverables.md), [diagrams.md](deliverables/rmValdez/2026-12-02-guest-management/diagrams.md) |
+| Payment settlement: one ledger and one settlement step for every way of paying a booking (api#562, api#563) | 2026-12-03 | rmValdez | api | [architecture.md](deliverables/rmValdez/2026-12-03-payment-settlement/architecture.md), [deliverables.md](deliverables/rmValdez/2026-12-03-payment-settlement/deliverables.md), [diagrams.md](deliverables/rmValdez/2026-12-03-payment-settlement/diagrams.md) |
 | Partners app foundation: Republic Events (republicevents.com) for Investors and Providers, from next-betterAuth-template-v1 | 2026-11-27 | rmValdez | partners-app, api | [architecture.md](deliverables/rmValdez/2026-11-27-partners-app-foundation/architecture.md), [deliverables.md](deliverables/rmValdez/2026-11-27-partners-app-foundation/deliverables.md), [diagrams.md](deliverables/rmValdez/2026-11-27-partners-app-foundation/diagrams.md) |
 | Applicants can withdraw a pending role application (api#367) | 2026-11-26 | Luwijiiiiiiii | api, app, mobile | [architecture.md](deliverables/Luwijiiiiiiii/2026-11-26-withdraw-role-application/architecture.md), [deliverables.md](deliverables/Luwijiiiiiiii/2026-11-26-withdraw-role-application/deliverables.md), [diagrams.md](deliverables/Luwijiiiiiiii/2026-11-26-withdraw-role-application/diagrams.md) |
 | Service image not displaying in the Services list (app#437) | 2026-11-26 | Luwijiiiiiiii | app | [architecture.md](repositories/fox-passport-republic-app/deliverables/Luwijiiiiiiii/2026-11-26-service-list-image/architecture.md), [deliverables.md](repositories/fox-passport-republic-app/deliverables/Luwijiiiiiiii/2026-11-26-service-list-image/deliverables.md), [diagrams.md](repositories/fox-passport-republic-app/deliverables/Luwijiiiiiiii/2026-11-26-service-list-image/diagrams.md) |
