@@ -3,7 +3,8 @@ title: Mobile features the web app doesn't have yet (handoff)
 status: active
 created: 2026-12-02
 created_by: eyyannnn
-updated_by: []
+updated_by: [eyyannnn]
+updated: 2026-12-03
 ---
 
 # Mobile features the web app doesn't have yet
@@ -16,9 +17,12 @@ I checked web `staging` at `7c33616a` (2026-12-01) by searching the code for eac
 endpoints and fields. "Web today" says what I found. If you find one of these already built,
 cross it off.
 
-Every mobile PR below is merged into mobile `staging` except mobile#566 (still open). To see
-how a feature behaves, run the mobile app or read the PR; the issues hold the full acceptance
-criteria.
+Every mobile PR below is merged into mobile `staging`. To see how a feature behaves, run the
+mobile app or read the PR; the issues hold the full acceptance criteria.
+
+**Updated 2026-12-03:** mobile#566, api#561 and api#565 are merged. New guest list rules are in
+API PRs that are open, not merged yet; each rule below names its PR. They change what the API
+answers, so build against them and check the PR before relying on one.
 
 ## Summary
 
@@ -26,11 +30,11 @@ criteria.
 |---|---|---|---|---|
 | 1 | Guest list on a booking | [#559](https://github.com/FORHU/fox-passport-republic-mobile/issues/559) / PR #560 | `appendAttendees()` exists in `features/booking/api/bookings.ts` but no screen uses it | M |
 | 2 | Close and reopen a guest list; the host sees a closed one | [#563](https://github.com/FORHU/fox-passport-republic-mobile/issues/563) / PR #564 | Nothing | M |
-| 3 | Guest list for the door team at check-in | [#565](https://github.com/FORHU/fox-passport-republic-mobile/issues/565) / PR #566 (open) | Scanner checks in the whole booking only | M |
+| 3 | Guest list for the door team at check-in | [#565](https://github.com/FORHU/fox-passport-republic-mobile/issues/565) / PR #566 | Scanner checks in the whole booking only | M |
 | 4 | Supplier decline: reason, note, block the day; Event Foxer sees why | [#511](https://github.com/FORHU/fox-passport-republic-mobile/issues/511), [#513](https://github.com/FORHU/fox-passport-republic-mobile/issues/513) / PRs #512, #515 | Sends only `cause: busy \| other` | M |
 | 5 | Venue coverage area instead of a drawn area | [#498](https://github.com/FORHU/fox-passport-republic-mobile/issues/498) / PR #555 | Venue builder still draws a polygon; no `coverageArea` | M |
 | 6 | Closed days while creating a venue | [#506](https://github.com/FORHU/fox-passport-republic-mobile/issues/506) / PR #551 | Block and unblock calls exist; no step in the venue builder | S |
-| 7 | Payment amount comes from the server (API change, not mobile) | [api#559](https://github.com/FORHU/fox-passport-republic-api/issues/559) / api PR #561 (open) | Checkout sends its own amount | S |
+| 7 | Payment amount comes from the server (API change, not mobile) | [api#559](https://github.com/FORHU/fox-passport-republic-api/issues/559) / api PR #561 | Checkout sends its own amount | S |
 | 8 | Private or public when booking (behind a setting, off) | [#561](https://github.com/FORHU/fox-passport-republic-mobile/issues/561) / PR #562 | Nothing | M |
 | 9 | Event Foxer package status | [#509](https://github.com/FORHU/fox-passport-republic-mobile/issues/509) / PR #510 | No status line, screen or Home card | M |
 | 10 | "Posting" progress bar | [#497](https://github.com/FORHU/fox-passport-republic-mobile/issues/497) / PR #549 | `ComposePostBox` shows "Uploading..." only | S |
@@ -59,6 +63,19 @@ later from the booked event.
 - A locked list can't be changed.
 - Only the citizen who booked sees the controls.
 - If a save fails, keep what was typed and offer a retry.
+- **No guest can be removed once the event has started** (api PR #591, open). The API answers 409
+  "The event has started, so its guest list can't change."; hide Remove from then on.
+- **Removing someone who joined a public event** gives their spot back and tells them (api PR
+  #591). Nothing changes for the web except showing the 200 as usual.
+
+**Guests are told by the API** (no web screen needed, but the web's notifications list should
+show these types; they carry `metadata.bookingId`, and the first two also `metadata.link`):
+- `BOOKING_CANCELLED_GUEST`: the booking was cancelled by the citizen or declined by the host
+  (api PR #586, open). Guests listed only by email get an email instead.
+- `BOOKING_DATE_CHANGED_GUEST`: the booking moved to a new date (api PR #589, open, merges after
+  #586).
+- `PUBLIC_EVENT_REMOVED`: the host took someone who joined off the list (api PR #591). It has no
+  link, since that person can't open the host's booking.
 
 ## 2. Close and reopen a guest list; the host sees a closed one
 
@@ -80,6 +97,10 @@ later from the booked event.
   - **Everyone else:** only `attendeeCount`.
 
   The web shouldn't hide anything itself; it should show what comes back.
+- **A closed list takes no new public joins** (api PR #595, open): the event leaves the free
+  events list, and joining answers 409 `GUEST_LIST_CLOSED`, "The host closed this event's guest
+  list." People who joined before keep their place. This matters to the web only once it has
+  public events.
 
 ## 3. Guest list for the door team at check-in
 
@@ -99,6 +120,14 @@ venue's staff on the day of the event.
 - `PATCH /bookings/attendees/check-in` with `{ ticketCode }` checks in one guest.
   - It returns 409 "Attendee already checked in" for a repeat scan.
   - It returns 404 for an unknown code.
+  - **New refusals** (api PR #584, open), all 409, shown as they come:
+    - "This booking was cancelled."
+    - "This booking isn't confirmed or paid." (pending or disputed)
+    - "It's too early to check guests in for this event." (more than 12 hours before it starts)
+    - "This event is over." (more than 12 hours after it ends)
+  - Two scans of the same code at once can't both succeed.
+  - Checking in the whole booking (`PATCH /bookings/check-in`) is unchanged and has no time
+    window.
 
 **Web idea:** after a successful scan in the existing scanner, show the booking's guest list
 under the result, with its own code field and scan button.
@@ -169,7 +198,9 @@ day; `DELETE /venues/:id/blocked-dates/:date` unblocks one. The web already has
 
 ## 7. Payment amount comes from the server
 
-This is an API change, not mobile work. It lands when api PR #561 is merged.
+This is an API change, not mobile work. It's live on API `staging` (api PR #561, merged
+2026-12-02), so web checkout that sends an amount different from what's due is already
+refused.
 
 `POST /v1/payments/create-intent` (with `bookingId`) now decides the amount and currency itself:
 the booking's total minus what's already paid, in the currency of the event's country.
@@ -273,6 +304,9 @@ per platform (RR-4 for web), so these may be deliberately mobile-only.
 
 ## Test data
 
-`pnpm seed:door-guests` in the API ([api PR #565](https://github.com/FORHU/fox-passport-republic-api/pull/565), not merged yet) seeds data
+`pnpm seed:door-guests` in the API ([api PR #565](https://github.com/FORHU/fox-passport-republic-api/pull/565), merged) seeds data
 for items 1–3 and 7: a running event, a closed and an open guest list, door-team accounts,
 guest codes, and one unpaid and one half-paid booking. The command prints every login.
+
+With api PR #584 merged, the running event's guests check in as before; the next-month
+bookings are unpaid, so their guests are refused at the door, which is the new rule.
