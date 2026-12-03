@@ -1,9 +1,9 @@
 ---
 title: Google and Facebook login
-status: active
-updated: 2026-11-05
+status: archived
+updated: 2026-12-03
 created_by: eyyannnn
-updated_by: []
+updated_by: [eyyannnn]
 owner: eyyannnn
 ---
 
@@ -11,6 +11,7 @@ owner: eyyannnn
 
 ## Status and resume point
 
+- **Closed 2026-12-03 (eyyannnn):** closed while still blocked: the mobile side and the console setup are done, but sign-in still fails on the test phone with Google "[16] Account reauth failed". The API side was never touched. Pick it up as a new task if it is needed again.
 - **State:** blocked on the phone. The mobile side is built and the Google and Facebook consoles are set; sign-in still fails on the test phone with Google "[16] Account reauth failed". The API side is untouched.
 - **Done so far:**
   - Read what exists: the API already configures Better Auth `socialProviders` for Google and Facebook (`src/infrastructure/auth/better-auth.ts`, on only when the ids and secrets are set; `.env.example` lists the Google pair only). The mobile app has native sign-in (`social_credential_source.dart`, `social_auth_buttons.dart`) that sends the provider token to `/auth/sign-in/social`; Facebook native config and `FACEBOOK_NATIVE` are not set up. Flutter web cannot run either flow. (eyyannnn, 2026-11-05)

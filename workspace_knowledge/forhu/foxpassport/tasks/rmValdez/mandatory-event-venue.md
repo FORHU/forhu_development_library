@@ -1,7 +1,7 @@
 ---
 title: Every event has an assigned venue (epic api#477)
-status: active     # active until State is done, then archived
-updated: 2026-11-27
+status: archived     # active until State is done, then archived
+updated: 2026-12-02
 created_by: rmValdez
 updated_by: [rmValdez]
 owner: rmValdez
@@ -11,7 +11,7 @@ owner: rmValdez
 
 ## Status and resume point
 
-- **State:** in progress (seed data and privacy fixes released; api#481 in draft PR api#504)
+- **State:** done (all tickets closed; api#482 delivered to `main` in api#558 and closed; epic api#477 closed 2026-12-02; constraints verified on `foxpassport_dev`, cards `To QA`)
 - **Done so far:**
   - Rule recorded, code and local data audited, epic and six tickets created (rmValdez, 2026-11-25).
   - api#478 implemented on `fix/approved-events-admin-only` with tests (rmValdez, 2026-11-25).

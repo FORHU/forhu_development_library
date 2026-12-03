@@ -1,9 +1,9 @@
 ---
 title: Switch the level curve to the proposed gentler curve
-status: active
-updated: 2026-11-06
+status: archived
+updated: 2026-12-03
 created_by: eyyannnn
-updated_by: []
+updated_by: [eyyannnn]
 owner: eyyannnn
 ---
 
@@ -11,6 +11,7 @@ owner: eyyannnn
 
 ## Status and resume point
 
+- **Closed 2026-12-03 (eyyannnn):** done: the curve is merged into `staging` (api#254, issue #252 closed). Not done: `tools/recompute-levels.ts --apply` was never run, and the rewards revision has since retired XP and levels, so it is not needed.
 - **State:** merged into `staging` (PR #254, issue #252 closed 2026-11-06). `--apply` not run anywhere. Mobile PR #342 (the app's copy of the curve) must be merged now, or the citizen Passport disagrees with the server.
 - **Done so far (eyyannnn, 2026-11-06):**
   - Pinned the exact rule by computing it against the spec table: the cost of level `i` is `round(250 × 1.12^(min(i,25) − 1))`. It matches levels 2, 3, 5, 10, 15, 20, 30, 40 and 50 exactly; the uncapped formula gives 53,646 at level 30, not the spec's 48,514.

@@ -1,7 +1,7 @@
 ---
 title: Mobile UX polish after the XP and Coins rollout (Home, Bookings, space More and top bar)
-status: active
-updated: 2026-11-12
+status: archived
+updated: 2026-12-03
 created_by: eyyannnn
 updated_by: [eyyannnn]
 owner: eyyannnn
@@ -11,6 +11,7 @@ owner: eyyannnn
 
 ## Status and resume point
 
+- **Closed 2026-12-03 (eyyannnn):** done: all polish PRs through mobile#411 are merged into `staging`. Not done: the QA APK still points at `localhost` and needs a reachable `BASE_URL`. Nothing was seen on a phone.
 - **State:** in progress. Everything submitted through 2026-11-10 is merged into `staging` (#354 to #364, #368, #370). A QA build is waiting on an API address (see Blockers).
 - **2026-11-10, merged since the list below:** ticket card gap above Request change, Review and Book again [#359](https://github.com/FORHU/fox-passport-republic-mobile/pull/359), ticket-card state tests; layout stress tests and 8 overflow fixes on Wallet, Rewards, Leaderboard [#360](https://github.com/FORHU/fox-passport-republic-mobile/pull/360), Home and Foxer Passport [#361](https://github.com/FORHU/fox-passport-republic-mobile/pull/361); Bookings Calendar as a List | Calendar toggle [#362](https://github.com/FORHU/fox-passport-republic-mobile/pull/362); calendar role chips only with 2+ roles [#363](https://github.com/FORHU/fox-passport-republic-mobile/pull/363); Directions opens the phone's maps app, exact spot when the ticket has coordinates, else name and town search [#364](https://github.com/FORHU/fox-passport-republic-mobile/pull/364); room under the Posts | Reels top bar [#368](https://github.com/FORHU/fox-passport-republic-mobile/pull/368); the "Add to wallet" placeholder removed [#370](https://github.com/FORHU/fox-passport-republic-mobile/pull/370). (eyyannnn, 2026-11-10)
 - **QA build:** built a release APK from `origin/staging` 544db14 in a separate checkout (`active_workspace/qa-build-mobile`, not committed); it needed the Stripe release lint step skipped locally (`stripe_android` wants `play-services-tapandpay`, not on public Maven). Not installed or run; `BASE_URL` is `http://localhost:6002`, which a phone cannot use. Analyze clean, 1608 tests pass on that commit. (eyyannnn, 2026-11-10)
