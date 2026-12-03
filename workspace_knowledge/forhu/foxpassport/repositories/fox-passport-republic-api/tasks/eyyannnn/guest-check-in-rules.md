@@ -24,7 +24,7 @@ owner: eyyannnn
 - **Working branches:** library: `docs/eyyannnn-foxpassport-workspace`; `fox-passport-republic-api`: `fix/guest-check-in-rules` from `origin/staging` (worktree `active_workspace/fox-passport-republic-api-payment-total`, reused after api#561 merged; pushed)
 - **PR mode:** `auto` (visibility: `ready`), from the project README
 - **Issues:** `fox-passport-republic-api#583` (https://github.com/FORHU/fox-passport-republic-api/issues/583), board status `Dev - Done`
-- **Blockers and open questions:** the 12-hour window is a choice, not a team decision. The booking's own code still has no time window. Not tried in the apps.
+- **Blockers and open questions:** the 12-hour window is a choice, not a team decision, and the booking's own code still has no time window: both in [api#597](https://github.com/FORHU/fox-passport-republic-api/issues/597) (To-Do, `question`). Not tried in the apps.
 - **Last verified:** 2026-12-03
 
 ## Objective

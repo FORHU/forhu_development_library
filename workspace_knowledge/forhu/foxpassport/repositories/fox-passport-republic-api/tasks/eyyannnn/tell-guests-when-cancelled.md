@@ -20,7 +20,7 @@ owner: eyyannnn
   - PR [api#586](https://github.com/FORHU/fox-passport-republic-api/pull/586) → `staging`, `Closes #585`; board card Dev - Done (eyyannnn, 2026-12-03)
 - **Next steps:**
   1. CI on api#586; review and merge (manual). api#584 touches the same two booking files in other places.
-  2. Later, if wanted: tell guests when the system cancels an unpaid booking (payment expiry, public-event deadlines).
+  2. Follow-ups: [api#596](https://github.com/FORHU/fox-passport-republic-api/issues/596) tells guests when the system cancels an unpaid booking (To-Do); the guest emails go through the outbox in [api#570](https://github.com/FORHU/fox-passport-republic-api/issues/570) (acceptance item added 2026-12-03).
 - **Working branches:** library: `docs/eyyannnn-foxpassport-workspace`; `fox-passport-republic-api`: `fix/tell-guests-when-cancelled` from `origin/staging` (worktree `active_workspace/fox-passport-republic-api-door-seeder`, reused after api#565 merged; pushed)
 - **PR mode:** `auto` (visibility: `ready`), from the project README
 - **Issues:** `fox-passport-republic-api#585` (https://github.com/FORHU/fox-passport-republic-api/issues/585), board status `Dev - Done`
