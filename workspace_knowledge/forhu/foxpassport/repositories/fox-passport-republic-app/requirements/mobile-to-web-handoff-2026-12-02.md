@@ -17,7 +17,7 @@ I checked web `staging` at `7c33616a` (2026-12-01) by searching the code for eac
 endpoints and fields. "Web today" says what I found. If you find one of these already built,
 cross it off.
 
-Every mobile PR below is merged into mobile `staging`. To see how a feature behaves, run the
+Every mobile PR below is merged into mobile `staging` except item 12's. To see how a feature behaves, run the
 mobile app or read the PR; the issues hold the full acceptance criteria.
 
 **Updated 2026-12-03:** mobile#566, api#561 and api#565 are merged. New guest list rules are in
@@ -39,6 +39,7 @@ answers, so build against them and check the PR before relying on one.
 | 9 | Event Foxer package status | [#509](https://github.com/FORHU/fox-passport-republic-mobile/issues/509) / PR #510 | No status line, screen or Home card | M |
 | 10 | "Posting" progress bar | [#497](https://github.com/FORHU/fox-passport-republic-mobile/issues/497) / PR #549 | `ComposePostBox` shows "Uploading..." only | S |
 | 11 | Shorter booking reference | [#496](https://github.com/FORHU/fox-passport-republic-mobile/issues/496) / PR #550 | `#` + 12 characters | XS |
+| 12 | Public events: find and join, turn private, the owner agrees first (behind a setting, off) | [#568](https://github.com/FORHU/fox-passport-republic-mobile/issues/568), [#570](https://github.com/FORHU/fox-passport-republic-mobile/issues/570), [#571](https://github.com/FORHU/fox-passport-republic-mobile/issues/571) / PRs #573, #575, #576 (open) | Nothing | L |
 
 ---
 
@@ -238,7 +239,8 @@ come?":
   - Public: `{ visibility: "public", name, description, openSpots }`.
 - Only the citizen who booked may call either.
 
-This is the lowest priority until public events are agreed.
+This is the lowest priority until public events are agreed. Item 12 is the rest of public
+events.
 
 ## 9. Event Foxer package status
 
@@ -271,6 +273,102 @@ Mobile shows a bare booking id as `#` plus its first 8 characters, centred on it
 display only; ticket codes are unchanged. The web shows `#` plus 12 characters
 (`VenueBookingSuccessClient.tsx`, among others). Match it so a guest reading the reference out
 gets the same text on both.
+
+## 12. Public events: find and join, turn private, the owner agrees first
+
+**Not on mobile `staging` yet:** mobile PRs #573, #575 and #576 and API PRs #581 and #582 are
+open. Everything is behind the `PUBLIC_EVENTS` setting, off until the team agrees to public
+events and its timings (24 hours for the owner to answer, a reminder at 12, 24 hours to pay, 24
+hours to decide after a no; all API settings). Build it last, against the PRs.
+
+The design is the canvas "FoxPassport: Public events and guest lists"
+(https://claude.ai/artifact/RdAXGcYUFsof2yNodsQXpr, 28 phone screens in four rows; ask eyyannnn
+for access).
+
+### 12a. Citizens find and join free events (mobile #568, PR #573; API api#567, merged)
+
+**What it does.**
+- A list of free public events, and a row of them on Home.
+- An event page: name, description, date, the area, spots left, who's hosting. The address and
+  a ticket QR show only after joining.
+- Join takes a spot and gives a ticket with its own code (used at the door, item 3). Leave gives
+  the spot back.
+- States: open, joined, full (points to other events), gone.
+
+**API** (all signed in):
+- `GET /bookings/public?page=&limit=` (limit up to 50): the list, with `pagination`.
+- `GET /bookings/public/:id`: one event, with `joined`, `ticketCode` and `address` only for
+  someone who joined.
+- `POST /bookings/public/:id/join`: 201 with the event, now joined.
+- `DELETE /bookings/public/:id/join`: leave.
+
+**Refusals to show as they come** (409 unless noted): `EVENT_FULL`, `EVENT_CLOSED` (started,
+unpaid or cancelled), `OWN_EVENT`, `ALREADY_JOINED`, `GUEST_LIST_CLOSED` (api PR #595). An
+event the person can't see reads as 404: private, unlisted, or a host they blocked or who
+blocked them (api PR #593).
+
+### 12b. Turning a public event private, and the people who joined (mobile #570, PR #575; api PR #581)
+
+**What it does.**
+- **The host** (the citizen who booked) sees a public section on their booking: open spots, who
+  joined, and a "Make private" action with a confirmation.
+- **People who joined** are asked whether they're still going. A card on the event offers Stay
+  or Leave. Not answering keeps their place.
+- **The host** sees each answer on the guest list.
+
+**API:**
+- Making it private: `PUT /bookings/:id/visibility` with `{ visibility: "private" }` (item 8).
+  The API then asks everyone who joined (`PUBLIC_EVENT_TURNED_PRIVATE`).
+- Someone who joined answers: `POST /bookings/public/:id/answer` with `{ stay: true | false }`.
+  `false` leaves, as above.
+- The guest list on `GET /bookings/:id` carries `joinedAt`, `askedToStayAt` and
+  `staysAfterPrivate` for each person who joined.
+- The host can remove someone who joined, before the event starts (item 1, api PR #591).
+
+### 12c. The venue owner (and the Event Foxer) agree before it goes public (mobile #571, PR #576; api PR #582)
+
+**What it does.**
+- **Booking:** choosing Public sends a request instead of paying. The citizen sees "Request
+  sent" (for a package, "Waiting for everyone to agree", with each party's answer).
+- **The venue owner,** and for a package the Event Foxer, get a request: event, date, booked
+  guests and open spots. They can agree, change the terms (fewer open spots, house rules) or
+  decline with a reason. Answer within 24 hours; a reminder comes at 12.
+- **Changed terms:** the citizen accepts them, or books as private instead.
+- **Everyone agreed:** the citizen pays within the time to pay, then the event is listed.
+- **Declined, or no answer in time:** nothing was charged. Until the deadline (`decideBy`) the
+  citizen can book it as private and pay, ask again with new terms, or find another venue.
+  After that the booking is cancelled.
+
+**API:**
+- **The party's side:**
+  - `GET /public-agreements`: requests waiting for this person's answer.
+  - `POST /public-agreements/:id/agree`.
+  - `POST /public-agreements/:id/decline` with `{ reason? }` (up to 300 characters).
+  - `POST /public-agreements/:id/counter` with `{ openSpots?, notes? }` (at least one; notes up
+    to 500 characters).
+- **The citizen's side:**
+  - `GET /public-agreements/booking/:bookingId` returns:
+    - `status`: `none`, `waiting`, `countered`, `agreed`, `declined` or `expired`.
+    - `payBy` and `decideBy`.
+    - `parties`: each with its role, first name, answer, proposed terms, reason and deadline.
+  - `POST /public-agreements/booking/:bookingId/accept` accepts changed terms.
+  - **Ask again:** `PUT /bookings/:id/visibility` with public terms again. The old terms are
+    gone after a no, so the citizen fills them in again.
+  - **Book as private:** `PUT /bookings/:id/visibility` with `{ visibility: "private" }`, then
+    pay.
+- **Paying:** `POST /v1/payments/create-intent` (item 7) answers:
+  - 409 `AWAITING_AGREEMENT` until everyone agreed.
+  - 409 `PAY_DEADLINE_PASSED` after the time to pay.
+
+**Notifications to show** (`metadata.bookingId` on each; some also have `metadata.link`):
+`PUBLIC_EVENT_AGREEMENT_REQUESTED`, `PUBLIC_EVENT_AGREEMENT_REMINDER`,
+`PUBLIC_EVENT_AGREEMENT_COUNTERED`, `PUBLIC_EVENT_AGREED`, `PUBLIC_EVENT_AGREEMENT_DECLINED`,
+`PUBLIC_EVENT_AGREEMENT_EXPIRED`, `PUBLIC_EVENT_PAY_LAPSED`, `PUBLIC_EVENT_DECIDE_LAPSED`,
+`PUBLIC_EVENT_TURNED_PRIVATE`, `PUBLIC_EVENT_REMOVED`.
+
+**Left out on mobile too:** search, filters, a photo, sharing and reporting on the list (no API
+data); a "Left" count for the host; a menu entry for the owner's requests (mobile reaches them
+from the notification only).
 
 ---
 
