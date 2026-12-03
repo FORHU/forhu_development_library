@@ -1,7 +1,7 @@
 ---
 title: RR-8 Admin settings endpoints and audit log for rewards
-status: active
-updated: 2026-12-01
+status: archived
+updated: 2026-12-03
 created_by: eyyannnn
 updated_by: [eyyannnn]
 owner: eyyannnn
@@ -11,6 +11,7 @@ owner: eyyannnn
 
 ## Status and resume point
 
+- **Closed 2026-12-03 (eyyannnn):** done: slices A (api#370) and B (api#404) are merged into `staging`; the board card for #303 is Merged at staging. Not built: slices C (rewards freeze), D and E.
 - **Checked 2026-12-01 (eyyannnn):** board card for #303 is `Merged at staging`; the issue itself is still open. Slices A (api#370) and B (api#404) are on `staging`. A search of `src/modules` on `staging` finds no freeze code, so slice C is not built; D and E are not built as far as this record shows. Whether they are dropped or become a new issue is the developer's decision. Task left `active` until then.
 - **Checked 2026-11-27 (eyyannnn): slice A and slice B are both on `staging`.** api#370 (slice A) merged 2026-11-17. api#373 (slice B) merged into the slice A branch 6 seconds after that branch had merged, so its own commit `716a30d` never reached `staging`. The same work went in as api#404 (commit `f774158`, merged 2026-11-18); its `reward-admin` files and tests are identical to `716a30d`. Slices C to E are still to do.
 

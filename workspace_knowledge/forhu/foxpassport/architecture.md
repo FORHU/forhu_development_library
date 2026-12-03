@@ -1,7 +1,7 @@
 ---
 title: FoxPassport Architecture & Stack
 status: active
-updated: 2026-12-01
+updated: 2026-12-03
 updated_by: [rmValdez, eyyannnn, Luwijiiiiiiii, As3l]
 ---
 
@@ -66,6 +66,8 @@ Feature-specific designs and plans live in their own `deliverables/<github-usern
 | Deliverable | Date | Developer | Scope | Architecture & Roadmap |
 | :--- | :--- | :--- | :--- | :--- |
 | Landing page redesign (global): new home sections and a For businesses page at `/earn` | 2026-12-03 | Luwijiiiiiiii | app | [architecture.md](repositories/fox-passport-republic-app/deliverables/Luwijiiiiiiii/2026-12-03-landing-page-redesign/architecture.md), [deliverables.md](repositories/fox-passport-republic-app/deliverables/Luwijiiiiiiii/2026-12-03-landing-page-redesign/deliverables.md), [diagrams.md](repositories/fox-passport-republic-app/deliverables/Luwijiiiiiiii/2026-12-03-landing-page-redesign/diagrams.md) |
+| Payment settlement: one ledger and one settlement step for every way of paying a booking (api#562, api#563) | 2026-12-03 | rmValdez | api | [architecture.md](deliverables/rmValdez/2026-12-03-payment-settlement/architecture.md), [deliverables.md](deliverables/rmValdez/2026-12-03-payment-settlement/deliverables.md), [diagrams.md](deliverables/rmValdez/2026-12-03-payment-settlement/diagrams.md) |
+| Guest Management: invitations, accept or decline, per-guest check-in and passport stamps (draft) | 2026-12-02 | rmValdez | api, app, mobile | [architecture.md](deliverables/rmValdez/2026-12-02-guest-management/architecture.md), [deliverables.md](deliverables/rmValdez/2026-12-02-guest-management/deliverables.md), [diagrams.md](deliverables/rmValdez/2026-12-02-guest-management/diagrams.md) |
 | Event Coordinator becomes a Provider specialty (api#527, phase 3 of api#537) | 2026-12-01 | Luwijiiiiiiii | api, app, mobile | [architecture.md](deliverables/Luwijiiiiiiii/2026-12-01-coordinator-provider-specialty/architecture.md), [deliverables.md](deliverables/Luwijiiiiiiii/2026-12-01-coordinator-provider-specialty/deliverables.md), [diagrams.md](deliverables/Luwijiiiiiiii/2026-12-01-coordinator-provider-specialty/diagrams.md) |
 | API Flow Suggestions (api#537): owner consent (phase 1; phases 2 and 4 in the task record) | 2026-12-01 | Luwijiiiiiiii | api | [architecture.md](repositories/fox-passport-republic-api/deliverables/Luwijiiiiiiii/2026-12-01-investment-owner-consent/architecture.md), [deliverables.md](repositories/fox-passport-republic-api/deliverables/Luwijiiiiiiii/2026-12-01-investment-owner-consent/deliverables.md), [diagrams.md](repositories/fox-passport-republic-api/deliverables/Luwijiiiiiiii/2026-12-01-investment-owner-consent/diagrams.md) |
 | Partners app foundation: Republic Events (republicevents.com) for Investors and Providers, from next-betterAuth-template-v1 | 2026-11-27 | rmValdez | partners-app, api | [architecture.md](deliverables/rmValdez/2026-11-27-partners-app-foundation/architecture.md), [deliverables.md](deliverables/rmValdez/2026-11-27-partners-app-foundation/deliverables.md), [diagrams.md](deliverables/rmValdez/2026-11-27-partners-app-foundation/diagrams.md) |

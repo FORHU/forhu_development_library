@@ -1,9 +1,9 @@
 ---
 title: Onboarding endpoint for XP and Coins (POST /onboarding/:step)
-status: active
-updated: 2026-11-06
+status: archived
+updated: 2026-12-03
 created_by: eyyannnn
-updated_by: []
+updated_by: [eyyannnn]
 owner: eyyannnn
 ---
 
@@ -11,6 +11,7 @@ owner: eyyannnn
 
 ## Status and resume point
 
+- **Closed 2026-12-03 (eyyannnn):** done: merged into `staging` (#253, #269, #277, #279). Not done: the `foxer_tour` decision and a phone check.
 - **State:** merged into `staging` (#253; server-detected steps #269 and #277, Pending hold #279). Left: the `foxer_tour` decision and a device check.
 - **Done so far:**
   - Issue created and put on board 29 as In progress. (eyyannnn, 2026-11-06)
