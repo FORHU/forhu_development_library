@@ -3,7 +3,7 @@ title: Match Requests with Venue, Place and Quotations on Web Feature Architectu
 status: active      # active | completed | deprecated
 updated: 2026-12-04
 created_by: rmValdez
-updated_by: []
+updated_by: [rmValdez]
 ---
 
 # Match Requests with Venue, Place and Quotations on Web Feature Architecture
@@ -126,8 +126,15 @@ Requirement 13a. Checked 2026-12-04:
 | Web passport Matches tab | Mixes supplier invitations with legacy Citizen matches | Supplier invitations stay; match requests go to their own page |
 | Mobile | Legacy `/matches` | mobile#534 |
 
-## 7. Open questions (phase 1)
+## 7. Decisions (phase 1, rmValdez, 2026-12-04)
 
-1. Passport match tab and creator dashboard: list new requests there, or link to a new inbox page? (Recommend: one new inbox, legacy list kept read-only for old matches.)
-2. `gear` and `service` styles in `MatchConfig`: offer as own idea at a Place, or hide in v1?
-3. ~~Notification type names~~: answered above (`MATCH_REQUEST_STATE_CHANGED`, link `/user/passport`). Open: keep the passport as the landing page, or route this type to `/match-requests/[id]` on web from `matchRequestId`.
+| Decision | V1 |
+|---|---|
+| Where match requests live | A new, dedicated inbox: `/match-requests` (list) and `/match-requests/[id]` (one request) |
+| Legacy Passport Matches | Read-only, for old matches, until retired |
+| Gear and service styles in `MatchConfig` | Hidden. Not sent as own idea: that would lose what was asked for |
+| Request types offered | Package, Venue, Own idea at a Place |
+| Web notification (`MATCH_REQUEST_STATE_CHANGED`) | Opens `/match-requests/[id]` from `matchRequestId`; the page relies on the API's access check (404 for anyone not on the request) |
+| Mobile notification | Keeps the Passport for now; deep link later |
+
+The request page is the single source of truth for the new workflow: the Citizen and the Event Foxer see the same record, with the actions their role allows (only Citizens send, only Event Foxers receive, api#608). Gear and services can return later as quotation lines, which carry real listings, providers and prices.
