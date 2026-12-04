@@ -22,7 +22,7 @@ owner: eyyannnn
   - `/code-reviewer` done; fixes and the A + B claim flow added (see Implementation notes). PR [api#610](https://github.com/FORHU/fox-passport-republic-api/pull/610) to `staging` opened, card Dev - Done. Screen contract: [guest-invitation-screens.md](../../../../requirements/guest-invitation-screens.md).
   - PR api#610 passed CI and was merged into `staging` by rmValdez; issue closed, card Merged at staging (eyyannnn, 2026-12-04).
 - **Next steps:** none for this task. Follow-ons: [invitation emails](invitation-emails.md) (api#570) and the [invitation screens](../../../../tasks/eyyannnn/invitation-screens.md) (app#456, mobile#569).
-- **Working branches:** library: `docs/eyyannnn-foxpassport-workspace`; `fox-passport-republic-api`: `feat/guest-invitations` (merged into `staging`, kept)
+- **Working branches:** library: `docs/eyyannnn-foxpassport-workspace` (pull request: [library#195](https://github.com/FORHU/forhu_development_library/pull/195), merged into `staging` 2026-12-04); `fox-passport-republic-api`: `feat/guest-invitations` (merged into `staging`, kept)
 - **PR mode:** `auto` (visibility: `ready`; from the project README)
 - **Issues:** `fox-passport-republic-api#569` (https://github.com/FORHU/fox-passport-republic-api/issues/569), closed (merged to staging), board status `Merged at staging`
 - **Blockers and open questions:** none. Decided by eyyannnn, 2026-12-04:
