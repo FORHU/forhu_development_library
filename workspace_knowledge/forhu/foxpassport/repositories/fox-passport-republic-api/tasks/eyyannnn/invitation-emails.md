@@ -31,7 +31,7 @@ owner: eyyannnn
   1. api#610 is merged: merge `origin/staging` into the branch (staging moved: api#603, api#613), run the full suite, commit, push, open the PR (`Closes #570`, link it to the card), card Dev - Done.
   2. Decide whether the booker's guest list labels a yes without an account ("Said yes, not signed up"); it shows "Going" today.
   3. Check the guest cancellation and new-date emails arrive from staging.
-- **Working branches:** library: `docs/eyyannnn-foxpassport-workspace`; `fox-passport-republic-api`: `feat/invitation-emails` (pushed to `c2fd74b`; uncommitted: invitation service and repository, invitation email wording, two specs)
+- **Working branches:** library: `docs/eyyannnn-foxpassport-workspace` (pull request: [library#195](https://github.com/FORHU/forhu_development_library/pull/195), merged into `staging` 2026-12-04); `fox-passport-republic-api`: `feat/invitation-emails` (pushed to `c2fd74b`; uncommitted: invitation service and repository, invitation email wording, two specs)
 - **PR mode:** `auto` (visibility: `ready`; from the project README)
 - **Issues:** `fox-passport-republic-api#570` (https://github.com/FORHU/fox-passport-republic-api/issues/570), board status `In progress`
 - **Blockers and open questions:** none blocking. A guest who signs up with a different email isn't connected, so the booker isn't told. DMARC missing for foxpassport.com (team).

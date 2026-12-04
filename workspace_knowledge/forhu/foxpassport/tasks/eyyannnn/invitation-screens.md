@@ -23,7 +23,7 @@ owner: eyyannnn
   2. Run the web checks (`validate`, lint, type-check, tests) and `/code-reviewer`, commit, push, PR (`Closes #456`, link it to the card).
   3. Build the Flutter screens (mobile#569) from the canvas.
   4. A better opening animation if eyyannnn brings an idea.
-- **Working branches:** library: `docs/eyyannnn-foxpassport-workspace`; `fox-passport-republic-app`: `feat/invitation-page` (from `origin/staging`, nothing committed); `fox-passport-republic-mobile`: no branch yet
+- **Working branches:** library: `docs/eyyannnn-foxpassport-workspace` (pull request: [library#195](https://github.com/FORHU/forhu_development_library/pull/195), merged into `staging` 2026-12-04); `fox-passport-republic-app`: `feat/invitation-page` (from `origin/staging`, nothing committed); `fox-passport-republic-mobile`: no branch yet
 - **PR mode:** `auto` (visibility: `ready`; from the project README)
 - **Issues:** `fox-passport-republic-app#456` (https://github.com/FORHU/fox-passport-republic-app/issues/456), board status `In progress`; `fox-passport-republic-mobile#569` (https://github.com/FORHU/fox-passport-republic-mobile/issues/569), board status `In progress`
 - **Blockers and open questions:** app links need the production domain, Android signing SHA-256, Apple Team ID and store links (parked); the web QR waits for api#605.
