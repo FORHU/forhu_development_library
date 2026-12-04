@@ -1,7 +1,7 @@
 ---
 title: FoxPassport Architecture & Stack
 status: active
-updated: 2026-12-03
+updated: 2026-12-04
 updated_by: [rmValdez, eyyannnn, Luwijiiiiiiii, As3l]
 ---
 
@@ -126,3 +126,6 @@ Feature-specific designs and plans live in their own `deliverables/<github-usern
 | Years of Experience keeps what was typed (app#327) | 2026-11-19 | As3l | app | [architecture.md](deliverables/As3l/2026-11-19-years-of-experience-decimal/architecture.md), [deliverables.md](deliverables/As3l/2026-11-19-years-of-experience-decimal/deliverables.md), [diagrams.md](deliverables/As3l/2026-11-19-years-of-experience-decimal/diagrams.md) |
 | Provider rollout close-out and Outdoor Games plan (trail runs, group runs, Fox Finder) | 2026-11-12 | rmValdez | api, app, mobile | [architecture.md](deliverables/rmValdez/2026-11-12-provider-rollout-and-outdoor-games/architecture.md), [deliverables.md](deliverables/rmValdez/2026-11-12-provider-rollout-and-outdoor-games/deliverables.md), [diagrams.md](deliverables/rmValdez/2026-11-12-provider-rollout-and-outdoor-games/diagrams.md) |
 | Google and Facebook Login (Thu 12 to Fri 13), then Stripe webhooks (next week) | 2026-11-12 | Luwijiiiiiiii | api, app, mobile | [architecture.md](deliverables/Luwijiiiiiiii/2026-11-12-google-facebook-login-and-stripe-webhooks/architecture.md), [deliverables.md](deliverables/Luwijiiiiiiii/2026-11-12-google-facebook-login-and-stripe-webhooks/deliverables.md), [diagrams.md](deliverables/Luwijiiiiiiii/2026-11-12-google-facebook-login-and-stripe-webhooks/diagrams.md) |
+| Guest invitations: one record, a secure link, accept or decline (api#569) | 2026-12-04 | eyyannnn | api | [architecture.md](repositories/fox-passport-republic-api/deliverables/eyyannnn/2026-12-04-guest-invitations/architecture.md), [deliverables.md](repositories/fox-passport-republic-api/deliverables/eyyannnn/2026-12-04-guest-invitations/deliverables.md), [diagrams.md](repositories/fox-passport-republic-api/deliverables/eyyannnn/2026-12-04-guest-invitations/diagrams.md) |
+| Invitation emails, delivered with retries through an outbox (api#570) | 2026-12-04 | eyyannnn | api | [architecture.md](repositories/fox-passport-republic-api/deliverables/eyyannnn/2026-12-04-invitation-emails/architecture.md), [deliverables.md](repositories/fox-passport-republic-api/deliverables/eyyannnn/2026-12-04-invitation-emails/deliverables.md), [diagrams.md](repositories/fox-passport-republic-api/deliverables/eyyannnn/2026-12-04-invitation-emails/diagrams.md) |
+| Guest invitation page and app screen (app#456, mobile#569) | 2026-12-04 | eyyannnn | app, mobile | [architecture.md](deliverables/eyyannnn/2026-12-04-invitation-screens/architecture.md), [deliverables.md](deliverables/eyyannnn/2026-12-04-invitation-screens/deliverables.md), [diagrams.md](deliverables/eyyannnn/2026-12-04-invitation-screens/diagrams.md) |
