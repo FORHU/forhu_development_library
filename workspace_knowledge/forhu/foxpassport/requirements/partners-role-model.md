@@ -1,7 +1,7 @@
 ---
 title: Partners app role model and module boundaries
 status: approved
-updated: 2026-11-27
+updated: 2026-12-04
 created_by: rmValdez
 updated_by: [rmValdez]
 ---
@@ -24,7 +24,7 @@ version of FoxPassport's business logic.
 | Citizen | Every user remains a Citizen |
 | Provider Foxer | Umbrella business-partner experience |
 | Provider specialties | Several per Provider; category tags, no permissions |
-| Investor | Shown under Provider; keeps its own `investor` role and permissions |
+| Investor | Inside Provider: holds `investor` **and** `providerFoxer` (ADR 0013, accepted 2026-12-01, api#537; confirmed by rmValdez 2026-12-04). `investor` keeps the Investor-only permissions; a Provider or a specialty never grants them. Can't also be a Venue or Event Foxer |
 | Event Coordinator | Provider specialty; only an Appointment grants authority over an event |
 | Venue Foxer, Event Foxer | Independent marketplace roles |
 | Admin | Separate system-level role (`SystemRole`) |
@@ -80,7 +80,7 @@ A team proposal, published as the page
 [Partners Role Model](https://claude.ai/artifact/JfMeDWvg7UKQd3Cb2BHYZp#proposed) (copy saved
 here as [partners-role-model-proposal-2026-11-27.html](partners-role-model-proposal-2026-11-27.html)), would make
 **Provider the parent role**, with Investor and Event Coordinator as its children inheriting
-every Provider permission. **Nothing here is decided or built**; Option B above stays in force
+every Provider permission. **Update 2026-12-04:** ADR 0013 (2026-12-01) built change 1 as "Investor holds `investor` + `providerFoxer`" and change 5; rmValdez confirmed keeping ADR 0013 (Investor is not turned into a plain specialty) and retiring `organizer` step by step. Audit: [2026-12-04-provider-role-hierarchy](../deliverables/rmValdez/2026-12-04-provider-role-hierarchy/architecture.md). Earlier text: nothing here was decided or built; Option B above stayed in force
 until the team decides. Follow-up: [event-coordinator-provider-specialty](../tasks/rmValdez/event-coordinator-provider-specialty.md).
 
 | # | Change | Status on the page | Effect |

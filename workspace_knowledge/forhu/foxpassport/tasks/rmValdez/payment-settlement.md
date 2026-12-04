@@ -1,7 +1,7 @@
 ---
 title: One payment-settlement rule (api#562, api#563)
 status: active     # active until State is done, then archived
-updated: 2026-12-03
+updated: 2026-12-04
 created_by: rmValdez
 updated_by: [rmValdez]
 owner: rmValdez
@@ -11,7 +11,7 @@ owner: rmValdez
 
 ## Status and resume point
 
-- **State:** in progress (PR api#587 merged to `staging` 2026-12-03; follow-up [api#602](https://github.com/FORHU/fox-passport-republic-api/pull/602) open, CI passing, waiting for review; shared staging migration pending)
+- **State:** in progress (code done: api#587 and follow-up [api#602](https://github.com/FORHU/fox-passport-republic-api/pull/602) merged to `staging`; only the pre-release migration check and the dev-site test remain)
 - **Done so far:**
   - Bugs found and confirmed with throwaway integration tests (real handlers, Stripe mocked; deleted after): the central event checkout (`POST /v1/events/:eventId/checkout`, the web's `EventPaymentPanel`) charges but never confirms the booking (`WebhookSvc.handlePaymentSuccess` has no booking step), so no check-in and no stamp; legacy `/v1/matches` payments confirm the booking but leave its lines `pending`. Filed api#562 and api#563 (rmValdez, 2026-12-02).
   - Double charge confirmed: after a booking is paid by PaymentIntent, the event checkout still opens a full-amount payment (`PAYABLE_STATUSES` counts `approved` lines as payable; it checks only its own invoices), and completing it records a second paid payment; the reverse order too (event checkout paid, booking still `pending`, PaymentIntent still allowed). Already safe: repeated and concurrent checkouts reuse one invoice (advisory lock); a redelivered webhook adds no payment. #562 retitled "[api] Event checkout payment can double-charge and fails to confirm bookings" and extended (rmValdez, 2026-12-02).
@@ -36,15 +36,15 @@ owner: rmValdez
   - rmValdez merged api#587 into `staging` (2026-12-03 03:22 UTC), just before the replay fix was pushed, so the fix went into its own PR: `fix/payment-intent-replay` rebuilt on the final `staging` (`be8c8f7`, after the other 11 merges) and checked in a clean checkout with its own `node_modules` (validate, rbac, lint, build passed; test 3,853/3,855: `booking.guest-list` "gives their spot back" fails on `staging` without the fix too (from #591), and one timeout passed twice on rerun); [PR api#602](https://github.com/FORHU/fox-passport-republic-api/pull/602), CI passing.
   - Issues: #562 and #563 closed (delivered to `staging` by #587), board `Dev - Done`; #562's description updated with the verified behaviour and #602; eyyannnn notified on #568 (Guest Management unblocked).
   - Earlier local test runs were unstable because another agent (Antigravity, `api-merge-wt` worktree) shared the clone's `node_modules` and edited a test in the clone; resolved by testing in a separate checkout. That stray edit (identical to `staging`) was restored with rmValdez's OK.
+  - api#602 merged to `staging` (2026-12-04 01:49 UTC). The dev deploy (`deploy-dev.yml`, on `main`) runs `prisma migrate deploy` itself, so step 1 below is the check before that release, not the only way the migration lands (checked 2026-12-04).
 - **Next steps:**
-  1. rmValdez reviews and merges api#602.
-  2. **Shared staging migration**, before the next `staging` to `main` release: rmValdez puts the connection string in `C:/Users/devrm/.foxpassport-staging-db.env` (outside any repo; `.env.staging.local` is *not* gitignored in the API repo); then `prisma migrate status`, shown to rmValdez, then `migrate deploy` (includes `20261203100000_booking_open_payment_intent`, and #607's `20261203120000_match_quotes` once merged); verify `bookings.openPaymentIntentId`.
-  3. Test both payment paths on the dev site after the release.
-- **Working branches:** library: `docs/rmValdez-foxpassport-workspace`; `fox-passport-republic-api`: `fix/payment-settlement` (merged via api#587); `fix/payment-intent-replay` (pushed, PR api#602).
+  1. **Shared staging migration**, before the next `staging` to `main` release: rmValdez puts the connection string in `C:/Users/devrm/.foxpassport-staging-db.env` (outside any repo; `.env.staging.local` is *not* gitignored in the API repo); then `prisma migrate status`, shown to rmValdez, then `migrate deploy` (includes `20261203100000_booking_open_payment_intent`, and #607's `20261203120000_match_quotes` once merged); verify `bookings.openPaymentIntentId`.
+  2. Test both payment paths on the dev site after the release.
+- **Working branches:** library: `docs/rmValdez-foxpassport-workspace`; `fox-passport-republic-api`: `fix/payment-settlement` (merged via api#587); `fix/payment-intent-replay` (merged via api#602; branch kept).
 - **PR mode:** `auto` (visibility: `ready`, from the project README)
 - **Issues:** `fox-passport-republic-api#562` (https://github.com/FORHU/fox-passport-republic-api/issues/562), board `Dev - Done`, closed (merged to staging); `fox-passport-republic-api#563` (https://github.com/FORHU/fox-passport-republic-api/issues/563), board `Dev - Done`, closed (merged to staging). Both assigned rmValdez, priority High.
 - **Blockers and open questions:** none. Guest Management (api#568, eyyannnn) depends on this.
-- **Last verified:** 2026-12-03
+- **Last verified:** 2026-12-04
 
 ## Objective
 
