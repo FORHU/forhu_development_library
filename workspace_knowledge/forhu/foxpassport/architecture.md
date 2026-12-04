@@ -1,7 +1,7 @@
 ---
 title: FoxPassport Architecture & Stack
 status: active
-updated: 2026-12-03
+updated: 2026-12-04
 updated_by: [rmValdez, eyyannnn, Luwijiiiiiiii, As3l]
 ---
 
@@ -65,6 +65,8 @@ Feature-specific designs and plans live in their own `deliverables/<github-usern
 
 | Deliverable | Date | Developer | Scope | Architecture & Roadmap |
 | :--- | :--- | :--- | :--- | :--- |
+| Permission list parity with the API, checked in CI (app#475) | 2026-12-04 | Luwijiiiiiiii | app | [architecture.md](repositories/fox-passport-republic-app/deliverables/Luwijiiiiiiii/2026-12-04-permission-parity/architecture.md), [deliverables.md](repositories/fox-passport-republic-app/deliverables/Luwijiiiiiiii/2026-12-04-permission-parity/deliverables.md), [diagrams.md](repositories/fox-passport-republic-app/deliverables/Luwijiiiiiiii/2026-12-04-permission-parity/diagrams.md) |
+| SEO launch readiness: domain-ready site URL, safe JSON-LD, valid markup, share images (app#483) | 2026-12-04 | Luwijiiiiiiii | app | [architecture.md](repositories/fox-passport-republic-app/deliverables/Luwijiiiiiiii/2026-12-04-seo-launch-readiness/architecture.md), [deliverables.md](repositories/fox-passport-republic-app/deliverables/Luwijiiiiiiii/2026-12-04-seo-launch-readiness/deliverables.md), [diagrams.md](repositories/fox-passport-republic-app/deliverables/Luwijiiiiiiii/2026-12-04-seo-launch-readiness/diagrams.md) |
 | Tapping a notification opens the page it is about (api#600) | 2026-12-03 | Luwijiiiiiiii | api, app, mobile | [architecture.md](deliverables/Luwijiiiiiiii/2026-12-03-notification-tap-redirect/architecture.md), [deliverables.md](deliverables/Luwijiiiiiiii/2026-12-03-notification-tap-redirect/deliverables.md), [diagrams.md](deliverables/Luwijiiiiiiii/2026-12-03-notification-tap-redirect/diagrams.md) |
 | Landing page redesign (global): new home sections and a For businesses page at `/earn` | 2026-12-03 | Luwijiiiiiiii | app | [architecture.md](repositories/fox-passport-republic-app/deliverables/Luwijiiiiiiii/2026-12-03-landing-page-redesign/architecture.md), [deliverables.md](repositories/fox-passport-republic-app/deliverables/Luwijiiiiiiii/2026-12-03-landing-page-redesign/deliverables.md), [diagrams.md](repositories/fox-passport-republic-app/deliverables/Luwijiiiiiiii/2026-12-03-landing-page-redesign/diagrams.md) |
 | Payment settlement: one ledger and one settlement step for every way of paying a booking (api#562, api#563) | 2026-12-03 | rmValdez | api | [architecture.md](deliverables/rmValdez/2026-12-03-payment-settlement/architecture.md), [deliverables.md](deliverables/rmValdez/2026-12-03-payment-settlement/deliverables.md), [diagrams.md](deliverables/rmValdez/2026-12-03-payment-settlement/diagrams.md) |
