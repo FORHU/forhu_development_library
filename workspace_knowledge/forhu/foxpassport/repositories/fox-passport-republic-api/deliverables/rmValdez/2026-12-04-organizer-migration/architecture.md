@@ -1,6 +1,6 @@
 ---
 title: Organizer migration (api#614) Architecture
-status: active      # active | completed | deprecated
+status: completed   # active | completed | deprecated
 updated: 2026-12-04
 created_by: rmValdez
 updated_by: [rmValdez]
