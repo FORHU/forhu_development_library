@@ -1,7 +1,7 @@
 ---
 title: Portfolio uploads take documents only; portfolio links kept and validated (app#371)
-status: active
-updated: 2026-11-21
+status: done
+updated: 2026-12-02
 created_by: Luwijiiiiiiii
 updated_by: []
 owner: Luwijiiiiiiii
@@ -11,7 +11,7 @@ owner: Luwijiiiiiiii
 
 ## Status and resume point
 
-- **State:** in progress: developer-tested; PRs open to `staging` (api#428, app#389, mobile#483), CI passing; awaiting review and merge (API first)
+- **State:** done: PRs api#428, app#389, mobile#483 merged to `staging` 2026-11-23; issue closed and card moved to `Merged at staging` (Luwijiiiiiiii, 2026-12-02)
 - **Done so far:**
   - Branches created from `origin/staging`, issue moved to In progress, code paths mapped, design decided (PDF/DOC/DOCX; Event Foxer gets `portfolioUrls`; mobile adds `file_picker`), deliverables package written (Luwijiiiiiiii, 2026-11-21)
   - API, web and mobile implemented with tests (Phases 1–3); automated checks run, see QA outcomes (Luwijiiiiiiii, 2026-11-21)
@@ -22,9 +22,9 @@ owner: Luwijiiiiiiii
   2. Review and merge API first (migration), then app and mobile. When merged, app#371 goes to QA Verified.
 - **Working branches:** library: `docs/Luwijiiiiiiii-foxpassport-workspace` (no PR needed: synced into `staging` by the sync-workspace-knowledge workflow, c997091, 2026-11-21); `fox-passport-republic-api`: `fix/portfolio-document-uploads` (from `c5001df`); `fox-passport-republic-app`: `fix/portfolio-document-uploads` (from `b46c6fd3`); `fox-passport-republic-mobile`: `fix/portfolio-document-uploads` (from `fce63a7`); all three committed and pushed
 - **PR mode:** `auto` (visibility: `ready`; inherited from project README)
-- **Issues:** `fox-passport-republic-app#371` (https://github.com/FORHU/fox-passport-republic-app/issues/371), board status `In progress`
+- **Issues:** `fox-passport-republic-app#371` (https://github.com/FORHU/fox-passport-republic-app/issues/371), closed (merged to staging), board `Merged at staging`
 - **Blockers and open questions:** none
-- **Last verified:** 2026-11-21
+- **Last verified:** 2026-12-02
 
 ## Objective
 
