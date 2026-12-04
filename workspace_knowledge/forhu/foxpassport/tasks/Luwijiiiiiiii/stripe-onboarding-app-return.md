@@ -1,7 +1,7 @@
 ---
 title: Return to the app after Stripe payout setup (mobile#476)
-status: active     # active until State is done, then archived
-updated: 2026-11-20
+status: done
+updated: 2026-12-02
 created_by: Luwijiiiiiiii
 updated_by: []
 owner: Luwijiiiiiiii
@@ -11,7 +11,7 @@ owner: Luwijiiiiiiii
 
 ## Status and resume point
 
-- **State:** in progress: all three PRs open to `staging` with CI passing (api#416, app#360, mobile#477); awaiting review and merge
+- **State:** done: PRs api#416, app#360, mobile#477 merged to `staging` 2026-11-23; issue closed and card moved to `Merged at staging` (Luwijiiiiiiii, 2026-12-02)
 - **Done so far:** chose the web handoff page over App Links (Luwijiiiiiiii, 2026-11-20); board To-Do → `In progress`; web branch `feat/stripe-onboarding-app-return` from `origin/staging` `b46c6fd3`: `AppHandoff` + `/stripe-connect/app-return` + `/app-refresh`, test (2 passed); mobile on `feat/stripe-payout-followups`: `runStripeForm` (`flutter_web_auth_2`), `PayoutSetupResult`, expired-link loop (max 3), Event overview → Earnings on return, `payoutSetupLink(returnToApp:)`, tests 11 passed, `flutter analyze` clean; stray `android/.kotlin/*.salive` untracked and ignored (Luwijiiiiiiii, 2026-11-20). API branch `feat/stripe-onboarding-app-return` from `origin/staging` `c5001df`: `client` allowlist (`web`/`mobile`) on `POST /stripe-connect/onboard`, `STRIPE_CONNECT_MOBILE_RETURN_URL`/`_REFRESH_URL` (default web `/stripe-connect/app-return`, `/app-refresh`), 5 new spec cases, `.env.example` and README; all checks run, see QA outcomes; self-review: no blockers (Luwijiiiiiiii, 2026-11-20). At Luwijiiiiiiii's go-ahead: API `397e461` and web `a07153bf` committed, pushed, PRs api#416 and app#360 to `staging` (Part of mobile#476; not closing it); CI passed on both (api Lint, Build & Test 3m17s + Vercel; web Lint, Build & Test 3m22s) (Luwijiiiiiiii, 2026-11-20). Android phone test passed (see QA outcomes); mobile `9a0338f` committed, `origin/staging` merged (`5be2b22`, one import conflict in `event_overview_page.dart`, both kept), pushed, [PR #477](https://github.com/FORHU/fox-passport-republic-mobile/pull/477) (`Closes #465`, `Closes #476`), CI `build_and_test` passed 4m54s (Luwijiiiiiiii, 2026-11-20)
 - **Next steps:**
   1. Review and merge api#416 and app#360 first (or together), then mobile#477 (team lead).
@@ -19,9 +19,9 @@ owner: Luwijiiiiiiii
   3. iOS check on a Mac (not run).
 - **Working branches:** library: `docs/Luwijiiiiiiii-foxpassport-workspace` (library [PR #167](https://github.com/FORHU/forhu_development_library/pull/167) merged into `staging` 2026-11-20 10:00 UTC); `fox-passport-republic-api`: `feat/stripe-onboarding-app-return` `397e461`, pushed, [PR #416](https://github.com/FORHU/fox-passport-republic-api/pull/416); `fox-passport-republic-app`: `feat/stripe-onboarding-app-return` `a07153bf` (includes the `next dev` AGENTS.md heading), pushed, [PR #360](https://github.com/FORHU/fox-passport-republic-app/pull/360); `fox-passport-republic-mobile`: `feat/stripe-payout-followups` `5be2b22`, pushed, [PR #477](https://github.com/FORHU/fox-passport-republic-mobile/pull/477) (shared with #465)
 - **PR mode:** `auto` (visibility: `ready`; project README); mobile waits for the phone test
-- **Issues:** `fox-passport-republic-mobile#476` (https://github.com/FORHU/fox-passport-republic-mobile/issues/476), board status `Dev - Done` (2026-11-20, all PRs open); depends on `fox-passport-republic-mobile#465`
+- **Issues:** `fox-passport-republic-mobile#476` (https://github.com/FORHU/fox-passport-republic-mobile/issues/476), closed (merged to staging), board `Merged at staging`
 - **Blockers and open questions:** none.
-- **Last verified:** 2026-11-20
+- **Last verified:** 2026-12-02
 
 ## Objective
 
