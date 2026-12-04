@@ -1,9 +1,9 @@
 ---
 title: Role authorization gaps (become-host, approved Event Coordinators, match-request roles, admin reason)
-status: active     # active until State is done, then archived
+status: archived     # active until State is done, then archived
 updated: 2026-12-04
 created_by: rmValdez   # who created this task record
-updated_by: []                  # everyone who changed it after it was created; add yourself, never remove anyone
+updated_by: [rmValdez]
 owner: rmValdez        # who is working on it now; change it when someone takes over
 ---
 
@@ -11,7 +11,7 @@ owner: rmValdez        # who is working on it now; change it when someone takes 
 
 ## Status and resume point
 
-- **State:** in progress (verified; [PR api#613](https://github.com/FORHU/fox-passport-republic-api/pull/613) open to `staging`, CI running, waiting for review. Not merged.)
+- **State:** done ([PR api#613](https://github.com/FORHU/fox-passport-republic-api/pull/613) merged to `staging` 2026-12-04; issue #608 closed, board `Dev - Done`)
 - **Done so far:**
   - Read-only audit and decisions recorded in [provider role hierarchy audit](../../../../deliverables/rmValdez/2026-12-04-provider-role-hierarchy/architecture.md) (rmValdez, 2026-12-04).
   - Issues created: api#608 (this task), app#476 (admin reason required in UI), api#609 (admin payout hold) (rmValdez, 2026-12-04).
@@ -21,14 +21,12 @@ owner: rmValdez        # who is working on it now; change it when someone takes 
   - Checks on the final code (2026-12-04): `validate` passed, `validate:rbac` passed, `lint` passed (0 errors, 6 warnings same as `staging`), `tsc` passed, `build` passed, `test` passed (289 files, 3,960 tests).
   - Real-session checks, local API and database (2026-12-04): 24/24 API checks (every sender and recipient role, become-host 404 with a control route, admin reason in `audit_logs`, unapproved coordinator refused in search and listing); positive path through the real flow (sign-up, clearance upload, Provider application with the specialty, admin approval, then search and listing allowed), 3/3; seeded coordinator passes the same checks. Web (localhost:6001): Team page offers only approved coordinators, shows the new refusal on an email invite, invitation to the approved one created; admin console role changes work without a reason, and the coordinator's invitation survived them, 5/5. The web has no Event coordinators service category, so that rule only shows through the API and mobile.
   - Commit `b447dc8` (32 files), pushed; [PR api#613](https://github.com/FORHU/fox-passport-republic-api/pull/613) to `staging` (`Closes #608`). The remote branch had been published earlier from this machine without our work (VS Code); the push was a fast-forward.
-- **Next steps:**
-  1. Confirm CI on api#613 passes; then review and merge (manual).
-  2. Before releasing to `main`: staging database audit (below) and a remediation plan; existing coordinators without an approved clearance submit the Event Coordinator application. Never revoke existing appointments automatically.
-  3. After merge: start web app#445 (match requests), then the Organizer migration (api#527, with Luwijiiiiiiii).
-- **Working branches:** library: `docs/rmValdez-foxpassport-workspace`; `fox-passport-republic-api`: `fix/role-authorization-gaps` (pushed at `b447dc8`, clean, PR api#613).
+  - PR api#613 merged to `staging` with the day's other PRs; combined `staging` CI passed (2026-12-04). Seed `coordinator@example.com` added before the PR (approved through the same records a real approval leaves).
+- **Next steps:** none in this task. Before releasing to `main`: the staging data audit below (follow-up in the Organizer migration task, api#614).
+- **Working branches:** library: `docs/rmValdez-foxpassport-workspace`; `fox-passport-republic-api`: `fix/role-authorization-gaps` (merged via PR api#613; branch kept).
 - **Local test data (local database only):** `coordinator@example.com` (seeded, approved), `e2e-coordinator-608@example.com` (approved through the real flow, invited by host@ as organizer), a place "api608 e2e home" for user@; passwords `Password123!`.
 - **PR mode:** `auto` (visibility: `ready`, from the project README)
-- **Issues:** `fox-passport-republic-api#608` (https://github.com/FORHU/fox-passport-republic-api/issues/608), board `In progress`. Epic api#517. Related, out of scope: `fox-passport-republic-app#482` (https://github.com/FORHU/fox-passport-republic-app/issues/482), the admin role panel keeps the old roles after a save until reload; found while testing, board `To-Do`.
+- **Issues:** `fox-passport-republic-api#608` (https://github.com/FORHU/fox-passport-republic-api/issues/608), board `Dev - Done`, closed (merged to staging). Epic api#517. Related, out of scope: `fox-passport-republic-app#482` (https://github.com/FORHU/fox-passport-republic-app/issues/482), the admin role panel keeps the old roles after a save until reload; found while testing, board `To-Do`.
 - **Blockers and open questions:** Before release, someone with staging database credentials must count earned `event_coordinators` rows, coordinator rows without an approved application + clearance, and services in `event_coordinators`.
 - **Last verified:** 2026-12-04
 

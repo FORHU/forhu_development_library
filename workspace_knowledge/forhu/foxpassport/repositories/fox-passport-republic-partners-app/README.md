@@ -1,9 +1,9 @@
 ---
 title: fox-passport-republic-partners-app
 status: active     # active | archived
-updated: 2026-11-27
+updated: 2026-12-01
 created_by: rmValdez
-updated_by: []
+updated_by: [Luwijiiiiiiii]
 ---
 
 # fox-passport-republic-partners-app
@@ -24,14 +24,35 @@ documented at the [project level](../../README.md).
 
 ## Setup and commands
 
-Template copied on `feat/template-foundation` (not merged yet): `pnpm dev` runs on port 6003 (web app 6001, API 6002, Storybook 6006); checks: `pnpm validate`, `lint`, `type-check`, `test`, `build` (needs `NEXT_PUBLIC_API_URL`). Before the template, the repository had only README, LICENSE and a Node-style `.gitignore` on
-2026-11-27). Stack: the template's (Next.js 15, Tailwind 3); upgrade to Next 16 and Tailwind 4 Pending.
+Set up from the `next-betterAuth-template-v1` template (PR #7, issue #2, merged to `staging`
+2026-11-27); the second half of its `README.md` is still the template's guide. Before the
+template, the repository had only README, LICENSE and a Node-style `.gitignore`. Stack: the
+template's (Next.js 15, Tailwind 3); upgrade to Next 16 and Tailwind 4 Pending (#8).
+
+From `package.json` (pnpm 9). Copy `.env.example` to `.env.local` before `pnpm dev`; `build`
+needs `NEXT_PUBLIC_API_URL`. Other local ports: web app 6001, API 6002, Storybook 6006.
+
+| Command | Does |
+|---|---|
+| `pnpm dev` | Dev server on port 6003 |
+| `pnpm validate` | Architecture layer scan (`tools/validate-architecture.mjs`) |
+| `pnpm lint`, `pnpm type-check` | ESLint, `tsc --noEmit` |
+| `pnpm test` | Vitest |
+| `pnpm test:e2e` | Playwright |
+| `pnpm build` | `next build` |
+
+## CI
+
+`.github/workflows/ci.yml` runs on pushes and pull requests to `main` and `staging`:
+install (frozen lockfile), `type-check`, `lint`, `validate`, `test`, `build`. The repo also
+has `deploy-ecr.yml` and `preview.yml`. Test counts and deploy targets: `Pending`.
 
 ## Branch and pull request rules
 
-- The repository has no `AGENTS.md` or `CLAUDE.md` yet. Until it does, the project's rules
-  apply: task branches start from `staging`, pull requests target `staging`, `main` is
-  updated only when the team delivers.
+- The repository's `AGENTS.md` (added with the template, PR #7) governs code and tests and
+  names the API as the authority for sign-in and roles; it has no `CLAUDE.md`. Task branches
+  start from `staging`, pull requests target `staging`, `main` is updated only when the team
+  delivers.
 - `staging` created from `main` (`de3a793`) by rmValdez, 2026-11-27.
 - **PR mode:** `auto` (visibility: `ready`; inherits from the project README)
 
@@ -49,7 +70,7 @@ Pending (only `README.md` so far).
 ## Current state
 
 - Default branch `main`; integration branch `staging`. Private. Linked to board `FORHU`
-  project 29 (2026-11-27). Open: [PR #7](https://github.com/FORHU/fox-passport-republic-partners-app/pull/7) (template set-up, #2).
+  project 29 (2026-11-27). [PR #7](https://github.com/FORHU/fox-passport-republic-partners-app/pull/7) (template set-up, #2) merged to `staging`.
 - Domain `republicevents.com` (separate from `foxpassport.com`, so sign-in goes through the app's server). Open: hosting and staging address (#9); Next 16 upgrade (#8).
 
 ## Tasks
