@@ -3,8 +3,8 @@ title: Places, match requests, Provider Foxer and passport stamps (final product
 status: active
 created: 2026-11-26
 created_by: rmValdez
-updated: 2026-11-26
-updated_by: []
+updated: 2026-12-04
+updated_by: [rmValdez]
 ---
 
 # Places, match requests, Provider Foxer and passport stamps
@@ -52,6 +52,16 @@ Final product decisions given by rmValdez on 2026-11-26, recorded as given. They
 11. **Venue whose Mayor isn't a partner:** the Citizen pays only after the Mayor accepts. Citizen picks a Venue → submits → Mayor accepts or declines → if accepted, Citizen pays → payment confirms the booking. Acceptance alone is not a confirmed booking.
 12. **Mayor's deadline:** 72 hours. Notify at once, remind before expiry, expire automatically, notify the Citizen, who can send another request.
 13. **Own idea at a Place:** the Provider Foxer coordinating the experience sends a **quotation** (services and inclusions, itemized prices, supplier costs, fees, expiry date). Citizen describes the idea → picks or creates a Place → Provider reviews → sends quotation → Citizen accepts → pays → payment confirms. No payment before the Citizen accepts the quotation.
+13a. **Who receives a match request (rmValdez, 2026-12-04):** only an **Event Foxer**. A match is a Citizen asking an Event Foxer, for every kind (package, venue, own idea); the Event Foxer sends the own-idea quotation from their own services and gear. This replaces "Provider Foxer" in item 13. Supplier invitations (an Event Foxer adding someone's venue, gear or service to a package) are a separate thing, not match requests.
+13b. **Who sends a match request (rmValdez, 2026-12-04):** only a **Citizen**, an account with no Foxer role (`eventFoxer`, `venueFoxer`, `providerFoxer`) that isn't an admin. Investor and Event Coordinator are Provider Foxer specialties (the API requires `providerFoxer` for both), so they can't send either. The API enforces sender and recipient in the service layer and answers 403 to anyone else; the Mayor's venue approval and supplier invitations stay separate workflows.
+
+| Account | Send | Receive |
+|---|---|---|
+| Citizen | Yes | No |
+| Event Foxer | No | Yes |
+| Venue Foxer (Mayor) | No | No |
+| Provider Foxer, with any specialty (Event Coordinator, Investor, …) | No | No |
+| Admin | No | No |
 14. **Provider service match:** distinguish service fulfillment, event coordination, and event ownership/coordination assignment. A photographer, DJ or caterer fulfilling a service is not the Event Owner; a Provider assigned as Event Coordinator coordinates the event. Use the existing Provider Foxer role and category catalog; no Gear, Service or Event Coordinator account roles. Each booking records which specialty and responsibility apply.
 
 ## C. Rules and documents

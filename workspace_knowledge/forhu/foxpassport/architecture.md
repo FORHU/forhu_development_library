@@ -1,7 +1,7 @@
 ---
 title: FoxPassport Architecture & Stack
 status: active
-updated: 2026-12-03
+updated: 2026-12-04
 updated_by: [rmValdez, eyyannnn, Luwijiiiiiiii, As3l]
 ---
 
@@ -65,6 +65,9 @@ Feature-specific designs and plans live in their own `deliverables/<github-usern
 
 | Deliverable | Date | Developer | Scope | Architecture & Roadmap |
 | :--- | :--- | :--- | :--- | :--- |
+| Role authorization gaps: remove become-host, approved Event Coordinators only, match-request roles, admin reason (api#608) | 2026-12-04 | rmValdez | api | [architecture.md](repositories/fox-passport-republic-api/deliverables/rmValdez/2026-12-04-role-authorization-gaps/architecture.md), [deliverables.md](repositories/fox-passport-republic-api/deliverables/rmValdez/2026-12-04-role-authorization-gaps/deliverables.md), [diagrams.md](repositories/fox-passport-republic-api/deliverables/rmValdez/2026-12-04-role-authorization-gaps/diagrams.md) |
+| Provider role hierarchy audit: current vs target roles, Investor (ADR 0013 kept), Organizer retirement plan, security findings | 2026-12-04 | rmValdez | api, app, mobile | [architecture.md](deliverables/rmValdez/2026-12-04-provider-role-hierarchy/architecture.md) |
+| Match requests with Venue, Place and quotations on web (app#445, phase 6 of api#517) | 2026-12-04 | rmValdez | app | [architecture.md](repositories/fox-passport-republic-app/deliverables/rmValdez/2026-12-04-match-requests-quotations/architecture.md), [deliverables.md](repositories/fox-passport-republic-app/deliverables/rmValdez/2026-12-04-match-requests-quotations/deliverables.md), [diagrams.md](repositories/fox-passport-republic-app/deliverables/rmValdez/2026-12-04-match-requests-quotations/diagrams.md) |
 | Guest Management: invitations, accept or decline, per-guest check-in and passport stamps (draft) | 2026-12-02 | rmValdez | api, app, mobile | [architecture.md](deliverables/rmValdez/2026-12-02-guest-management/architecture.md), [deliverables.md](deliverables/rmValdez/2026-12-02-guest-management/deliverables.md), [diagrams.md](deliverables/rmValdez/2026-12-02-guest-management/diagrams.md) |
 | Payment settlement: one ledger and one settlement step for every way of paying a booking (api#562, api#563) | 2026-12-03 | rmValdez | api | [architecture.md](deliverables/rmValdez/2026-12-03-payment-settlement/architecture.md), [deliverables.md](deliverables/rmValdez/2026-12-03-payment-settlement/deliverables.md), [diagrams.md](deliverables/rmValdez/2026-12-03-payment-settlement/diagrams.md) |
 | Own idea quotations: Foxer quotes own listings + agreed venue, accept/decline, 72-hour expiry, pay after acceptance (api#526) | 2026-12-03 | rmValdez | api | [architecture.md](repositories/fox-passport-republic-api/deliverables/rmValdez/2026-12-03-own-idea-quotations/architecture.md), [deliverables.md](repositories/fox-passport-republic-api/deliverables/rmValdez/2026-12-03-own-idea-quotations/deliverables.md), [diagrams.md](repositories/fox-passport-republic-api/deliverables/rmValdez/2026-12-03-own-idea-quotations/diagrams.md) |
