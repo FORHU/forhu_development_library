@@ -3,7 +3,7 @@ title: Removing someone who joined a public event gives the spot back and tells 
 status: done
 updated: 2026-12-03
 created_by: eyyannnn
-updated_by: []
+updated_by: [eyyannnn]
 owner: eyyannnn
 ---
 
@@ -11,7 +11,7 @@ owner: eyyannnn
 
 ## Status and resume point
 
-- **State:** done (code and automated checks; waiting for review and merge)
+- **State:** done (merged into `staging` in api#591, 2026-12-03)
 - **Done so far:**
   - Found in a loophole review: removing a person who joined a public event didn't return their spot, didn't tell them, and worked after the event started (eyyannnn, 2026-12-03)
   - Issue api#590 created and on board 29, with the developer's approval of the draft (no guest removed after the start, invited guests included) (eyyannnn, 2026-12-03)
@@ -22,7 +22,7 @@ owner: eyyannnn
   1. CI on api#591; review and merge (manual). api#584 and api#586 change other parts of the same booking files.
 - **Working branches:** library: `docs/eyyannnn-foxpassport-workspace`; `fox-passport-republic-api`: `fix/host-removes-joined-guest` from `origin/staging` (worktree `active_workspace/fox-passport-republic-api-public-events`, reused after api#567 merged; pushed)
 - **PR mode:** `auto` (visibility: `ready`), from the project README
-- **Issues:** `fox-passport-republic-api#590` (https://github.com/FORHU/fox-passport-republic-api/issues/590), board status `Dev - Done`
+- **Issues:** `fox-passport-republic-api#590` (https://github.com/FORHU/fox-passport-republic-api/issues/590), board status `Merged at staging`, closed (merged to staging)
 - **Blockers and open questions:** the apps may still offer Remove after the start (the API now refuses it). Not tried in the apps.
 - **Last verified:** 2026-12-03
 
