@@ -1,9 +1,9 @@
 ---
 title: Tokens, Paws and Citizen milestones in the API
-status: active
-updated: 2026-11-11
+status: archived
+updated: 2026-12-03
 created_by: eyyannnn
-updated_by: []
+updated_by: [eyyannnn]
 owner: eyyannnn
 ---
 
@@ -11,6 +11,7 @@ owner: eyyannnn
 
 ## Status and resume point
 
+- **Closed 2026-12-03 (eyyannnn):** done: replaced by the rewards revision (RR-1 api#298, RR-3 api#300, both merged). No code was written under this record.
 - **State:** blocked on a decision. The rewards revision approved on 2026-11-11 (see [library update](../../../../../../../library_updates/2026-11-11-rewards-revision-approved.md)) supersedes this plan: XP, levels, ranks and the Citizens leaderboard are removed for everyone, Paws rank the one leaderboard. The real work is RR-1 [api#298](https://github.com/FORHU/fox-passport-republic-api/issues/298) and RR-3 [api#300](https://github.com/FORHU/fox-passport-republic-api/issues/300). Keep this record only for the code findings below until it is folded into those. No code, no branch.
 - **Done so far:**
   - Design blueprint and screens: https://claude.ai/artifact/QxymgADs2Tq6eB9noKkRgd. Mobile counterpart: [tokens-paws-milestones](../../../fox-passport-republic-mobile/tasks/eyyannnn/tokens-paws-milestones.md). (eyyannnn, 2026-11-11)

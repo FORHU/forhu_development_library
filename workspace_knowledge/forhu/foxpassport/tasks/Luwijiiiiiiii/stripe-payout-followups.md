@@ -1,7 +1,7 @@
 ---
 title: Stripe payout follow-ups (api#395, api#396, app#346, mobile#465)
-status: active     # active until State is done, then archived
-updated: 2026-11-20
+status: done
+updated: 2026-12-02
 created_by: Luwijiiiiiiii
 updated_by: [Luwijiiiiiiii]
 owner: Luwijiiiiiiii
@@ -11,7 +11,7 @@ owner: Luwijiiiiiiii
 
 ## Status and resume point
 
-- **State:** in progress: API and web PRs merged to `staging`, their issues closed (`To QA`); mobile#465 phone-tested and in PR #477 (with #476), CI passed, awaiting review
+- **State:** done: PRs (API and web earlier; mobile#477) merged to `staging` 2026-11-23; issue closed and card moved to `Merged at staging` (Luwijiiiiiiii, 2026-12-02)
 - **Done so far:** studied the 17 Nov Stripe punch list (artifact) against `staging` (nothing changed since); created api#395, api#396, app#346, mobile#465 on board 29 (In progress); branches created; deliverables package written (Luwijiiiiiiii, 2026-11-18)
 - **Done so far (code):** all four issues implemented with tests; docs updated (`docs/PAYMENTS.md`, ADR 0002); checks run, see QA outcomes; self-review done (in-app browser falls back to the system browser) (Luwijiiiiiiii, 2026-11-18)
 - **Done so far (commits):** API `441d8ee` "Use Accounts v2 and harden payout handling" and mobile `a49d942` "Open Stripe payout setup in the app" (committed by Luwijiiiiiiii); web `c5aab5ad` (type-check pass, eslint 0 errors and no warnings in changed files, admin panel tests 10 passed); all pushed to `origin/feat/stripe-payout-followups`, no PRs at Luwijiiiiiiii's request. Web `AGENTS.md` heading change written by `next dev` left uncommitted (Luwijiiiiiiii, 2026-11-19)
@@ -29,9 +29,9 @@ owner: Luwijiiiiiiii
   4. Follow-up issues created 2026-11-19 (board 29, `To-Do`, outside this task): api#413 webhook 400, mobile#476 deep-link return.
 - **Working branches:** library: `docs/Luwijiiiiiiii-foxpassport-workspace` (pull request: none; mid-task); `fox-passport-republic-api`, `fox-passport-republic-app`, `fox-passport-republic-mobile`: `feat/stripe-payout-followups`, committed and pushed (API `441d8ee`, web `c5aab5ad`, mobile `a49d942`); PRs https://github.com/FORHU/fox-passport-republic-api/pull/412 (`Closes #395`, `#396`; merge 1 of 2) and https://github.com/FORHU/fox-passport-republic-app/pull/355 (`Closes #346`; merge 2 of 2), opened 2026-11-19, CI passed (API Lint, Build & Test 3m11s + Vercel; web Lint, Build & Test 3m50s); mobile `5be2b22` (#476 commit `9a0338f` + `staging` merge), [PR #477](https://github.com/FORHU/fox-passport-republic-mobile/pull/477)
 - **PR mode:** `auto` (visibility: `ready`), from the project README; API and web PRs opened at Luwijiiiiiiii's request ("PR what is confirmed working"), mobile held
-- **Issues:** `fox-passport-republic-api#395` (https://github.com/FORHU/fox-passport-republic-api/issues/395), `fox-passport-republic-api#396` (https://github.com/FORHU/fox-passport-republic-api/issues/396), `fox-passport-republic-app#346` (https://github.com/FORHU/fox-passport-republic-app/issues/346), `fox-passport-republic-mobile#465` (https://github.com/FORHU/fox-passport-republic-mobile/issues/465); board status: #395, #396, #346 closed, `To QA` (2026-11-20); #465 `Dev - Done` (2026-11-20, PR #477). Follow-ups (both `Dev - Done` 2026-11-20, tracked in their own tasks): `fox-passport-republic-api#413` (https://github.com/FORHU/fox-passport-republic-api/issues/413, webhook 400 on Checkout `payment_intent.succeeded`), `fox-passport-republic-mobile#476` (https://github.com/FORHU/fox-passport-republic-mobile/issues/476, return to the app after Stripe setup)
+- **Issues:** `fox-passport-republic-api#395`, `#396`, `fox-passport-republic-app#346` closed, `To QA` (2026-11-20); `fox-passport-republic-mobile#465` (https://github.com/FORHU/fox-passport-republic-mobile/issues/465) closed (merged to staging), board `Merged at staging`. Follow-ups api#413 and mobile#476 also closed, `Merged at staging`
 - **Blockers and open questions:** Gap 10 (owner): Stripe doesn't support PH accounts and the platform balance is USD while payouts are PHP, so transfers fail on funds. Pre-existing on `main` and `staging` (not this task, now api#413): `payment_intent.succeeded` for an intent without `metadata.bookingId` returns 400 (`BookingRepo.findPaymentContext(undefined)` throws `PrismaClientValidationError`, mapped to 400). Every Stripe Checkout payment (Event, partnership/sponsorship) has no `bookingId`, so each one is retried for 3 days. Dev API restored 2026-11-19 (see dev webhooks above); dev deploys from `main`.
-- **Last verified:** 2026-11-20
+- **Last verified:** 2026-12-02
 
 ## Objective
 

@@ -2,7 +2,7 @@
 title: Android Play Store release configuration and packaging
 status: in_progress
 created: 2026-11-25
-updated: 2026-11-26
+updated: 2026-11-27
 created_by: rmValdez
 updated_by: [rmValdez]
 owner: rmValdez
@@ -12,7 +12,7 @@ owner: rmValdez
 
 ## Status and resume point
 
-- **State:** blocked (upload key; mobile#514 merged)
+- **State:** in progress (Joel set his key in `play-store` on 2026-11-27 and Play accepted the first automated upload, 1.0.0 (1003); `com.forhu.foxpassport` stays, our `5C:95…` key stays a fallback only, PR mobile#554 to close. Release continues in [play-internal-release.md](play-internal-release.md))
 - **Done so far:**
   - Verified package name requirement on Google Play Console: updated `applicationId` and `namespace` to `com.forhu.foxpassport` (matching registered Play Console app entry).
   - Moved `MainActivity.kt` to `android/app/src/main/kotlin/com/forhu/foxpassport/MainActivity.kt` with package `com.forhu.foxpassport`.
@@ -25,15 +25,14 @@ owner: rmValdez
   - mobile#514 merged to `staging` and `main`. Bundle 1.0.0 (10) uploaded by hand and refused: Play expects SHA1 `9E:83:E0:B4…` (Joel, 2026-11-24), ours is `5C:95:07:5B…` (rmValdez, 2026-11-25).
   - Automated release: [play-internal-release.md](play-internal-release.md) (mobile#518).
 - **Next steps:**
-  1. Joel (Play Console admin) provides the original keystore from 2026-11-24, or resets the upload key with `upload_certificate.pem`.
-  2. Upload the bundle (same one after a reset; rebuilt with Joel's key otherwise).
+  1. Roll out the internal draft and close PR #554; see [play-internal-release.md](play-internal-release.md).
 - **Working branches:**
   - Library: `docs/rmValdez-foxpassport-workspace`
-  - Mobile: `chore/android-playstore-release-build` (merged, kept)
+  - Mobile: `chore/android-playstore-release-build` (merged, kept); `chore/play-app-package` (PR #554, open)
 - **PR mode:** `auto`
 - **Blockers and open questions:**
-  - Google Play upload key reset requires Admin permission on Google Play Console (Joel).
-- **Last verified:** 2026-11-25
+  - None.
+- **Last verified:** 2026-11-27
 
 ## Objective
 

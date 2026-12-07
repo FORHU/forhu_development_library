@@ -1,9 +1,9 @@
 ---
 title: Tokens, Paws and Citizen milestones on mobile
-status: active
-updated: 2026-11-11
+status: archived
+updated: 2026-12-03
 created_by: eyyannnn
-updated_by: []
+updated_by: [eyyannnn]
 owner: eyyannnn
 ---
 
@@ -11,6 +11,7 @@ owner: eyyannnn
 
 ## Status and resume point
 
+- **Closed 2026-12-03 (eyyannnn):** done: replaced by the rewards revision (RR-5 mobile#373 and RR-6, both merged). No code was written under this record.
 - **State:** blocked on a decision. The rewards revision approved on 2026-11-11 (see [library update](../../../../../../../library_updates/2026-11-11-rewards-revision-approved.md), [deliverables](../../../../deliverables/2026-11-11-rewards-revision/deliverables.md)) removes XP, levels, ranks and the Citizens leaderboard for everyone, including Foxers, and sets milestone steps at 1/5/10/25/50. This record's design (written before it was seen) keeps Foxer XP and rank and a Citizens leaderboard, so it must be reconciled; the real work is issue RR-5 [mobile#373](https://github.com/FORHU/fox-passport-republic-mobile/issues/373). No code, no branch.
 - **Done so far:**
   - Design blueprint and six phone screens made from the whiteboard: https://claude.ai/artifact/QxymgADs2Tq6eB9noKkRgd (Citizen Milestones, Booked events track, Challenges, Foxer profile, Foxer Leaderboard, grouped Settings). (eyyannnn, 2026-11-11)

@@ -22,7 +22,7 @@ owner: eyyannnn
   2. Offer the API follow-up: store the reason and a note on decline and show them to the Event Foxer; then add the note field.
 - **Working branches:** library: `docs/eyyannnn-foxpassport-workspace`; `fox-passport-republic-mobile`: `feat/venue-decline-reasons` (pushed, c3ff7ef), clean
 - **PR mode:** `auto` (visibility: `ready`), from the project README
-- **Issues:** `fox-passport-republic-mobile#511` (https://github.com/FORHU/fox-passport-republic-mobile/issues/511), board status `To QA`, closed (merged to staging)
+- **Issues:** `fox-passport-republic-mobile#511` (https://github.com/FORHU/fox-passport-republic-mobile/issues/511), board status `Merged at staging`, closed (merged to staging)
 - **Blockers and open questions:** the reason isn't sent: the API's review endpoint takes only `cause: busy | other`.
 - **Last verified:** 2026-11-25
 

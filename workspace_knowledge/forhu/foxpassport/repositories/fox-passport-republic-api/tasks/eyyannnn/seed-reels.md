@@ -1,7 +1,7 @@
 ---
 title: Seed sample reels for the Republic feed
-status: active
-updated: 2026-11-05
+status: done
+updated: 2026-11-27
 created_by: eyyannnn
 updated_by: []
 owner: eyyannnn
@@ -10,6 +10,8 @@ owner: eyyannnn
 # Seed sample reels for the Republic feed
 
 ## Status and resume point
+
+- **Closed 2026-11-27 (eyyannnn):** status set to `done`. Every pull request below is merged into `staging` (checked on GitHub 2026-11-27). Phone checks and live-API checks are left to QA. Any follow-up ideas listed below are not part of this task.
 
 - **State:** merged into `staging` (PR #250, issue #242 closed 2026-11-06). Left: look at the reels on a phone (`adb reverse tcp:9000 tcp:9000`).
 - **Issue:** `fox-passport-republic-api#242` (https://github.com/FORHU/fox-passport-republic-api/issues/242), board status `In progress`.

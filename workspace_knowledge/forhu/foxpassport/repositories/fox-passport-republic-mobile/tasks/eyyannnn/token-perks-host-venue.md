@@ -1,7 +1,7 @@
 ---
 title: Token perks, host and venue screens (mobile#462)
-status: active
-updated: 2026-11-18
+status: done
+updated: 2026-11-27
 created_by: eyyannnn
 updated_by: []
 owner: eyyannnn
@@ -10,6 +10,8 @@ owner: eyyannnn
 # Token perks, host and venue screens (mobile#462)
 
 ## Status and resume point
+
+- **Closed 2026-11-27 (eyyannnn):** status set to `done`. Every pull request below is merged into `staging` (checked on GitHub 2026-11-27). Phone checks and live-API checks are left to QA. Any follow-up ideas listed below are not part of this task.
 
 - **State:** in review. PR mobile#464 to `staging` (`Closes #462`), stacked on mobile#461. (eyyannnn, 2026-11-18)
 - **Done so far:** Your perks (offers, bought and left, Take down with confirmation), Add a perk (live Token price; sends `templateId` for a package, `venueId` for a venue), Perk scan (camera via the ticket scanner passed in by the route, or a typed code; valid with Mark as used, already used with when and where, expired, and the server's reason when refused), Perks for this event on a confirmed upcoming ticket. Entry points: the Check-in screen and the Event space More page. 24 tests. (eyyannnn, 2026-11-18)

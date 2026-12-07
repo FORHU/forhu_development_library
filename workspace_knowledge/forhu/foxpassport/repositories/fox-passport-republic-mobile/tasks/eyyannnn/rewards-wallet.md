@@ -1,7 +1,7 @@
 ---
 title: Rewards wallet on mobile (Coins chip, Wallet, Rewards, Redeem)
-status: active
-updated: 2026-11-05
+status: done
+updated: 2026-11-27
 created_by: eyyannnn
 updated_by: []
 owner: eyyannnn
@@ -10,6 +10,8 @@ owner: eyyannnn
 # Rewards wallet on mobile
 
 ## Status and resume point
+
+- **Closed 2026-11-27 (eyyannnn):** status set to `done`. Every pull request below is merged into `staging` (checked on GitHub 2026-11-27). Phone checks and live-API checks are left to QA. Any follow-up ideas listed below are not part of this task.
 
 - **State:** in progress. Everything is merged into `staging` (#328, #331, #334, #336, #337, #338; issues #326, #330, #332, #333, #335 closed 2026-11-06). What is left: a phone check, a real redemption, and the items waiting on the API.
 - **Issues:** mobile #326 Rewards (closed, merged to staging), #330 How XP and Coins work (in progress, PR #331), #333 Citizen tour (in progress, PR #334), #332 Rank name on the Wallet and Passport (in progress, branch pushed, no PR yet), #335 Foxer rank, level and Coins in every space (in progress, branch pushed, no PR yet); all on board 29. https://github.com/FORHU/fox-passport-republic-mobile/issues/326

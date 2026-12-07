@@ -1,7 +1,7 @@
 ---
 title: Foxer actions check, multi-role seed account and fixes it found
-status: active
-updated: 2026-11-05
+status: done
+updated: 2026-11-27
 created_by: eyyannnn
 updated_by: [eyyannnn]
 owner: eyyannnn
@@ -14,6 +14,8 @@ Saved as `workspace_knowledge/forhu/foxpassport/repositories/fox-passport-republ
 Goal: make sure each Foxer role and its functions work against the real API, not only against fakes in the tests.
 
 ## Status and resume point
+
+- **Closed 2026-11-27 (eyyannnn):** status set to `done`. Every pull request below is merged into `staging` (checked on GitHub 2026-11-27). Phone checks and live-API checks are left to QA. Any follow-up ideas listed below are not part of this task.
 
 - **State:** in progress. The check is done and every fix is merged into `staging` (app #319, API #226 and #231); what is left is a phone check and the `providerFoxer` decision.
 - **Issues and pull requests:**

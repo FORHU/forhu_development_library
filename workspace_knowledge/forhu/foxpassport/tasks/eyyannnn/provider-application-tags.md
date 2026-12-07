@@ -26,7 +26,7 @@ owner: eyyannnn
   - Mobile: `feat/provider-application-tags` in the main clone `active_workspace/fox-passport-republic-mobile`, clean, pushed; [mobile#490](https://github.com/FORHU/fox-passport-republic-mobile/pull/490). The old worktree `active_workspace/fox-passport-republic-mobile-provider-tags` is on a detached HEAD with a stale duplicate copy; safe to remove.
   - API: `feat/provider-application-tags` in the worktree `active_workspace/fox-passport-republic-api-provider-tags`, clean, pushed; [api#446](https://github.com/FORHU/fox-passport-republic-api/pull/446). The main API clone stays on `feat/partner-replacement-no-confirm`.
 - **PR mode:** `auto` (visibility: `ready`; inherited from the project README).
-- **Issues:** `fox-passport-republic-mobile#487` and `fox-passport-republic-api#440`: closed (merged to staging), both in To QA.
+- **Issues:** `fox-passport-republic-mobile#487` and `fox-passport-republic-api#440`: closed (merged to staging), both in Merged at staging.
 - **Blockers and open questions:** None blocking. Open: Venue/Event/Event Coordinator now require at least one category (old form allowed none); Provider applications no longer send the free-text `assetTypes`/`serviceTypes` (stored as empty lists); NBI and TIN number fields dropped from the Provider wizard to match the design.
 - **Last verified:** 2026-11-23. Mobile: `flutter gen-l10n`, `dart format` check, `flutter analyze` (no issues), isolation scan, `flutter test` 1,910 passed. API: `validate`, `validate:rbac`, `lint`, `build` passed; `pnpm test` 2,996/2,998 in a full run alongside the mobile suite, the 2 failures (`better-auth.brute.spec.ts`, `bidding.http.spec.ts`) pass on re-run on this branch and on staging (27/27).
 

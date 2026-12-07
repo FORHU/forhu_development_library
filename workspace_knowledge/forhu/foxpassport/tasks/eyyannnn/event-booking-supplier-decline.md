@@ -1,7 +1,7 @@
 ---
 title: Suppliers decline a booked event, Event Foxers edit it (epic api#371)
-status: active
-updated: 2026-11-20
+status: done
+updated: 2026-11-27
 created_by: eyyannnn
 updated_by: [eyyannnn]
 owner: eyyannnn
@@ -12,6 +12,8 @@ owner: eyyannnn
 Saved at the project level: API (api#372, co-assigned with As3l), mobile (mobile#439), web (app#318, not mine). Parent epic: [api#371](https://github.com/FORHU/fox-passport-republic-api/issues/371), written by yzaBellaSP.
 
 ## Status and resume point
+
+- **Closed 2026-11-27 (eyyannnn):** status set to `done`. Every pull request below is merged into `staging` (checked on GitHub 2026-11-27). Phone checks and live-API checks are left to QA. Any follow-up ideas listed below are not part of this task.
 
 - **State:** in progress. The decline half and all four editing slices are merged into `staging` (found 2026-11-20). Both issue cards moved to `To QA`. Nothing has been tried on a phone yet.
 - **Decisions:**
