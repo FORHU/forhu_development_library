@@ -26,7 +26,7 @@ owner: rmValdez        # who is working on it now; change it when someone takes 
 - **Next steps:**
   1. Live check done 2026-12-07 (QA outcomes): the flow works; one API blocker, non-UUID user ids refused as `foxerId`. Fix: [api#618](https://github.com/FORHU/fox-passport-republic-api/issues/618), PR api#619 (CI passed, awaiting review), rechecked live. The "no paid step" note below was wrong: the hourly sweep records it. Places (app#444, mobile#533) wait until then, per the lead's plan (validate before expanding).
   2. After the next release: the same flow on the dev site.
-- **Working branches:** library: `docs/rmValdez-foxpassport-workspace`; `fox-passport-republic-mobile`: `feat/match-requests-quotations` (worktree `active_workspace/_wt-match-requests-mobile`, commit `a195b01`, pushed); PR https://github.com/FORHU/fox-passport-republic-mobile/pull/584 merged into `staging`; branch and worktree kept.
+- **Working branches:** library: `docs/rmValdez-foxpassport-workspace`; `fox-passport-republic-mobile`: `feat/match-requests-quotations` (worktree `active_workspace/_wt-match-requests-mobile`, commit `a195b01`, pushed); PR https://github.com/FORHU/fox-passport-republic-mobile/pull/584 merged into `staging`; branch kept, worktree removed 2026-12-07.
 - **PR mode:** `auto` (visibility: `ready`, from the project README)
 - **Issues:** `fox-passport-republic-mobile#534` (https://github.com/FORHU/fox-passport-republic-mobile/issues/534), closed (merged to staging), board status `Dev - Done`. Epic api#517.
 - **Blockers and open questions:** none blocking. Own ideas with an Event Foxer who has no services or gear can't be quoted (API v1 scope, open from app#445).
