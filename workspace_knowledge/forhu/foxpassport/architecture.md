@@ -1,7 +1,7 @@
 ---
 title: FoxPassport Architecture & Stack
 status: active
-updated: 2026-12-01
+updated: 2026-12-07
 updated_by: [rmValdez, eyyannnn, Luwijiiiiiiii, As3l]
 ---
 
@@ -125,3 +125,6 @@ Feature-specific designs and plans live in their own `deliverables/<github-usern
 | Years of Experience keeps what was typed (app#327) | 2026-11-19 | As3l | app | [architecture.md](deliverables/As3l/2026-11-19-years-of-experience-decimal/architecture.md), [deliverables.md](deliverables/As3l/2026-11-19-years-of-experience-decimal/deliverables.md), [diagrams.md](deliverables/As3l/2026-11-19-years-of-experience-decimal/diagrams.md) |
 | Provider rollout close-out and Outdoor Games plan (trail runs, group runs, Fox Finder) | 2026-11-12 | rmValdez | api, app, mobile | [architecture.md](deliverables/rmValdez/2026-11-12-provider-rollout-and-outdoor-games/architecture.md), [deliverables.md](deliverables/rmValdez/2026-11-12-provider-rollout-and-outdoor-games/deliverables.md), [diagrams.md](deliverables/rmValdez/2026-11-12-provider-rollout-and-outdoor-games/diagrams.md) |
 | Google and Facebook Login (Thu 12 to Fri 13), then Stripe webhooks (next week) | 2026-11-12 | Luwijiiiiiiii | api, app, mobile | [architecture.md](deliverables/Luwijiiiiiiii/2026-11-12-google-facebook-login-and-stripe-webhooks/architecture.md), [deliverables.md](deliverables/Luwijiiiiiiii/2026-11-12-google-facebook-login-and-stripe-webhooks/deliverables.md), [diagrams.md](deliverables/Luwijiiiiiiii/2026-11-12-google-facebook-login-and-stripe-webhooks/diagrams.md) |
+| Closed days while creating a venue on the web (mobile#506 parity) | 2026-12-04 | As3l | app | [architecture.md](deliverables/As3l/2026-12-04-venue-closed-days-web/architecture.md), [deliverables.md](deliverables/As3l/2026-12-04-venue-closed-days-web/deliverables.md), [diagrams.md](deliverables/As3l/2026-12-04-venue-closed-days-web/diagrams.md) |
+| Web checkout pays what the booking is due (after api#561) | 2026-12-04 | As3l | api, app | [architecture.md](deliverables/As3l/2026-12-04-payment-amount-from-server/architecture.md), [deliverables.md](deliverables/As3l/2026-12-04-payment-amount-from-server/deliverables.md), [diagrams.md](deliverables/As3l/2026-12-04-payment-amount-from-server/diagrams.md) |
+| Who can come? (private or public) when booking on the web (mobile#561 parity) | 2026-12-04 | As3l | app | [architecture.md](deliverables/As3l/2026-12-04-booking-visibility-web/architecture.md), [deliverables.md](deliverables/As3l/2026-12-04-booking-visibility-web/deliverables.md), [diagrams.md](deliverables/As3l/2026-12-04-booking-visibility-web/diagrams.md) |
