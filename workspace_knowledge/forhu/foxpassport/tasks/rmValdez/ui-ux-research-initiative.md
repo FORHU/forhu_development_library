@@ -3,7 +3,7 @@ title: FoxPassport UI/UX Research and Design Improvement Initiative
 status: active
 updated: 2026-12-07
 created_by: rmValdez
-updated_by: []
+updated_by: [rmValdez]
 owner: rmValdez
 ---
 
@@ -14,14 +14,15 @@ owner: rmValdez
 - **State:** in progress (Day 1 — Phase 1: Reference Product Research)
 - **Done so far:**
   - Scaffolded dedicated UI/UX Research workspace at [`ui-ux-research/`](../../ui-ux-research/README.md) with all 5 numbered kebab-case phase folders (`01-reference-product-research` through `05-evaluation-and-implementation`) and structured document templates (rmValdez, 2026-12-07).
+  - Established the global cross-project UI/UX standard ([`guidelines/ui-ux-design-guidelines.md`](../../../../../guidelines/ui-ux-design-guidelines.md) + `guidelines/README.md` + updated `AGENTS.md`, `README.md`, `architecture.md`) via `rmValdez/development_library#164` → `rmValdez/development_library_template#87/#88` → merged `template/main` into `FORHU/forhu_development_library` ([PR #197](https://github.com/FORHU/forhu_development_library/pull/197), merged to `staging` at `b25d431`) and linked `ui-ux-research/` to it (rmValdez, 2026-12-07).
 - **Next steps:**
-  1. Confirm exact **Truffle** reference product / URL (and any screenshots/links to inspect) so Phase 1 analysis is grounded in verified observations.
+  1. Confirm exact **Truffle** reference product / URL (and any screenshots/links to inspect) so Phase 1 analysis is grounded in verified observations (or start Phase 2 FoxPassport Web & Mobile UX Audit first).
   2. Complete Phase 1 deliverable: Truffle UI/UX Reference Analysis (`truffle-ui-ux-analysis.md`, `folder-management-analysis.md`, `navigation-and-interaction-patterns.md`).
   3. Day 2 (Phase 2): FoxPassport Web & Mobile UX Audit.
   4. Day 3 (Phase 3): FoxPassport UI/UX Design Principles & Strategy.
   5. Day 4 (Phase 4): Design Exploration, User Flows, Wireframes & Interactive Prototypes (Experience Discovery, Collections & Organization, Booking).
   6. Day 5 (Phase 5): Evaluation, Technical Feasibility & Prioritized Implementation Roadmap.
-- **Working branches:** library: `docs/rmValdez-foxpassport-workspace` (uncommitted); no code repositories modified.
+- **Working branches:** library: `docs/rmValdez-foxpassport-workspace` ([PR #197](https://github.com/FORHU/forhu_development_library/pull/197) merged to `staging` at `b25d431`); no code repositories modified.
 - **PR mode:** `auto` (visibility: `ready`, from project README)
 - **Issues:** none (research & design initiative; implementation issues will be created from Phase 5 roadmap)
 - **Blockers and open questions:** Confirm exact Truffle product/URL (e.g., *Truffle: Restaurant Tracker* vs. another Truffle app/site) before finalizing Phase 1 facts.
@@ -62,5 +63,6 @@ Improve FoxPassport's UI/UX planning and design capabilities by studying success
 
 ## Permanent documentation updated
 
+- [`guidelines/ui-ux-design-guidelines.md`](../../../../../guidelines/ui-ux-design-guidelines.md)
 - [`ui-ux-research/README.md`](../../ui-ux-research/README.md)
 - [`README.md`](../../README.md)
