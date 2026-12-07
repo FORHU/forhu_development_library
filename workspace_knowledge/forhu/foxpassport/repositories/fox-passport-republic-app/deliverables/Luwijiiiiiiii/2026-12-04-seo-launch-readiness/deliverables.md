@@ -1,9 +1,9 @@
 ---
 title: SEO launch readiness (deliverables)
 status: active
-updated: 2026-12-04
+updated: 2026-12-07
 created_by: Luwijiiiiiiii
-updated_by: []
+updated_by: [Luwijiiiiiiii]
 ---
 
 # Deliverables: SEO launch readiness (app#483)
@@ -22,10 +22,10 @@ Worked in small segments, one or two items per sitting, each ending with its che
 
 - [ ] `</script><script>alert(1)</script>` in a description renders harmlessly; JSON-LD holds no raw `<`.
 - [ ] Rich Results Test (code mode): no errors on home, event, venue, Foxer.
-- [ ] Undated template -> `Product` + `Offer`; dated -> `Event` with `startDate`.
-- [ ] `/opengraph-image` is a 1200x630 PNG; event and venue have their own.
-- [ ] Landing feature photos have alt text; event page has one `<h1>`.
-- [ ] Event and venue descriptions end on a whole word, no markdown, <=156 chars.
+- [x] A template -> `Product` + `Offer` priced from `estimatedTotal`; unpriced -> no JSON-LD; `publicOpenAt` never used as a date. (Templates have no date of their own; changed from "dated -> Event" on 2026-12-07.)
+- [x] `/opengraph-image` is a 1200x630 PNG; event and venue have their own. (Real event/venue photos still to check on dev.)
+- [x] Landing feature photos have alt text; event page shows one `<h1>` at any width (two in the HTML, one always `display: none`; kept by decision 2026-12-07).
+- [x] Event and venue descriptions end on a whole word, no markdown, <=156 chars.
 - [ ] `NEXT_PUBLIC_APP_URL=https://example.test` changes every absolute URL (canonical, og, JSON-LD, robots, sitemap).
-- [ ] Verification meta only when its env var is set.
+- [x] Verification meta only when its env var is set.
 - [ ] Lint, type-check, test, build pass.
