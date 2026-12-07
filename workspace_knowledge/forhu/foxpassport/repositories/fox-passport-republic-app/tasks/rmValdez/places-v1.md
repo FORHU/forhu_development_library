@@ -19,7 +19,7 @@ owner: rmValdez        # who is working on it now; change it when someone takes 
 - **Next steps:**
   1. Review and merge PR app#491 (manual). app#444 stays open: Place editing, archiving and milestones are not in v1.
   2. Click it through in a browser once on the dev site (after the release).
-  3. Mobile mobile#533 with the same v1 scope.
+  3. Mobile mobile#533 with the same v1 scope: PR mobile#586 open ([task](../../../fox-passport-republic-mobile/tasks/rmValdez/places-v1.md)).
 - **Working branches:** library: `docs/rmValdez-foxpassport-workspace`; `fox-passport-republic-app`: `feat/places-v1`, pushed, clean; PR app#491 open.
 - **PR mode:** `auto` (visibility: `ready`, from the project README)
 - **Issues:** `fox-passport-republic-app#444` (https://github.com/FORHU/fox-passport-republic-app/issues/444), board status `In progress`. Epic api#517.
