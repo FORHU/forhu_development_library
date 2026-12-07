@@ -11,12 +11,12 @@ owner: rmValdez
 
 ## Status and resume point
 
-- **State:** in progress (PR mobile#586 open, awaiting review)
+- **State:** in progress (PR mobile#586 open, CI passed, awaiting review)
 - **Done so far:**
   - Same v1 scope as the web (app#491), from the lead's plan (2026-12-07). Worktree `active_workspace/_wt-places-mobile`, branch `feat/places-v1` from `origin/staging` `f19eb3d` (the main clone holds others' uncommitted work); mobile#533 board `In progress` (rmValdez, 2026-12-07).
   - Implemented, see [architecture](../../deliverables/rmValdez/2026-12-07-places-v1/architecture.md). `dart format` clean; `flutter analyze` no new issues (18 infos already on `staging`); `flutter test` 2,288 passed. Live check on a local API passed (see QA outcomes). [PR mobile#586](https://github.com/FORHU/fox-passport-republic-mobile/pull/586) to `staging` (`Part of #533`) (rmValdez, 2026-12-07).
 - **Next steps:**
-  1. CI `build_and_test` on PR mobile#586, then review and merge (manual). mobile#533 stays open if it asks for more than v1.
+  1. Review and merge PR mobile#586 (manual; CI `build_and_test` passed). mobile#533 stays open if it asks for more than v1.
   2. Try it on a phone or emulator (add a place with the device pin; Event Studio Venue or place).
   3. Remove the worktree after the merge.
 - **Working branches:** library: `docs/rmValdez-foxpassport-workspace`; `fox-passport-republic-mobile`: `feat/places-v1` in worktree `_wt-places-mobile`, pushed, clean; PR mobile#586 open.
