@@ -3,7 +3,7 @@ title: Truffle UI/UX Analysis
 status: active
 updated: 2026-12-07
 created_by: rmValdez
-updated_by: []
+updated_by: [rmValdez]
 ---
 
 # Truffle UI/UX Analysis
@@ -42,6 +42,8 @@ updated_by: []
 
 ## 6. Key Takeaways — Why It Works (Transferable to FoxPassport)
 
-| Pattern Observed | Why It Works for B2C Users | Potential FoxPassport Application | What NOT to Copy |
-|---|---|---|---|
-| `Pending` | `Pending` | `Pending` | `Pending` |
+Follows the 5-question reference recommendation framework in [`guidelines/ui-ux-design-guidelines.md`](../../../../../guidelines/ui-ux-design-guidelines.md#3-reference-product-analysis-requirements):
+
+| What Was Observed | Why It Works | User Problem Solved | How We Could Adapt It | What to Avoid Copying |
+|---|---|---|---|---|
+| `Pending` | `Pending` | `Pending` | `Pending` | `Pending` |
