@@ -27,11 +27,12 @@ Shared files (rules, skills, templates) change first in the maintainer's `develo
    - *Branches:* Use [`/start-task`](.claude/skills/start-task/SKILL.md) from base. Never edit protected branches. No skills in clones.
    - *Issues:* Run [`/create-issue`](.claude/skills/create-issue/SKILL.md) on request. Link PRs (`Closes #<num>`). Merge to `staging` closes issue and marks done.
    - *Review:* Surgical edits only. Run [`/code-reviewer`](.claude/skills/code-reviewer/SKILL.md) before checkpoints. Report checks accurately (pass/fail/skip/blocked).
+   - *UI/UX design:* For new user-facing features, UX audits, or major interface changes, load [`guidelines/ui-ux-design-guidelines.md`](guidelines/ui-ux-design-guidelines.md) on demand (use proportionate planning for small fixes).
 
 ## Keeping documentation current
 
 6. **Canonical docs:** Search first; update canonical files rather than duplicating.
-7. **Layout:** Specs/tasks/reports/deliverables in `workspace_knowledge/<group>/<project>/` (multi-repo at project root, single-repo in `repositories/<repo>/`); reusable knowledge in `knowledge/`. No docs in clones.
+7. **Layout:** Specs/tasks/reports/deliverables/UX research in `workspace_knowledge/<group>/<project>/` (multi-repo at project root, single-repo in `repositories/<repo>/`); reusable technical knowledge in `knowledge/`; cross-project standards in `guidelines/`. No docs in clones.
    - *Feature plans:* Use [`/deliverables`](.claude/skills/deliverables/SKILL.md) to scaffold `deliverables/<github-username>/YYYY-MM-DD-<name>/` (`architecture.md` + `deliverables.md` + `diagrams.md`), keeping project `architecture.md` high-level.
    - *Per developer:* Tasks in `tasks/<github-username>/<task>.md`; reports in `report_summary/<github-username>/YYYY-MM-DD.md` (project level only); deliverables in `deliverables/<github-username>/YYYY-MM-DD-<name>/`. `requirements/`, `decisions/`, and READMEs stay shared. Never write in a teammate's folder.
 7b. **Library updates:** A shared change that needs a manual step from each developer also adds `library_updates/YYYY-MM-DD-<title>.md` ([format](library_updates/README.md)). `/resume` shows yours; applying one adds your login to its `applied_by`.

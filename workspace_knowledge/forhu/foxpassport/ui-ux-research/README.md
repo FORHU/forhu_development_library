@@ -3,7 +3,7 @@ title: FoxPassport UI/UX Research and Design Improvement Initiative
 status: active
 updated: 2026-12-07
 created_by: rmValdez
-updated_by: []
+updated_by: [rmValdez]
 ---
 
 # FoxPassport UI/UX Research
@@ -30,6 +30,7 @@ Design starts from understanding user needs and the problems being solved, not c
 
 ## Tracking & References
 
+- **Global UI/UX standard:** [`guidelines/ui-ux-design-guidelines.md`](../../../../guidelines/ui-ux-design-guidelines.md)
 - **Task record:** [`tasks/rmValdez/ui-ux-research-initiative.md`](../tasks/rmValdez/ui-ux-research-initiative.md)
 - **Project overview:** [`../README.md`](../README.md)
 - **System architecture:** [`../architecture.md`](../architecture.md)
