@@ -11,16 +11,16 @@ owner: rmValdez        # who is working on it now; change it when someone takes 
 
 ## Status and resume point
 
-- **State:** in progress (suite written and review fixes applied; public project passes on dev; signed-in projects not yet run)
+- **State:** in progress (PR [app#487](https://github.com/FORHU/fox-passport-republic-app/pull/487) open to `staging`, CI passed; signed-in projects not yet run)
 - **Done so far:**
   - Suite written: config, setup, helpers, specs 01–06, scripts, ignores (rmValdez, 2026-12-03).
   - Review and fixes: session-loss check, `E2E_PASSWORD` required (no default), real checks instead of `if visible` passes, venue link selector, api#463 test reads the Platform roles buttons, `/categories` test matches the page, Vitest keeps default excludes (rmValdez, 2026-12-07).
   - Verified: type check and ESLint clean on `e2e/`; 38 tests listed; `public` project 10 passed on dev (rmValdez, 2026-12-07).
+  - Committed (`6a44df23`), merged `origin/staging` (`96cf382b`), pushed; [PR app#487](https://github.com/FORHU/fox-passport-republic-app/pull/487) to `staging`, `Closes #472`; CI `Lint, Build & Test` passed (rmValdez, 2026-12-07).
 - **Next steps:**
-  1. Run the signed-in projects with `E2E_PASSWORD` set (`pnpm test:e2e`), fix what fails.
-  2. `/code-reviewer` on the branch diff.
-  3. Merge `origin/staging` into the branch, commit, push, PR to `staging` with `Closes #472`.
-- **Working branches:** library: `docs/rmValdez-foxpassport-workspace` (mid-task checkpoint 2026-12-07, pushed; no library PR until the task is done); `fox-passport-republic-app`: `test/e2e-feature-suite` (base `a49f90ce`, behind `origin/staging`; uncommitted changes: the whole suite).
+  1. Run the signed-in projects with `E2E_PASSWORD` set (`pnpm test:e2e`), fix what fails, push to the PR branch.
+  2. Owner review of app#487; not merged by the agent.
+- **Working branches:** library: `docs/rmValdez-foxpassport-workspace` (mid-task checkpoint 2026-12-07, pushed; no library PR until the task is done); `fox-passport-republic-app`: `test/e2e-feature-suite` (pushed, clean; PR app#487 open, awaiting review).
 - **PR mode:** `auto` (visibility: `ready`, from the project README)
 - **Issues:** `fox-passport-republic-app#472` (https://github.com/FORHU/fox-passport-republic-app/issues/472), board status `In progress`
 - **Blockers and open questions:** `E2E_PASSWORD` needed to run the signed-in projects. Should `/categories` show the category grid? It can't today (always `type="all"`).
