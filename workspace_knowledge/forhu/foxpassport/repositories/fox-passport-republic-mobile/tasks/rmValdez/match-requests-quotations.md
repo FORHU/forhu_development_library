@@ -1,6 +1,6 @@
 ---
 title: Match requests with Venue, Place and quotations on mobile (mobile#534)
-status: active     # active until State is done, then archived
+status: done       # active until State is done, then archived
 updated: 2026-12-07
 created_by: rmValdez   # who created this task record
 updated_by: []                  # everyone who changed it after it was created; add yourself, never remove anyone
@@ -11,7 +11,7 @@ owner: rmValdez        # who is working on it now; change it when someone takes 
 
 ## Status and resume point
 
-- **State:** in progress (PR #584 open, awaiting review; not yet tried against a real API)
+- **State:** done (PR #584 merged into `staging` 2026-12-07, CI passed; not yet tried against a real API)
 - **Done so far:**
   - Task started: `feat/match-requests-quotations` from `origin/staging` (`ec5acac`) in a separate worktree, `active_workspace/_wt-match-requests-mobile`, because the main mobile clone holds uncommitted mobile#581/#582 work on `test/e2e-integration-suite` (left untouched); mobile#534 moved to `In progress` (rmValdez, 2026-12-07).
   - Deliverables written from the web's app#445 design and the API on `staging` (rmValdez, 2026-12-07).
@@ -21,14 +21,13 @@ owner: rmValdez        # who is working on it now; change it when someone takes 
     - `MatchRequestPage` sends to `/v1/match-requests`: package and Venue chips, gear and services hidden, own idea needs a Place (`/places/mine`, archived hidden), only Event Foxers. Legacy `FoxerRepository.sendMatch` and `MatchRequest` (foxer_profile) removed.
     - Entry points: Bookings → Requests (new on top, legacy under "Earlier requests"; quoted/accepted in "Needs you" and the tab badge); Event Foxer More row with badge; Venue More row only while something waits (keeps its one-screen layout); `MATCH_REQUEST_STATE_CHANGED` opens `/match-requests/:id`.
     - Copied the gitignored `.env.dev` / `.env.prod` into the worktree so `flutter test` builds its assets.
+  - PR [mobile#584](https://github.com/FORHU/fox-passport-republic-mobile/pull/584) opened, CI `build_and_test` passed, merged into `staging` 2026-12-07 (`f19eb3d`); #534 closed, board `Dev - Done` (rmValdez, 2026-12-07).
   - Phase 4 checks passed (rmValdez, 2026-12-07): `flutter gen-l10n`; `dart format` clean; `flutter analyze` 18 infos, all pre-existing in untouched files; feature isolation: no new cross-feature imports (existing `home → notifications`, `passport → tickets`); `flutter test` 2,276 passed (new: `test/shared/matches/match_request_test.dart`, `test/features/match_requests/match_request_detail_page_test.dart`; rewritten match tests in `foxer_flow_test.dart`; new-list overrides in three Bookings tests).
 - **Next steps:**
-  1. Check `gh pr checks 584` (CI `build_and_test` was pending at opening).
-  2. Try it against a local API on `staging` (Citizen sends own idea at a Place → Foxer accepts, quotes → Citizen accepts, pays), as done for app#485.
-  3. Address review on PR #584; it closes #534 when merged into `staging`.
-- **Working branches:** library: `docs/rmValdez-foxpassport-workspace`; `fox-passport-republic-mobile`: `feat/match-requests-quotations` (worktree `active_workspace/_wt-match-requests-mobile`, commit `a195b01`, pushed); PR https://github.com/FORHU/fox-passport-republic-mobile/pull/584 to `staging`, Open (awaiting review), CI pending.
+  1. Try the flow on a build from `staging` against the dev API once it has the match-request migrations (Citizen sends own idea at a Place → Foxer accepts, quotes → Citizen accepts, pays).
+- **Working branches:** library: `docs/rmValdez-foxpassport-workspace`; `fox-passport-republic-mobile`: `feat/match-requests-quotations` (worktree `active_workspace/_wt-match-requests-mobile`, commit `a195b01`, pushed); PR https://github.com/FORHU/fox-passport-republic-mobile/pull/584 merged into `staging`; branch and worktree kept.
 - **PR mode:** `auto` (visibility: `ready`, from the project README)
-- **Issues:** `fox-passport-republic-mobile#534` (https://github.com/FORHU/fox-passport-republic-mobile/issues/534), board status `In progress`. Epic api#517.
+- **Issues:** `fox-passport-republic-mobile#534` (https://github.com/FORHU/fox-passport-republic-mobile/issues/534), closed (merged to staging), board status `Dev - Done`. Epic api#517.
 - **Blockers and open questions:** none blocking. Own ideas with an Event Foxer who has no services or gear can't be quoted (API v1 scope, open from app#445).
 - **Last verified:** 2026-12-07
 
