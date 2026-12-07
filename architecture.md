@@ -1,7 +1,7 @@
 ---
 title: Library architecture
 status: active
-updated: 2026-10-28
+updated: 2026-12-07
 ---
 
 # Library architecture
@@ -101,6 +101,9 @@ development_library/
 │               └── <repo-name>/README.md  # one per registered repository (section 4.3)
 ├── knowledge/
 │   └── README.md           # index of cross-project reusable knowledge; documents added as needed
+├── guidelines/
+│   ├── README.md           # index of cross-project engineering & design standards
+│   └── ui-ux-design-guidelines.md  # UI/UX research, workflow, and review standard
 ├── library_updates/
 │   ├── README.md           # how updates work (section 6.6)
 │   ├── YYYY-MM-DD-<title>.md  # a manual step every developer must do, until all have applied it
@@ -124,6 +127,7 @@ document exists only once it has real content.
 | `active_workspace/` | Local code clones, plus the workspace overview and other workspace Markdown | Files directly in the folder; every subdirectory (clone) is ignored |
 | `workspace_knowledge/` | Permanent project-specific documentation: architecture, requirements, tasks, implementation, decisions, completed work, status | Yes |
 | `knowledge/` | Optional technical knowledge that genuinely applies across projects | Yes |
+| `guidelines/` | Cross-project standards (such as UI/UX research and design guidelines) | Yes |
 | `templates/` | Formats for recurring documents | Yes |
 
 ### 2.1 Folder rules at a glance
@@ -134,6 +138,7 @@ document exists only once it has real content.
 | `active_workspace/` | Code clones as subfolders; `README.md` and other Markdown as files directly in the folder | Documentation in subfolders, project knowledge, task records, absolute paths, secrets | Agents (clones with authorization) | Clones only for the repositories a task involves | Section 6 |
 | `workspace_knowledge/` | One folder per project under its group: README, architecture, requirements, tasks, decisions, references | Code, cross-project lessons, unverified claims | Agents and user | The target project's README, then only the documents the task touches | Sections 4–5 |
 | `knowledge/` | Explanations and lessons that genuinely apply to several projects | Project-specific facts, confidential details, content created just to fill the folder | Agents and user, only for genuinely reusable knowledge | Only the documents relevant to a task | Section 7 |
+| `guidelines/` | Permanent cross-project standards (e.g., UI/UX research, workflow, and quality review) | Project-specific specs, audits, prototypes, or real project names | Maintainer (via `development_library` → template) | On demand when working on a matching domain | `guidelines/README.md` |
 | `library_updates/` | One file per library change that needs a manual step from each developer, with who has applied it | Project content, steps that syncing already does | Whoever makes the shared change; each developer adds their login to `applied_by` | Your pending updates on `/resume`; `applied/` never | Section 6.6 |
 | `templates/` | One template per recurring document type | Filled-in documents, project data | User; a new template only when a workflow repeats | Only when creating that type of document | Section 8 |
 
@@ -476,7 +481,7 @@ shares is the **template repository**, `development_library_template`:
 
 | Repository | Holds | Who |
 |---|---|---|
-| `development_library_template` | Shared files only: `AGENTS.md`, `CLAUDE.md`, `architecture.md`, `README.md`, `developer_note.md`, `complete_cloning_guide.md`, skills, templates, the hook, `.claude/settings.json`, the empty indexes. No project data, ever | Maintained by its owner; developers get read access |
+| `development_library_template` | Shared files only: `AGENTS.md`, `CLAUDE.md`, `architecture.md`, `README.md`, `developer_note.md`, `complete_cloning_guide.md`, `guidelines/`, skills, templates, the hook, `.claude/settings.json`, the empty indexes. No project data, ever | Maintained by its owner; developers get read access |
 | `<developer>/<library>` | The template's files plus that developer's own projects | One developer |
 | `<organization>/<library>` | The template's files plus that team's projects | The team's developers |
 | `<project>-library` folders | Local clones of a library, one per project (section 6.5) | Whoever works on that project |
@@ -933,7 +938,7 @@ From the root, agents work in a clone through its path, for example
 
 | Path | Tracked | Reason |
 |---|---|---|
-| Root files, `workspace_knowledge/`, `knowledge/`, `templates/` | Yes | Permanent shared knowledge |
+| Root files, `workspace_knowledge/`, `knowledge/`, `guidelines/`, `templates/` | Yes | Permanent shared knowledge |
 | `active_workspace/README.md` | Yes | Shared workspace rules |
 | Other `active_workspace/*.md` files | Yes | Shared workspace documentation |
 | `active_workspace/<subdirectory>/` | No | Local code clones with their own Git histories (`/active_workspace/*/` in `.gitignore`) |
