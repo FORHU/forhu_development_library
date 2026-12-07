@@ -17,4 +17,4 @@ owner: rmValdez
 - [x] Tests: `src/__tests__/places/` (form, chooser, builder), Place card case.
 - [x] Five checks; PR app#491 to `staging` (`Part of #444`), CI passed.
 - [x] Live replay of the web's Place calls on a local API (browser click-through still to do).
-- [ ] Mobile (mobile#533) after review.
+- [x] Mobile (mobile#533): PR mobile#586.
