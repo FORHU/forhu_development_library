@@ -1,8 +1,8 @@
 ---
 title: Android Play Store release configuration and packaging
-status: in_progress
+status: archived     # active until State is done, then archived
 created: 2026-11-25
-updated: 2026-11-27
+updated: 2026-12-08
 created_by: rmValdez
 updated_by: [rmValdez]
 owner: rmValdez
@@ -12,7 +12,7 @@ owner: rmValdez
 
 ## Status and resume point
 
-- **State:** in progress (Joel set his key in `play-store` on 2026-11-27 and Play accepted the first automated upload, 1.0.0 (1003); `com.forhu.foxpassport` stays, our `5C:95…` key stays a fallback only, PR mobile#554 to close. Release continues in [play-internal-release.md](play-internal-release.md))
+- **State:** done 2026-12-08 (its next steps were done 2026-12-01: internal release 1.0.0 (1003) rolled out, PR mobile#554 closed; follow-ups live in [play-internal-release.md](play-internal-release.md)). Was: in progress (Joel set his key in `play-store` on 2026-11-27 and Play accepted the first automated upload, 1.0.0 (1003); `com.forhu.foxpassport` stays, our `5C:95…` key stays a fallback only, PR mobile#554 to close. Release continues in [play-internal-release.md](play-internal-release.md))
 - **Done so far:**
   - Verified package name requirement on Google Play Console: updated `applicationId` and `namespace` to `com.forhu.foxpassport` (matching registered Play Console app entry).
   - Moved `MainActivity.kt` to `android/app/src/main/kotlin/com/forhu/foxpassport/MainActivity.kt` with package `com.forhu.foxpassport`.
@@ -32,7 +32,7 @@ owner: rmValdez
 - **PR mode:** `auto`
 - **Blockers and open questions:**
   - None.
-- **Last verified:** 2026-11-27
+- **Last verified:** 2026-12-08
 
 ## Objective
 
