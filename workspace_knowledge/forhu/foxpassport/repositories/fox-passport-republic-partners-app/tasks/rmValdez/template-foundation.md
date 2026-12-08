@@ -1,17 +1,17 @@
 ---
 title: Set up the partners app from the Better Auth template
 status: archived     # active until State is done, then archived
-updated: 2026-11-27
+updated: 2026-12-08
 created_by: rmValdez
 updated_by: [rmValdez]
-owner: Luwijiiiiiiii     # handed over by rmValdez, 2026-11-27
+owner: rmValdez     # taken back from Luwijiiiiiiii, 2026-12-08
 ---
 
 # Set up the partners app from the Better Auth template
 
 ## Status and resume point
 
-- **State:** done (2026-11-27): template set-up merged to `staging` (partners-app#7, #2 closed) and role model docs merged (api#534, #533 closed), both merged by rmValdez; library handover merged (library#184). Follow-up work belongs to Luwijiiiiiiii (epic #1).
+- **State:** done (2026-11-27): template set-up merged to `staging` (partners-app#7, #2 closed) and role model docs merged (api#534, #533 closed), both merged by rmValdez; library handover merged (library#184). Ownership of epic #1 returned to `rmValdez` on 2026-12-08; active work continues in [partners-app-epic.md](partners-app-epic.md).
 - **Handover:** the Partners app is Luwijiiiiiiii's from 2026-11-27 (rmValdez's decision); epic #1, #3–#6, #8, #9 and api#532 are assigned to them. Read first: epic #1's "How to continue" table, [requirements/partners-role-model.md](../../../../requirements/partners-role-model.md), the [plan](../../../../deliverables/rmValdez/2026-11-27-partners-app-foundation/deliverables.md), the repo's `AGENTS.md`. Announcement: [library update](../../../../../../../library_updates/2026-11-27-partners-app-handed-to-luwijiiiiiiii.md). To keep records in your own folder, create yours in `tasks/Luwijiiiiiiii/` and mark this one `deprecated`.
 - **Done so far:**
   - Repository created as `fox-passport-republic-invest-app`, renamed `fox-passport-republic-partners-app`; `staging` created from `main` `de3a793`; linked to board 29; epic partners-app#1 and #2–#6, api#532 created (rmValdez, 2026-11-27).
