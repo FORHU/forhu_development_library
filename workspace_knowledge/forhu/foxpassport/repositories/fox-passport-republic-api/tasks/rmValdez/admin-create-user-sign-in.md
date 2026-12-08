@@ -16,11 +16,11 @@ owner: rmValdez
   - Root cause traced and implemented by `Luwijiiiiiiii` (`POST /users` creates verified user + credential account; `PUT /users/:id` updates credential account and revokes sessions); merged into `staging` at `6170f5a3` (`fix(users): accounts an admin creates or re-passwords can sign in`). Full history in [Luwijiiiiiiii/admin-create-user-sign-in.md](../Luwijiiiiiiii/admin-create-user-sign-in.md). (Luwijiiiiiiii, 2026-11-24)
   - Verified `6170f5a3` is present on local `staging` and `pnpm exec vitest run tests/users.create-sign-in.spec.ts` passes (`5/5` tests). (rmValdez, 2026-12-08)
 - **Next steps:**
-  1. Once GitHub HTTPS access (`SEC_E_UNTRUSTED_ROOT`) is restored, verify `api#368` is closed on GitHub and board status is `Dev - Done`.
+  1. None. (Checked 2026-12-08 once GitHub was reachable: fix delivered by PR api#456 to `staging` and on `main`; api#368 closed, board `Dev - Done`.)
 - **Working branches:** library: `docs/rmValdez-foxpassport-workspace`; `fox-passport-republic-api`: clean on `staging`.
 - **PR mode:** `auto` (visibility: `ready`, from project README)
-- **Issues:** `fox-passport-republic-api#368` (https://github.com/FORHU/fox-passport-republic-api/issues/368), board status `In progress`.
-- **Blockers and open questions:** GitHub HTTPS currently blocked on this machine by `schannel: SEC_E_UNTRUSTED_ROOT`; need to verify whether `fix/admin-create-user-sign-in` exists on `origin`.
+- **Issues:** `fox-passport-republic-api#368` (https://github.com/FORHU/fox-passport-republic-api/issues/368), board status `Dev - Done`, closed (merged to staging via PR api#456, 2026-11-24; closed 2026-12-08).
+- **Blockers and open questions:** none.
 - **Last verified:** 2026-12-08
 
 ## Objective
