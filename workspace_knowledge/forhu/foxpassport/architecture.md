@@ -1,7 +1,7 @@
 ---
 title: FoxPassport Architecture & Stack
 status: active
-updated: 2026-12-08
+updated: 2026-12-09
 updated_by: [rmValdez, eyyannnn, Luwijiiiiiiii, As3l]
 ---
 
@@ -157,3 +157,4 @@ Feature-specific designs and plans live in their own `deliverables/<github-usern
 | Guest invitations: one record, a secure link, accept or decline (api#569) | 2026-12-04 | eyyannnn | api | [architecture.md](repositories/fox-passport-republic-api/deliverables/eyyannnn/2026-12-04-guest-invitations/architecture.md), [deliverables.md](repositories/fox-passport-republic-api/deliverables/eyyannnn/2026-12-04-guest-invitations/deliverables.md), [diagrams.md](repositories/fox-passport-republic-api/deliverables/eyyannnn/2026-12-04-guest-invitations/diagrams.md) |
 | Invitation emails, delivered with retries through an outbox (api#570) | 2026-12-04 | eyyannnn | api | [architecture.md](repositories/fox-passport-republic-api/deliverables/eyyannnn/2026-12-04-invitation-emails/architecture.md), [deliverables.md](repositories/fox-passport-republic-api/deliverables/eyyannnn/2026-12-04-invitation-emails/deliverables.md), [diagrams.md](repositories/fox-passport-republic-api/deliverables/eyyannnn/2026-12-04-invitation-emails/diagrams.md) |
 | Guest invitation page and app screen (app#456, mobile#569) | 2026-12-04 | eyyannnn | app, mobile | [architecture.md](deliverables/eyyannnn/2026-12-04-invitation-screens/architecture.md), [deliverables.md](deliverables/eyyannnn/2026-12-04-invitation-screens/deliverables.md), [diagrams.md](deliverables/eyyannnn/2026-12-04-invitation-screens/diagrams.md) |
+| Deleting an unused Place removes its address and coordinates (api#641) | 2026-12-09 | rmValdez | api | [architecture.md](repositories/fox-passport-republic-api/deliverables/rmValdez/2026-12-09-place-delete-removes-unused/architecture.md), [deliverables.md](repositories/fox-passport-republic-api/deliverables/rmValdez/2026-12-09-place-delete-removes-unused/deliverables.md), [diagrams.md](repositories/fox-passport-republic-api/deliverables/rmValdez/2026-12-09-place-delete-removes-unused/diagrams.md) |
