@@ -1,7 +1,7 @@
 ---
 title: One payment-settlement rule (api#562, api#563)
 status: active     # active until State is done, then archived
-updated: 2026-12-07
+updated: 2026-12-09
 created_by: rmValdez
 updated_by: [rmValdez]
 owner: rmValdez
@@ -38,7 +38,8 @@ owner: rmValdez
   - Earlier local test runs were unstable because another agent (Antigravity, `api-merge-wt` worktree) shared the clone's `node_modules` and edited a test in the clone; resolved by testing in a separate checkout. That stray edit (identical to `staging`) was restored with rmValdez's OK.
   - api#602 merged to `staging` (2026-12-04 01:49 UTC). The dev deploy (`deploy-dev.yml`, on `main`) runs `prisma migrate deploy` itself, so step 1 below is the check before that release, not the only way the migration lands (checked 2026-12-04).
 - **Next steps:**
-  1. Test both payment paths on dev.foxpassport.com (check `bookings.openPaymentIntentId` is set and cleared as designed).
+  1. PaymentIntent path checked on dev 2026-12-09 (match-request pay on bookings `207d7ed0-…` ₱61,020 and `72cf8a06-…` ₱7,020, test mode): after payment `openPaymentIntentId` is null, `stripePaymentId` holds the `pi_`, one `paid` Payment each; no booking on dev holds an open intent (rmValdez, 2026-12-09). The set-while-unpaid state was not observed (both were confirmed in the same minute).
+  2. Checkout Session path (Stripe hosted page) on dev: not tried yet.
   (Done: Released to `main` on 2026-12-07 ([api#620](https://github.com/FORHU/fox-passport-republic-api/pull/620), [app#493](https://github.com/FORHU/fox-passport-republic-app/pull/493), [mobile#588](https://github.com/FORHU/fox-passport-republic-mobile/pull/588)); the API `Deploy Dev` run (47795266961) passed and `prisma migrate deploy` applied 17 migrations, including `20261203100000_booking_open_payment_intent` and `20261203120000_match_quotes` (rmValdez, 2026-12-07).)
 - **Working branches:** library: `docs/rmValdez-foxpassport-workspace`; `fox-passport-republic-api`: `fix/payment-settlement` (merged via api#587); `fix/payment-intent-replay` (merged via api#602; branch kept).
 - **PR mode:** `auto` (visibility: `ready`, from the project README)
