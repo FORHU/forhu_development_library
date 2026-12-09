@@ -1,7 +1,7 @@
 ---
 title: Places v1 on mobile (mobile#533)
 status: active     # active until State is done, then archived
-updated: 2026-12-08
+updated: 2026-12-09
 created_by: rmValdez
 updated_by: [rmValdez]
 owner: rmValdez
@@ -11,20 +11,19 @@ owner: rmValdez
 
 ## Status and resume point
 
-- **State:** in progress (PR mobile#586 open; review fix `f825a2d` pushed 2026-12-08, awaiting merge)
+- **State:** in progress (PR mobile#586 merged into `staging` 2026-12-09; mobile#533 stays open for the rest of the epic)
 - **Done so far:**
   - Same v1 scope as the web (app#491), from the lead's plan (2026-12-07). Worktree `active_workspace/_wt-places-mobile`, branch `feat/places-v1` from `origin/staging` `f19eb3d` (the main clone holds others' uncommitted work); mobile#533 board `In progress` (rmValdez, 2026-12-07).
   - Implemented, see [architecture](../../deliverables/rmValdez/2026-12-07-places-v1/architecture.md). `dart format` clean; `flutter analyze` no new issues (18 infos already on `staging`); `flutter test` 2,288 passed. Live check on a local API passed (see QA outcomes). [PR mobile#586](https://github.com/FORHU/fox-passport-republic-mobile/pull/586) to `staging` (`Part of #533`) (rmValdez, 2026-12-07).
   - `/code-reviewer` on PR mobile#586: no blockers. Fixed the one rules gap it found: in Add a place, a city list that fails to load now shows "We couldn't load the cities." with Try again, instead of an empty City menu (mobile `AGENTS.md` section 6), with a widget test. Not changed (follow-ups if wanted): the sheet's `try/catch` in the widget (same pattern as `shared/matches`); a refused Place reported with an empty item name. Open question: an address not found is pinned at the city centre without saying so (same as the web's `PlaceForm`). On this machine `feat/places-v1` is in the main clone (no worktree). Checks: `gen-l10n` pass; `dart format` on `lib` and `test` pass (on `.` it crashes on a stale local `build/` folder, not the code); `flutter analyze` 18 infos, all already on `staging`; feature isolation pass; `flutter test` 2,289 passed (rmValdez, 2026-12-08).
 - **Next steps:**
-  1. Merge PR mobile#586 (manual). Review fix committed as `f825a2d` and pushed to `feat/places-v1`; CI `build_and_test` passed on it (run 47977370446) (rmValdez, 2026-12-08). mobile#533 stays open if it asks for more than v1. The 2026-12-07 release ([mobile#588](https://github.com/FORHU/fox-passport-republic-mobile/pull/588), merged) went out without it, so it ships in the next `staging` → `main` release.
-  2. Try it on a phone or emulator (add a place with the device pin; Event Studio Venue or place).
-  3. Remove the worktree `_wt-places-mobile` on the other machine after the merge.
+  1. Try it on a phone (add a place with the device pin; Event Studio Venue or place); ships in the next `staging` → `main` release.
+  2. Remove the worktree `_wt-places-mobile` on the other machine.
 - **Working branches:** library: `docs/rmValdez-foxpassport-workspace`; `fox-passport-republic-mobile`: `feat/places-v1` (`f825a2d`, pushed, clean; this machine: main clone); PR mobile#586 open.
 - **PR mode:** `auto` (visibility: `ready`, from the project README)
-- **Issues:** `fox-passport-republic-mobile#533` (https://github.com/FORHU/fox-passport-republic-mobile/issues/533), board status `In progress`. Epic api#517; web counterpart app#444 (PR app#491).
+- **Issues:** `fox-passport-republic-mobile#533` (https://github.com/FORHU/fox-passport-republic-mobile/issues/533), closed (merged to staging). Epic api#517; web counterpart app#444 (PR app#491).
 - **Blockers and open questions:** none.
-- **Last verified:** 2026-12-08
+- **Last verified:** 2026-12-09
 
 ## Objective
 
