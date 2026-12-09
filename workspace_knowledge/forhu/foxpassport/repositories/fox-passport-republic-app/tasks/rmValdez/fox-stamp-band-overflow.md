@@ -1,9 +1,9 @@
 ---
 title: Fox stamp band overflow on the web (app#495)
-status: active     # active until State is done, then archived
-updated: 2026-12-08
+status: archived     # active until State is done, then archived
+updated: 2026-12-09
 created_by: rmValdez
-updated_by: []
+updated_by: [rmValdez]
 owner: rmValdez
 ---
 
@@ -11,19 +11,18 @@ owner: rmValdez
 
 ## Status and resume point
 
-- **State:** in progress (PR app#496 open to `staging`, awaiting CI and review)
+- **State:** done (app#496 merged into `staging` 2026-12-09; app#495 closed)
 - **Done so far:**
   - Found on dev (`/user/regular`, signed out): long names clipped at both ends of the band; cause: `fitFontSize` assumed Arial Narrow; Chromium on Windows draws weight 800 in Arial Black (A 0.778, M 0.944, W 1.0 em, measured). Issue app#495 created, board `In progress` (rmValdez, 2026-12-08).
   - Fix on `fix/fox-stamp-band-overflow` from `staging` `5c01d95`: per-character widest-font width table, letter spacing counted, 4% safety; see [architecture](../../deliverables/rmValdez/2026-12-08-fox-stamp-band-overflow/architecture.md). Real component rendered in Chromium: all 10 test names inside the band, including 16 W's and a 56-letter name (squeezed) (rmValdez, 2026-12-08).
   - Committed `721f0bb`, pushed, [PR app#496](https://github.com/FORHU/fox-passport-republic-app/pull/496) to `staging` (`Closes #495`) (rmValdez, 2026-12-08).
 - **Next steps:**
-  1. Owner review and merge PR app#496 (manual); CI `Lint, Build & Test` passed (run 47981830376, 2026-12-08).
-  2. Check stamps on dev after the next release.
+  1. Check stamps on dev after the next release.
 - **Working branches:** library: `docs/rmValdez-foxpassport-workspace`; `fox-passport-republic-app`: `fix/fox-stamp-band-overflow` (`721f0bb`, pushed, clean); PR app#496 open.
 - **PR mode:** `auto` (visibility: `ready`, from the project README)
-- **Issues:** `fox-passport-republic-app#495` (https://github.com/FORHU/fox-passport-republic-app/issues/495), board status `In progress`. Related: api#622 (Place stamps on public profiles), parent task [fox-stamp](../../../../tasks/rmValdez/fox-stamp.md).
+- **Issues:** `fox-passport-republic-app#495` (https://github.com/FORHU/fox-passport-republic-app/issues/495), closed (merged to staging). Related: api#622 (Place stamps on public profiles), parent task [fox-stamp](../../../../tasks/rmValdez/fox-stamp.md).
 - **Blockers and open questions:** none.
-- **Last verified:** 2026-12-08
+- **Last verified:** 2026-12-09
 
 ## Objective
 

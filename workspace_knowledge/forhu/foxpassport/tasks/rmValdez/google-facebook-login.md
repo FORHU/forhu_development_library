@@ -1,9 +1,9 @@
 ---
 title: Google and Facebook login
 status: active
-updated: 2026-12-08
+updated: 2026-12-09
 created_by: rmValdez
-updated_by: []
+updated_by: [rmValdez]
 owner: rmValdez
 ---
 
@@ -11,19 +11,20 @@ owner: rmValdez
 
 ## Status and resume point
 
-- **State:** in progress (taken over from `Luwijiiiiiiii` on 2026-12-08; Google sign-in done, Facebook sign-in needs fresh implementation)
+- **State:** in progress (Facebook sign-in already on `staging` and configured on dev; last gap app#297 in PR app#505)
 - **Done so far:**
   - Google sign-in linking & email-verification fixes merged (`api#329`, `app#294`, `mobile#417`) and Google sign-in reported working on web and Android; uncommitted Facebook work was discarded on 2026-11-14. Full history in [Luwijiiiiiiii/google-facebook-login.md](../Luwijiiiiiiii/google-facebook-login.md). (Luwijiiiiiiii, 2026-11-20)
   - Task taken over by `rmValdez`. (rmValdez, 2026-12-08)
+  - Checked 2026-12-09: Facebook sign-in is already implemented on `staging` (API Better Auth provider; dev answers with an OAuth URL for the login app; desktop web buttons; `/auth/facebook/callback`; mobile browser flow, native SDK off via `FACEBOOK_NATIVE=false`). No fresh implementation needed. Only gap: phone-width web page, done in [narrow-screen-facebook-sign-in](../../repositories/fox-passport-republic-app/tasks/rmValdez/narrow-screen-facebook-sign-in.md), PR app#505 (rmValdez, 2026-12-09).
 - **Next steps:**
-  1. Confirm Meta Developer app credentials (`FACEBOOK_APP_ID`, `FACEBOOK_CLIENT_TOKEN`, redirect URIs) and verify whether Facebook login is still in scope for launch.
-  2. Re-implement Facebook sign-in cleanly from `origin/staging` across web (`app#297` narrow-screen social buttons), mobile Android (`build.gradle.kts` / `AndroidManifest.xml`), and API token-verification spec (`tests/auth.facebook-token.spec.ts`), using the implementation notes in `Luwijiiiiiiii`'s prior record.
-  3. Test Google and Facebook sign-in end-to-end on `dev.foxpassport.com` and an Android device.
-- **Working branches:** library: `docs/rmValdez-foxpassport-workspace`; `fox-passport-republic-api`, `fox-passport-republic-app`, `fox-passport-republic-mobile`: clean on `staging`.
+  1. Merge PR app#505 (manual).
+  2. With a real Facebook account: sign in (and cancel) on dev.foxpassport.com, desktop and phone width, and in the mobile app (browser flow).
+  3. Optional, only if wanted: native Facebook SDK on mobile (`FACEBOOK_NATIVE=true` needs `FACEBOOK_CLIENT_TOKEN` from the login app in `AndroidManifest.xml` / `Info.plist`); browser flow works without it.
+- **Working branches:** library: `docs/rmValdez-foxpassport-workspace`; `fox-passport-republic-app`: `fix/narrow-screen-facebook-sign-in` (PR app#505).
 - **PR mode:** `auto` (visibility: `ready`, from project README)
-- **Issues:** `fox-passport-republic-app#297` (narrow-screen web Facebook button).
-- **Blockers and open questions:** Meta app admin credentials / `FACEBOOK_CLIENT_TOKEN` needed for end-to-end Facebook device testing.
-- **Last verified:** 2026-12-08
+- **Issues:** `fox-passport-republic-app#297` (narrow-screen web Facebook button), board `In progress`.
+- **Blockers and open questions:** none for the browser flow (dev is configured). Native SDK needs the login app's client token.
+- **Last verified:** 2026-12-09
 
 ## Objective
 

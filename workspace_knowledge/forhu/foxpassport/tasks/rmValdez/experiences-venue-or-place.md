@@ -1,7 +1,7 @@
 ---
 title: Experiences at a Venue or a Place (epic api#517)
 status: active     # active until State is done, then archived
-updated: 2026-12-08
+updated: 2026-12-09
 created_by: rmValdez
 updated_by: [rmValdez]
 owner: rmValdez
@@ -11,7 +11,7 @@ owner: rmValdez
 
 ## Status and resume point
 
-- **State:** in progress (phases 0–3 on `main` (api#558); phase 4 API done: api#525, #587, #607, #602, and the match-request roles in api#608 (PR #613); phase 5 done: organizer migration api#614/PR #615 (2026-12-04); phase 6 match requests done on web (app#445, PR app#485) and mobile (mobile#534, PR mobile#584, merged 2026-12-07, released in mobile#588); Places v1 web merged (PR app#491), mobile PR mobile#586 open; next: merge mobile#586, then phase 7 validation)
+- **State:** in progress (phases 0–3 on `main` (api#558); phase 4 API done: api#525, #587, #607, #602, and the match-request roles in api#608 (PR #613); phase 5 done: organizer migration api#614/PR #615 (2026-12-04); phase 6 match requests done on web (app#445, PR app#485) and mobile (mobile#534, PR mobile#584, merged 2026-12-07, released in mobile#588); Places v1 merged on web (PR app#491) and mobile (PR mobile#586, 2026-12-09); next: phase 7 validation after the next release)
 - **Done so far:**
   - Product decisions recorded and architecture approved (rmValdez, 2026-11-26): [requirements](../../requirements/places-match-requests-stamps.md), [architecture](../../deliverables/rmValdez/2026-11-26-places-and-match-requests/architecture.md).
   - Phase 0: `CONTEXT.md` (api#513, corrected by api#516); venue deletion protection (api#509 merged; api#515 makes the stamp venue optional again); both migrations applied to the local and shared staging databases; epic api#517 and 14 issues created (rmValdez, 2026-11-26).
@@ -34,7 +34,7 @@ owner: rmValdez
   - Payment paths tested with throwaway integration tests (real handlers, Stripe mocked; deleted after): normal bookings (`POST /bookings` with its pending payment) get lines approved and a stamp in every order of webhook and `/confirm`; central event checkout leaves the booking `pending` (no check-in, no stamp); a payment without a pending payment confirms the booking but leaves lines `pending`. api#525 Pay changed to make the pending payment `POST /bookings` makes (all lines approved on payment; unpaid → payment expires, booking cancelled, sweep ends the request), committed `6ddf0cc`, pushed to PR #560, CI passing; checks 3603/3603. Filed api#562 (event checkout doesn't confirm the booking, M) and api#563 (legacy match payments don't approve lines, S), both `bug`, assigned rmValdez, board `To-Do`, priority High in the body. eyyannnn's #559/PR #561 covers neither, but changes `PaymentSvc.createPaymentIntent` to `(data, viewer)`: merge #561 first, then update #560 (rmValdez, 2026-12-02).
   - rmValdez asked to merge every open PR to see the combined state: merged api#561, then updated #560 to `createPaymentIntent(data, viewer)` (server-computed amount; test expects the viewer), `25037fe`, CI passing, merged; also api#557, #564, #565, app#451–#454, mobile#566, #567 (CI passing on each). Combined `staging`: API 3760/3760 (the test database needed the 5 new migrations), mobile CI passing; app CI failed on a test-only clash of #451 and #453 (`MatchConfig` query without a provider), fixed in app#455 (merged). api#525 closed (merged to staging), board `Dev - Done`. Double charge re-tested: confirmed both ways (PaymentIntent then event checkout, and the reverse); repeated and concurrent checkouts reuse one invoice; webhook redelivery adds no payment. #562 retitled and extended (rmValdez, 2026-12-02).
 - **Next steps:**
-  1. Review and merge Places v1 on mobile, PR mobile#586 (CI passing, mergeable; [task](../../repositories/fox-passport-republic-mobile/tasks/rmValdez/places-v1.md)). app#444 and mobile#533 stay open if they ask for more than v1.
+  1. Done 2026-12-09: Places v1 on mobile merged, PR mobile#586 ([task](../../repositories/fox-passport-republic-mobile/tasks/rmValdez/places-v1.md)). mobile#533 stays open for the rest of the epic.
   2. Phase 7 per the [plan](../../deliverables/rmValdez/2026-11-26-places-and-match-requests/deliverables.md): on dev.foxpassport.com, one Venue event and one Place event booked, checked in, stamped; one match request through Mayor, quotation and payment.
   3. Open product question: own ideas with an Event Foxer who has no services or gear can't be quoted.
   (Done 2026-12-07, checked 2026-12-08: mobile#534 moved to `/v1/match-requests` in PR mobile#584, merged to `staging` 04:31 UTC, issue closed, released to `main` in mobile#588. api#526 closed. api#527 open, Luwijiiiiiiii's [task](../Luwijiiiiiiii/coordinator-provider-specialty.md).)
@@ -42,7 +42,7 @@ owner: rmValdez
 - **PR mode:** `auto` (visibility: `ready`, from the project README)
 - **Issues:** epic `fox-passport-republic-api#517` (https://github.com/FORHU/fox-passport-republic-api/issues/517) and children api#518–#521 closed (merged to staging, `Merged at staging`); api#522 closed (merged to staging, `Dev - Done`); api#523, api#524 closed (merged to staging, `Dev - Done`); api#525 closed (merged to staging), `Dev - Done`; api#562, api#563 `To-Do` (in [payment-settlement](payment-settlement.md)); api#526, app#445, mobile#534 closed; api#527, app#444, mobile#533 open (checked 2026-12-08).
 - **Blockers and open questions:** none.
-- **Last verified:** 2026-12-08
+- **Last verified:** 2026-12-09
 
 ## Objective
 
