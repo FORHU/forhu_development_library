@@ -18,7 +18,7 @@ owner: rmValdez
   - Web: Withdraw button with confirmation and end date in Creator dashboard → Partnerships. type-check, validate passed; lint 0 errors (86 warnings, as staging); `pnpm test` 247 files / 1,829 tests passed; build skipped (UI only, CI runs it) (rmValdez, 2026-12-09).
 - **Next steps:**
   1. Done: owner merged api#633 and app#512 to staging (2026-12-09). API full `pnpm test` passed: 299 files / 4,094 tests.
-  2. After the next release (tracked in the Experiences task's dev re-check): withdraw a test share on dev; check the notification and end date.
+  2. Done on dev 2026-12-09 after release api#639: `investor@example.com` offered Grand Palace Hall a 10% venue_equity share (`2b0cbf42-…`); withdraw before acceptance: investor 403, Mayor 400; Mayor accepted; investor and a Citizen 403; Mayor withdrew 200 (`shareEndsAt` 2027-01-08, withdrawal + 30 days); again 409; investor notified ("Revenue share withdrawn … ends on January 8, 2027: bookings paid before then still pay your share") (rmValdez, 2026-12-09).
 - **Working branches:** library: `docs/rmValdez-foxpassport-workspace`; `fox-passport-republic-api` and `fox-passport-republic-app`: `feat/revenue-share-withdrawal`.
 - **PR mode:** `auto` (visibility: `ready`, from the project README)
 - **Issues:** `fox-passport-republic-api#630` (https://github.com/FORHU/fox-passport-republic-api/issues/630), closed (merged to staging), board `Dev - Done`. Part of `api#537`.
