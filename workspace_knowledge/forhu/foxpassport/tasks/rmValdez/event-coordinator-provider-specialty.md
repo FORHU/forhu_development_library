@@ -1,17 +1,17 @@
 ---
 title: Event Coordinator becomes a Provider specialty (api#527), and the partner roles proposal
-status: active     # active until State is done, then archived
-updated: 2026-12-01
+status: archived
+updated: 2026-12-08
 created_by: rmValdez
 updated_by: [rmValdez]
-owner: Luwijiiiiiiii     # Luigi's task (rmValdez, 2026-12-01)
+owner: rmValdez
 ---
 
 # Event Coordinator becomes a Provider specialty (api#527), and the partner roles proposal
 
 ## Status and resume point
 
-- **State:** planned (not started)
+- **State:** done (shipped by Luwijiiiiiiii in [api#564](https://github.com/FORHU/fox-passport-republic-api/pull/564) `f0ccee9b`, [app#454](https://github.com/FORHU/fox-passport-republic-app/pull/454) `caae7927`, and [mobile#567](https://github.com/FORHU/fox-passport-republic-mobile/pull/567), merged to `staging` 2026-12-02; remaining `api#537` follow-ups taken over by `rmValdez` in [api-flow-suggestions-followups.md](../../repositories/fox-passport-republic-api/tasks/rmValdez/api-flow-suggestions-followups.md)) (rmValdez, 2026-12-08)
 - **Owner:** Luwijiiiiiiii (Luigi); rmValdez confirmed it is their task on 2026-12-01, and api#527 is assigned to them. The notes below are rmValdez's research, kept for them. To keep the record in your own folder, create it in `tasks/Luwijiiiiiiii/` and mark this one `deprecated`.
 - **Done so far:**
   - Decision exists, build doesn't: Event Coordinator as a Provider specialty was approved on 2026-11-26 (Option C, api `CONTEXT.md` line 58), but on `staging` it is still its own `organizer` RoleType (`prisma/schema/common.prisma`: `venueFoxer`, `eventFoxer`, `investor`, `organizer`, `providerFoxer`). `event_coordinators` exists only as a `ServiceCategory` value (`prisma/schema/catalog.prisma`), grants no permissions and isn't used in `src/` (rmValdez, 2026-11-27).
