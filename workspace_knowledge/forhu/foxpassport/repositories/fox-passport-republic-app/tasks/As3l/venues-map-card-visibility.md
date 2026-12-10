@@ -1,9 +1,9 @@
 ---
 title: Venues Map detail card hidden behind bottom nav
-status: active
-updated: 2026-10-30
+status: archived
+updated: 2026-12-10
 created_by: As3l
-updated_by: [As3l]
+updated_by: [As3l, rmValdez]
 owner: As3l
 ---
 
@@ -11,7 +11,7 @@ owner: As3l
 
 ## Status and resume point
 
-- **State:** in progress
+- **State:** done (merged into `staging`: `app#202` (2026-10-30); archived by rmValdez, 2026-12-10)
 - **Done so far:** Created issue #201 and set it to In progress on board 29; branched `fix/visual-bugs` from `origin/staging`; added bottom-nav clearance and card positioning/max-height in `VenuesMapPageClient.tsx`; lint passed (As3l, 2026-10-30)
 - **Done so far (2):** `/creator-dashboard/assets`: the status pills on asset cards were painting over the "All Status" filter menu and the header's More menu (pill wrapper `z-50`). It is now `z-10`, rising to `z-40` only while that pill's menu is open (`has-[[aria-expanded=true]]`), and `StatusBadge` sets `aria-expanded`. Lint passed; no type errors in `src/` (As3l, 2026-10-30)
 - **Done so far (3):** `/creator-dashboard` below `lg` (`MobileCreatorHome`) now matches desktop. It uses the same gradient background (shared `CREATOR_DASHBOARD_BG` in `features/dashboard/components/dashboardBackground.ts`, also used by `HostDashboardClient`) and `font-body antialiased`. Top padding is `pt-20 sm:pt-32` so the header (`sm:top-6 sm:h-18`) no longer covers the greeting. "Take the tour" moved from above the guide card (negative margin) to the greeting row via a new `tourButton` slot. Validate and lint passed; no type errors in `src/` (As3l, 2026-10-30)
@@ -21,7 +21,7 @@ owner: As3l
 - **Working branches:** library: `docs/foxpassport-workspace` (pull request: none for this task); `fox-passport-republic-app`: `fix/visual-bugs`, pushed, clean, PR #202 merged into `staging`
 - **Issues:** `fox-passport-republic-app#201` (https://github.com/FORHU/fox-passport-republic-app/issues/201), closed (merged to staging), board status `Dev - Done`
 - **Blockers and open questions:** none
-- **Last verified:** 2026-10-30
+- **Last verified:** 2026-12-10
 
 ## Objective
 

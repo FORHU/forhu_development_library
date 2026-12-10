@@ -1,9 +1,9 @@
 ---
 title: Loading states, no wrong content while data loads, and a shared skeleton
-status: active
-updated: 2026-11-10
+status: archived
+updated: 2026-12-10
 created_by: As3l
-updated_by: []
+updated_by: [rmValdez]
 owner: As3l
 ---
 
@@ -11,7 +11,7 @@ owner: As3l
 
 ## Status and resume point
 
-- **State:** in progress
+- **State:** done (merged into `staging`: `app#272` (2026-11-10); archived by rmValdez, 2026-12-10)
 - **Done so far:** audited the loading state of all 95 routes in `src/app`, following each page into the components it renders (As3l, 2026-11-10). Created the issue and put it on board #29 as In progress / L; created the branch from `origin/staging` at `6f7399c3` (As3l, 2026-11-10)
   Phase 0: `Skeleton`, `SkeletonGroup`, `SkeletonRows` (`ui/skeleton.tsx`) and `Spinner` (`ui/spinner.tsx`), 5 tests. Phase 1: all 13 fixes under **Requirements**; 12 new tests (`src/__tests__/ui/loadingStates.test.tsx`, one in `CreateInvestmentWizard.test.tsx`). validate, type-check, lint (0 errors), 840 tests and build pass (As3l, 2026-11-10)
   Code review: no blockers. Fixed formatting that prettier would flag in 3 files, and redid the `PassportSidebarContent` perks edit as an early return so the file isn't re-indented. All five checks pass again (841 tests). Committed `e20cabfd`, pushed, and opened PR #272 to `staging` at the developer's request (As3l, 2026-11-10)
@@ -22,7 +22,7 @@ owner: As3l
 - **Pull request:** https://github.com/FORHU/fox-passport-republic-app/pull/272, Merged into `staging`; CI `Lint, Build & Test`: pass (3m53s, on `e20cabfd`)
 - **Issues:** `fox-passport-republic-app#271` (https://github.com/FORHU/fox-passport-republic-app/issues/271), board status `Dev - Done`, closed (merged to staging)
 - **Blockers and open questions:** none
-- **Last verified:** 2026-11-10
+- **Last verified:** 2026-12-10
 
 ## Objective
 

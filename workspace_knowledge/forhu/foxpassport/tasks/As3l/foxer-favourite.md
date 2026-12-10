@@ -1,9 +1,9 @@
 ---
 title: Foxer ♥ favourite on /search (app#313)
-status: active
-updated: 2026-11-17
+status: archived
+updated: 2026-12-10
 created_by: As3l
-updated_by: []
+updated_by: [rmValdez]
 owner: As3l
 ---
 
@@ -11,7 +11,7 @@ owner: As3l
 
 ## Status and resume point
 
-- **State:** in progress
+- **State:** done (merged into `staging`: `api#383` (2026-11-17), `app#340` (2026-11-17), `app#339` (2026-11-17); archived by rmValdez, 2026-12-10)
 - **Done so far:** Investigated. The ♥ on Foxer cards (`EventFoxersSection.tsx`) only stopped the click. Favourites accepted only `venue | event`, but the `Favorite` table is generic (`entityId` + `entityType`), so no schema change is needed. Created `fix/foxer-favourite` in app and API with `gh issue develop`, so both branches are linked under #313's Development panel. Moved #313 to In progress. (As3l, 2026-11-17)
 - **Done so far (cont.):** Implemented, uncommitted:
   - **API:** `type: "foxer"` is accepted on add, remove and check, and any other type answers 400. Adding is now idempotent; before, it reused toggle, so a second add removed the favourite. Adding an unknown Foxer id answers 400. The list joins each Foxer's public fields (`id, name, imgId, city, state, roleType`).
@@ -38,7 +38,7 @@ owner: As3l
 - **PR mode:** `manual` for this task (the user reviews first).
 - **Issues:** `fox-passport-republic-app#313` (https://github.com/FORHU/fox-passport-republic-app/issues/313), board status `In progress`.
 - **Blockers and open questions:** none
-- **Last verified:** 2026-11-17
+- **Last verified:** 2026-12-10
 
 ## Objective
 

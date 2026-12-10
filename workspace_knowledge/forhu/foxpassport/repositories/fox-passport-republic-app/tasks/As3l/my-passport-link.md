@@ -1,9 +1,9 @@
 ---
 title: Passport links open your public passport; Citizen Dashboard removed
-status: active
-updated: 2026-11-24
+status: archived
+updated: 2026-12-10
 created_by: As3l
-updated_by: []
+updated_by: [rmValdez]
 owner: As3l
 ---
 
@@ -11,7 +11,7 @@ owner: As3l
 
 ## Status and resume point
 
-- **State:** in progress. The code is complete and CI passes. Waiting on the browser check and owner review.
+- **State:** done (merged into `staging`: `app#413` (2026-11-24); archived by rmValdez, 2026-12-10)
 - **Done so far** (As3l, 2026-11-24):
   1. **My Passport button:** on your own profile, it opens `/user/passport`. Commit `e5b52b96`.
   2. **Passport tab:** the desktop Topbar and mobile bottom nav open `/user/<own id>` instead of `/user`. The label stays "Passport" (the developer's choice). This uses `appNavForUser` in `src/shared/lib/app-nav.ts`. Commit `7ceb3699`.
@@ -42,7 +42,7 @@ owner: As3l
 - **PR mode:** `auto` (visibility: `ready`), from the project README.
 - **Issues:** none. The developer chose not to create one.
 - **Blockers and open questions:** the browser check needs a signed-in account (the developer's).
-- **Last verified:** 2026-11-24
+- **Last verified:** 2026-12-10
 
 ## Objective
 

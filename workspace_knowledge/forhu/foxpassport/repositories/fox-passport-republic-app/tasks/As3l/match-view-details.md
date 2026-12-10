@@ -1,9 +1,9 @@
 ---
 title: Match page View Details dead on Provider cards
-status: active
-updated: 2026-12-01
+status: archived
+updated: 2026-12-10
 created_by: As3l
-updated_by: []
+updated_by: [rmValdez]
 owner: As3l
 ---
 
@@ -11,7 +11,7 @@ owner: As3l
 
 ## Status and resume point
 
-- **State:** in progress
+- **State:** done (merged into `staging`: `app#451` (2026-12-02); archived by rmValdez, 2026-12-10)
 - **Done so far:** found the cause: `openPackageDetails` in `MatchConfig.tsx` returns early for services. Reproduced in a browser: the search card opens `/foxer/<id>`, and **Plan with** opens `/match/<id>` (As3l, 2026-12-01).
 - **Done so far (cont.):** service cards open a details popup; Providers without services show their gear; nothing listed → no card, "Tell <name> your idea"; popup has **See full details** (`/event`, `/booking/service`, `/booking/asset`, `/venues`); "Past Creation" → Package / Service / Gear / Venue; the three stand-in branches merged into one `showOwnItem` helper. New test (4 cases) fails on the old code and passes now; type-check, ESLint and match + search tests pass (As3l, 2026-12-01).
 - **Done so far (cont.):** committed `72ff044f`, pushed, opened [app#451](https://github.com/FORHU/fox-passport-republic-app/pull/451) to `staging` on request (As3l, 2026-12-01).
@@ -21,7 +21,7 @@ owner: As3l
 - **PR mode:** `auto` (visibility: `ready`), inherited from the project README
 - **Issues:** none (the developer chose not to create one)
 - **Blockers and open questions:** none
-- **Last verified:** 2026-12-01
+- **Last verified:** 2026-12-10
 
 ## Objective
 

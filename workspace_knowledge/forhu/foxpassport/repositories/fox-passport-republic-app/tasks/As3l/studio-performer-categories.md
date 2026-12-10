@@ -1,9 +1,9 @@
 ---
 title: Add a Performer gig from the web Studio (app#326)
-status: active
-updated: 2026-11-19
+status: archived
+updated: 2026-12-10
 created_by: As3l
-updated_by: []
+updated_by: [rmValdez]
 owner: As3l
 ---
 
@@ -11,7 +11,7 @@ owner: As3l
 
 ## Status and resume point
 
-- **State:** in progress
+- **State:** done (merged into `staging`: `app#352` (2026-11-19), `app#347` (2026-11-18); archived by rmValdez, 2026-12-10)
 - **Done so far:** Confirmed the cause on `origin/staging`. `useServicesBuilder` always offers `SERVICE_CATEGORIES`; `create-service/page.tsx` ignores `?type=performer`; "Add Gig / Package" opens `create-listing?type=service`. The edit page also turns a performer slug into Other. The dependency app#321 is merged (PR #347). Created `fix/studio-performer-categories` from `origin/staging` at `79429527` and moved #326 to In progress. (As3l, 2026-11-19) Implemented deliverables 1–7, uncommitted: `PERFORMER_SERVICE_CATEGORIES` and `ServiceStudioMode`; `PERFORMER_LABELS` and an optional `labels` prop on the four listing-builder components; `useServicesBuilder({ mode })`; `create-service` reads `?type=performer`; Add Gig and the Performers empty state point at it; the edit page keeps performer slugs and opens a gig in performer mode. The pages choose the labels because `validate` forbids service → asset imports. 6 new tests, all failing against the original hooks. `/code-reviewer`: pass. (As3l, 2026-11-19) At the user's request, committed `7f198544`, pushed, and opened PR #352 to `staging`, assigned to As3l. `Closes #326` didn't link it (`staging` isn't the default branch), so I linked it to #326's Development panel with GraphQL `addCloseIssueReferences`. Verified: `closingIssuesReferences` = [326]. #326 is assigned to As3l. (As3l, 2026-11-19)
 CI `Lint, Build & Test` passed (3m22s). (As3l, 2026-11-19)
 - **Next steps:** 1. Browser check as `servicefoxer@example.com`. 2. Mark done. 3. The lead reviews and merges PR #352 (manual).
@@ -19,7 +19,7 @@ CI `Lint, Build & Test` passed (3m22s). (As3l, 2026-11-19)
 - **PR mode:** `auto` (visibility: `ready`, from the project README)
 - **Issues:** `fox-passport-republic-app#326` (https://github.com/FORHU/fox-passport-republic-app/issues/326), board status `In progress`
 - **Blockers and open questions:** none
-- **Last verified:** 2026-11-19
+- **Last verified:** 2026-12-10
 
 ## Objective
 

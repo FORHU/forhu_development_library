@@ -1,9 +1,9 @@
 ---
 title: Homepage venue count, venue Share and Save buttons
-status: active
-updated: 2026-11-09
+status: archived
+updated: 2026-12-10
 created_by: As3l
-updated_by: []
+updated_by: [rmValdez]
 owner: As3l
 ---
 
@@ -11,7 +11,7 @@ owner: As3l
 
 ## Status and resume point
 
-- **State:** in progress
+- **State:** done (merged into `staging`: `app#250` (2026-11-09); archived by rmValdez, 2026-12-10)
 - **Done so far:** Found the causes and wrote the plan; created issue #249 and the branch (As3l, 2026-11-09). Implemented the hero count (`useVenueCount`), Share (`navigator.share`, then clipboard with a toast), and Save (`useFavorites`, which now accepts `onSuccess`). Added `src/__tests__/ui/venueNavHeader.test.tsx`. Ran `/code-reviewer`: filled the heart icon when saved and hid the icon text from screen readers (As3l, 2026-11-09)
 - Committed the app changes, pushed them, and opened [PR #250](https://github.com/FORHU/fox-passport-republic-app/pull/250) to `staging` (`Closes #249`, not merged) (As3l, 2026-11-09)
 - PR #250 CI "Lint, Build & Test" passed in 3m46s (As3l, 2026-11-09)
@@ -19,7 +19,7 @@ owner: As3l
 - **Working branches:** library: `docs/As3l-foxpassport-workspace` (pull request: none); `fox-passport-republic-app`: `fix/venue-count-share-save` (pushed, working tree clean; PR #250)
 - **Issues:** `fox-passport-republic-app#249` (https://github.com/FORHU/fox-passport-republic-app/issues/249), board status `In progress`
 - **Blockers and open questions:** none
-- **Last verified:** 2026-11-09
+- **Last verified:** 2026-12-10
 
 ## Objective
 

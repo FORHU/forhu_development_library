@@ -1,9 +1,9 @@
 ---
 title: Category creation and editing for administrators (BUG-19)
-status: active
-updated: 2026-11-05
+status: archived
+updated: 2026-12-10
 created_by: As3l
-updated_by: []
+updated_by: [rmValdez]
 owner: As3l
 ---
 
@@ -11,7 +11,7 @@ owner: As3l
 
 ## Status and resume point
 
-- **State:** in progress
+- **State:** done (merged into `staging`: `api#236` (2026-11-05), `app#218` (2026-11-05); archived by rmValdez, 2026-12-10)
 - **Done so far:**
   - Analysed both repos. The root cause is in the API: there is no `Category` Prisma model, so the existing guarded `POST /categories/create` and `PUT /categories/:id` always throw (500). The app's Admin → Categories table is a read-only summary keyed by enum name. (As3l, 2026-11-05)
   - Agreed scope and hierarchy with the developer. Plan approved. (As3l, 2026-11-05)
@@ -57,7 +57,7 @@ owner: As3l
   - `fox-passport-republic-app#135` (https://github.com/FORHU/fox-passport-republic-app/issues/135), board status `In progress`
   - Both have the parent BUG-19.
 - **Blockers and open questions:** none
-- **Last verified:** 2026-11-05
+- **Last verified:** 2026-12-10
 
 ## Objective
 

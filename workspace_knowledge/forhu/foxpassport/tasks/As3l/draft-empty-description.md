@@ -1,9 +1,9 @@
 ---
 title: Gear & Service draft saves with an empty description (app#322)
-status: active
-updated: 2026-11-18
+status: archived
+updated: 2026-12-10
 created_by: As3l
-updated_by: []
+updated_by: [rmValdez]
 owner: As3l
 ---
 
@@ -11,14 +11,14 @@ owner: As3l
 
 ## Status and resume point
 
-- **State:** in progress
+- **State:** done (merged into `staging`: `api#398` (2026-11-18), `app#348` (2026-11-18); archived by rmValdez, 2026-12-10)
 - **Done so far:** Investigated on `origin/staging`. Both builders send `description: " "` on a draft create. The API's create Joi trims that to `""` and refuses it as `.required()`. The services default a missing status to `draft`. The description column is a non-nullable `String`. Photos already follow "required past draft" via `assertListingImages`. Created `fix/draft-empty-description` in api and app from `origin/staging`, and moved #322 to In progress. (As3l, 2026-11-18) Implemented API (`assertListingDescription`, create Joi allows empty, svc default `""` + checks on create and status change) and app (create-draft sends `description: undefined`). Added tests: API `listing-images.spec.ts` (+11) and new `listing.draft-description.spec.ts` (8); app one per builder drafts test (each fails on the old `" "`, passes with the fix). Checks run, see QA outcomes. Code review: pass. (As3l, 2026-11-18) Committed api `7f8dafd` and app `a37c95d9`, pushed, and opened api PR #398 and app PR #348 to `staging`, linked to each other. Both are Open (awaiting review). CI passed: api `Lint, Build & Test` (4m28s) and Vercel; app `Lint, Build & Test` (3m28s). (As3l, 2026-11-18)
 - **Next steps:** 1. Browser check as a Provider (Gear + Service title-only Save Draft; publish without description blocked). 2. Mark done.
 - **Working branches:** library: `docs/As3l-foxpassport-workspace` (pull request: none); `fox-passport-republic-api`: `fix/draft-empty-description` (from `origin/staging` at `95d9578`), pushed; PR https://github.com/FORHU/fox-passport-republic-api/pull/398; `fox-passport-republic-app`: `fix/draft-empty-description` (from `origin/staging` at `29c0b153`), pushed; PR https://github.com/FORHU/fox-passport-republic-app/pull/348. Merge api#398 first, or together with app#348.
 - **PR mode:** `auto` (visibility: `ready`, from the project README)
 - **Issues:** `fox-passport-republic-app#322` (https://github.com/FORHU/fox-passport-republic-app/issues/322), board status `In progress`
 - **Blockers and open questions:** none
-- **Last verified:** 2026-11-18
+- **Last verified:** 2026-12-10
 
 ## Objective
 

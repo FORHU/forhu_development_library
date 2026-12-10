@@ -1,9 +1,9 @@
 ---
 title: User menu — one icon per row; remove My Bookings (app#305, app#311)
-status: active
-updated: 2026-11-17
+status: archived
+updated: 2026-12-10
 created_by: As3l
-updated_by: []
+updated_by: [rmValdez]
 owner: As3l
 ---
 
@@ -11,7 +11,7 @@ owner: As3l
 
 ## Status and resume point
 
-- **State:** in progress
+- **State:** done (merged into `staging`: `app#334` (2026-11-17), `app#333` (2026-11-17); archived by rmValdez, 2026-12-10)
 - **Done so far:** Investigated the overlaps. Created `fix/user-menu-icons` stacked on `fix/republic-sidebar-scroll` (the user's choice) and moved #305 and #311 to In progress. Decided to follow #311: remove My Bookings, keep Bookings in "Go to". (As3l, 2026-11-17)
 - **Done so far (cont.):** Implemented: Trips → `Luggage`, My Public Passport → `IdCard`, Verification → `BadgeCheck`, Partner Foxer Hub → `Handshake`, My Bookings removed. Added `__tests__/ui/userMenuIcons.test.tsx` (3 tests; it renders the real currency and theme switchers so their icons count). Confirmed the uniqueness test fails when a duplicate icon is put back. type-check, ESLint, `pnpm validate` and `pnpm test` (132 files / 918 tests) pass. (As3l, 2026-11-17)
 - **Done so far (cont.):** `/code-reviewer` passed with no blockers. At the user's request, committed `b5a9ed7d`, pushed, and opened stacked PR app#334 (https://github.com/FORHU/fox-passport-republic-app/pull/334) with base `fix/republic-sidebar-scroll`. (As3l, 2026-11-17)
@@ -20,7 +20,7 @@ owner: As3l
 - **PR mode:** `auto` (visibility: `ready`, from the project README). The PR base is `fix/republic-sidebar-scroll`. Retarget it to `staging` once #333 merges.
 - **Issues:** `fox-passport-republic-app#305` (https://github.com/FORHU/fox-passport-republic-app/issues/305) and `#311` (https://github.com/FORHU/fox-passport-republic-app/issues/311), board status `In progress`
 - **Blockers and open questions:** none
-- **Last verified:** 2026-11-17
+- **Last verified:** 2026-12-10
 
 ## Objective
 

@@ -1,9 +1,9 @@
 ---
 title: API Flow Suggestions (api#537) - owner consent, Investor is a Provider, funding requests
-status: active     # active until State is done, then archived
-updated: 2026-12-02
+status: archived     # active until State is done, then archived
+updated: 2026-12-10
 created_by: Luwijiiiiiiii
-updated_by: []
+updated_by: [rmValdez]
 owner: Luwijiiiiiiii
 ---
 
@@ -11,7 +11,7 @@ owner: Luwijiiiiiiii
 
 ## Status and resume point
 
-- **State:** in progress: phases 1, 2, 4 (and 3 via #527) in PR FORHU/fox-passport-republic-api#564 to `staging`, CI green, board `Dev - Done`; epic stays open for follow-ups (Luwijiiiiiiii, 2026-12-02)
+- **State:** done (Phases 1–4 merged into `staging` via `api#564`, `app#454`, `mobile#567` on 2026-12-02; follow-ups handed over to `rmValdez` in `tasks/rmValdez/api-flow-suggestions-followups.md`; archived by rmValdez, 2026-12-10)
 - **Done so far:**
   - Proposal studied and checked in code; epic api#537 created (board In progress, Size XL); decisions recorded: option B, Investor needs Provider first, block new Investor + Venue/Event Foxer mixes only, revenue shares pause until the owner accepts, funding requests open to every Investor (Luwijiiiiiiii, 2026-12-01).
   - Phase 1, owner consent: `ownerAcceptedAt`/`ownerAcceptedById`, `resolveInvestorSplit` counts only accepted investments, `GET /v1/investments/incoming`, `PATCH /:id/accept|decline`, proposals carry `revenueSharePercent` (Luwijiiiiiiii, 2026-12-01).
@@ -29,7 +29,7 @@ owner: Luwijiiiiiiii
 - **PR mode:** `auto` (visibility: `ready`; inherits from the project README)
 - **Issues:** `fox-passport-republic-api#537` (https://github.com/FORHU/fox-passport-republic-api/issues/537), board status `Dev - Done` (2026-12-02), open for follow-ups
 - **Blockers and open questions:** existing revenue shares stop paying until owners accept, and owners have no screen yet.
-- **Last verified:** 2026-12-02
+- **Last verified:** 2026-12-10
 
 ## Objective
 

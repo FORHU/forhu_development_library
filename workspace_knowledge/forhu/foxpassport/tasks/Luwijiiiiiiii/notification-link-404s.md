@@ -1,9 +1,9 @@
 ---
 title: Notification links that open the 404 page (app#383)
-status: active
-updated: 2026-11-24
+status: archived
+updated: 2026-12-10
 created_by: Luwijiiiiiiii
-updated_by: []
+updated_by: [rmValdez]
 owner: Luwijiiiiiiii
 ---
 
@@ -11,7 +11,7 @@ owner: Luwijiiiiiiii
 
 ## Status and resume point
 
-- **State:** in progress
+- **State:** done (PRs `fox-passport-republic-api#471` and `fox-passport-republic-app#420` merged into `staging` 2026-11-24; issue `app#383` closed; archived by rmValdez, 2026-12-10)
 - **Done so far:** issue `fox-passport-republic-app#383` confirmed and moved to board `In progress`; branches `fix/notification-link-404s` created from `origin/staging` in app (`445e9df7`) and api (`194a73a`); root cause traced from the QA screenshot to notification links (API writes `/bookings/{id}`, `/partnerships/{id}`, `/invoices/{id}`; the app has none of them); deliverables package written (Luwijiiiiiiii, 2026-11-24)
 - **Done so far (cont.):** Phase 1 checked: mobile `notification_route.dart` already maps both `/booking/<id>` and `/bookings/<id>`, so no mobile risk; one API spec asserts the old link (`tests/booking-host-decline.spec.ts:133`, expects `/bookings/b1`) and must change with the code (Luwijiiiiiiii, 2026-11-24)
 - **Done so far (cont.):** owner confirmed the two destination calls (partnership to the dashboard; legacy invoice link opens nothing). API: helper `src/utils/notification-links.ts` and all 10 call sites, `tests/notification-links.spec.ts`, two specs updated for the new link. App: `notificationLink.ts` repairs `/bookings/`, `/host/bookings/`, `/partnerships/`, `/invoices/`; `/bookings/:id` redirect in `next.config.mjs`; 7 new tests. Checks run (see QA outcomes); changes are uncommitted in both clones (Luwijiiiiiiii, 2026-11-24)
@@ -22,7 +22,7 @@ owner: Luwijiiiiiiii
 - **PR mode:** `auto` (visibility: `ready`; project README default)
 - **Issues:** `fox-passport-republic-app#383` (https://github.com/FORHU/fox-passport-republic-app/issues/383), board status `In progress`
 - **Blockers and open questions:** none. Open for the owner: legacy `/invoices/{id}` notifications open nothing (no destination can be inferred); no 404 was found on Venue, Gear or Service detail routes, so a concrete failing listing URL from QA would be needed to extend scope.
-- **Last verified:** 2026-11-24
+- **Last verified:** 2026-12-10
 
 ## Objective
 

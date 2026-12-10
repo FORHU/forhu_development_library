@@ -1,9 +1,9 @@
 ---
 title: BUG-26 — Admin navigation, data consistency, and citizen search
-status: active
-updated: 2026-11-05
+status: archived
+updated: 2026-12-10
 created_by: As3l
-updated_by: []
+updated_by: [rmValdez]
 owner: As3l
 ---
 
@@ -11,7 +11,7 @@ owner: As3l
 
 ## Status and resume point
 
-- **State:** in progress
+- **State:** done (merged into `staging`: `app#224` (2026-11-05), `api#244` (2026-11-05); archived by rmValdez, 2026-12-10)
 - **Done so far:**
   - Root causes found and plan agreed (As3l, 2026-11-05)
   - Task branches created from `origin/staging`; #140 and #171 moved to `In progress` (As3l, 2026-11-05)
@@ -52,7 +52,7 @@ owner: As3l
   - `fox-passport-republic-app#140` (https://github.com/FORHU/fox-passport-republic-app/issues/140), `In progress`
   - `fox-passport-republic-api#171` (https://github.com/FORHU/fox-passport-republic-api/issues/171), `In progress`, assigned to eyyannnn
 - **Blockers and open questions:** The API DB tests are blocked: there is no `.env.test.local`, and the fallback `foxpassportrepublic_test` schema is out of date.
-- **Last verified:** 2026-11-05
+- **Last verified:** 2026-12-10
 
 ## Objective
 

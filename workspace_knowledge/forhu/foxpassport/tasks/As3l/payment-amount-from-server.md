@@ -1,9 +1,9 @@
 ---
 title: Web checkout pays what the booking is due (after api#561)
-status: active
-updated: 2026-12-04
+status: archived
+updated: 2026-12-10
 created_by: As3l
-updated_by: []
+updated_by: [rmValdez]
 owner: As3l
 ---
 
@@ -11,7 +11,7 @@ owner: As3l
 
 ## Status and resume point
 
-- **State:** in progress
+- **State:** done (merged into `staging`: `api#612` (2026-12-04), `app#481` (2026-12-04); archived by rmValdez, 2026-12-10)
 - **Done so far:**
   - Checked that api#561 is merged to `staging` (2026-12-02) and that the web isn't updated yet. Found that the API exposes no amount-due data the web can rely on. Plan approved: a small API change, then the web (As3l, 2026-12-04).
   - Created the branches and the deliverables package (As3l, 2026-12-04).
@@ -35,7 +35,7 @@ owner: As3l
 - **PR mode:** `auto` (visibility: `ready`), inherited from the project README
 - **Issues:** none; the developer chose not to create one. Follows api#559 / api#561.
 - **Blockers and open questions:** none
-- **Last verified:** 2026-12-04
+- **Last verified:** 2026-12-10
 
 ## Objective
 

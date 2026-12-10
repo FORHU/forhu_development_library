@@ -1,9 +1,9 @@
 ---
 title: Account settings button on your own passport profile (app#312)
-status: active
-updated: 2026-11-17
+status: archived
+updated: 2026-12-10
 created_by: As3l
-updated_by: []
+updated_by: [rmValdez]
 owner: As3l
 ---
 
@@ -11,7 +11,7 @@ owner: As3l
 
 ## Status and resume point
 
-- **State:** in progress, waiting for the user's code review
+- **State:** done (merged into `staging`: `app#339` (2026-11-17), `app#338` (2026-11-17); archived by rmValdez, 2026-12-10)
 - **Done so far:**
   - Investigated: the `isMe` CTA in `PublicCitizenProfileView.tsx` was a single "My Dashboard" link to `/user` with the `manage_accounts` icon. There was no link to settings.
   - Created `fix/profile-account-settings-button` from `fix/wishlists-default-header` with `gh issue develop`, so it is linked under #312's Development panel. Moved #312 to In progress.
@@ -30,7 +30,7 @@ owner: As3l
 - **PR mode:** `manual` for this task (the user reviews first; no PR yet).
 - **Issues:** `fox-passport-republic-app#312` (https://github.com/FORHU/fox-passport-republic-app/issues/312), board status `In progress`.
 - **Blockers and open questions:** none
-- **Last verified:** 2026-11-17
+- **Last verified:** 2026-12-10
 
 ## Objective
 

@@ -1,9 +1,9 @@
 ---
 title: Listing card contrast
-status: active
-updated: 2026-11-21
+status: archived
+updated: 2026-12-10
 created_by: As3l
-updated_by: []
+updated_by: [rmValdez]
 owner: As3l
 ---
 
@@ -11,14 +11,14 @@ owner: As3l
 
 ## Status and resume point
 
-- **State:** in progress
+- **State:** done (merged into `staging`: `app#387` (2026-11-23), `app#374` (2026-11-23); archived by rmValdez, 2026-12-10)
 - **Done so far:** Branch created from `origin/staging` (`b46c6fd3`). Deliverables package written. Listing tokens, `categoryBadgeStyle()`, map page and the `/packages`, `/wishlists` and `/search` cards implemented, with tests. Checks run. Visual check passed in both themes on `/venues/map`, `/packages` and `/search` (Foxers, Gear). `/code-reviewer` passed. Committed `a7561222`, PR [app#387](https://github.com/FORHU/fox-passport-republic-app/pull/387) opened to `staging`, linked to #376, CI `Lint, Build & Test` passed (2m46s). Before/after screenshots: private artifact https://claude.ai/artifact/TymEdbFMTaXp7MW5f1jVu6 (As3l, 2026-11-21)
 - **Next steps:** signed-in visual check of `/wishlists` → mark done → library integration
 - **Working branches:** library: `docs/As3l-foxpassport-workspace` (pull request: none); `fox-passport-republic-app`: `fix/listing-card-contrast` (pushed; PR #387)
 - **PR mode:** `auto` (visibility: `ready`), from the project README
 - **Issues:** `fox-passport-republic-app#376` (https://github.com/FORHU/fox-passport-republic-app/issues/376), board status `In progress`
 - **Blockers and open questions:** none
-- **Last verified:** 2026-11-21
+- **Last verified:** 2026-12-10
 
 ## Objective
 
