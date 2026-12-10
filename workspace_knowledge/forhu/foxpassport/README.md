@@ -1,7 +1,7 @@
 ---
 title: FoxPassport
 status: active
-updated: 2026-12-09
+updated: 2026-12-11
 updated_by: [As3l, averie-gaspar, eyyannnn, Luwijiiiiiiii, rmValdez, Justieean]
 ---
 
@@ -26,6 +26,7 @@ Single-repository guides, test commands, and quirks live in each repository's `R
 
 - **Board:** `FORHU` project `29` ("FoxPassport"), https://github.com/orgs/FORHU/projects/29. Linked to all four repositories.
 - **Status mapping:** planned → `To-Do`; in progress → `In progress`; done → `Dev - Done`. Other statuses managed manually.
+- **`Done` column** (added 2026-12-10 by rmValdez): closed issues that were left in `Dev - Done`, `Merged at staging`, `To QA` or `QA Backlogs` (229) were moved there; `QA Verified` and `Rejected` were left as they were. New work still follows the mapping above.
 - **Default repository:** repository where code changes belong.
 
 ## Team

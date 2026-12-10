@@ -1,7 +1,7 @@
 ---
 title: Independent Software Engineering Audit & Meeting Notes Triage
 status: active
-updated: 2026-12-10
+updated: 2026-12-11
 created_by: rmValdez
 updated_by: [rmValdez]
 owner: rmValdez
@@ -11,7 +11,7 @@ owner: rmValdez
 
 ## Status and resume point
 
-- **State:** in progress (audit report complete; the 10 Critical findings re-verified on `staging` 2026-12-10, see below; waiting for the owner to pick which fix track to start)
+- **State:** in progress (audit complete; fixed on `staging`: INT-01 to INT-05, SEC-01, SEC-02, SEC-05, DB-01, DB-02; open: SEC-03 api#679 (needs a dev private bucket), SEC-04 api#680/app#536 (Provider fields decision), DB-03 api#684 (anonymisation rules))
 - **IDE:** Claude Code owns this task and its fix tracks; Antigravity owns the As3l/Luwijiiiiiiii takeover ([ide-work-split](ide-work-split.md)).
 - **Done so far:**
   - Completed a strictly read-only, independent 13-section software engineering audit across all four repositories (`fox-passport-republic-api`, `fox-passport-republic-app`, `fox-passport-republic-mobile`, `fox-passport-republic-partners-app`), approved requirements, and 16 ADRs. Saved to [`audit-report.md`](../../deliverables/rmValdez/2026-12-10-independent-engineering-audit/audit-report.md).
@@ -21,7 +21,7 @@ owner: rmValdez
     - **Open / blocked on decisions:** `api#653` (replacement providers within venue radius), `api#654` (citizen custom-event specific-provider request fee), `app#526` (distinct calendar colour per role — ready to build), `api#655` (low-priority finance/market-price/AI file check; code-level finance audit already covered in the audit report), and clarification on whether Provider application "tags" means existing specialties or new free-form tags.
 - **Next steps:**
   1. Owner chooses which Phase 0 audit release-blocker track to authorize first. Each track becomes its own task record and GitHub issue, worked in Claude Code:
-     - **Financial & Settlement (`INT-01`–`INT-05`)**: payout status filter, Checkout-paid refund query, Asset/Service webhook settlement, USD/PHP currency default mismatch, and refund lock/idempotency. `INT-01` (owner's pick, 2026-12-10): api#660, [task](../../repositories/fox-passport-republic-api/tasks/rmValdez/payout-skip-unpaid-lines.md). `INT-01` merged to `staging` (api#661). `INT-02` in review: api#663, PR api#664, [task](../../repositories/fox-passport-republic-api/tasks/rmValdez/refund-checkout-paid-bookings.md). `INT-03` in review: api#666, PR api#667 ([task](../../repositories/fox-passport-republic-api/tasks/rmValdez/webhook-settles-item-bookings.md)). `INT-04` in review: api#668, PR api#669 ([task](../../repositories/fox-passport-republic-api/tasks/rmValdez/listing-currency-default.md)); after merge, run `pnpm listings:backfill-currency` on dev. `INT-05` api#670, PR api#671. All five merged to `staging` 2026-12-10. Security group: `SEC-01` api#672, PR api#674 and `SEC-02` api#676, PR api#677 merged to `staging` 2026-12-10, issues closed; `SEC-03`–`SEC-05` next, one PR each. Release PRs to `main` opened 2026-12-10: api#678, app#535, mobile#625 ([task](../../repositories/fox-passport-republic-api/tasks/rmValdez/cancel-refund-once.md)).
+     - **Financial & Settlement (`INT-01`–`INT-05`)**: payout status filter, Checkout-paid refund query, Asset/Service webhook settlement, USD/PHP currency default mismatch, and refund lock/idempotency. `INT-01` (owner's pick, 2026-12-10): api#660, [task](../../repositories/fox-passport-republic-api/tasks/rmValdez/payout-skip-unpaid-lines.md). `INT-01` merged to `staging` (api#661). `INT-02` in review: api#663, PR api#664, [task](../../repositories/fox-passport-republic-api/tasks/rmValdez/refund-checkout-paid-bookings.md). `INT-03` in review: api#666, PR api#667 ([task](../../repositories/fox-passport-republic-api/tasks/rmValdez/webhook-settles-item-bookings.md)). `INT-04` in review: api#668, PR api#669 ([task](../../repositories/fox-passport-republic-api/tasks/rmValdez/listing-currency-default.md)); after merge, run `pnpm listings:backfill-currency` on dev. `INT-05` api#670, PR api#671. All five merged to `staging` 2026-12-10. Security group: `SEC-01` api#672, PR api#674 and `SEC-02` api#676, PR api#677 merged to `staging` 2026-12-10, issues closed; `SEC-03`–`SEC-05` next, one PR each. `SEC-03` issue [api#679](https://github.com/FORHU/fox-passport-republic-api/issues/679) created 2026-12-10 (board `To-Do`, not started; dev has no `AWS_S3_PRIVATE_BUCKET` in the `staging` environment or `deploy-dev.yml`, so a private bucket must exist before its boot check merges). Issues for the rest, created 2026-12-10, all board `To-Do`, not started: `SEC-04` [api#680](https://github.com/FORHU/fox-passport-republic-api/issues/680) (server) and [app#536](https://github.com/FORHU/fox-passport-republic-app/issues/536) (admin review fields); `SEC-05` [api#681](https://github.com/FORHU/fox-passport-republic-api/issues/681); `DB-01` [api#682](https://github.com/FORHU/fox-passport-republic-api/issues/682); `DB-02` [api#683](https://github.com/FORHU/fox-passport-republic-api/issues/683); `DB-03` [api#684](https://github.com/FORHU/fox-passport-republic-api/issues/684) (needs the anonymisation rules agreed first). Each finding re-checked on `staging` before its issue was written. Merged to `staging` 2026-12-10 (issues closed, `Dev - Done`): `DB-01` PR api#685, `SEC-05` PR api#686, `DB-02` PR api#687 (tasks `refund-itemized-fks`, `private-reads`, `deleted-gear-listings`). Release PRs to `main` opened 2026-12-10: api#678, app#535, mobile#625 ([task](../../repositories/fox-passport-republic-api/tasks/rmValdez/cancel-refund-once.md)).
      - **Security & Privacy (`SEC-01`–`SEC-05`)**: `eventId`/`priority_access` booking IDOR & unpaid payout chain, `event-transactions` authorization, S3 private bucket fallback/signing.
      - **Database & Deletion (`DB-01`–`DB-03`)**: `refunds` FK migration drift, soft-deleted `Asset` exposure, and `User` deletion cascade/PII cleanup.
      - **Partners App scope (`FUNC-01`)**: answered: building is paused until the plan is agreed (owner, 2026-12-10; [partners-app-epic](../../repositories/fox-passport-republic-partners-app/tasks/rmValdez/partners-app-epic.md)).
@@ -36,7 +36,7 @@ owner: rmValdez
 - **Blockers and open questions:**
   - Prioritization decision between Phase 0 audit blockers vs. new feature cards (`api#645`, `api#646`, `app#526`, `api#653`, `api#654`).
   - Live staging verification still needed for `UNVERIFIED` runtime/infra items in Section 5 of the audit report (live Stripe webhooks, S3 bucket policies, production env vars, real device checks).
-- **Last verified:** 2026-12-10
+- **Last verified:** 2026-12-11
 
 ## Verification and corrections (2026-12-10, second pass)
 
