@@ -23,7 +23,7 @@ owner: Justieean
   3. Start M0b (components) and M1 (bottom nav) in their own worktrees.
   4. Visual pass of the signed-in screens in light mode with a dev account.
 - **Working branches:**
-  - library: `docs/Justieean-foxpassport-workspace` (pull request: none);
+  - library: `docs/Justieean-foxpassport-workspace` (pull request: [library#200](https://github.com/FORHU/forhu_development_library/pull/200), merged into `staging` 2026-12-10);
   - `fox-passport-republic-mobile`: `feat/night-out-m0a-tokens`, in worktree `active_workspace/fox-passport-republic-mobile.worktrees/m0a-tokens`, from `origin/staging` 444e9a4. Committed and pushed; worktree clean except the gitignored `.env.*`. PR: https://github.com/FORHU/fox-passport-republic-mobile/pull/599 (CI pass).
 - **PR mode:** `auto` (visibility: ready), inherited from the project README.
 - **Issues:** `fox-passport-republic-mobile#598` (https://github.com/FORHU/fox-passport-republic-mobile/issues/598), board status `Dev - Done` (2026-12-10); closes when #599 merges into `staging`. Parent epic #597 is `To-Do`.
