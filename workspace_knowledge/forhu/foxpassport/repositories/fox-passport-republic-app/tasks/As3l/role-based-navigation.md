@@ -1,9 +1,9 @@
 ---
 title: Role-based navigation, dashboard switching and access control
-status: active
-updated: 2026-10-30
+status: archived
+updated: 2026-12-10
 created_by: As3l
-updated_by: [As3l]
+updated_by: [As3l, rmValdez]
 owner: As3l
 ---
 
@@ -11,7 +11,7 @@ owner: As3l
 
 ## Status and resume point
 
-- **State:** in progress
+- **State:** done (merged into `staging`: `app#200` (2026-11-03), `library#52` (2026-10-30); archived by rmValdez, 2026-12-10)
 - **Done so far:**
   - Mapped route guards, per-role navigation, and a visibility audit of the nav shell,
     content pages and the creator dashboard (about 80 findings, grouped A/B/C plus bugs; see
@@ -48,7 +48,7 @@ owner: As3l
   (https://github.com/FORHU/fox-passport-republic-app/issues/199), board status `In progress`
 - **Blockers and open questions:** the "Venue listings open with a Foxer role" message
   contradicts the public venue map; that's for the user to decide.
-- **Last verified:** 2026-10-30
+- **Last verified:** 2026-12-10
 
 ## Objective
 

@@ -1,9 +1,9 @@
 ---
 title: Google and Facebook login
-status: active
-updated: 2026-11-20
+status: archived
+updated: 2026-12-10
 created_by: Luwijiiiiiiii
-updated_by: [Luwijiiiiiiii]
+updated_by: [Luwijiiiiiiii, rmValdez]
 owner: Luwijiiiiiiii
 ---
 
@@ -16,7 +16,7 @@ Taken over from eyyannnn on 2026-11-12. Their record, with the earlier history:
 
 ## Status and resume point
 
-- **State:** in progress. Google sign-in works on web and Android (reported by Luwijiiiiiiii 2026-11-20; environment Pending). Facebook sign-in restarts from scratch: the uncommitted Facebook code was discarded on 2026-11-14 at Luwijiiiiiiii's request, and `feat/facebook-sign-in` in all three repos now matches `origin/staging`.
+- **State:** done (handed over to `rmValdez` in `tasks/rmValdez/google-facebook-login.md`; archived by rmValdez, 2026-12-10)
 - **Done so far:**
   - Inherited from eyyannnn (to 2026-11-05): the API configures Better Auth `socialProviders` for Google and Facebook; the mobile app has native sign-in sending the provider token to `/auth/sign-in/social`; Facebook native config is a local, unpushed commit `569c47f` on eyyannnn's machine (mobile `feat/google-facebook-login`). Test phone failed with Google "[16] Account reauth failed". (Luwijiiiiiiii, 2026-11-12)
   - Gathered the Google Console values (below). (Luwijiiiiiiii, 2026-11-12)
@@ -47,7 +47,7 @@ Taken over from eyyannnn on 2026-11-12. Their record, with the earlier history:
 - **PR mode:** `auto` (default; none recorded in the project or repository READMEs).
 - **Issues:** `fox-passport-republic-api#235` (https://github.com/FORHU/fox-passport-republic-api/issues/235) closed (merged to staging via api#329), board `Dev - Done`; `fox-passport-republic-mobile#323` (https://github.com/FORHU/fox-passport-republic-mobile/issues/323) closed (merged to staging via mobile#417), board `Dev - Done`; `fox-passport-republic-app#297` (https://github.com/FORHU/fox-passport-republic-app/issues/297) open, board `In progress`; `fox-passport-republic-app#292` closed (done by app#294). The API test and mobile Android Facebook work have no open issue (api#235 and mobile#323 closed on the Google merge): open one each, or link to app#297, before their PRs.
 - **Blockers and open questions:** Blocked on a Meta app admin for the Facebook client token, Android platform and key hashes, redirect URIs, and Live mode (Luwijiiiiiiii has codebase access only). Google: `staging` → `main` release pending (lead); consent screen Testing vs In production unknown; Play App Signing SHA-1 and production domain Pending.
-- **Last verified:** 2026-11-18 (clone branches synced to `origin/staging`; 2026-11-14: clone branches and working trees checked after the discard and sync; issue and board states not re-read; Meta console not seen).
+- **Last verified:** 2026-12-10
 
 ## Google Cloud Console values
 

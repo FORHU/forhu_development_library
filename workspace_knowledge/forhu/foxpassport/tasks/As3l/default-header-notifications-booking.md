@@ -1,9 +1,9 @@
 ---
 title: Default header on Notifications and booking/checkout (app#309, #315)
-status: active
-updated: 2026-11-17
+status: archived
+updated: 2026-12-10
 created_by: As3l
-updated_by: []
+updated_by: [rmValdez]
 owner: As3l
 ---
 
@@ -11,7 +11,7 @@ owner: As3l
 
 ## Status and resume point
 
-- **State:** in progress
+- **State:** done (merged into `staging`: `app#337` (2026-11-17), `app#336` (2026-11-17); archived by rmValdez, 2026-12-10)
 - **Done so far:** Investigated the bug: each page has a copied old `<header>`, because the architecture validator blocks imports from `features/landing`. Planned the fix. Created `fix/default-header-notifications-booking` from `fix/profile-activity-media-grid` and linked it under #309's Development panel. Moved #309 and #315 to In progress. (As3l, 2026-11-17)
 - **Done so far (cont.):** Implemented the fix, uncommitted:
   - `LandingHeader` moved to `src/shared/components/layout/`, with a one-line re-export at the old path.
@@ -29,7 +29,7 @@ owner: As3l
 - **PR mode:** `manual` for this task (the user reviews first). When asked, open the PR with base `fix/profile-activity-media-grid`, `Closes #309` and `Closes #315`.
 - **Issues:** `fox-passport-republic-app#309` (https://github.com/FORHU/fox-passport-republic-app/issues/309) and `#315` (https://github.com/FORHU/fox-passport-republic-app/issues/315), both `In progress`.
 - **Blockers and open questions:** none
-- **Last verified:** 2026-11-17
+- **Last verified:** 2026-12-10
 
 ## Objective
 

@@ -1,9 +1,9 @@
 ---
 title: Keep Republic Feed like and comment counts in sync (BUG-25)
-status: active
-updated: 2026-11-05
+status: archived
+updated: 2026-12-10
 created_by: As3l
-updated_by: []
+updated_by: [rmValdez]
 owner: As3l
 ---
 
@@ -11,7 +11,7 @@ owner: As3l
 
 ## Status and resume point
 
-- **State:** in progress
+- **State:** done (merged into `staging`: `app#230` (2026-11-06), `api#249` (2026-11-06); archived by rmValdez, 2026-12-10)
 - **Done so far:**
   - Investigated root causes and wrote the plan (As3l, 2026-11-05)
   - Linked app#139, moved it to `In progress`, and created the task branches (As3l, 2026-11-05)
@@ -29,7 +29,7 @@ owner: As3l
   - CI: app #230 `Lint, Build & Test` pass; API #249 `Lint, Build & Test`, `Vercel` and `Vercel Preview Comments` pass
 - **Issues:** `fox-passport-republic-app#139` (https://github.com/FORHU/fox-passport-republic-app/issues/139), board status `In progress` (FoxPassport #29) and `In Progress` (Foxpassport-app #18)
 - **Blockers and open questions:** None. The PRs await review and must not be merged by an agent.
-- **Last verified:** 2026-11-05
+- **Last verified:** 2026-12-10
 
 ## Objective
 

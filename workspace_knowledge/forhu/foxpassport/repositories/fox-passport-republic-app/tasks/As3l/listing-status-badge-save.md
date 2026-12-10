@@ -1,9 +1,9 @@
 ---
 title: Listing status picked from the badge isn't saved (app#328)
-status: active
-updated: 2026-11-19
+status: archived
+updated: 2026-12-10
 created_by: As3l
-updated_by: []
+updated_by: [rmValdez]
 owner: As3l
 ---
 
@@ -11,7 +11,7 @@ owner: As3l
 
 ## Status and resume point
 
-- **State:** in progress
+- **State:** done (merged into `staging`: `app#354` (2026-11-19), `app#351` (2026-11-19); archived by rmValdez, 2026-12-10)
 - **Done so far:** Investigated on `origin/staging`. The list pages' `handleStatusChange` only updates local state, and the overview's services and performer badges get `() => {}`. The fix can't import `updateAsset` / `updateService` because of the cross-feature rule in `validate-architecture.mjs`, so it calls the API through shared axios. Created `fix/listing-status-badge-save` from `origin/staging` at `79429527` and moved #328 to In progress. (As3l, 2026-11-19) Implemented deliverables steps 1-5:
   - New `useSaveListingStatus` hook, and `canOwnerSetStatus` in `dashboardData.ts`.
   - The sections' `onStatusChange` is optional and gated, so draft, pending and rejected listings show a label.
@@ -26,7 +26,7 @@ CI `Lint, Build & Test` passed (4m5s). (As3l, 2026-11-19)
 - **PR mode:** `auto` (visibility: `ready`, from the project README)
 - **Issues:** `fox-passport-republic-app#328` (https://github.com/FORHU/fox-passport-republic-app/issues/328), board status `In progress`
 - **Blockers and open questions:** PR #351 adds a `HostPerformersClient` test with no `QueryClientProvider`. Whichever PR merges second wraps it in one.
-- **Last verified:** 2026-11-19
+- **Last verified:** 2026-12-10
 
 ## Objective
 

@@ -1,9 +1,9 @@
 ---
 title: Search Max Price limit (app#286)
-status: active
-updated: 2026-11-17
+status: archived
+updated: 2026-12-10
 created_by: As3l
-updated_by: []
+updated_by: [rmValdez]
 owner: As3l
 ---
 
@@ -11,7 +11,7 @@ owner: As3l
 
 ## Status and resume point
 
-- **State:** done
+- **State:** done (merged into `staging`: `app#329` (2026-11-17), `api#377` (2026-11-17), `library#163` (2026-11-17); archived by rmValdez, 2026-12-10)
 - **Done so far:**
   - Investigated the issue and planned the fix. The cap is `PRICE_MAX` (9,999,999.99), and the scope is Max Price only, with no Min Price filter (user decisions). (As3l, 2026-11-17)
   - Created the branches and moved #286 to In progress. (As3l, 2026-11-17)
@@ -36,7 +36,7 @@ owner: As3l
 - **PR mode:** `auto` (visibility: `ready`; project README).
 - **Issues:** `fox-passport-republic-app#286` (https://github.com/FORHU/fox-passport-republic-app/issues/286), board status `Dev - Done` (moved 2026-11-17; close after the merge to `staging`).
 - **Blockers and open questions:** none.
-- **Last verified:** 2026-11-17
+- **Last verified:** 2026-12-10
 
 ## Objective
 

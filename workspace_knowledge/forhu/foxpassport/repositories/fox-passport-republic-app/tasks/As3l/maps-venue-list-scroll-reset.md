@@ -1,9 +1,9 @@
 ---
 title: Maps page venue list stops jumping to the top (app#363)
-status: active
-updated: 2026-11-20
+status: archived
+updated: 2026-12-10
 created_by: As3l
-updated_by: []
+updated_by: [rmValdez]
 owner: As3l
 ---
 
@@ -11,7 +11,7 @@ owner: As3l
 
 ## Status and resume point
 
-- **State:** in progress
+- **State:** done (merged into `staging`: `app#374` (2026-11-23); archived by rmValdez, 2026-12-10)
 - **Done so far:** Linked app#363 (assigned to As3l) and moved it from `To-Do` to `In progress` on the board. Created `fix/maps-venue-list-scroll-reset` from `origin/staging` at `b46c6fd3`. The clone was on `feat/reset-password-visibility-toggle` (clean tree), which was left as it was. (As3l, 2026-11-20)
 - Implemented per deliverables.md (scope revised by As3l: manual Prev/Next only, no infinite scroll):
   - removed the auto-pagination sentinel;
@@ -34,7 +34,7 @@ owner: As3l
 - **PR mode:** `auto` (visibility: `ready`, from the project README)
 - **Issues:** `fox-passport-republic-app#363` (https://github.com/FORHU/fox-passport-republic-app/issues/363), board status `In progress`
 - **Blockers and open questions:** none
-- **Last verified:** 2026-11-20
+- **Last verified:** 2026-12-10
 
 ## Objective
 

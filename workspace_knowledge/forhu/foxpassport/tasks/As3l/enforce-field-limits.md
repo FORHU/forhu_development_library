@@ -1,9 +1,9 @@
 ---
 title: Enforce field length and numeric limits (BUG-13)
-status: active
-updated: 2026-11-03
+status: archived
+updated: 2026-12-10
 created_by: As3l
-updated_by: []
+updated_by: [rmValdez]
 owner: As3l
 ---
 
@@ -11,7 +11,7 @@ owner: As3l
 
 ## Status and resume point
 
-- **State:** in progress (PRs open to `staging`, awaiting review; browser check remains)
+- **State:** done (merged into `staging`: `api#221` (2026-11-03), `app#206` (2026-11-03); archived by rmValdez, 2026-12-10)
 - **Done so far:**
   - Checked `origin/staging` in both repos: not implemented. API has no `.max()` on name or
     description fields, no upper bound on quantity/capacity (32-bit `Int` overflow reaches
@@ -45,7 +45,7 @@ owner: As3l
   `fox-passport-republic-api#151` (BUG-13), open
 - **Blockers and open questions:** no agreed limits table exists; the table below is a
   proposal and needs the team's confirmation.
-- **Last verified:** 2026-11-03
+- **Last verified:** 2026-12-10
 
 ## Objective
 

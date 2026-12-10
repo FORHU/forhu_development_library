@@ -1,9 +1,9 @@
 ---
 title: Venue coverage area on the web
-status: active
-updated: 2026-12-04
+status: archived
+updated: 2026-12-10
 created_by: As3l
-updated_by: []
+updated_by: [rmValdez]
 owner: As3l
 ---
 
@@ -11,7 +11,7 @@ owner: As3l
 
 ## Status and resume point
 
-- **State:** in progress
+- **State:** done (merged into `staging`: `app#477` (2026-12-04); archived by rmValdez, 2026-12-10)
 - **Done so far:**
   - Confirmed the web doesn't have the coverage area, and that the API supports it without changes (api#535; see architecture §2).
   - Created the branch from the latest `origin/staging` (`40f09cb7`) (As3l, 2026-12-04).
@@ -30,7 +30,7 @@ owner: As3l
 - **PR mode:** `auto` (visibility: `ready`), inherited from the project README
 - **Issues:** none (the developer chose not to create one). Mobile side: mobile#498. API side: api#535.
 - **Blockers and open questions:** none
-- **Last verified:** 2026-12-04
+- **Last verified:** 2026-12-10
 
 ## Objective
 

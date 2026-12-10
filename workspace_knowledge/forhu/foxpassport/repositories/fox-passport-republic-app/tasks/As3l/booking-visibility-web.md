@@ -1,9 +1,9 @@
 ---
 title: Who can come? (private or public) when booking on the web
-status: active
-updated: 2026-12-04
+status: archived
+updated: 2026-12-10
 created_by: As3l
-updated_by: []
+updated_by: [rmValdez]
 owner: As3l
 ---
 
@@ -11,7 +11,7 @@ owner: As3l
 
 ## Status and resume point
 
-- **State:** in progress
+- **State:** done (merged into `staging`: `app#484` (2026-12-04); archived by rmValdez, 2026-12-10)
 - **Done so far:**
   - Confirmed that the web is missing the feature, the API on `staging` supports it (api#547, #577, #578) and mobile has it (mobile#561) (see architecture §2) (As3l, 2026-12-04).
   - Plan approved. Decisions: both the package and venue booking pages get the section; Public sends a request instead of paying, as current mobile does (As3l, 2026-12-04).
@@ -36,7 +36,7 @@ owner: As3l
 - **PR mode:** `auto` (visibility: `ready`), inherited from the project README.
 - **Issues:** none; the developer chose not to create one. The mobile side was mobile#561.
 - **Blockers and open questions:** the web setting must be on only where the API has `PUBLIC_EVENTS=true` (architecture §2). Paying after the owner agrees needs the web agreement page, which is a separate item.
-- **Last verified:** 2026-12-04
+- **Last verified:** 2026-12-10
 
 ## Objective
 

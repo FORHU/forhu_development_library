@@ -1,9 +1,9 @@
 ---
 title: Unique photos for seeded event packages
-status: active
-updated: 2026-11-07
+status: archived
+updated: 2026-12-10
 created_by: As3l
-updated_by: []
+updated_by: [rmValdez]
 owner: As3l
 ---
 
@@ -11,7 +11,7 @@ owner: As3l
 
 ## Status and resume point
 
-- **State:** done. Verified; both code PRs are open against `staging` and waiting for review.
+- **State:** done (merged into `staging`: `library#117` (2026-11-07), `api#267` (2026-11-09), `app#248` (2026-11-09); archived by rmValdez, 2026-12-10)
 - **Done so far:**
   - Found the root cause and gave each of the 72 bulk packages its own cover (As3l, 2026-11-07).
   - Added the data migration and the drift spec (As3l, 2026-11-07).
@@ -30,7 +30,7 @@ owner: As3l
   - `fox-passport-republic-api#266` (https://github.com/FORHU/fox-passport-republic-api/issues/266), board `Dev - Done`.
   - `fox-passport-republic-app#247` (https://github.com/FORHU/fox-passport-republic-app/issues/247), board `Dev - Done`.
 - **Blockers and open questions:** none.
-- **Last verified:** 2026-11-07
+- **Last verified:** 2026-12-10
 
 ## Objective
 

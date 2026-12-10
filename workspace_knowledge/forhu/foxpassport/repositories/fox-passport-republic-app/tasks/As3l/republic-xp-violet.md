@@ -1,9 +1,9 @@
 ---
 title: Republic XP and level violet
-status: active
-updated: 2026-11-03
+status: archived
+updated: 2026-12-10
 created_by: As3l
-updated_by: []
+updated_by: [rmValdez]
 owner: As3l
 ---
 
@@ -11,13 +11,13 @@ owner: As3l
 
 ## Status and resume point
 
-- **State:** done
+- **State:** done (merged into `staging`: `library#87` (2026-11-03), `app#211` (2026-11-03); archived by rmValdez, 2026-12-10)
 - **Done so far:** issue #210 created and set to In progress; `--xp` / `--xp-tint` tokens added; composer "+15 XP" tile, ComposePostBox XP hint, avatar ring and L1 chip switched to violet; type-check, lint and the full test suite pass (As3l, 2026-11-03); a flat gold rating star was tried and reverted on request (As3l, 2026-11-03); then, on request, every bronze *mark* (rating stars, partner status, earned badges and stamps) moved to a metallic gold foil: `--gold-*` tokens, the `gold-foil`, `gold-foil-svg`, `gold-foil-fill` and `gold-foil-pill` utilities, and `GoldFoilDefs` in the root layout, applied across 20 components; #210 retitled to cover both; type-check, lint, validate and tests pass (As3l, 2026-11-03); on request, the avatar ring and L1 chip in `AuthorPassportPopover` were reverted to their `staging` styling (amber or lime ring, lime L1) and dropped from #210 (As3l, 2026-11-03); code review passed with no blockers; committed in two commits (`622755c3` badge colours, `0701b8f5` `ResourceCard.tsx` gated-venue opacity, included at the developer's request); PR #211 opened to `staging` and CI "Lint, Build & Test" passed (As3l, 2026-11-03)
 - **Next steps:** team lead reviews and merges PR #211; a full manual light and dark browser pass is still to do
 - **Working branches:** library: `docs/foxpassport-workspace` (pull request https://github.com/FORHU/forhu_development_library/pull/87, merged into `staging`); `fox-passport-republic-app`: `feat/republic-xp-violet` (pushed, PR https://github.com/FORHU/fox-passport-republic-app/pull/211), working tree clean
 - **Issues:** `fox-passport-republic-app#210` (https://github.com/FORHU/fox-passport-republic-app/issues/210), board status `Dev - Done`
 - **Blockers and open questions:** none
-- **Last verified:** 2026-11-03
+- **Last verified:** 2026-12-10
 
 ## Objective
 

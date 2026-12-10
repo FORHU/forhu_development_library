@@ -1,9 +1,9 @@
 ---
 title: Filter dropdowns work with the keyboard and on mobile
-status: active
-updated: 2026-11-09
+status: archived
+updated: 2026-12-10
 created_by: As3l
-updated_by: []
+updated_by: [rmValdez]
 owner: As3l
 ---
 
@@ -11,7 +11,7 @@ owner: As3l
 
 ## Status and resume point
 
-- **State:** in progress
+- **State:** done (merged into `staging`: `app#265` (2026-11-09); archived by rmValdez, 2026-12-10)
 - **Done so far:** issue created and put on board #29 as In progress; branch created from `origin/staging` (As3l, 2026-11-09).
   Implemented in `SearchableDropdown.tsx`: first match highlighted while typing, Enter picks it (never the placeholder), Arrow Up/Down, Escape, combobox ARIA, focus back to the trigger; panel renders in place inside a `[role="dialog"]` (opaque `bg-surface`) and portals elsewhere; resize re-measures instead of closing; focus uses `preventScroll`. Added `__tests__/SearchableDropdown.test.tsx` (9 tests). validate, lint, type-check, full test suite (775) pass; build skipped (localized component). Playwright on the running dev server (`/search`): desktop 1440, narrow 900 (Filters sheet), iPhone 12 and Pixel 7 emulation: type "Philippines" + Enter selects it, City unlocks, ArrowDown + Enter picks a city, sheet stays open (As3l, 2026-11-09)
   Committed `3101ab0b`, pushed, and opened PR #265 to `staging` at the developer's request (As3l, 2026-11-09)
@@ -22,7 +22,7 @@ owner: As3l
 - **Pull request:** https://github.com/FORHU/fox-passport-republic-app/pull/265, Open (Awaiting review); CI `Lint, Build & Test`: pass (3m53s)
 - **Issues:** `fox-passport-republic-app#264` (https://github.com/FORHU/fox-passport-republic-app/issues/264), board status `In progress`
 - **Blockers and open questions:** none
-- **Last verified:** 2026-11-09
+- **Last verified:** 2026-12-10
 
 ## Objective
 

@@ -1,9 +1,9 @@
 ---
 title: Door team guest list at check-in
-status: active
-updated: 2026-12-04
+status: archived
+updated: 2026-12-10
 created_by: As3l
-updated_by: []
+updated_by: [rmValdez]
 owner: As3l
 ---
 
@@ -11,7 +11,7 @@ owner: As3l
 
 ## Status and resume point
 
-- **State:** in progress
+- **State:** done (merged into `staging`: `app#473` (2026-12-04); archived by rmValdez, 2026-12-10)
 - **Done so far:** confirmed the web had no guest check-in and the API supports it without changes (architecture §2). Branched from the latest `origin/staging` (`40f09cb7`). Implemented the door guest list, per-guest code field and camera scan, and friendly refusals; tests added (As3l, 2026-12-04).
 - **Done so far (cont.):** committed `b71760f7`, pushed, opened [app#473](https://github.com/FORHU/fox-passport-republic-app/pull/473) to `staging` on request, before the browser check (As3l, 2026-12-04).
 - **Next steps:** 1. Manual browser check with `pnpm seed:door-guests` (deliverables §3). 2. Lead review and merge of app#473 (manual). 3. Mark done once merged into `staging`.
@@ -20,7 +20,7 @@ owner: As3l
 - **PR mode:** `auto` (visibility: `ready`), inherited from the project README
 - **Issues:** none (the developer chose not to create one)
 - **Blockers and open questions:** none
-- **Last verified:** 2026-12-04
+- **Last verified:** 2026-12-10
 
 ## Objective
 

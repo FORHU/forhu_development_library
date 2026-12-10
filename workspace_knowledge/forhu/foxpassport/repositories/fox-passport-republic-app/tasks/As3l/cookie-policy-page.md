@@ -1,9 +1,9 @@
 ---
 title: Cookie policy page (/cookies) and footer links
-status: active
-updated: 2026-11-06
+status: archived
+updated: 2026-12-10
 created_by: As3l
-updated_by: []
+updated_by: [rmValdez]
 owner: As3l
 ---
 
@@ -11,7 +11,7 @@ owner: As3l
 
 ## Status and resume point
 
-- **State:** done
+- **State:** done (merged into `staging`: `app#246` (2026-11-09); archived by rmValdez, 2026-12-10)
 - **Done so far:**
   - issue app#244 created; branch created from `origin/staging` (As3l, 2026-11-06)
   - static `/cookies` page added; five footer "Cookies" links repointed; Cookies link added to `JourneyFooter` and `LandingFooter`; sitemap and Privacy section 5 updated (As3l, 2026-11-06)
@@ -22,7 +22,7 @@ owner: As3l
 - **Working branches:** library: `docs/As3l-foxpassport-workspace`; `fox-passport-republic-app`: `fix/cookie-policy-page`, pushed, clean
 - **Issues:** `fox-passport-republic-app#244` (https://github.com/FORHU/fox-passport-republic-app/issues/244), board status `Dev - Done` (open until PR #246 merges to `staging`)
 - **Blockers and open questions:** none. Constraint from the developer: no cookie or data handling in the frontend or middleware; a static page only.
-- **Last verified:** 2026-11-06
+- **Last verified:** 2026-12-10
 
 ## Objective
 

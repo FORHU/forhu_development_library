@@ -1,9 +1,9 @@
 ---
 title: Creator dashboard KPI card icons look disabled (app#301)
-status: active
-updated: 2026-11-17
+status: archived
+updated: 2026-12-10
 created_by: As3l
-updated_by: []
+updated_by: [rmValdez]
 owner: As3l
 ---
 
@@ -11,7 +11,7 @@ owner: As3l
 
 ## Status and resume point
 
-- **State:** in progress
+- **State:** done (merged into `staging`: `app#331` (2026-11-17), `app#330` (2026-11-17); archived by rmValdez, 2026-12-10)
 - **Done so far:** KPI icons changed from a 20%-opacity watermark to a full-colour icon in a tinted badge, and the Total Earnings icon changed to `payments`. Type-check, ESLint on the changed files, and `pnpm validate` pass. (As3l, 2026-11-17)
 - **Done so far (cont.):** `/code-reviewer` passed. Committed `582d2662`, pushed, and opened stacked PR app#331 (https://github.com/FORHU/fox-passport-republic-app/pull/331) with base `fix/tin-country-format`. (As3l, 2026-11-17)
 - **Next steps:** 1. Check visually in the browser as a host (light and dark themes, phone and desktop widths). 2. Merge #330, then confirm #331's base is `staging` and run `gh pr checks 331`. CI only runs on PRs into `main`/`staging`, so there are no checks until then. 3. Mark done.
@@ -19,7 +19,7 @@ owner: As3l
 - **PR mode:** `auto` (visibility: `ready`, from the project README). The PR to `staging` will also show the tin-country-format commits until that PR merges. Merge it first, or target the #301 PR at `fix/tin-country-format` in the meantime.
 - **Issues:** `fox-passport-republic-app#301` (https://github.com/FORHU/fox-passport-republic-app/issues/301), board status `In progress`
 - **Blockers and open questions:** none
-- **Last verified:** 2026-11-17
+- **Last verified:** 2026-12-10
 
 ## Objective
 

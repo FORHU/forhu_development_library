@@ -1,9 +1,9 @@
 ---
 title: BE — Standardize validation error responses and log technical details (BUG-23)
-status: active
-updated: 2026-11-03
+status: archived
+updated: 2026-12-10
 created_by: As3l
-updated_by: []
+updated_by: [rmValdez]
 owner: As3l
 ---
 
@@ -11,13 +11,13 @@ owner: As3l
 
 ## Status and resume point
 
-- **State:** in progress
+- **State:** done (merged into `staging` at commit `5f42b6e`; archived by rmValdez, 2026-12-10)
 - **Done so far:** core scope implemented, uncommitted (As3l, 2026-11-03): `utils/validation.ts` (friendly Joi messages, `fields[]`, `endAfter` date rule); post limit `POST_MAX`/`postJoi`; feed create/edit/repost, event-request, match and fee-rule controllers use it; fee-rule service throws `AppError`; multer errors answered 413/400 with plain text; global handler and `sendServerError` log method, path, user, stack (never sent to client); `tests/validation-errors.spec.ts`; fee-rule spec updated.
 - **Next steps:** run API and check the manual cases; ask eyyannnn (assignee of #169) before PR; `/code-reviewer`; commit, PR to `staging` (`Closes #169`); move board item to In progress / Dev - Done as appropriate.
 - **Working branches:** library: `docs/foxpassport-workspace`; `fox-passport-republic-api`: `fix/standardize-validation-errors` (from `origin/staging`), uncommitted.
 - **Issues:** `fox-passport-republic-api#169` (assignee eyyannnn; board status not changed yet); FE counterpart `fox-passport-republic-app#137`.
 - **Blockers and open questions:** coordinate with eyyannnn; local DB schema is out of sync (many integration tests fail with Prisma `ColumnNotFound`, unrelated to this task).
-- **Last verified:** 2026-11-03
+- **Last verified:** 2026-12-10
 
 ## Objective
 User-safe, consistent validation and operation errors; no stack/DB/implementation detail in responses; technical detail in server logs.

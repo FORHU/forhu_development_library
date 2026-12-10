@@ -1,9 +1,9 @@
 ---
 title: Venue rating badge shows "New" for unreviewed venues
-status: active
-updated: 2026-11-09
+status: archived
+updated: 2026-12-10
 created_by: As3l
-updated_by: []
+updated_by: [rmValdez]
 owner: As3l
 ---
 
@@ -11,7 +11,7 @@ owner: As3l
 
 ## Status and resume point
 
-- **State:** in progress
+- **State:** done (merged into `staging`: `app#252` (2026-11-09); archived by rmValdez, 2026-12-10)
 - **Done so far:** Found the causes and wrote the plan. Created issue #251 (board `In progress`, size S) and the branch from `staging` (As3l, 2026-11-09)
 - Implemented the fix (As3l, 2026-11-09):
   - Added `src/features/venue/hooks/useVenueReviewSummary.ts` (`summarizeReviews` plus the hook, which reuses `VenueReviews`' default query key).
@@ -27,7 +27,7 @@ owner: As3l
 - **Working branches:** library: `docs/As3l-foxpassport-workspace` (pull request: none); `fox-passport-republic-app`: `fix/venue-rating-new-badge` (pushed, working tree clean; PR #252)
 - **Issues:** `fox-passport-republic-app#251` (https://github.com/FORHU/fox-passport-republic-app/issues/251), board status `In progress`
 - **Blockers and open questions:** none
-- **Last verified:** 2026-11-09
+- **Last verified:** 2026-12-10
 
 ## Objective
 

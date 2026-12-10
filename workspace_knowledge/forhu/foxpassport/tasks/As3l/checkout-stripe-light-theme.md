@@ -1,9 +1,9 @@
 ---
 title: Checkout Stripe payment form follows the theme (app#316)
-status: active
-updated: 2026-11-18
+status: archived
+updated: 2026-12-10
 created_by: As3l
-updated_by: []
+updated_by: [rmValdez]
 owner: As3l
 ---
 
@@ -11,7 +11,7 @@ owner: As3l
 
 ## Status and resume point
 
-- **State:** in progress
+- **State:** done (merged into `staging`: `app#345` (2026-11-18); archived by rmValdez, 2026-12-10)
 - **Done so far:** (As3l, 2026-11-18)
   - Investigated. All three checkouts hard-code `appearance: { theme: "night", … }`. `stripeAppearanceColors()` in `shared/lib/theme.ts` exists but isn't used there.
   - Confirmed that react-stripe-js 6.2's `<Elements>` calls `elements.update()` when `options.appearance` changes, so a theme switch needs no remount.
@@ -30,7 +30,7 @@ owner: As3l
 - **PR mode:** `auto` (visibility: `ready`, from the project README)
 - **Issues:** `fox-passport-republic-app#316` (https://github.com/FORHU/fox-passport-republic-app/issues/316), board status `In progress`
 - **Blockers and open questions:** none
-- **Last verified:** 2026-11-18
+- **Last verified:** 2026-12-10
 
 ## Objective
 

@@ -1,9 +1,9 @@
 ---
 title: Show/hide toggle on the Reset Password fields (app#361)
-status: active
-updated: 2026-11-20
+status: archived
+updated: 2026-12-10
 created_by: As3l
-updated_by: []
+updated_by: [rmValdez]
 owner: As3l
 ---
 
@@ -11,14 +11,14 @@ owner: As3l
 
 ## Status and resume point
 
-- **State:** in progress
+- **State:** done (merged into `staging`: `app#372` (2026-11-23), `app#369` (2026-11-23); archived by rmValdez, 2026-12-10)
 - **Done so far:** Linked app#361 (assigned to As3l, already `In progress` on the board). Created `feat/reset-password-visibility-toggle` from `origin/staging` at `b46c6fd3`. The clone was on `fix/password-toggle-contrast` (PR #369, clean tree), which was left as it was. (As3l, 2026-11-20) Implemented per deliverables.md: two `PasswordVisibilityToggle`s with separate state in `ResetPasswordForm.tsx`. Added `src/__tests__/auth/resetPasswordToggle.test.tsx`. Checks: auth vitest passed (16 files, 149 tests), type-check passed, eslint on the changed files passed; `validate` and `build` skipped (localized; CI builds). `/code-reviewer`: pass. Committed `c0be9c18`, pushed, and opened PR #372 to `staging`, linked to #361 via `addCloseIssueReferences`. (As3l, 2026-11-20)
 - **Next steps:** 1. Browser check (acceptance criteria in deliverables.md). 2. The lead reviews and merges PR #372 (manual).
 - **Working branches:** library: `docs/As3l-foxpassport-workspace` (pull request: none); `fox-passport-republic-app`: `feat/reset-password-visibility-toggle` (from `origin/staging` at `b46c6fd3`), pushed; PR https://github.com/FORHU/fox-passport-republic-app/pull/372, Open (Awaiting review), CI pass (Lint, Build & Test, 3m32s).
 - **PR mode:** `auto` (visibility: `ready`, from the project README)
 - **Issues:** `fox-passport-republic-app#361` (https://github.com/FORHU/fox-passport-republic-app/issues/361), board status `In progress`
 - **Blockers and open questions:** none
-- **Last verified:** 2026-11-20
+- **Last verified:** 2026-12-10
 
 ## Objective
 

@@ -1,9 +1,9 @@
 ---
 title: Remove Contact Owner button
-status: active
-updated: 2026-11-21
+status: archived
+updated: 2026-12-10
 created_by: As3l
-updated_by: []
+updated_by: [rmValdez]
 owner: As3l
 ---
 
@@ -11,14 +11,14 @@ owner: As3l
 
 ## Status and resume point
 
-- **State:** in progress
+- **State:** done (merged into `staging`: `app#388` (2026-11-23); archived by rmValdez, 2026-12-10)
 - **Done so far:** Branch created from `origin/staging` (`b46c6fd3`). Issue #364 moved to `In progress`. Deliverables package written. Button and its wrapper removed from `HostBio`; trailing margin cleared. Type-check, lint, validate and detail tests passed. Committed `d6436e68`. PR [app#388](https://github.com/FORHU/fox-passport-republic-app/pull/388) opened to `staging`, linked to #364 via `addCloseIssueReferences`. Status: Open (awaiting review). CI `Lint, Build & Test`: passed (3m53s).
 - **Next steps:** visual check on a venue detail page → mark done → library integration
 - **Working branches:** library: `docs/As3l-foxpassport-workspace` (pull request: none); `fox-passport-republic-app`: `fix/remove-contact-owner-button` (pushed; PR #388)
 - **PR mode:** `auto` (visibility: `ready`), from the project README
 - **Issues:** `fox-passport-republic-app#364` (https://github.com/FORHU/fox-passport-republic-app/issues/364), board status `In progress`
 - **Blockers and open questions:** none
-- **Last verified:** 2026-11-21
+- **Last verified:** 2026-12-10
 
 ## Objective
 

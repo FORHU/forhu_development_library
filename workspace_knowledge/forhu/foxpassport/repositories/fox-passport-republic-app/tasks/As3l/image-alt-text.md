@@ -1,9 +1,9 @@
 ---
 title: Enforce image alt text and fix generic gallery alts
-status: active
-updated: 2026-11-06
+status: archived
+updated: 2026-12-10
 created_by: As3l
-updated_by: []
+updated_by: [rmValdez]
 owner: As3l
 ---
 
@@ -11,7 +11,7 @@ owner: As3l
 
 ## Status and resume point
 
-- **State:** done
+- **State:** done (merged into `staging`: `app#236` (2026-11-06), `library#110` (2026-11-06); archived by rmValdez, 2026-12-10)
 - **Done so far:** (As3l, 2026-11-06)
   - Investigated the QA failure. None of the 71 homepage images is missing `alt`: all 71 set a decorative `alt=""` on purpose, and the QA query `!i.alt` counts `""` as missing. Decision: keep the decorative alts.
   - Created issue app#235 and branch `fix/image-alt-text` from `staging` (`54e88f4e`).
@@ -28,7 +28,7 @@ owner: As3l
 - **Working branches:** library: `docs/As3l-foxpassport-workspace` (pull request: https://github.com/FORHU/forhu_development_library/pull/110, merged to `staging`); `fox-passport-republic-app`: `fix/image-alt-text`, pushed, clean. PR #236 is open and awaiting review; CI `Lint, Build & Test` passed.
 - **Issues:** `fox-passport-republic-app#235` (https://github.com/FORHU/fox-passport-republic-app/issues/235), board status `Dev - Done`
 - **Blockers and open questions:** none
-- **Last verified:** 2026-11-06
+- **Last verified:** 2026-12-10
 
 ## Objective
 

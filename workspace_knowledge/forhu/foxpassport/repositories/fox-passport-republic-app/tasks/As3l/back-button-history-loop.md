@@ -1,9 +1,9 @@
 ---
 title: Back button loops between public passport and Account settings / My Passport
-status: active
-updated: 2026-11-27
+status: archived
+updated: 2026-12-10
 created_by: As3l
-updated_by: []
+updated_by: [rmValdez]
 owner: As3l
 ---
 
@@ -11,7 +11,7 @@ owner: As3l
 
 ## Status and resume point
 
-- **State:** in progress
+- **State:** done (merged into `staging`: `app#447` (2026-12-01); archived by rmValdez, 2026-12-10)
 - **Done so far:** found the cause; changed 7 back controls to `smartBack`; added 3 regression tests; ran the targeted tests, type-check, lint, validate and the full test suite (As3l, 2026-11-27). Committed `b54d6d43`, pushed, opened app#447 to `staging`; CI "Lint, Build & Test" passed. `/code-reviewer` skipped at the developer's request (As3l, 2026-11-27)
 - **Next steps:** 1. Manual browser check of each flow (see Acceptance criteria). 2. Lead review and merge of app#447 (manual). 3. Mark done once merged into `staging`.
 - **Working branches:** library: `docs/As3l-foxpassport-workspace` (pull request: none); `fox-passport-republic-app`: `fix/back-button-history-loop` (pushed), clean
@@ -19,7 +19,7 @@ owner: As3l
 - **PR mode:** `auto` (visibility: `ready`), inherited from the project README
 - **Issues:** none (the developer chose not to create one)
 - **Blockers and open questions:** none
-- **Last verified:** 2026-11-27
+- **Last verified:** 2026-12-10
 
 ## Objective
 

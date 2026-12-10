@@ -1,9 +1,9 @@
 ---
 title: Wishlists page uses the default header (app#310)
-status: active
-updated: 2026-11-17
+status: archived
+updated: 2026-12-10
 created_by: As3l
-updated_by: []
+updated_by: [rmValdez]
 owner: As3l
 ---
 
@@ -11,7 +11,7 @@ owner: As3l
 
 ## Status and resume point
 
-- **State:** in progress
+- **State:** done (merged into `staging`: `app#338` (2026-11-17), `app#337` (2026-11-17); archived by rmValdez, 2026-12-10)
 - **Done so far:** Investigated the bug. Neither wishlist view rendered `LandingHeader`. Desktop had its own fixed header (BackButton + "Saved"), and mobile had a fixed bar at `top: 62` (logo, BackButton, "Saved"). Created `fix/wishlists-default-header` from `fix/default-header-notifications-booking` with `gh issue develop`, so the branch is linked under #310's Development panel. Moved #310 to In progress. (As3l, 2026-11-17)
 - **Done so far (cont.):** Implemented, uncommitted:
   - `page.tsx` renders `<LandingHeader />` once, above both views.
@@ -33,7 +33,7 @@ owner: As3l
 - **PR mode:** `manual` for this task (the user reviews first).
 - **Issues:** `fox-passport-republic-app#310` (https://github.com/FORHU/fox-passport-republic-app/issues/310), board status `In progress`. Related: #309.
 - **Blockers and open questions:** none
-- **Last verified:** 2026-11-17
+- **Last verified:** 2026-12-10
 
 ## Objective
 

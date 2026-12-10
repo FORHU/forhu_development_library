@@ -1,9 +1,9 @@
 ---
 title: User menu Log out hidden behind the mobile bottom nav
-status: active
-updated: 2026-11-27
+status: archived
+updated: 2026-12-10
 created_by: As3l
-updated_by: []
+updated_by: [rmValdez]
 owner: As3l
 ---
 
@@ -11,7 +11,7 @@ owner: As3l
 
 ## Status and resume point
 
-- **State:** in progress
+- **State:** done (merged into `staging`: `app#448` (2026-12-01); archived by rmValdez, 2026-12-10)
 - **Done so far:** found the cause; capped the user menu's height below `lg` so it ends above the bottom nav (`UserMenuButton.tsx`); type-check, lint and the 5 user menu test files passed; checked the compiled Tailwind CSS (As3l, 2026-11-27). Committed `9548833a`, pushed, opened app#448 to `staging` (As3l, 2026-11-27).
 - **Next steps:** 1. Manual browser check (see Acceptance criteria). 2. Lead review and merge of app#448 (manual). 3. Mark done once merged into `staging`.
 - **Working branches:** library: `docs/As3l-foxpassport-workspace` (pull request: none); `fox-passport-republic-app`: `fix/user-menu-bottom-nav-overlap` (pushed), clean
@@ -19,7 +19,7 @@ owner: As3l
 - **PR mode:** `auto` (visibility: `ready`), inherited from the project README
 - **Issues:** none (the developer chose not to create one)
 - **Blockers and open questions:** none
-- **Last verified:** 2026-11-27
+- **Last verified:** 2026-12-10
 
 ## Objective
 

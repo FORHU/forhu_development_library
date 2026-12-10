@@ -1,9 +1,9 @@
 ---
 title: Profile Passport Hub link in the tab row
-status: active
-updated: 2026-12-01
+status: archived
+updated: 2026-12-10
 created_by: As3l
-updated_by: []
+updated_by: [rmValdez]
 owner: As3l
 ---
 
@@ -11,7 +11,7 @@ owner: As3l
 
 ## Status and resume point
 
-- **State:** in progress
+- **State:** done (merged into `staging`: `app#452` (2026-12-02); archived by rmValdez, 2026-12-10)
 - **Done so far:** moved the passport link from the own-profile header into the tab row after Milestone Badges, renamed **Passport Hub ↗**. Updated the profile tests; tests, type-check and ESLint pass (As3l, 2026-12-01).
 - **Done so far (cont.):** committed `d4dd8e68`, pushed, opened [app#452](https://github.com/FORHU/fox-passport-republic-app/pull/452) to `staging` on request (As3l, 2026-12-01).
 - **Next steps:** 1. Manual check (see Acceptance criteria). 2. Lead review and merge of app#452 (manual). 3. Mark done once merged into `staging`.
@@ -20,7 +20,7 @@ owner: As3l
 - **PR mode:** `auto` (visibility: `ready`), inherited from the project README
 - **Issues:** none
 - **Blockers and open questions:** none
-- **Last verified:** 2026-12-01
+- **Last verified:** 2026-12-10
 
 ## Objective
 
