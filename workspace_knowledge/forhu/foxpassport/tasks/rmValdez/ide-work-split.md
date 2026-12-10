@@ -3,7 +3,7 @@ title: Work split between the two IDEs (Claude Code and Antigravity)
 status: active     # active while two IDEs work on FoxPassport at once
 updated: 2026-12-10
 created_by: rmValdez
-updated_by: []
+updated_by: [rmValdez]
 owner: rmValdez
 ---
 
@@ -25,7 +25,9 @@ owner: rmValdez
   - [ui-ux-research-initiative](ui-ux-research-initiative.md)
   - Audit fix tracks from [independent-engineering-audit](independent-engineering-audit.md): payments INT-01–INT-05, security SEC-01–SEC-05, database DB-01–DB-03 (each started as its own task and issue once the owner picks the order).
   - Any new task rmValdez starts in Claude Code.
-- **Antigravity** owns the takeover of Jahzel's (`As3l`) and Luigi's (`Luwijiiiiiiii`) tasks: their open records in `tasks/As3l/`, `tasks/Luwijiiiiiiii/` and each repository's `tasks/As3l/` and `tasks/Luwijiiiiiiii/`, worked on branches and worktrees Antigravity creates.
+- **Antigravity** owns:
+  - Takeover of Jahzel's (`As3l`) and Luigi's (`Luwijiiiiiiii`) tasks: their open records in `tasks/As3l/`, `tasks/Luwijiiiiiiii/` and each repository's `tasks/As3l/` and `tasks/Luwijiiiiiiii/` (`app#531` / PR `app#532` merged to `staging`, awaiting deployment check).
+  - [calendar-role-colours](calendar-role-colours.md) (`app#526` — distinct calendar role colours & matching legend on Web in `active_workspace/_wt-agy-app-526`, aligned with mobile `FoxColors`; mobile redesign itself is Paul's task and is not touched here).
 - **Shared, with care:** the daily report `report_summary/rmValdez/<date>.md` (both IDEs update it in place, keeping the other's sections) and the library branch `docs/rmValdez-foxpassport-workspace` (fetch and merge `origin/staging` before every commit; never force-push).
 - **Code clones:** the shared clones in `active_workspace/<repo>/` stay on whatever branch they're on. Claude Code works in its own worktrees (`active_workspace/_wt-*`); Antigravity should do the same, so neither IDE switches a branch under the other.
 - **Last verified:** 2026-12-10
