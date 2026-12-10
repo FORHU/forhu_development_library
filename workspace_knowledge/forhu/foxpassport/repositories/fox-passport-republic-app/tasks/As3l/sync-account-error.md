@@ -1,15 +1,37 @@
 ---
 title: User menu Sync Account tells users to log out (investigation)
-status: active
-updated: 2026-11-04
+status: verified-fix-required
+updated: 2026-12-10
 created_by: As3l
-updated_by: []
+updated_by:
+  - rmValdez
 owner: As3l
 ---
 
 # User menu Sync Account tells users to log out (investigation)
 
-## Status and resume point
+## December 10 — Verification Against origin/staging
+
+Re-verified against `origin/staging` on 2026-12-10 (`rmValdez`). The original November 4 investigation by `As3l` is preserved below as the historical discovery record; this section records what changed since November 4 and scopes the remaining fix.
+
+| Finding | November 4 investigation (`As3l`) | December 10 verification (`rmValdez`) |
+|---|---|---|
+| Sync consistently fails | Not confirmed; live repro skipped | No evidence that valid sessions consistently fail (`api#414` live-checked `GET /profile` and returned `200` on every valid Foxer session) |
+| Generic error message | Confirmed | Still present (`session-api.ts` swallows all errors into `null`; `UserMenuButton.tsx` shows `"Could not sync. Try logging out and back in."` for every recoverable error and `catch` is unreachable) |
+| API profile omits verification/location fields | Confirmed defect | Fixed in `api#158` / PR [api#414](https://github.com/FORHU/fox-passport-republic-api/pull/414) (`ProfileRepo.findProfileById` now returns `isEmailVerified`, `identityVerifiedAt`, `state`, `country`, and `district`) |
+| API returns `REAUTH_REQUIRED` | Earlier investigation described interceptor behavior | Confirmed in current API (`src/middleware/auth.middleware.ts:31,47,53` returns `code: "REAUTH_REQUIRED"` on `401`) |
+| User data gets replaced instead of merged | Identified | Still unfixed in web app (`UserMenuButton.tsx` calls `setUser(freshUser as any)` instead of merging into matching `currentUser.id` like `fetchProfile`) |
+| Automated tests | No tests run | New unit tests required for Sync Account success, merge, `401`/`REAUTH_REQUIRED`, `429`, `5xx`/`503`, network failure, and stale `sessionEpoch` |
+
+**Preserved API vs. web scope distinction:**
+- **API:** The missing profile fields are already fixed (`api#158` / PR `api#414`). Do not create another API issue for them.
+- **Web app:** Error handling (misrepresenting recoverable errors as session problems) and safe user-data merging were implemented under [app#531](https://github.com/FORHU/fox-passport-republic-app/issues/531) (referencing closed `NOT_PLANNED` [app#356](https://github.com/FORHU/fox-passport-republic-app/issues/356)) and merged into `staging` via PR [app#532](https://github.com/FORHU/fox-passport-republic-app/pull/532) (2026-12-10; see [`rmValdez/sync-account-error-handling.md`](../rmValdez/sync-account-error-handling.md)). Deployment verification on `dev.foxpassport.com` remains after the next `staging` → `main` release.
+
+---
+
+## Original Investigation Record (November 4, 2026 — As3l)
+
+### Status and resume point (historical, 2026-11-04)
 
 - **State:** in progress (investigation only, no code changed)
 - **Done so far:** investigated the code in `fox-passport-republic-app` and
