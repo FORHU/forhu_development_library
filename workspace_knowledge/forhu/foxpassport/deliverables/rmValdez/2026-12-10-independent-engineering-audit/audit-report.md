@@ -3,9 +3,11 @@ title: FoxPassport Platform — Independent Software Engineering Audit
 status: active
 updated: 2026-12-10
 created_by: rmValdez
-updated_by: []
+updated_by: [rmValdez]
 ---
 # FoxPassport Platform — Independent Software Engineering Audit
+
+> **Read with the 2026-12-10 re-check.** This report is a snapshot of the repositories at the baseline in section 2.1. The 10 Critical findings were re-checked later the same day on newer `staging` (api `3f7c841`), and all hold. Corrections: INT-04 affects only web-created gear and services; DB-01 and DB-02 are integrity gaps with no money lost (High rather than Critical); FUNC-01 is the owner's planned pause of the partners app, not a defect; and there is no production yet (dev deploys from `main`, and the Play build is a test release), so "NO-GO" means blocking the launch. Statuses since: api#494–496 merged and closed; the event page's package status is in PR app#528; place deletion (DB-04, unused Places) is in api#642, app#520 and mobile#596, all still open. Details are in [independent-engineering-audit.md](../../../tasks/rmValdez/independent-engineering-audit.md).
 
 - **Audit Date:** 2026-12-10 (`UTC+08:00`)
 - **Audit Role:** Independent Senior Software Auditor, QA Lead, Security Reviewer & Technical Architect
