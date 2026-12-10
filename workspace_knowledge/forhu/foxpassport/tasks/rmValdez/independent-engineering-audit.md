@@ -37,6 +37,29 @@ owner: rmValdez
   - Live staging verification still needed for `UNVERIFIED` runtime/infra items in Section 5 of the audit report (live Stripe webhooks, S3 bucket policies, production env vars, real device checks).
 - **Last verified:** 2026-12-10
 
+## Verification and corrections (2026-12-10, second pass)
+
+The 10 Critical findings were re-checked by reading the code on the newer `origin/staging` (api `3f7c841`, after api#652), not the audit's baseline `23d9d28`. All 10 still hold. The 31 High, Medium and Low findings were not re-checked one by one; DB-04 was spot-checked and is described accurately.
+
+| Finding | Re-check on `staging` | Correction |
+|---|---|---|
+| INT-01 | Holds. `createPayoutsForEventBooking` filters only `included: true`; a replaced line is set to `cancelled` but stays `included` (`event-edit.service.ts`), and the payout loop never checks `status`. | None. |
+| INT-02 | Holds. `getBookingPayments` finds the invoice only through a `booking`-type invoice item; Event Checkout writes `event_*_transaction` items, so cancel sees no paid payment, runs `cancelUnpaid` and refunds nothing. | None. |
+| INT-03 | Holds when the webhook arrives before the browser's `confirm-payment`. The intent's `metadata.bookingId` is the gear/service booking id; with no recorded payment, `createPayment` looks it up in `booking` (`payment.repository.ts`), throws "Booking not found", logs `[PAYMENT-ATTENTION]` and returns 200. | Scope: only when the client never confirms. |
+| INT-04 | Partly holds. `Asset`/`Service` default to `USD`, and `item-payment.ts` refuses a listing whose currency isn't the country's (`CURRENCY_MISMATCH`). Mobile sends its base currency; the web listing builder sends none. | Affects web-created gear and services, not every listing. |
+| INT-05 | Holds. `stripe.refunds.create` in `cancelWithRefunds` has no idempotency key, and the method has no lock or atomic claim. | None. |
+| SEC-01 | Holds. The existing-event branch of `createBooking` loads any `eventId` with no `clientId` check; `priority_access` sets `confirmed`; a confirmed booking is what unlocks a private Place (`place.service.ts`, `confirmedGuest`). | None. |
+| DB-01 | Holds. Migration `20260922085243` drops the three refund foreign keys; no later migration restores them; the columns are plain ids in `money.prisma`. | Severity: an integrity gap with no live money loss; High rather than Critical. |
+| DB-02 | Holds. `AssetRepo.findAssetById` has no `deletedAt` filter, and the asset service never checks it (services do). | Severity: High rather than Critical. |
+| DB-03 | Holds in substance. Admin delete is a hard `user.delete` in one transaction, with no KYC file clean-up in S3 and no guard for users with bookings, invoices or payouts. The exact cascade set and the `P2003` case were not traced. | Partly verified. |
+| FUNC-01 | True: the partners app on `staging` is still the template. | Not a defect: the owner paused building on 2026-12-10 until the plan is agreed (PR #11 only upgrades Next 16 and Tailwind 4). |
+
+Other corrections:
+
+- **"NO-GO for production":** there is no production yet. `dev.foxpassport.com` is the test site and deploys from `main`, and the Play Store build is a test release with no live users. These findings block the launch, not a running service.
+- **DB-04 (Place addresses):** the fix for unused Places is in api#642, with web app#520 and mobile#596, all still open. Places that are in use are only archived, so scrubbing their addresses remains follow-up work, as the audit says.
+- **Meeting-notes triage, statuses since the audit:** api#494, #495 and #496 (Included items) are done, merged and closed. app#527 (event page shows the saved package lines and their status) is in review as PR app#528, CI passed. Guest invitations (api#568) wait on its four product decisions.
+
 ## Objective
 
 Maintain a single verified record of the FoxPassport independent engineering audit findings, production readiness blockers, and meeting-note / To-Do card triage so remediation can proceed cleanly by priority.
