@@ -1,7 +1,7 @@
 ---
 title: Invitation emails, delivered with retries (api#570)
 status: active     # active until State is done, then archived
-updated: 2026-12-07
+updated: 2026-12-09
 created_by: eyyannnn
 updated_by: [eyyannnn]
 owner: eyyannnn
@@ -29,13 +29,15 @@ owner: eyyannnn
   - The booker hears of a yes only from a guest with an account (right away, or once they sign up and verify the invited email); a no is told right away. Committed `5a956e3` (eyyannnn, 2026-12-04).
   - 2026-12-07: one invitation link can be answered 10 times an hour (then 429 "You've changed this answer too many times"); a newer answer replaces the booker's unread notice of an earlier one and the booker's email waits 2 minutes so a quick change of mind sends one email with the last answer. Commit `2bea406` on PR #616; the invitation, email-outbox and rate-limit specs 49/49 (eyyannnn, 2026-12-07).
   - 2026-12-07, on branch `feat/invitation-read-by-attendee` (built on #616, pushed, no PR yet): `GET /bookings/attendees/:id/invitation` lets the invited signed-in guest read their invitation by guest id (the app's notice holds no link), `9efaac2`; the booker's "is coming" / "can't make it" notices now open the booking page, `43b57aa`. Specs 70/70 for the link and invitation specs; tsc, eslint, validate:rbac clean; full suite not re-run (eyyannnn, 2026-12-07).
+  - 2026-12-09: api#616 merged into `staging`; api#570 is Merged at staging. The PR for `feat/invitation-read-by-attendee` is now due: mobile `staging` already calls its endpoint (eyyannnn, 2026-12-09).
+  - 2026-12-09: opened [api#626](https://github.com/FORHU/fox-passport-republic-api/pull/626) to `staging` (part of mobile#569, no closing link). Locally on the merged branch: validate, validate:rbac, build pass, lint 0 errors, vitest 4087/4087; CI and Vercel pass (eyyannnn, 2026-12-09).
 - **Next steps:**
-  1. PR [api#616](https://github.com/FORHU/fox-passport-republic-api/pull/616) (`Closes #570`) is open with CI green: it merges first, when the owner or team lead approves.
-  2. After #616 merges, open the PR for `feat/invitation-read-by-attendee` to `staging` (it carries the read by guest id and the host notice links); re-run the full API suite there.
+  1. api#616 merged on 2026-12-09.
+  2. Merge [api#626](https://github.com/FORHU/fox-passport-republic-api/pull/626) when the owner or team lead approves.
   3. Decide whether the booker's guest list labels a yes without an account ("Said yes, not signed up"); it shows "Going" today.
   4. Decide whether ordinary chat messages should create a notification (the apps' Messages tab shows only message requests and mentions today).
   5. Check the guest cancellation and new-date emails arrive from staging.
-- **Working branches:** library: `docs/eyyannnn-foxpassport-workspace`; `fox-passport-republic-api`: `feat/invitation-emails` (PR #616, pushed to `2bea406`, CI green) and `feat/invitation-read-by-attendee` (pushed to `43b57aa`, no PR); working tree clean
+- **Working branches:** library: `docs/eyyannnn-foxpassport-workspace`; `fox-passport-republic-api`: `feat/invitation-emails` (PR #616, pushed to `2bea406`, CI green) and `feat/invitation-read-by-attendee` (pushed to `04e7b5a`, PR #626 open, CI green); working tree clean
 - **PR mode:** `auto` (visibility: `ready`; from the project README)
 - **Issues:** `fox-passport-republic-api#570` (https://github.com/FORHU/fox-passport-republic-api/issues/570), board status `Dev - Done` (PR open)
 - **Blockers and open questions:** none blocking. A guest who signs up with a different email isn't connected, so the booker isn't told. DMARC missing for foxpassport.com (team).
