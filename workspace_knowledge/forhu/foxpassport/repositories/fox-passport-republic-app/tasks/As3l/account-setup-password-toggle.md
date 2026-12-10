@@ -1,9 +1,9 @@
 ---
 title: Password visibility toggle on Google account setup
-status: active
-updated: 2026-11-25
+status: archived
+updated: 2026-12-10
 created_by: As3l
-updated_by: []
+updated_by: [rmValdez]
 owner: As3l
 ---
 
@@ -11,7 +11,7 @@ owner: As3l
 
 ## Status and resume point
 
-- **State:** in progress
+- **State:** done (merged into `staging`: `app#438` (2026-11-26), `library#178` (2026-11-25); archived by rmValdez, 2026-12-10)
 - **Done so far:**
   - The plan was approved. Linked #419, moved it to In progress and created the branch from `origin/staging` (As3l, 2026-11-25).
   - Added `PasswordVisibilityToggle` to both password fields in `AccountSetupForm.tsx`, plus 2 tests (As3l, 2026-11-25).
@@ -24,7 +24,7 @@ owner: As3l
 - **PR mode:** `auto` (visibility: `ready`), from the project README.
 - **Issues:** `fox-passport-republic-app#419` (https://github.com/FORHU/fox-passport-republic-app/issues/419), board status `Dev - Done` (set on the board; checked 2026-11-25).
 - **Blockers and open questions:** none
-- **Last verified:** 2026-11-25
+- **Last verified:** 2026-12-10
 
 ## Objective
 

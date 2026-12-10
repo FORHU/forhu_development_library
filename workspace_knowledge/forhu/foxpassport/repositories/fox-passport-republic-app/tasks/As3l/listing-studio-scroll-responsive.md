@@ -1,9 +1,9 @@
 ---
 title: Listing Studio scroll lock and small-screen layout
-status: active
-updated: 2026-11-25
+status: archived
+updated: 2026-12-10
 created_by: As3l
-updated_by: []
+updated_by: [rmValdez]
 owner: As3l
 ---
 
@@ -11,7 +11,7 @@ owner: As3l
 
 ## Status and resume point
 
-- **State:** in progress
+- **State:** done (merged into `staging`: `app#436` (2026-11-26), `library#178` (2026-11-25), `app#434` (2026-11-26); archived by rmValdez, 2026-12-10)
 - **Done so far:**
   - Found the cause: the Initial Status `sr-only` radio escapes the sidebar scroller, so clicking a status scrolls the `overflow-hidden` row and the user can't scroll it back (As3l, 2026-11-25).
   - The plan was approved, with columns stacking below `lg` for small screens. Created the branch, linked #406 and moved it to In progress (As3l, 2026-11-25).
@@ -24,7 +24,7 @@ owner: As3l
 - **PR mode:** `auto` (visibility: `ready`), from the project README.
 - **Issues:** `fox-passport-republic-app#406` (https://github.com/FORHU/fox-passport-republic-app/issues/406), board status `Dev - Done` (set on the board; checked 2026-11-25).
 - **Blockers and open questions:** Open PR #434 (#405) edits `create-service/page.tsx`, `ServiceEditClient.tsx` and `ListingStatusPanel.tsx`. Different lines, but whichever merges second may need a rebase.
-- **Last verified:** 2026-11-25
+- **Last verified:** 2026-12-10
 
 ## Objective
 

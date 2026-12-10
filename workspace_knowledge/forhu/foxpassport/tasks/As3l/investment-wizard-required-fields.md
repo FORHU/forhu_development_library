@@ -1,9 +1,9 @@
 ---
 title: Investment Studio wizard — required Equipment Details (BUG-14)
-status: active
-updated: 2026-11-03
+status: archived
+updated: 2026-12-10
 created_by: As3l
-updated_by: []
+updated_by: [rmValdez]
 owner: As3l
 ---
 
@@ -11,7 +11,7 @@ owner: As3l
 
 ## Status and resume point
 
-- **State:** in progress
+- **State:** done (merged into `staging`: `app#212` (2026-11-03), `api#224` (2026-11-03); archived by rmValdez, 2026-12-10)
 - **Done so far:** plan approved; both issues moved to `In progress` on board 29; task branches created from `origin/staging` (As3l, 2026-11-03). API: `investment.controller.ts` requires category and quantity (1–100,000) for physical inventory, trims title/description with plain messages, drops blank optional text, answers create and edit with `sendValidationError` (`fields[]`); `tests/investment.validation.spec.ts` (8 tests) (As3l, 2026-11-03). App: `features/investment/utils/wizardValidation.ts` (`stepErrors`, `firstInvalidStep`, `apiFieldErrors`); wizard flags every bad Step 2 field inline (`FieldControl`/`FieldError`, `aria-invalid`, focus first), errors clear as fixed, draft restore clamped to the first incomplete step, blank usage terms/condition not sent, API `fields` mapped back to their step, submit and upload errors through `apiError`; tests updated and added (As3l, 2026-11-03)
 - **PRs (on request):** committed (`c3a479b` API, `667d90c1` app), pushed, PRs opened to `staging`: api#224 (`Closes #154`, eyyannnn cc'd in the body) and app#212 (`Closes #131`), cross-linked (As3l, 2026-11-03)
 - **CI:** api#224 "Lint, Build & Test" and Vercel passed; app#212 "Lint, Build & Test" passed (As3l, 2026-11-03)
@@ -19,7 +19,7 @@ owner: As3l
 - **Working branches:** library: `docs/foxpassport-workspace` (pull request: none for this task); `fox-passport-republic-app`: `fix/investment-wizard-required-fields`, pushed, PR https://github.com/FORHU/fox-passport-republic-app/pull/212; `fox-passport-republic-api`: `fix/investment-wizard-required-fields`, pushed, PR https://github.com/FORHU/fox-passport-republic-api/pull/224; both trees clean
 - **Issues:** `fox-passport-republic-app#131` (https://github.com/FORHU/fox-passport-republic-app/issues/131), board status `In progress`; `fox-passport-republic-api#154` (https://github.com/FORHU/fox-passport-republic-api/issues/154, assignee eyyannnn), board status `In progress`; parent BUG-14
 - **Blockers and open questions:** none
-- **Last verified:** 2026-11-03
+- **Last verified:** 2026-12-10
 
 ## Objective
 

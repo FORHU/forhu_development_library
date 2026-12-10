@@ -1,9 +1,9 @@
 ---
 title: Link form labels, name icon buttons, make the sign-up popup a real dialog
-status: active
-updated: 2026-11-06
+status: archived
+updated: 2026-12-10
 created_by: As3l
-updated_by: []
+updated_by: [rmValdez]
 owner: As3l
 ---
 
@@ -11,7 +11,7 @@ owner: As3l
 
 ## Status and resume point
 
-- **State:** in progress. Implementation is finished and every automated check passes; the manual NVDA/VoiceOver pass by the developer is pending.
+- **State:** done (merged into `staging`: `app#238` (2026-11-06), `app#236` (2026-11-06); archived by rmValdez, 2026-12-10)
 - **Done so far:**
   - Audited the auth popup, the other forms, the homepage buttons and the lint impact. Created issue app#237 and branch `fix/form-button-a11y` from `staging` (`54e88f4e`). (As3l, 2026-11-06)
   - Implemented the fix (details in Implementation notes). All checks pass, plus the browser checks, axe and Lighthouse. `/code-reviewer` passed. (As3l, 2026-11-06)
@@ -28,7 +28,7 @@ owner: As3l
 - **Working branches:** library: `docs/As3l-foxpassport-workspace`; `fox-passport-republic-app`: `fix/form-button-a11y`, pushed, clean. PR #238 is open and awaiting review; CI passed. The NVDA pass is still pending, and the task becomes `done` after it.
 - **Issues:** `fox-passport-republic-app#237` (https://github.com/FORHU/fox-passport-republic-app/issues/237), board status `In progress`
 - **Blockers and open questions:** The NVDA/VoiceOver pass can't be run by the agent and is waiting on the developer.
-- **Last verified:** 2026-11-06
+- **Last verified:** 2026-12-10
 
 ## Objective
 

@@ -1,9 +1,9 @@
 ---
 title: Performers page lists non-performer services (app#325)
-status: active
-updated: 2026-11-19
+status: archived
+updated: 2026-12-10
 created_by: As3l
-updated_by: []
+updated_by: [rmValdez]
 owner: As3l
 ---
 
@@ -11,14 +11,14 @@ owner: As3l
 
 ## Status and resume point
 
-- **State:** in progress
+- **State:** done (merged into `staging`: `app#351` (2026-11-19); archived by rmValdez, 2026-12-10)
 - **Done so far:** Confirmed the cause on `origin/staging`: `HostPerformersClient` never filters `initialServices` with `isPerformerService`. Created `fix/performers-page-performer-only` from `origin/staging` at `79429527` and moved #325 to In progress. (As3l, 2026-11-19) Implemented: `HostPerformersClient` creates its state as `initialServices.filter(isPerformerService)`, so the grid and the stats strip count performer gigs only. Added `src/__tests__/dashboard/hostPerformersClient.test.tsx` (2 tests; both fail without the fix). `/code-reviewer`: pass. (As3l, 2026-11-19) Committed `ab497978`, pushed, and opened PR #351 to `staging` (Open, awaiting review). CI `Lint, Build & Test` passed (3m2s). (As3l, 2026-11-19)
 - **Next steps:** 1. Browser check as `servicefoxer@example.com`. 2. Mark done. 3. The lead reviews and merges PR #351 (manual).
 - **Working branches:** library: `docs/As3l-foxpassport-workspace` (pull request: none); `fox-passport-republic-app`: `fix/performers-page-performer-only` (from `origin/staging` at `79429527`), pushed; PR https://github.com/FORHU/fox-passport-republic-app/pull/351, Open (Awaiting review), CI pass (Lint, Build & Test).
 - **PR mode:** `auto` (visibility: `ready`, from the project README)
 - **Issues:** `fox-passport-republic-app#325` (https://github.com/FORHU/fox-passport-republic-app/issues/325), board status `In progress`
 - **Blockers and open questions:** none
-- **Last verified:** 2026-11-19
+- **Last verified:** 2026-12-10
 
 ## Objective
 

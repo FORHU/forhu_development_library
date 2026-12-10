@@ -1,9 +1,9 @@
 ---
 title: Closed days while creating a venue on the web
-status: active
-updated: 2026-12-04
+status: archived
+updated: 2026-12-10
 created_by: As3l
-updated_by: []
+updated_by: [rmValdez]
 owner: As3l
 ---
 
@@ -11,7 +11,7 @@ owner: As3l
 
 ## Status and resume point
 
-- **State:** in progress
+- **State:** done (merged into `staging`: `app#479` (2026-12-04), `app#477` (2026-12-04), `api#557` (2026-12-02), `app#453` (2026-12-02); archived by rmValdez, 2026-12-10)
 - **Done so far:**
   - Confirmed the web create flow has no closed days, and that the API accepts `blockedDates` on create and update without changes (see architecture §2) (As3l, 2026-12-04).
   - Created the branch from the latest `origin/staging` (`40f09cb7`) (As3l, 2026-12-04).
@@ -29,7 +29,7 @@ owner: As3l
 - **PR mode:** `auto` (visibility: `ready`), inherited from the project README.
 - **Issues:** none; the developer chose not to create one. The mobile side was mobile#506.
 - **Blockers and open questions:** none. It will conflict with app#477 (coverage area) in the same store, hook and payload, whichever merges second.
-- **Last verified:** 2026-12-04
+- **Last verified:** 2026-12-10
 
 ## Objective
 

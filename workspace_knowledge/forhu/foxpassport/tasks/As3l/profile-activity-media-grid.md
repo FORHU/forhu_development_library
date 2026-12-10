@@ -1,9 +1,9 @@
 ---
 title: Republic Activity goes media-first (app#307)
-status: active
-updated: 2026-11-17
+status: archived
+updated: 2026-12-10
 created_by: As3l
-updated_by: []
+updated_by: [rmValdez]
 owner: As3l
 ---
 
@@ -11,7 +11,7 @@ owner: As3l
 
 ## Status and resume point
 
-- **State:** in progress
+- **State:** done (merged into `staging`: `app#336` (2026-11-17), `app#335` (2026-11-17); archived by rmValdez, 2026-12-10)
 - **Done so far:** Investigated the bug. Every `mediaUrl` renders as an `<img>`, so videos break, and `isVideoUrl` lives in `features/republic`, out of the profile's reach. Planned the change. Created `fix/profile-activity-media-grid` stacked on `fix/profile-default-activity-tab` (the user's choice) and moved #307 to In progress. (As3l, 2026-11-17)
 - **Done so far (cont.):** Implemented the change, uncommitted:
   - New `src/shared/lib/media.ts` (`isVideoUrl`). It replaces the 4 copies in PostCard, ComposePostBox, ImageLightbox and ChatPanel.
@@ -36,7 +36,7 @@ owner: As3l
 - **PR mode:** `manual` for this task (the user reviews the code first). The project default is `auto`. When asked, the PR base is `fix/profile-default-activity-tab`, with `Closes #307`, linked to #307 under Development through `addCloseIssueReferences`. Retarget it to `staging` once #335 merges.
 - **Issue:** `fox-passport-republic-app#307` (https://github.com/FORHU/fox-passport-republic-app/issues/307), board status `In progress`
 - **Blockers and open questions:** none
-- **Last verified:** 2026-11-17
+- **Last verified:** 2026-12-10
 
 ## Objective
 

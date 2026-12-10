@@ -1,9 +1,9 @@
 ---
 title: Preview during service creation
-status: active
-updated: 2026-11-25
+status: archived
+updated: 2026-12-10
 created_by: As3l
-updated_by: []
+updated_by: [rmValdez]
 owner: As3l
 ---
 
@@ -11,7 +11,7 @@ owner: As3l
 
 ## Status and resume point
 
-- **State:** in progress
+- **State:** done (merged into `staging`: `app#434` (2026-11-26), `library#178` (2026-11-25); archived by rmValdez, 2026-12-10)
 - **Done so far:**
   - Found the cause: the create page passes no `previewHref` to `ListingStatusPanel` (As3l, 2026-11-25).
   - The plan was approved. Created the branch, linked #405 and moved it to In progress (As3l, 2026-11-25).
@@ -24,7 +24,7 @@ owner: As3l
 - **PR mode:** `auto` (visibility: `ready`), from the project README.
 - **Issues:** `fox-passport-republic-app#405` (https://github.com/FORHU/fox-passport-republic-app/issues/405), board status `Dev - Done` (set on the board; checked 2026-11-25).
 - **Blockers and open questions:** `pnpm build` stops at Next.js's post-build security-advisory gate for the installed Next 16.4.6. The build compiles and generates pages; the upgrade is out of scope and needs the owner's call.
-- **Last verified:** 2026-11-25
+- **Last verified:** 2026-12-10
 
 ## Objective
 

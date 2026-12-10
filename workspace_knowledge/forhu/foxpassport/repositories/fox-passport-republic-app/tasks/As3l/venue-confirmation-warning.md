@@ -1,9 +1,9 @@
 ---
 title: FE — Venue confirmation warning from the actual event status (BUG-20)
-status: active
-updated: 2026-11-04
+status: archived
+updated: 2026-12-10
 created_by: As3l
-updated_by: []
+updated_by: [rmValdez]
 owner: As3l
 ---
 
@@ -11,7 +11,7 @@ owner: As3l
 
 ## Status and resume point
 
-- **State:** in progress
+- **State:** done (merged into `staging`: `app#213` (2026-11-05); archived by rmValdez, 2026-12-10)
 - **Done so far:** confirmed the bug in code: `EventsSection` shows "Missing venue confirmation"
   for every status except `"Ongoing"`, which event templates never have. Plan approved;
   branch created; #136 moved to `In progress`. (As3l, 2026-11-04)
@@ -41,7 +41,7 @@ owner: As3l
   parent BUG-20; BE counterpart `fox-passport-republic-api#165` (eyyannnn).
 - **Blockers and open questions:** does an event whose only venue is optional count as
   `missing`? (for eyyannnn)
-- **Last verified:** 2026-11-04
+- **Last verified:** 2026-12-10
 
 ## Objective
 

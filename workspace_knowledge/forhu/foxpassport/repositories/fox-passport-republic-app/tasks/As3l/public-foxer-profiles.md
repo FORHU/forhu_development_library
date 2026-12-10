@@ -1,9 +1,9 @@
 ---
 title: Public Foxer profiles
-status: active
-updated: 2026-11-09
+status: archived
+updated: 2026-12-10
 created_by: As3l
-updated_by: []
+updated_by: [rmValdez]
 owner: As3l
 ---
 
@@ -11,13 +11,13 @@ owner: As3l
 
 ## Status and resume point
 
-- **State:** in progress (implemented and verified locally; app PR #267 in review, CI "Lint, Build & Test" passed)
+- **State:** done (merged into `staging`: `app#267` (2026-11-09); archived by rmValdez, 2026-12-10)
 - **Done so far:** issue #266 created and set to In progress; branch cut from `origin/staging` (As3l, 2026-11-09). Proxy exception, guards moved onto the pages, profile server-rendered, tests; all five checks and a signed-out check on a local production build pass; commit `068f54e4`, app PR https://github.com/FORHU/fox-passport-republic-app/pull/267 to `staging` (As3l, 2026-11-09)
 - **Next steps:** owner review and merge (manual); after deploy, check dev signed out; signed-in browser check
 - **Working branches:** library: `docs/As3l-foxpassport-workspace` (pull request: none); `fox-passport-republic-app`: `fix/public-foxer-profiles` (pushed, clean)
 - **Issues:** `fox-passport-republic-app#266` (https://github.com/FORHU/fox-passport-republic-app/issues/266), board status `In progress`
 - **Blockers and open questions:** none
-- **Last verified:** 2026-11-09
+- **Last verified:** 2026-12-10
 
 ## Objective
 

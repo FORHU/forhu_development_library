@@ -1,9 +1,9 @@
 ---
 title: Years of Experience keeps what was typed (app#327)
-status: active
-updated: 2026-11-19
+status: archived
+updated: 2026-12-10
 created_by: As3l
-updated_by: []
+updated_by: [rmValdez]
 owner: As3l
 ---
 
@@ -11,7 +11,7 @@ owner: As3l
 
 ## Status and resume point
 
-- **State:** in progress
+- **State:** done (merged into `staging`: `app#353` (2026-11-19); archived by rmValdez, 2026-12-10)
 - **Done so far:** Confirmed the cause on `origin/staging`.
   - `replace(/\D/g, "")` turns `2.5` into `25` in three places: Provider (`handleProviderExperienceChange`), Organizer (inline `onChange`) and Event Foxer (`HostApplicationClient.handleExperienceChange`).
   - Keeping only the leading digits isn't enough, because typing key by key still gives `25`.
@@ -34,7 +34,7 @@ owner: As3l
 - **PR mode:** `auto` (visibility: `ready`, from the project README)
 - **Issues:** `fox-passport-republic-app#327` (https://github.com/FORHU/fox-passport-republic-app/issues/327), board status `In progress`
 - **Blockers and open questions:** none
-- **Last verified:** 2026-11-19
+- **Last verified:** 2026-12-10
 
 ## Objective
 

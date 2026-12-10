@@ -1,9 +1,9 @@
 ---
 title: Enforce username format and length (BUG-11)
-status: active
-updated: 2026-10-30
+status: archived
+updated: 2026-12-10
 created_by: As3l
-updated_by: []
+updated_by: [rmValdez]
 owner: As3l
 ---
 
@@ -11,7 +11,7 @@ owner: As3l
 
 ## Status and resume point
 
-- **State:** in progress (code merged into `staging`; the checks below remain)
+- **State:** done (PRs `fox-passport-republic-api#217` and `fox-passport-republic-app#205` merged into `staging` 2026-10-30; `api#148` closed & QA Verified; archived by rmValdez, 2026-12-10)
 - **Done so far:**
   - Found the gaps: `PUT /profile` already enforced the rule, but admin `POST/PUT /users`
     only checked `min(3)` and Better Auth sign-up had no check, so a direct API call could
@@ -49,7 +49,7 @@ owner: As3l
   board status `Dev - Done`. Parent `fox-passport-republic-api#148` is open, `To-Do`.
 - **Blockers and open questions:** existing rows with invalid usernames are left as they
   are (the rule applies on write only); a cleanup would be a separate task.
-- **Last verified:** 2026-10-30
+- **Last verified:** 2026-12-10
 
 ## Objective
 

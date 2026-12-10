@@ -1,9 +1,9 @@
 ---
 title: Event Foxer package status on the web, private packages owner-only
-status: active
-updated: 2026-12-04
+status: archived
+updated: 2026-12-10
 created_by: As3l
-updated_by: []
+updated_by: [rmValdez]
 owner: As3l
 ---
 
@@ -11,7 +11,7 @@ owner: As3l
 
 ## Status and resume point
 
-- **State:** in progress
+- **State:** done (PRs `fox-passport-republic-api#617` and `fox-passport-republic-app#486` merged into `staging` 2026-12-09; archived by rmValdez, 2026-12-10)
 - **Done so far:**
   - Confirmed the web has none of mobile#509 (no status line, status page or "Packages waiting" card) and that the API already sends every field it needs. Found that any signed-in user can read anyone's draft packages. Plan approved, with the read fix in this task (As3l, 2026-12-04).
   - Created the branches and the deliverables package (As3l, 2026-12-04).
@@ -28,7 +28,7 @@ owner: As3l
 - **PR mode:** `auto` (visibility: `ready`), inherited from the project README
 - **Issues:** none; the developer chose not to create one. Web parity for mobile#509.
 - **Blockers and open questions:** the mobile issue called the website out of scope. Confirm with the team that the creator dashboard should get this (not blocking).
-- **Last verified:** 2026-12-04
+- **Last verified:** 2026-12-10
 
 ## Objective
 

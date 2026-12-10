@@ -1,9 +1,9 @@
 ---
 title: Foxer search query limit (app#300)
-status: active
-updated: 2026-11-16
+status: archived
+updated: 2026-12-10
 created_by: As3l
-updated_by: []
+updated_by: [rmValdez]
 owner: As3l
 ---
 
@@ -11,7 +11,7 @@ owner: As3l
 
 ## Status and resume point
 
-- **State:** done
+- **State:** done (merged into `staging`: `app#320` (2026-11-17), `api#374` (2026-11-17), `library#162` (2026-11-16); archived by rmValdez, 2026-12-10)
 - **Done so far:**
   - Investigated the issue, planned the fix, and set the limit to 200 characters (user decision). (As3l, 2026-11-16)
   - Created the branches and moved the issue to In progress. (As3l, 2026-11-16)
@@ -28,7 +28,7 @@ owner: As3l
 - **PR mode:** `auto` (visibility: `ready`; project README).
 - **Issues:** `fox-passport-republic-app#300` (https://github.com/FORHU/fox-passport-republic-app/issues/300), board status `In progress`.
 - **Blockers and open questions:** none.
-- **Last verified:** 2026-11-16
+- **Last verified:** 2026-12-10
 
 ## Objective
 

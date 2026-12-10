@@ -1,9 +1,9 @@
 ---
 title: Keep dev.foxpassport.com out of search engines
-status: active
-updated: 2026-11-06
+status: archived
+updated: 2026-12-10
 created_by: As3l
-updated_by: []
+updated_by: [rmValdez]
 owner: As3l
 ---
 
@@ -11,7 +11,7 @@ owner: As3l
 
 ## Status and resume point
 
-- **State:** in progress
+- **State:** done (merged into `staging`: `app#232` (2026-11-06); archived by rmValdez, 2026-12-10)
 - **Done so far:** (As3l, 2026-11-06)
   - Investigated the live dev and production sites and the code. Dev already sent `X-Robots-Tag: noindex, nofollow` from the proxy, but the root layout's HTML meta said `index, follow`.
   - Created the issue and the branch.
@@ -31,7 +31,7 @@ owner: As3l
 - **Working branches:** library: `docs/As3l-foxpassport-workspace` (pull request: none); `fox-passport-republic-app`: `fix/dev-noindex-meta` (pushed, working tree clean). PR https://github.com/FORHU/fox-passport-republic-app/pull/232 is open and awaiting review. CI: `Lint, Build & Test` passed.
 - **Issues:** `fox-passport-republic-app#231` (https://github.com/FORHU/fox-passport-republic-app/issues/231), board status `In progress`
 - **Blockers and open questions:** The production site (foxpassport.com) returned Cloudflare 522/523 on 2026-11-06. That is a separate problem, but it meant production behavior couldn't be checked live.
-- **Last verified:** 2026-11-06
+- **Last verified:** 2026-12-10
 
 ## Objective
 

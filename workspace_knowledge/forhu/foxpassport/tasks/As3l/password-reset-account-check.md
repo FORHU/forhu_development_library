@@ -1,9 +1,9 @@
 ---
 title: Password reset checks the account first; toast and screen messages match
-status: active
-updated: 2026-11-09
+status: archived
+updated: 2026-12-10
 created_by: As3l
-updated_by: []
+updated_by: [rmValdez]
 owner: As3l
 ---
 
@@ -11,7 +11,7 @@ owner: As3l
 
 ## Status and resume point
 
-- **State:** in progress
+- **State:** done (merged into `staging`: `api#274` (2026-11-09), `app#259` (2026-11-09); archived by rmValdez, 2026-12-10)
 - **Done so far:**
   - Plan approved, issue created and put on the board, branches created from `origin/staging` (As3l, 2026-11-09)
   - API: account check in `hooks.before` (404 `NO_ACCOUNT_MESSAGE`), spec, and doc row. PR #274 opened (As3l, 2026-11-09)
@@ -23,7 +23,7 @@ owner: As3l
 - **Working branches:** library: `docs/As3l-foxpassport-workspace` (pull request: none); `fox-passport-republic-api`: `fix/password-reset-account-check` (PR https://github.com/FORHU/fox-passport-republic-api/pull/274); `fox-passport-republic-app`: `fix/password-reset-account-check` (PR https://github.com/FORHU/fox-passport-republic-app/pull/259); both pushed and clean
 - **Issues:** `fox-passport-republic-app#257` (https://github.com/FORHU/fox-passport-republic-app/issues/257), board status `In progress`
 - **Blockers and open questions:** none
-- **Last verified:** 2026-11-09
+- **Last verified:** 2026-12-10
 
 ## Objective
 

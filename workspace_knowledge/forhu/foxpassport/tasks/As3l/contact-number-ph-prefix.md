@@ -1,9 +1,9 @@
 ---
 title: Venue Foxer contact number — fixed +63 prefix, PH mobile-only, E.164 storage
-status: active
-updated: 2026-11-26
+status: archived
+updated: 2026-12-10
 created_by: As3l
-updated_by: []
+updated_by: [rmValdez]
 owner: As3l
 ---
 
@@ -11,7 +11,7 @@ owner: As3l
 
 ## Status and resume point
 
-- **State:** in progress
+- **State:** done (merged into `staging`: `library#182` (2026-11-26), `app#446` (2026-11-27), `api#529` (2026-11-27); archived by rmValdez, 2026-12-10)
 - **Done so far:**
   - looked into the issue: the web already emits E.164, but `+63` shows only in the hint; the API already stores E.164, but accepts PH landlines and ignores `tinCountry`; there is no backfill for rows from before 2026-10-28 (As3l, 2026-11-26)
   - decisions: the prefix follows the selected country, PH is mobile-only, add a backfill, and scope is web + API only (As3l, 2026-11-26)
@@ -34,7 +34,7 @@ owner: As3l
 - **PR mode:** `auto` (visibility: `ready`), inherited from the project README
 - **Issues:** `fox-passport-republic-api#492` (https://github.com/FORHU/fox-passport-republic-api/issues/492), board status `In progress`. Co-assigned to eyyannnn.
 - **Blockers and open questions:** the issue title also says Mobile. The Flutter app is out of scope here and needs its own change by the mobile owner.
-- **Last verified:** 2026-11-26
+- **Last verified:** 2026-12-10
 
 ## Objective
 

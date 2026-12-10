@@ -1,9 +1,9 @@
 ---
 title: Account Settings, the same page at every screen width
-status: active
-updated: 2026-11-10
+status: archived
+updated: 2026-12-10
 created_by: As3l
-updated_by: []
+updated_by: [rmValdez]
 owner: As3l
 ---
 
@@ -11,7 +11,7 @@ owner: As3l
 
 ## Status and resume point
 
-- **State:** in progress
+- **State:** done (merged into `staging`: `app#270` (2026-11-10); archived by rmValdez, 2026-12-10)
 - **Done so far:** created the issue and put it on board #29 as In progress / XS; created the branch from `origin/staging` (As3l, 2026-11-10). Implementation: `/user/settings` renders `ProfileSettingsClient` at every width; deleted `MobileSettingsView`; the back button goes to `/user` at every width. validate, type-check, lint (0 errors), 824 tests and build pass (As3l, 2026-11-10)
   Added on the same branch at the developer's request: the `/search` Filters sheet on a phone showed two X buttons. `SheetContent` takes `showCloseButton` (default `true`), and the Filters sheet passes `false`, keeping the X next to the "Filters" title. All five checks pass again (As3l, 2026-11-10)
   Added on the same branch at the developer's request: the Foxer dashboard top bar pushed the bell and the user menu (burger) button off the bar between `md` and `xl` (e.g. 887px), because it showed every tab at once. Below `xl` it now shows 4 tabs and lists the rest in More, and hides the name/role text. 2 header tests added; all five checks pass (826 tests) (As3l, 2026-11-10)
@@ -22,7 +22,7 @@ owner: As3l
 - **Pull request:** https://github.com/FORHU/fox-passport-republic-app/pull/270, Merged into `staging`; CI `Lint, Build & Test`: pass (3m26s, on `95fc96a8`)
 - **Issues:** `fox-passport-republic-app#269` (https://github.com/FORHU/fox-passport-republic-app/issues/269), board status `Dev - Done`, closed (merged to staging)
 - **Blockers and open questions:** none
-- **Last verified:** 2026-11-10
+- **Last verified:** 2026-12-10
 
 ## Objective
 

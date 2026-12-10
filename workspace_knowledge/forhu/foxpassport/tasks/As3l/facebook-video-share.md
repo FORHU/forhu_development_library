@@ -1,9 +1,9 @@
 ---
 title: Share FoxPassport video posts to a Facebook Page
-status: active     # active until State is done, then archived
-updated: 2026-11-12
+status: archived     # active until State is done, then archived
+updated: 2026-12-10
 created_by: As3l   # who created this task record
-updated_by: []     # everyone who changed it after it was created; add yourself, never remove anyone
+updated_by: [rmValdez]     # everyone who changed it after it was created; add yourself, never remove anyone
 owner: As3l        # who is working on it now; change it when someone takes over
 ---
 
@@ -11,7 +11,7 @@ owner: As3l        # who is working on it now; change it when someone takes over
 
 ## Status and resume point
 
-- **State:** in progress
+- **State:** done (merged into `staging`: `api#327` (2026-11-12), `app#293` (2026-11-12); archived by rmValdez, 2026-12-10)
 - **Done so far:**
   - Analysis and plan approved: existing upload and storage, Meta API requirements, a design for the API and web. (As3l, 2026-11-11)
   - Issues created and on board #29 as In progress; branches created from `origin/staging`. (As3l, 2026-11-11)
@@ -60,7 +60,7 @@ owner: As3l        # who is working on it now; change it when someone takes over
   - Done locally: `FACEBOOK_TOKEN_ENCRYPTION_KEY` was added to the API `.env`, and migration `20261111150000` was applied to the local dev DB.
   - Blocked: the real end-to-end share. Connecting works (2026-11-12). Still needed locally: a real AWS video bucket. The local `.env` uses MinIO with no `AWS_S3_VIDEO_BUCKET`, so local video uploads answer 503 and no shareable video post exists. Ask the AWS owner for `AWS_S3_VIDEO_BUCKET`, `AWS_VIDEO_REGION`, `AWS_VIDEO_ACCESS_KEY`, `AWS_VIDEO_SECRET_ACCESS_KEY` (+ `VIDEO_CDN_URL` for the dev bucket).
   - Pending: dev repo variables and secrets could not be listed with this account. Needed for dev (owner/repo admin): var `FACEBOOK_PAGES_APP_ID`, secrets `FACEBOOK_PAGES_APP_SECRET` and `FACEBOOK_TOKEN_ENCRYPTION_KEY` (a new key, not the local one); `BETTER_AUTH_URL` must be set for the callback.
-- **Last verified:** 2026-11-12
+- **Last verified:** 2026-12-10
 
 ## Objective
 

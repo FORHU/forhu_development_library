@@ -1,7 +1,7 @@
 ---
 title: Experiences at a Venue or a Place (epic api#517)
 status: active     # active until State is done, then archived
-updated: 2026-12-09
+updated: 2026-12-10
 created_by: rmValdez
 updated_by: [rmValdez]
 owner: rmValdez
@@ -37,7 +37,7 @@ owner: rmValdez
 - **Next steps:**
   1. Done 2026-12-09: Places v1 on mobile merged, PR mobile#586 ([task](../../repositories/fox-passport-republic-mobile/tasks/rmValdez/places-v1.md)). mobile#533 stays open for the rest of the epic.
   2. Phase 7 done on dev 2026-12-09 (after release api#639, owner approved the dev writes): backfill applied on `foxpassport_dev` (20 bookings; second run 0). QA venue booking `207d7ed0-…` (code `BKG-416A6814EE`) scanned by `ef-01` through `PATCH /bookings/check-in`: 200, `completed`, Grand Palace Hall stamp, payouts ₱6,500 (Foxer) and ₱50,000 (venue) created, `failed: not_onboarded` (seed accounts have no Stripe Connect). Place event: Citizen Place "QA Phase 7 Garden" (City of Makati) → own_idea match request `f2fc4238-…` to `ef-01` (no Mayor step) → quote ₱6,500 → paid ₱7,020 test mode → booking `72cf8a06-…` got `BKG-186B7DB73B` at creation → stayed `pending` 30 s (api#635 again) → `/confirm` → scan 200, `completed`, stamp `place` "QA Phase 7 Garden, City of Makati", one payout ₱6,500 (Foxer). Public profile seen by `ef-01` shows the Place stamp with `locationName`/`locationCity` only (api#622). Findings: the first try on 12-21 was refused at pay with `AVAILABILITY_CONFLICT` (Foxer booked in Manila on 12-20, travel day): the conflict surfaces only at payment, after both sides agreed, and Manila and Makati are both Metro Manila (to discuss); redone on 12-28.
-  3. api#635 (webhook): dev logged Stripe events until 12-03 and none since (comment on the issue); needs the Stripe Dashboard (owner).
+  3. api#635 (webhook): fixed 2026-12-10 without the Dashboard. Dev's `STRIPE_WEBHOOK_SECRET` didn't match its endpoint. A new endpoint was made and its secret set, dev redeployed, and a test PaymentIntent was delivered (`pending_webhooks` 0); details in [payment-settlement](payment-settlement.md). Left: a real booking paid on dev, confirmed by the webhook without `/confirm` (owner tests later); then close api#635.
   4. Open product question: own ideas with an Event Foxer who has no services or gear can't be quoted.
   (Done 2026-12-07, checked 2026-12-08: mobile#534 moved to `/v1/match-requests` in PR mobile#584, merged to `staging` 04:31 UTC, issue closed, released to `main` in mobile#588. api#526 closed. api#527 open, Luwijiiiiiiii's [task](../Luwijiiiiiiii/coordinator-provider-specialty.md).)
 - **Working branches:** library: `docs/rmValdez-foxpassport-workspace` (checkpoint 2026-12-02: [library PR #189](https://github.com/FORHU/forhu_development_library/pull/189) merged to `staging`, CI passing); `fox-passport-republic-api`: `feat/match-requests` (api#525, `25037fe`, PR #560 merged to `staging`, kept); `feat/seed-marker` (merged via PR #555, kept); `feat/place-milestones` (merged via PR #544, kept); `feat/place-stamps` (merged via PR #541, kept).

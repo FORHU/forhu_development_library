@@ -1,9 +1,9 @@
 ---
 title: Date picker — static today marker, opaque popover (app#314)
-status: active
-updated: 2026-11-18
+status: archived
+updated: 2026-12-10
 created_by: As3l
-updated_by: []
+updated_by: [rmValdez]
 owner: As3l
 ---
 
@@ -11,14 +11,14 @@ owner: As3l
 
 ## Status and resume point
 
-- **State:** in progress
+- **State:** done (merged into `staging`: `app#342` (2026-11-18); archived by rmValdez, 2026-12-10)
 - **Done so far:** Investigated: the today cell used `animate-pulse`, and the panel's `bg-black/95` becomes 95% white in light theme (the `--color-black` swap). Created `fix/date-picker-today-marker` from `origin/staging` and moved #314 to In progress. Implemented a static `ring-1 ring-inset ring-white/30` today marker with `aria-current="date"`, an opaque `bg-surface shadow-xl` panel, and `motion-reduce:animate-none` on the popover open animation. Added `DateRangePicker.test.tsx` (5 tests). (As3l, 2026-11-18) Type-check, eslint on changed files, and the picker tests (5/5) pass. Committed, pushed, and opened app PR #342 to `staging` (`Closes #314`), Open (Awaiting review); CI `Lint, Build & Test` in progress at open. (As3l, 2026-11-18)
 - **Next steps:** 1. Confirm `gh pr checks 342` passes. 2. Visual check on `/match/[id]` → Logistics and one booking page, light and dark, with "reduce motion" on and off. 3. Mark done.
 - **Working branches:** library: `docs/As3l-foxpassport-workspace` (pull request: none); `fox-passport-republic-app`: `fix/date-picker-today-marker` (from `origin/staging` at `29c0b153`), pushed; PR https://github.com/FORHU/fox-passport-republic-app/pull/342 (Open, awaiting review).
 - **PR mode:** `auto` (visibility: `ready`, from the project README)
 - **Issues:** `fox-passport-republic-app#314` (https://github.com/FORHU/fox-passport-republic-app/issues/314), board status `In progress`
 - **Blockers and open questions:** none
-- **Last verified:** 2026-11-18
+- **Last verified:** 2026-12-10
 
 ## Objective
 

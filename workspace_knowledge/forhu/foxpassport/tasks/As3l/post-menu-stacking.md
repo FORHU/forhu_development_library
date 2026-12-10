@@ -1,9 +1,9 @@
 ---
 title: Republic post ⋯ menu covered by the next post card (app#302)
-status: active
-updated: 2026-11-17
+status: archived
+updated: 2026-12-10
 created_by: As3l
-updated_by: []
+updated_by: [rmValdez]
 owner: As3l
 ---
 
@@ -11,7 +11,7 @@ owner: As3l
 
 ## Status and resume point
 
-- **State:** in progress
+- **State:** done (merged into `staging`: `app#332` (2026-11-17), `app#331` (2026-11-17), `app#330` (2026-11-17); archived by rmValdez, 2026-12-10)
 - **Done so far:** Investigated the cause (a backdrop-blur stacking context on each `PostCard`). Created the branch and moved #302 to In progress. (As3l, 2026-11-17)
 - **Done so far (cont.):** Added the `PostCard` lift class and the `PostOptionsMenu` ARIA attributes and roles, plus `PostOptionsMenu.test.tsx` (5 tests). Type-check, ESLint and the Republic tests (40/40) pass. `/code-reviewer` passed with no blockers. (As3l, 2026-11-17)
 - **Done so far (cont.):** Committed `273dc4fb`, pushed, and opened stacked PR app#332 (https://github.com/FORHU/fox-passport-republic-app/pull/332) with base `fix/kpi-card-icons`. (As3l, 2026-11-17)
@@ -20,7 +20,7 @@ owner: As3l
 - **PR mode:** `auto` (visibility: `ready`, from the project README). The PR base is `fix/kpi-card-icons`. Retarget it to `staging` once #331 merges.
 - **Issues:** `fox-passport-republic-app#302` (https://github.com/FORHU/fox-passport-republic-app/issues/302), board status `In progress`
 - **Blockers and open questions:** none
-- **Last verified:** 2026-11-17
+- **Last verified:** 2026-12-10
 
 ## Objective
 

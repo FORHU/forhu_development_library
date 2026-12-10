@@ -1,9 +1,9 @@
 ---
 title: SEO launch readiness (app#483)
-status: active
-updated: 2026-12-07
+status: archived
+updated: 2026-12-10
 created_by: Luwijiiiiiiii
-updated_by: [Luwijiiiiiiii]
+updated_by: [Luwijiiiiiiii, rmValdez]
 owner: Luwijiiiiiiii
 ---
 
@@ -11,7 +11,7 @@ owner: Luwijiiiiiiii
 
 ## Status and resume point
 
-- **State:** in progress
+- **State:** done (PR `fox-passport-republic-app#489` merged into `staging` 2026-12-09; issue `app#483` closed; handed over to `rmValdez` and completed 2026-12-10; archived by rmValdez, 2026-12-10)
 - **Done so far:**
   - SEO audit of `origin/staging` and live dev/prod HTML; plan shared as a Claude Doc ([FoxPassport app: SEO hardening plan](https://claude.ai/artifact/TGej8R3FKBPwjNGmj2rgJ9), private until shared). (Luwijiiiiiiii, 2026-12-04)
   - Issue app#483 created, board In progress; branch created from `origin/staging` (efb5f65f); no open PR touches these files. (Luwijiiiiiiii, 2026-12-04)
@@ -27,7 +27,7 @@ owner: Luwijiiiiiiii
 - **PR mode:** `auto` (visibility: `ready`), from the project README
 - **Issues:** `fox-passport-republic-app#483` (https://github.com/FORHU/fox-passport-republic-app/issues/483), board status `Dev - Done` (PR #489 open, CI green, 2026-12-07)
 - **Blockers and open questions:** DevOps launch domain and 522/525 errors (not blocking this PR). Answered: templates never carry `eventDate`; default share image is code-drawn.
-- **Last verified:** 2026-12-07
+- **Last verified:** 2026-12-10
 
 ## Objective
 

@@ -1,9 +1,9 @@
 ---
 title: Pass VIDEO_CDN_URL to the dev container
-status: active     # active until State is done, then archived
-updated: 2026-11-12
+status: archived     # active until State is done, then archived
+updated: 2026-12-10
 created_by: As3l
-updated_by: []
+updated_by: [rmValdez]
 owner: As3l
 ---
 
@@ -11,7 +11,7 @@ owner: As3l
 
 ## Status and resume point
 
-- **State:** in progress
+- **State:** done (merged into `staging`: `api#314` (2026-11-11); archived by rmValdez, 2026-12-10)
 - **Done so far:**
   - Found why new dev uploads stopped playing after the main deploy (see Findings). (As3l, 2026-11-11)
   - Opened api#313 and set it to In progress on the board. (As3l, 2026-11-11)
@@ -26,7 +26,7 @@ owner: As3l
 - **PR mode:** `auto` (default)
 - **Issues:** `fox-passport-republic-api#313` (https://github.com/FORHU/fox-passport-republic-api/issues/313), closed (merged to staging), board status `Dev - Done`. It supersedes #309, which was reverted.
 - **Blockers and open questions:** reaching dev needs a staging → main delivery, which is the owner's call.
-- **Last verified:** 2026-11-12
+- **Last verified:** 2026-12-10
 
 ## Objective
 
