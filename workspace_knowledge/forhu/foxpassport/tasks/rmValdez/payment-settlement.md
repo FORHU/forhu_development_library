@@ -1,7 +1,7 @@
 ---
 title: One payment-settlement rule (api#562, api#563)
 status: active     # active until State is done, then archived
-updated: 2026-12-09
+updated: 2026-12-10
 created_by: rmValdez
 updated_by: [rmValdez]
 owner: rmValdez
@@ -39,7 +39,14 @@ owner: rmValdez
   - api#602 merged to `staging` (2026-12-04 01:49 UTC). The dev deploy (`deploy-dev.yml`, on `main`) runs `prisma migrate deploy` itself, so step 1 below is the check before that release, not the only way the migration lands (checked 2026-12-04).
 - **Next steps:**
   1. PaymentIntent path checked on dev 2026-12-09 (match-request pay on bookings `207d7ed0-…` ₱61,020 and `72cf8a06-…` ₱7,020, test mode): after payment `openPaymentIntentId` is null, `stripePaymentId` holds the `pi_`, one `paid` Payment each; no booking on dev holds an open intent (rmValdez, 2026-12-09). The set-while-unpaid state was not observed (both were confirmed in the same minute).
-  2. Checkout Session path (Stripe hosted page) on dev: not tried yet.
+  2. Checkout Session path (Stripe hosted page) on dev: blocked by api#635, owner chose to leave it for now (2026-12-10). That path settles only through `checkout.session.completed` (the adapter's `getPaymentStatus` has no caller), and dev has never accepted a Stripe webhook. Found read-only with the shared test account's key (2026-12-10): two enabled test endpoints for `https://dev.foxpassport.com/api/v1/payments/webhook`, both created 2026-11-19 06:39 UTC (one `account.updated`, one with the 9 payment events). Every subscribed event since then (34 on 12-03, and the ones on 11-20, 11-24, 11-25, 12-04, 12-07 and 12-09) still has `pending_webhooks: 1`. Dev answers a fake signature with "No signatures found matching the expected signature", so `STRIPE_WEBHOOK_SECRET` / `STRIPE_CONNECT_WEBHOOK_SECRET` (GitHub secrets, written by `deploy-dev.yml`) most likely aren't those endpoints' signing secrets. Fix: put the endpoint's signing secret in the repo secret (reveal it in the Dashboard, or create a new endpoint through the API, which returns the secret once), redeploy dev, then run this check.
+     **Fixed 2026-12-10 (owner: "proceed"; testing comes after).** The `staging` environment's `STRIPE_WEBHOOK_SECRET` had been overwritten at 13:24 on 11-19, 7 hours after the endpoints were made. Done:
+     - New endpoint `we_1Ukz1hANSxp9smLeBK2yofsp` (same URL and 9 events), made through the API. Its secret went straight into the API repo's `staging` environment secret, never printed.
+     - Dev redeployed: run 48472717687, `deploy-dev.yml` on `main` `7ba1fa3c`.
+     - Old endpoint `we_1UdP07…` disabled; the Connect endpoint `we_1UdP08…` was left as it was.
+     - Check with two ₱100 test PaymentIntents with no booking (`metadata.purpose=webhook-check-api635`): `pi_3Ukz5r…` was sent to both endpoints, `pending_webhooks` 1 (only the old one failing); after disabling the old one, `pi_3Ukz6S…` showed `pending_webhooks` 0, so it was delivered and accepted.
+     - Events from before the fix are not resent.
+     - Next: the hosted-checkout check on dev itself (owner tests later).
   (Done: Released to `main` on 2026-12-07 ([api#620](https://github.com/FORHU/fox-passport-republic-api/pull/620), [app#493](https://github.com/FORHU/fox-passport-republic-app/pull/493), [mobile#588](https://github.com/FORHU/fox-passport-republic-mobile/pull/588)); the API `Deploy Dev` run (47795266961) passed and `prisma migrate deploy` applied 17 migrations, including `20261203100000_booking_open_payment_intent` and `20261203120000_match_quotes` (rmValdez, 2026-12-07).)
 - **Working branches:** library: `docs/rmValdez-foxpassport-workspace`; `fox-passport-republic-api`: `fix/payment-settlement` (merged via api#587); `fix/payment-intent-replay` (merged via api#602; branch kept).
 - **PR mode:** `auto` (visibility: `ready`, from the project README)
