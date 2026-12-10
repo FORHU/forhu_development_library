@@ -1,9 +1,9 @@
 ---
 title: Service Studio sends the category slug (app#321)
-status: active
-updated: 2026-11-18
+status: archived
+updated: 2026-12-10
 created_by: As3l
-updated_by: []
+updated_by: [rmValdez]
 owner: As3l
 ---
 
@@ -11,14 +11,14 @@ owner: As3l
 
 ## Status and resume point
 
-- **State:** in progress
+- **State:** done (merged into `staging`: `app#347` (2026-11-18); archived by rmValdez, 2026-12-10)
 - **Done so far:** Investigated and confirmed on `origin/staging`: `useServicesBuilder` maps the picked slug to its `GET /categories` row id and sends the id as `category`. The API's create and update Joi schemas accept only `ServiceCategory` slugs, so every Studio save and publish returns a 400. Created `fix/service-studio-category-slug` from `origin/staging` and moved #321 to In progress. (As3l, 2026-11-18) Implemented: `useServicesBuilder` sends `store.category`, and `categoryMap`, the `GET /categories` effect and the `api` import are removed. Added 4 regression tests in `useServicesBuilder.drafts.test.ts`. The axios mock now returns a catalog row, and the tests fail with `"12"` before the fix and pass after it. Code review: pass. (As3l, 2026-11-18) Committed `59b42fe5`, pushed, and opened app PR #347 to `staging` (`Closes #321`), Open (Awaiting review). CI `Lint, Build & Test` passed (4m13s). (As3l, 2026-11-18)
 - **Next steps:** 1. Browser check as Provider `servicefoxer@example.com` (Catering publish and draft, edit-page draft). 2. Mark done.
 - **Working branches:** library: `docs/As3l-foxpassport-workspace` (pull request: none); `fox-passport-republic-app`: `fix/service-studio-category-slug` (from `origin/staging` at `29c0b153`), pushed; PR https://github.com/FORHU/fox-passport-republic-app/pull/347 (Open, awaiting review).
 - **PR mode:** `auto` (visibility: `ready`, from the project README)
 - **Issues:** `fox-passport-republic-app#321` (https://github.com/FORHU/fox-passport-republic-app/issues/321), board status `In progress`
 - **Blockers and open questions:** none
-- **Last verified:** 2026-11-18
+- **Last verified:** 2026-12-10
 
 ## Objective
 

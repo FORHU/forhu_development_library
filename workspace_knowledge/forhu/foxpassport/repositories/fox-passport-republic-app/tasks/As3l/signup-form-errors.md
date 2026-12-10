@@ -1,9 +1,9 @@
 ---
 title: Sign-up popup - password hint, clear errors, errors with terms unticked
-status: active
-updated: 2026-11-06
+status: archived
+updated: 2026-12-10
 created_by: As3l
-updated_by: []
+updated_by: [rmValdez]
 owner: As3l
 ---
 
@@ -11,7 +11,7 @@ owner: As3l
 
 ## Status and resume point
 
-- **State:** done
+- **State:** done (merged into `staging`: `app#243` (2026-11-09), `library#114` (2026-11-06); archived by rmValdez, 2026-12-10)
 - **Done so far:**
   - issue app#242 created and on the board; branch created from `origin/staging` (As3l, 2026-11-06)
   - before screenshots taken; the mobile missing-confirm bug confirmed in the browser (As3l, 2026-11-06)
@@ -23,7 +23,7 @@ owner: As3l
 - **Working branches:** library: `docs/As3l-foxpassport-workspace` (pull request: [#114](https://github.com/FORHU/forhu_development_library/pull/114), merged to `staging` 2026-11-06); `fox-passport-republic-app`: `fix/signup-form-errors`, pushed, clean
 - **Issues:** `fox-passport-republic-app#242` (https://github.com/FORHU/fox-passport-republic-app/issues/242), board status `Dev - Done` (open until PR #243 merges to `staging`)
 - **Blockers and open questions:** none. Decided: keep the 12-character rule (BUG-27); QA's "16" is the old rule.
-- **Last verified:** 2026-11-06
+- **Last verified:** 2026-12-10
 
 ## Objective
 

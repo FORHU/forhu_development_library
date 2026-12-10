@@ -1,9 +1,9 @@
 ---
 title: Creator dashboard toolbar, consistent Add, search and status controls
-status: active
-updated: 2026-11-10
+status: archived
+updated: 2026-12-10
 created_by: As3l
-updated_by: []
+updated_by: [rmValdez]
 owner: As3l
 ---
 
@@ -11,7 +11,7 @@ owner: As3l
 
 ## Status and resume point
 
-- **State:** in progress
+- **State:** done (merged into `staging`: `app#274` (2026-11-11); archived by rmValdez, 2026-12-10)
 - **Done so far:** planned a shared toolbar component, and the developer chose to put it on its own row under the title. Created the issue and put it on board #29 as In progress / S. Created the branch from `origin/staging` at `64c8a29a` (As3l, 2026-11-10)
   Added `DashboardListToolbar.tsx` and used it in all 5 `Host*Client` pages. type-check, validate, lint (0 errors) and 843 tests pass (As3l, 2026-11-10)
   Code review: no blockers. Committed `8f2d14b0`, pushed, and opened PR #274 to `staging` at the developer's request (As3l, 2026-11-10)
@@ -22,7 +22,7 @@ owner: As3l
 - **Pull request:** https://github.com/FORHU/fox-passport-republic-app/pull/274, Open (Awaiting review); CI `Lint, Build & Test`: pass (3m49s, on `8f2d14b0`)
 - **Issues:** `fox-passport-republic-app#273` (https://github.com/FORHU/fox-passport-republic-app/issues/273), board status `In progress`
 - **Blockers and open questions:** none
-- **Last verified:** 2026-11-10
+- **Last verified:** 2026-12-10
 
 ## Objective
 

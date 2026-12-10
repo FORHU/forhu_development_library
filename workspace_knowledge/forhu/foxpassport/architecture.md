@@ -1,8 +1,8 @@
 ---
 title: FoxPassport Architecture & Stack
 status: active
-updated: 2026-12-09
-updated_by: [rmValdez, eyyannnn, Luwijiiiiiiii, As3l]
+updated: 2026-12-10
+updated_by: [rmValdez, eyyannnn, Luwijiiiiiiii, As3l, Justieean]
 ---
 
 # FoxPassport Architecture & Technical Specifications
@@ -65,6 +65,7 @@ Feature-specific designs and plans live in their own `deliverables/<github-usern
 
 | Deliverable | Date | Developer | Scope | Architecture & Roadmap |
 | :--- | :--- | :--- | :--- | :--- |
+| Night out redesign on mobile (mobile#597, 22 milestones) | 2026-12-10 | Justieean | mobile | [architecture.md](repositories/fox-passport-republic-mobile/deliverables/Justieean/2026-12-10-night-out-redesign/architecture.md), [deliverables.md](repositories/fox-passport-republic-mobile/deliverables/Justieean/2026-12-10-night-out-redesign/deliverables.md), [diagrams.md](repositories/fox-passport-republic-mobile/deliverables/Justieean/2026-12-10-night-out-redesign/diagrams.md) |
 | Match requests with Venue, Place and quotations on mobile (mobile#534, phase 6 of api#517) | 2026-12-07 | rmValdez | mobile | [architecture.md](repositories/fox-passport-republic-mobile/deliverables/rmValdez/2026-12-07-match-requests-quotations/architecture.md), [deliverables.md](repositories/fox-passport-republic-mobile/deliverables/rmValdez/2026-12-07-match-requests-quotations/deliverables.md), [diagrams.md](repositories/fox-passport-republic-mobile/deliverables/rmValdez/2026-12-07-match-requests-quotations/diagrams.md) |
 | Match requests take every record id (api#618, found by the mobile#534 live check) | 2026-12-07 | rmValdez | api | [architecture.md](repositories/fox-passport-republic-api/deliverables/rmValdez/2026-12-07-match-request-ids/architecture.md), [deliverables.md](repositories/fox-passport-republic-api/deliverables/rmValdez/2026-12-07-match-request-ids/deliverables.md), [diagrams.md](repositories/fox-passport-republic-api/deliverables/rmValdez/2026-12-07-match-request-ids/diagrams.md) |
 | Places v1 on the web (app#444, phase 6 of api#517) | 2026-12-07 | rmValdez | app | [architecture.md](repositories/fox-passport-republic-app/deliverables/rmValdez/2026-12-07-places-v1/architecture.md), [deliverables.md](repositories/fox-passport-republic-app/deliverables/rmValdez/2026-12-07-places-v1/deliverables.md), [diagrams.md](repositories/fox-passport-republic-app/deliverables/rmValdez/2026-12-07-places-v1/diagrams.md) |

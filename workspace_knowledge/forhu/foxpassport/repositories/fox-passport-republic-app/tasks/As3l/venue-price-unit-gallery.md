@@ -1,9 +1,9 @@
 ---
 title: Venue price unit is consistent; single-photo gallery fills its space
-status: active
-updated: 2026-11-09
+status: archived
+updated: 2026-12-10
 created_by: As3l
-updated_by: []
+updated_by: [rmValdez]
 owner: As3l
 ---
 
@@ -11,13 +11,13 @@ owner: As3l
 
 ## Status and resume point
 
-- **State:** done
+- **State:** done (merged into `staging`: `library#119` (2026-11-09), `app#254` (2026-11-09), `app#119` (2026-10-20); archived by rmValdez, 2026-12-10)
 - **Done so far:** issue #253 created and set to In progress; branch created from `origin/staging` (As3l, 2026-11-09); `venueRateUnit` helper used on the map list/detail card, booking widget, both mobile bars and booking page; gallery cells sized by photo count; tests added; checks pass; verified in the running app (As3l, 2026-11-09)
 - **Next steps:** owner review of app PR #254; if #252 merges first, merge `staging` into this branch and resolve the small conflict in `BookingWidget.tsx` / `VenueDetailClient.tsx`
 - **Working branches:** library: `docs/As3l-foxpassport-workspace` ([PR #119](https://github.com/FORHU/forhu_development_library/pull/119), merged into `staging`); `fox-passport-republic-app`: `fix/venue-price-unit-gallery` (pushed, working tree clean; [PR #254](https://github.com/FORHU/fox-passport-republic-app/pull/254), Open (awaiting review), CI "Lint, Build & Test" pass)
 - **Issues:** `fox-passport-republic-app#253` (https://github.com/FORHU/fox-passport-republic-app/issues/253), board status `Dev - Done`
 - **Blockers and open questions:** `fix/venue-rating-new-badge` (unmerged) also edits `BookingWidget.tsx` and `VenueDetailClient.tsx`; expect a small merge conflict in whichever lands second.
-- **Last verified:** 2026-11-09
+- **Last verified:** 2026-12-10
 
 ## Objective
 

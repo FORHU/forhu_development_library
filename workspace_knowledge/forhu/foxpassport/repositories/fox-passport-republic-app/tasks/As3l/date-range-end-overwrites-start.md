@@ -1,9 +1,9 @@
 ---
 title: End date no longer overwrites the start date
-status: active
-updated: 2026-11-21
+status: archived
+updated: 2026-12-10
 created_by: As3l
-updated_by: []
+updated_by: [rmValdez]
 owner: As3l
 ---
 
@@ -11,14 +11,14 @@ owner: As3l
 
 ## Status and resume point
 
-- **State:** in progress
+- **State:** done (merged into `staging`: `app#386` (2026-11-23), `app#342` (2026-11-18); archived by rmValdez, 2026-12-10)
 - **Done so far:** Root cause found in the shared `DateRangePicker`. Branch created from `origin/staging` (`b46c6fd3`). Deliverables package written. Fix and 8 new tests implemented. Checks run and `/code-reviewer` passed. Calendar now stays open after a date click (Done / Escape / outside click close it; 3 more tests). Committed `49f131b8`, PR [app#386](https://github.com/FORHU/fox-passport-republic-app/pull/386) opened to `staging`, linked to #365, CI `Lint, Build & Test` passed (2m37s) (As3l, 2026-11-21)
 - **Next steps:** browser check on `/booking`, booking configuration and match pickers → mark done → library integration
 - **Working branches:** library: `docs/As3l-foxpassport-workspace` (pull request: none); `fox-passport-republic-app`: `fix/date-range-end-overwrites-start` (pushed; PR #386)
 - **PR mode:** `auto` (visibility: `ready`), from the project README
 - **Issues:** `fox-passport-republic-app#365` (https://github.com/FORHU/fox-passport-republic-app/issues/365), board status `In progress`
 - **Blockers and open questions:** none
-- **Last verified:** 2026-11-21
+- **Last verified:** 2026-12-10
 
 ## Objective
 

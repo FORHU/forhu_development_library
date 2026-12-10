@@ -1,9 +1,9 @@
 ---
 title: Republic feed layout — larger media, full-bleed gallery, wider feed
-status: active     # active until State is done, then archived
-updated: 2026-11-11
+status: archived     # active until State is done, then archived
+updated: 2026-12-10
 created_by: As3l
-updated_by: []
+updated_by: [rmValdez]
 owner: As3l
 ---
 
@@ -11,7 +11,7 @@ owner: As3l
 
 ## Status and resume point
 
-- **State:** done
+- **State:** done (merged into `staging`: `library#132` (2026-11-11), `app#281` (2026-11-11); archived by rmValdez, 2026-12-10)
 - **Done so far:**
   - Inspected the feed layout, wrote the plan and a before/after preview (https://claude.ai/artifact/Mr8yMSFU981poB6NrMHEA8, private). (As3l, 2026-11-11)
   - Created app #280 and the task branch. (As3l, 2026-11-11)
@@ -23,7 +23,7 @@ owner: As3l
 - **Working branches:** library: `docs/As3l-foxpassport-workspace` (pull request: https://github.com/FORHU/forhu_development_library/pull/132, merged to staging 2026-11-11); `fox-passport-republic-app`: `fix/republic-feed-layout` (commit 6459347d, pushed; PR https://github.com/FORHU/fox-passport-republic-app/pull/281, open, awaiting review); working tree clean
 - **Issues:** `fox-passport-republic-app#280` (https://github.com/FORHU/fox-passport-republic-app/issues/280), board status `Dev - Done`
 - **Blockers and open questions:** none
-- **Last verified:** 2026-11-11
+- **Last verified:** 2026-12-10
 
 ## Objective
 

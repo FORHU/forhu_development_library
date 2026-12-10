@@ -1,9 +1,9 @@
 ---
 title: Republic post action counts, view count, single-image fill (app#303)
-status: active
-updated: 2026-11-18
+status: archived
+updated: 2026-12-10
 created_by: As3l
-updated_by: []
+updated_by: [rmValdez]
 owner: As3l
 ---
 
@@ -11,7 +11,7 @@ owner: As3l
 
 ## Status and resume point
 
-- **State:** in progress
+- **State:** done (merged into `staging`: `api#388` (2026-11-18), `app#343` (2026-11-18); archived by rmValdez, 2026-12-10)
 - **Done so far:**
   - Design Q&A, plan, branches, deliverables (As3l, 2026-11-18)
   - **api:**
@@ -52,7 +52,7 @@ owner: As3l
 - **PR mode:** `auto` (visibility: `ready`), inherited from the project README.
 - **Issues:** `fox-passport-republic-app#303` (https://github.com/FORHU/fox-passport-republic-app/issues/303), board status `In progress`.
 - **Blockers and open questions:** none. Section 3 (post insights) is deferred, so #303 stays partly open. Confirm with the owner before closing it.
-- **Last verified:** 2026-11-18
+- **Last verified:** 2026-12-10
 
 ## Objective
 Show a count on every post action, add a deduplicated view count, and remove the empty side bars around narrow single images.

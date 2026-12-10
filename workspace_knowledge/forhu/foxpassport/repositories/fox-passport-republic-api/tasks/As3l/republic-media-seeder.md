@@ -1,9 +1,9 @@
 ---
 title: Republic media seeder (photo and video mixes) and video checks
-status: active     # active until State is done, then archived
-updated: 2026-11-16
+status: deprecated # active until State is done, then archived
+updated: 2026-12-10
 created_by: As3l
-updated_by: [As3l]
+updated_by: [As3l, rmValdez]
 owner: As3l
 ---
 
@@ -11,7 +11,7 @@ owner: As3l
 
 ## Status and resume point
 
-- **State:** in progress
+- **State:** deprecated (seeder intentionally dropped on 2026-11-16; marked deprecated by rmValdez, 2026-12-10)
 - **Done so far:**
   - Added `prisma/seeder/republic-media.seeder.ts` and the `pnpm seed:republic-media` script; seeded 8 posts locally and checked each layout in the app's `/republic` feed with Playwright. (As3l, 2026-11-11)
   - Installed ffmpeg on this machine (winget `Gyan.FFmpeg`). (As3l, 2026-11-11)
@@ -25,7 +25,7 @@ owner: As3l
 - **PR mode:** `auto` (default)
 - **Issues:** none
 - **Blockers and open questions:** dev video storage is the owner's (AWS access). Local AWS video storage is not allowed for this developer (senior's decision, 2026-11-12), so local video uploads keep answering 503.
-- **Last verified:** 2026-11-16
+- **Last verified:** 2026-12-10
 
 ## Objective
 

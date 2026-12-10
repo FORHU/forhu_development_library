@@ -1,9 +1,9 @@
 ---
 title: Foxer unavailability on booking calendars and service on/off
-status: active
-updated: 2026-12-01
+status: archived
+updated: 2026-12-10
 created_by: As3l
-updated_by: []
+updated_by: [rmValdez]
 owner: As3l
 ---
 
@@ -11,7 +11,7 @@ owner: As3l
 
 ## Status and resume point
 
-- **State:** in progress
+- **State:** done (merged into `staging`: `api#557` (2026-12-02), `app#453` (2026-12-02); archived by rmValdez, 2026-12-10)
 - **Done so far:**
   - Explored api and app; plan approved (As3l, 2026-12-01).
   - Branches cut from `staging`; deliverables package scaffolded (As3l, 2026-12-01).
@@ -48,7 +48,7 @@ owner: As3l
 - **Blockers and open questions:**
   - Full API DB tests need a `_test` database (`.env.test.local`).
   - Decision taken: an Event Foxer counts as "booked" on events with a paid booking or a pending one inside its 24-hour hold (gap closed 2026-12-01: a day off could otherwise land on a checkout in progress). A Match request on a booked (not blocked) day is closed in the calendar but not refused by the API.
-- **Last verified:** 2026-12-01
+- **Last verified:** 2026-12-10
 
 ## Objective
 

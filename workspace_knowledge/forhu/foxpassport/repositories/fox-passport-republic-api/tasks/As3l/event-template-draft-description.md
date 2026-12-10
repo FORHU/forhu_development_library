@@ -1,9 +1,9 @@
 ---
 title: Event draft without a description isn't saved
-status: active     # active until State is done, then archived
-updated: 2026-11-16
+status: archived     # active until State is done, then archived
+updated: 2026-12-10
 created_by: As3l
-updated_by: []
+updated_by: [rmValdez]
 owner: As3l
 ---
 
@@ -11,7 +11,7 @@ owner: As3l
 
 ## Status and resume point
 
-- **State:** in progress
+- **State:** done (merged into `staging`: `api#354` (2026-11-16); archived by rmValdez, 2026-12-10)
 - **Done so far:**
   - Confirmed the e2e WEB-HOST-EVENT-STUDIO-008 failure is a real API bug: Joi allows a missing description, the `description` column requires one, and the raw Prisma error reached the toast. (As3l, 2026-11-14)
   - Opened api#353, board `In progress`, Size XS (the board's Priority field has no options). (As3l, 2026-11-14)
@@ -25,7 +25,7 @@ owner: As3l
 - **PR mode:** `auto` (default)
 - **Issues:** `fox-passport-republic-api#353` (https://github.com/FORHU/fox-passport-republic-api/issues/353), board status `Dev - Done`, closed (merged to staging)
 - **Blockers and open questions:** the e2e rerun waits for `staging` to reach dev.
-- **Last verified:** 2026-11-16
+- **Last verified:** 2026-12-10
 
 ## Objective
 

@@ -4,7 +4,7 @@ status: active
 updated: 2026-11-12
 created_by: rmValdez
 updated_by: [Luwijiiiiiiii]
-applied_by: [rmValdez, Luwijiiiiiiii, As3l, eyyannnn]
+applied_by: [rmValdez, Luwijiiiiiiii, As3l, eyyannnn, Justieean]
 ---
 
 # Rewards revision handed to Ian — RR-6, RR-7 and RR-8 are now his

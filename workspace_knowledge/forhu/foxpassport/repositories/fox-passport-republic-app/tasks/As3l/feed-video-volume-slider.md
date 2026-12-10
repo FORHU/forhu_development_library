@@ -1,9 +1,9 @@
 ---
 title: Feed video volume slider
-status: active
-updated: 2026-11-27
+status: archived
+updated: 2026-12-10
 created_by: As3l
-updated_by: []
+updated_by: [rmValdez]
 owner: As3l
 ---
 
@@ -11,7 +11,7 @@ owner: As3l
 
 ## Status and resume point
 
-- **State:** in progress
+- **State:** done (merged into `staging`: `app#449` (2026-12-01); archived by rmValdez, 2026-12-10)
 - **Done so far:** planned and created the branch from `origin/staging` at `ca780609`. Implemented the store (`volume`, `setVolume`, persisted and validated) and the vertical hover slider in `FeedVideo.tsx`. Ran `/code-reviewer`, which found two problems, both fixed: a drag let go over the video opened the viewer, and a bad saved volume could throw. Tests, type-check, lint and validate passed (As3l, 2026-11-27).
   - Checks re-run and passed; committed `c4060a6d`, pushed, opened [app#449](https://github.com/FORHU/fox-passport-republic-app/pull/449) to `staging` (ready). CI `Lint, Build & Test` passed (4m51s). (As3l, 2026-11-27)
 - **Next steps:** 1. Manual browser check (deliverables §3); record it here and on app#449. 2. Lead review and merge of app#449. 3. Mark done.
@@ -19,7 +19,7 @@ owner: As3l
 - **PR mode:** `auto` (visibility: `ready`), inherited from the project README
 - **Issues:** none (the developer chose not to create one)
 - **Blockers and open questions:** none
-- **Last verified:** 2026-11-27
+- **Last verified:** 2026-12-10
 
 ## Objective
 

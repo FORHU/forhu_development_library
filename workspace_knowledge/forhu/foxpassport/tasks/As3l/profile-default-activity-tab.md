@@ -1,9 +1,9 @@
 ---
 title: Passport profile opens on Republic Activity (app#306)
-status: active
-updated: 2026-11-17
+status: archived
+updated: 2026-12-10
 created_by: As3l
-updated_by: []
+updated_by: [rmValdez]
 owner: As3l
 ---
 
@@ -11,7 +11,7 @@ owner: As3l
 
 ## Status and resume point
 
-- **State:** in progress
+- **State:** done (merged into `staging`: `app#335` (2026-11-17), `app#334` (2026-11-17); archived by rmValdez, 2026-12-10)
 - **Done so far:** Investigated the issue and planned the change. Created `fix/profile-default-activity-tab` stacked on `fix/user-menu-icons` (the user's choice) and moved #306 to In progress. Decided that with no posts the profile shows the empty state, with no fallback. (As3l, 2026-11-17)
 - **Done so far (cont.):** Implemented the change: the default tab is `"activity"`, the Activity button is first, and the `ProfileTab` union and panel comments are reordered. Added `__tests__/PublicCitizenProfileView.test.tsx` (4 tests), and confirmed the two default-tab tests fail with the old `"stamps"` default. type-check, ESLint, Prettier, `pnpm validate` and `pnpm test` (133 files / 922 tests) pass. `/code-reviewer` passed with no blockers. Not committed yet. (As3l, 2026-11-17)
 - **Done so far (cont.):** At the user's request, committed `8d42f16d`, pushed, and opened stacked PR app#335 (https://github.com/FORHU/fox-passport-republic-app/pull/335) with base `fix/user-menu-icons`. Because the base isn't the default branch, `Closes #306` didn't link it, so I linked the PR to #306's Development panel with GraphQL `addCloseIssueReferences` and verified the link. (As3l, 2026-11-17)
@@ -20,7 +20,7 @@ owner: As3l
 - **PR mode:** `auto` (visibility: `ready`, from the project README). The PR base is `fix/user-menu-icons`. Retarget it to `staging` once #334 merges.
 - **Issue:** `fox-passport-republic-app#306` (https://github.com/FORHU/fox-passport-republic-app/issues/306), board status `In progress`
 - **Blockers and open questions:** none
-- **Last verified:** 2026-11-17
+- **Last verified:** 2026-12-10
 
 ## Objective
 

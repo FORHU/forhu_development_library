@@ -1,9 +1,9 @@
 ---
 title: Voucher code generation — API rules and findable controls (BUG-17)
-status: active
-updated: 2026-11-05
+status: archived
+updated: 2026-12-10
 created_by: As3l
-updated_by: [Jahz]
+updated_by: [Jahz, rmValdez]
 owner: As3l
 ---
 
@@ -11,7 +11,7 @@ owner: As3l
 
 ## Status and resume point
 
-- **State:** in progress
+- **State:** done (merged into `staging`: `api#234` (2026-11-05), `app#217` (2026-11-05); archived by rmValdez, 2026-12-10)
 - **Done so far:** bug checked: generation exists but is hidden behind an unlabelled card click;
   the API doesn't refuse deactivated, expired or auto-apply promotions; the app filters the
   hidden `AUTO-` voucher itself. Plan approved (API computes, app only displays); branches
@@ -43,7 +43,7 @@ owner: As3l
   board status `To-Do` (assigned to eyyannnn; move once they know As3l is taking it); parent
   `fox-passport-republic-api#159` (BUG-17).
 - **Blockers and open questions:** waiting on As3l to confirm eyyannnn knows about #160.
-- **Last verified:** 2026-11-05
+- **Last verified:** 2026-12-10
 
 ## Objective
 

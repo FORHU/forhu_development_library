@@ -1,9 +1,9 @@
 ---
 title: Public event page shows builder-only placeholders
-status: active
-updated: 2026-11-06
+status: archived
+updated: 2026-12-10
 created_by: As3l
-updated_by: []
+updated_by: [rmValdez]
 owner: As3l
 ---
 
@@ -11,7 +11,7 @@ owner: As3l
 
 ## Status and resume point
 
-- **State:** in progress
+- **State:** done (merged into `staging`: `app#234` (2026-11-06); archived by rmValdez, 2026-12-10)
 - **Done so far:** Found the root cause, created issue #233 (board 29: In progress, Size XS), and branched `fix/public-event-builder-placeholders` from `origin/staging` (`dbf5cd65`) (As3l, 2026-11-06)
 - **Done so far (2):** `EventVenueOverview` has a new `isPreview` prop and `EventDetailView` passes it in. On the public page:
   - With no coordinates, the section shows the heading and city only. With no city either, it is hidden.
@@ -36,7 +36,7 @@ owner: As3l
 - **Working branches:** library: `docs/As3l-foxpassport-workspace` (pull request: none); `fox-passport-republic-app`: `fix/public-event-builder-placeholders`, pushed, clean
 - **Issues:** `fox-passport-republic-app#233` (https://github.com/FORHU/fox-passport-republic-app/issues/233), board status `In progress`
 - **Blockers and open questions:** none
-- **Last verified:** 2026-11-06
+- **Last verified:** 2026-12-10
 
 ## Objective
 

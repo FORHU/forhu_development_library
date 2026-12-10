@@ -1,9 +1,9 @@
 ---
 title: Supplier decline on web (reason, note, block the day)
-status: active
-updated: 2026-12-04
+status: archived
+updated: 2026-12-10
 created_by: As3l
-updated_by: []
+updated_by: [rmValdez]
 owner: As3l
 ---
 
@@ -11,7 +11,7 @@ owner: As3l
 
 ## Status and resume point
 
-- **State:** in progress
+- **State:** done (merged into `staging`: `app#474` (2026-12-04); archived by rmValdez, 2026-12-10)
 - **Done so far:** confirmed the web has no decline reason, note or day block, and the API supports all of it without changes (architecture §2). Branched from the latest `origin/staging` (`40f09cb7`). Implemented the decline dialog (reason, note, venue day block) on the marketplace requests page for both reject and decline, and the reason and note on the host's booked-event page and needs-attention alert; tests added; `/code-reviewer` passed with no blockers. Fixed `canDeclineBooked` to allow a booked line with no booking attached (parity with the API and mobile; the decline seed's Anniversary Dinner needs it); added the manual test guide as deliverables §4 (As3l, 2026-12-04).
 - **Done so far (cont.):** committed `77c921b7`, pushed, opened [app#474](https://github.com/FORHU/fox-passport-republic-app/pull/474) to `staging` on request, before the browser check (As3l, 2026-12-04).
 - **Next steps:** 1. Manual browser check: follow [deliverables §4](../../../../deliverables/As3l/2026-12-04-supplier-decline-reason-web/deliverables.md#4-manual-browser-test). 2. Lead review and merge of app#474 (manual). 3. Mark done once merged into `staging`.
@@ -20,7 +20,7 @@ owner: As3l
 - **PR mode:** `auto` (visibility: `ready`), inherited from the project README
 - **Issues:** none (the developer chose not to create one); API side api#476, mobile side mobile#511 and mobile#513
 - **Blockers and open questions:** none
-- **Last verified:** 2026-12-04
+- **Last verified:** 2026-12-10
 
 ## Objective
 

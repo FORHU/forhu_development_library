@@ -1,9 +1,9 @@
 ---
 title: Admin-created accounts can sign in (api#368)
-status: active
-updated: 2026-11-24
+status: archived
+updated: 2026-12-10
 created_by: Luwijiiiiiiii
-updated_by: []
+updated_by: [rmValdez]
 owner: Luwijiiiiiiii
 ---
 
@@ -11,7 +11,7 @@ owner: Luwijiiiiiiii
 
 ## Status and resume point
 
-- **State:** in progress
+- **State:** done (PR `fox-passport-republic-api#456` merged into `staging` 2026-11-24; issue `api#368` closed; archived by rmValdez, 2026-12-10)
 - **Done so far:** issue api#368 confirmed and moved to board `In progress`; branch `fix/admin-create-user-sign-in` from `origin/staging` `180cd0d`; deliverables package written; root cause traced (no credential account, `isEmailVerified` false, hash only on the `users` row) (Luwijiiiiiiii, 2026-11-24)
 - **Done so far (cont.):** implemented create and `PUT /users/:id` password fix; specs `users.create-sign-in.spec.ts` (5) and `users.create-sign-in.db.spec.ts` (8) pass; DB spec fails 6 of 8 against `staging`'s source; `/code-reviewer` run, all suggestions applied (Luwijiiiiiiii, 2026-11-24)
 - **Next steps:** finish the full `pnpm test` run, report the five checks, then PR to `staging` (`Closes #368`)
@@ -19,7 +19,7 @@ owner: Luwijiiiiiiii
 - **PR mode:** `auto` (visibility: `ready`; project README default)
 - **Issues:** `fox-passport-republic-api#368` (https://github.com/FORHU/fox-passport-republic-api/issues/368), board status `In progress`
 - **Blockers and open questions:** none. Decision taken: verified on creation, no verification email.
-- **Last verified:** 2026-11-24
+- **Last verified:** 2026-12-10
 
 ## Objective
 
