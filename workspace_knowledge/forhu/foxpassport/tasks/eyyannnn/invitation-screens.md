@@ -1,7 +1,7 @@
 ---
 title: Guest invitation page and app screen (app#456, mobile#569)
 status: active     # active until State is done, then archived
-updated: 2026-12-07
+updated: 2026-12-09
 created_by: eyyannnn
 updated_by: [eyyannnn]
 owner: eyyannnn
@@ -20,17 +20,20 @@ owner: eyyannnn
   - Checks: invitation + auth tests 178/178 before the last wording change, invitation tests 10/10 after it; tsc and lint clean. All uncommitted.
   - 2026-12-07, web: the envelope is replaced by a FoxPassport passport cover that swings open, with the ticket's lines rising in one by one (designs A and F, picked on a six-option canvas); the answer stamp is now an ink entry stamp (lime for yes, grey for no, with the fox and the day). Committed `43f2af2c`, pushed to PR #490; CI green (eyyannnn, 2026-12-07).
   - 2026-12-07, mobile: the invitation screen is built. It opens from the "You're invited" notice (`/invitation/<guest id>`, read by the new API call) or the email's link (`/invite/<token>`, reachable signed out, no welcome or login), answers, changes its mind, and asks the server on open and on return to the app, keeping the ticket on screen while it reloads. The booker's guest list shows each guest's answer and has "Send again". Android accepts `foxpassport://app/invite/...`; the sign-in callback activity is narrowed to `/auth`. PR #590; full suite 2,297 passed; tried on a real phone (realme RMX3231, Android 11, 1.8 GB, 32-bit ARM, release build): the notice opens the screen, the answer is recorded, and the screen shows an answer given elsewhere, on open and after the app was in the background (eyyannnn, 2026-12-07).
+  - 2026-12-09, web checked in a headless browser against a local API and a throwaway database, mail off (`43f2af2c`, 1366×768 and 390×844): cover, accept, decline, change of mind, reload, both email-button links, account holder, replaced link, cancelled and started event, host's answers and Resend, and a new guest's email sign-up, code, log-in, onboarding ("Book Events") and return with "Your pass is ready". All worked; no console errors apart from the expected 404 on the bad link. One layout issue: at 1366×768 the cover runs past the screen (bottom at 803 px), hiding "Tap to open". Google and Facebook sign-up not tried (eyyannnn, 2026-12-09).
+  - 2026-12-09: app#490 and mobile#590 merged into `staging`; app#456 is Merged at staging. mobile#569 stays In progress: guest QR (api#605, mobile#580) and guest stamp (api#571) are not built, and the notice route waits for the `feat/invitation-read-by-attendee` API PR, still to open (eyyannnn, 2026-12-09).
 - **Next steps:**
-  1. Merge when approved (owner or team lead decides): api#616 first, then web PR #490 and mobile PR #590. Whichever of mobile #589 (notification tabs) and #590 merges second needs `flutter gen-l10n` rerun: both edit `app_en.arb` and its generated files.
-  2. eyyannnn tries a real sign-up from an invitation (email code, log in, onboarding, return to the invitation; and Google).
-  3. Mobile: check the guest's stamp shows in their passport (the issue says verify, no change expected); try "Send again" on a phone (needs a booker account with a closed guest list).
-  4. App links: the production domain, the Android signing SHA-256 and `assetlinks.json` on the web domain (team); iOS Universal Links need a Mac and the Apple Team ID.
-  5. Move app#456 to Dev - Done once the page is verified in a browser; close mobile#569 when its list is done.
-- **Working branches:** library: `docs/eyyannnn-foxpassport-workspace`; `fox-passport-republic-app`: `feat/invitation-page` (pushed `43f2af2c`, PR [app#490](https://github.com/FORHU/fox-passport-republic-app/pull/490), CI green); `fox-passport-republic-mobile`: `feat/guest-invitation-screen` (pushed `253b72a`, PR [mobile#590](https://github.com/FORHU/fox-passport-republic-mobile/pull/590), `Refs #569`, CI green); both clones clean apart from an untracked `fox-passport-stamp.svg` in the mobile clone that is not part of this task.
+  1. Fixed 2026-12-09 (`eb493758`, on PR #490): on screens up to 820 px high the hint sits under the title; visible at 1366×768, 1280×720, 375×667, 390×844 and 1440×900. type-check, eslint, validate and 14 invitation tests passed.
+  2. Merge when approved (owner or team lead decides): api#616 first, then web PR #490 and mobile PR #590. Whichever of mobile #589 (notification tabs) and #590 merges second needs `flutter gen-l10n` rerun: both edit `app_en.arb` and its generated files.
+  3. eyyannnn tries a Google sign-up from an invitation (email sign-up checked locally 2026-12-09).
+  4. Mobile: check the guest's stamp shows in their passport (the issue says verify, no change expected); try "Send again" on a phone (needs a booker account with a closed guest list).
+  5. App links: the production domain, the Android signing SHA-256 and `assetlinks.json` on the web domain (team); iOS Universal Links need a Mac and the Apple Team ID.
+  6. Close mobile#569 when its list is done (app#456 moved to Dev - Done 2026-12-09).
+- **Working branches:** library: `docs/eyyannnn-foxpassport-workspace`; `fox-passport-republic-app`: `feat/invitation-page` (pushed `eb493758`, PR [app#490](https://github.com/FORHU/fox-passport-republic-app/pull/490), CI green); `fox-passport-republic-mobile`: `feat/guest-invitation-screen` (pushed `253b72a`, PR [mobile#590](https://github.com/FORHU/fox-passport-republic-mobile/pull/590), `Refs #569`, CI green); both clones clean apart from an untracked `fox-passport-stamp.svg` in the mobile clone that is not part of this task.
 - **PR mode:** `auto` (visibility: `ready`; from the project README)
-- **Issues:** `fox-passport-republic-app#456` (https://github.com/FORHU/fox-passport-republic-app/issues/456), board status `In progress` (page done, PR open; held until verified in a browser); `fox-passport-republic-mobile#569` (https://github.com/FORHU/fox-passport-republic-mobile/issues/569), board status `In progress`
-- **Blockers and open questions:** app links need the production domain, Android signing SHA-256, Apple Team ID and store links (parked); the web QR waits for api#605; the notice route needs the API read `GET /bookings/attendees/:id/invitation` (api branch `feat/invitation-read-by-attendee`, no PR until api#616 merges).
-- **Last verified:** 2026-12-07
+- **Issues:** `fox-passport-republic-app#456` (https://github.com/FORHU/fox-passport-republic-app/issues/456), board status `Merged at staging`; `fox-passport-republic-mobile#569` (https://github.com/FORHU/fox-passport-republic-mobile/issues/569), board status `Merged at staging` (moved 2026-12-10, developer; follow-up checks above still open)
+- **Blockers and open questions:** app links need the production domain, Android signing SHA-256, Apple Team ID and store links (parked); the web QR waits for api#605; the notice route needs the API read `GET /bookings/attendees/:id/invitation`, in [api#626](https://github.com/FORHU/fox-passport-republic-api/pull/626) (opened 2026-12-09, CI green, not merged).
+- **Last verified:** 2026-12-09
 
 ## Objective
 

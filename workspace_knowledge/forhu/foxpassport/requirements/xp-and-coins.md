@@ -3,7 +3,7 @@ title: Rewards (Tokens, Paws, milestones, challenges and Provider specialties)
 status: approved
 created: 2026-11-04
 created_by: eyyannnn
-updated: 2026-11-11
+updated: 2026-12-10
 updated_by: [eyyannnn, rmValdez]
 ---
 
@@ -106,6 +106,7 @@ Every Token is a promise of a discount, so it costs the platform. These rules ar
 | Referral Tokens | **Booking-backed**: paid only when the friend's first paid booking is attended, from that booking's Token budget, so they don't count toward the ₱20 cap. A sign-up alone pays nothing. Monthly referral cap per person, set by admin |
 | Expiry | **None** |
 | Held Tokens | One-time rewards stay Pending until the first attended paid booking (as built) |
+| Attending | Attending an event pays **no Tokens** (api#606, 2026-12-09). Tokens come from challenges, milestones and rewards. The attendance still pays its XP, counts toward milestones and challenges, issues the stamp, and an attended paid booking still frees the held Tokens. Grants paid before this change are kept |
 | Cash-out, transfer | Never |
 | Voucher expires unused | Its Tokens come back to the wallet (section 3.4) |
 | Reversal | A refund, cancellation or chargeback reverses every Token that booking paid, including milestone and challenge Tokens it qualified |
@@ -261,6 +262,15 @@ The Rewards screen shows the minimum on every voucher, so nobody saves Tokens th
 | Insider abuse | No path exists to add or edit a balance; freezes and fraud marks are logged |
 | Price games | The Foxer's payout is on the undiscounted price and the voucher can't exceed half the fee |
 | Rule changes | Apply to new earnings only; issued vouchers keep their value |
+
+### 6.5 Buying Tokens, and voice messages (team agreed 2026-12-10, not built)
+
+Besides earning them, a citizen can **buy** Tokens with money. This replaces "Tokens are only earned" wherever this file says it.
+
+- Top-ups: ₱50 = 250 Tokens, ₱100 = 500, ₱200 = 1,000 (the same 5 Tokens = ₱1).
+- Bought Tokens are kept apart from earned ones. They buy voice message packages only (never discounts or vouchers) and are not refundable, except for a failed or double charge.
+- Voice message packages, bought with money or Tokens: 25 for ₱50 (250 Tokens), 60 for ₱100 (500), 130 for ₱200 (1,000). Packages start at ₱50.
+- The full rule for paid voice messages is in the [paid voice messaging plan](../deliverables/eyyannnn/2026-12-10-paid-voice-messaging/architecture.md).
 
 ## 7. Foxers: Paws, the leaderboard and the Foxer Score
 
