@@ -1,9 +1,9 @@
 ---
 title: Deleting an unused Place removes its address and coordinates (api#641)
 status: active     # active until State is done, then archived
-updated: 2026-12-09
+updated: 2026-12-10
 created_by: rmValdez
-updated_by: []
+updated_by: [rmValdez]
 owner: rmValdez
 ---
 
@@ -11,19 +11,22 @@ owner: rmValdez
 
 ## Status and resume point
 
-- **State:** in progress (issue and branch created; no code yet)
+- **State:** in review (PR api#642 to `staging`, awaiting owner review)
 - **Done so far:**
   - Issue api#641 created, sub-issue of api#517, board `In progress`, Size `S` (Priority not set: the board's Priority field has no options) (rmValdez, 2026-12-09).
   - Branch `fix/place-delete-removes-unused` from `origin/staging` `83015a6f`; deliverables package written (rmValdez, 2026-12-09).
   - Finding: no client calls `DELETE /places/:id` (web and mobile, `main` and `staging`). Mobile's only place delete is `DELETE /event-templates/:id/place`. So the 2026-12-09 phone note "deleted in the app" in [places-v1](../../../fox-passport-republic-mobile/tasks/rmValdez/places-v1.md) doesn't match the code, and the fix reaches users only once a client offers Delete (rmValdez, 2026-12-09).
+  - Implemented in commit `8c9d99a` on DESKTOP-RSF6OLI. `PlaceRepo.countUses` counts all six `Restrict` links. `PlaceRepo.deleteIfUnused` returns false on `P2003`, and `PlaceSvc.archive` then archives. The response is `{ id, removed: true }`, or the archived Place with `removed: false`. The controller is unchanged. Tests are in `tests/places.integration.test.ts` (each link, removal on a second delete, another owner gets 404) and the new `tests/place.delete.spec.ts` (the race and other errors). Five checks: validate, rbac, lint (0 errors; 6 warnings already in `venue.controller.ts`), test (301 files / 4,117 tests) and build all passed. `/code-reviewer` passed. PR [api#642](https://github.com/FORHU/fox-passport-republic-api/pull/642) to `staging` (`Closes #641`) (rmValdez, 2026-12-10).
+  - Review note: `MatchRequest.placeId` and `EventLocationChange.fromPlaceId`/`toPlaceId` have no index. This needs a migration, so it is a follow-up and not part of this PR (rmValdez, 2026-12-10).
 - **Next steps:**
-  1. Implement repository, service and controller changes ([deliverables](../../deliverables/rmValdez/2026-12-09-place-delete-removes-unused/deliverables.md) steps 2–4).
-  2. Tests, the five checks, `/code-reviewer`, PR to `staging` (`Closes #641`).
-- **Working branches:** library: `docs/rmValdez-foxpassport-workspace`; `fox-passport-republic-api`: `fix/place-delete-removes-unused` (local, not pushed).
+  1. Owner reviews and merges api#642. Then CI on `staging` and a board move to `Dev - Done`.
+  2. Delete action on My places, web and mobile (owner, 2026-12-10: part of this task, not a follow-up). Written 2026-12-10, uncommitted, on `fix/place-delete-removes-unused` in both clones (from `staging` `508cb9ad` / `444e9a4`). Web: `deletePlace` (`shared/api/places.ts`), `useDeletePlace` (invalidates `places/mine`), a Delete link on each card with an inline confirm ("Delete <name>?", Delete / Keep it); the notice says deleted with its address, or removed from the list with the address kept because something uses it; test `__tests__/places/myPlacesDelete.test.tsx` (4). Mobile: `PlacesRepository.delete`, `ApiEndpoints.place(id)`, `confirmDeletePlace` (dialog + toast, same pattern as `confirmBlock`), a delete icon on each row of My places, 9 new ARB strings, test `test/shared/places/delete_place_test.dart` (4). Targeted checks passed: web Places tests 13/13, type-check, validate, eslint on the files; mobile gen-l10n, format, analyze on the files, Places tests 8/8. Full suites running. Then `/code-reviewer`, and PRs to `staging` ("Part of FORHU/fox-passport-republic-api#641"; no separate issues, the owner put it in this task). Merge after api#642, since the web/mobile copy assumes the new `removed` answer (older API: every delete reads as "kept").
+  3. After the release to dev, delete an unused Place and a used Place on dev, from the web and the app, and check the rows ([deliverables](../../deliverables/rmValdez/2026-12-09-place-delete-removes-unused/deliverables.md) step 8).
+- **Working branches:** library: `docs/rmValdez-foxpassport-workspace`; `fox-passport-republic-api`: `fix/place-delete-removes-unused` (pushed, `8c9d99a`); `fox-passport-republic-app` and `fox-passport-republic-mobile`: `fix/place-delete-removes-unused` (local, not pushed).
 - **PR mode:** `auto` (visibility: `ready`, from the project README)
 - **Issues:** `fox-passport-republic-api#641` (https://github.com/FORHU/fox-passport-republic-api/issues/641), board `In progress`. Part of `api#517`.
-- **Blockers and open questions:** whether a Delete action on web and mobile belongs to this work or a follow-up (asked 2026-12-09).
-- **Last verified:** 2026-12-09
+- **Blockers and open questions:** none. Answered 2026-12-10: the Delete action on web and mobile is part of this task. Asked and answered 2026-12-10: deleting a Place never deletes a stamp; a Place a stamp (or event, package, match request, location change) uses is only archived, and the stamp keeps its name and city snapshot.
+- **Last verified:** 2026-12-10
 
 ## Objective
 
@@ -32,6 +35,8 @@ owner: rmValdez
 ## Affected repositories
 
 - `fox-passport-republic-api`: place repository, service, controller, route comment, integration tests.
+- `fox-passport-republic-app`: My places Delete action (added 2026-12-10).
+- `fox-passport-republic-mobile`: My places Delete action (added 2026-12-10).
 
 ## Deliverables & Architecture Reference
 

@@ -1,7 +1,7 @@
 ---
 title: Places v1 on mobile (mobile#533)
-status: active     # active until State is done, then archived
-updated: 2026-12-09
+status: archived     # active until State is done, then archived
+updated: 2026-12-10
 created_by: rmValdez
 updated_by: [rmValdez]
 owner: rmValdez
@@ -11,7 +11,7 @@ owner: rmValdez
 
 ## Status and resume point
 
-- **State:** in progress (PR mobile#586 merged into `staging` 2026-12-09; mobile#533 stays open for the rest of the epic)
+- **State:** done (PR mobile#586 merged into `staging` 2026-12-09 and checked on a phone; the place-delete fix continues in [api#641](../../../fox-passport-republic-api/tasks/rmValdez/place-delete-removes-unused.md); Passport pull-to-refresh showing 4 of 6 stamps stays unconfirmed, a follow-up if seen again)
 - **Done so far:**
   - Same v1 scope as the web (app#491), from the lead's plan (2026-12-07). Worktree `active_workspace/_wt-places-mobile`, branch `feat/places-v1` from `origin/staging` `f19eb3d` (the main clone holds others' uncommitted work); mobile#533 board `In progress` (rmValdez, 2026-12-07).
   - Implemented, see [architecture](../../deliverables/rmValdez/2026-12-07-places-v1/architecture.md). `dart format` clean; `flutter analyze` no new issues (18 infos already on `staging`); `flutter test` 2,288 passed. Live check on a local API passed (see QA outcomes). [PR mobile#586](https://github.com/FORHU/fox-passport-republic-mobile/pull/586) to `staging` (`Part of #533`) (rmValdez, 2026-12-07).
@@ -19,12 +19,12 @@ owner: rmValdez
 - **Next steps:**
   1. Done 2026-12-09 on a phone (Realme RMX3231, debug build of `main` `4797c20` against dev, as `user@example.com`): My places lists places; Add a place → Android location prompt ("Only this time") → "Pinned where you are" → province/city pickers (Metro Manila, City of Pasig) → saved, owned by the Citizen with coordinates. The place was then deleted in the app and its row removed from dev with the owner's OK (coordinates confirmed gone). Passport after restart: 6 stamps incl. the Place stamp in the fox design, check-in reward sheet shown. Event Studio "Venue or place" not tried.
   1b. Finding: deleting a place only archives it (`archivedAt`); address and `lat`/`lng` stay (both required). Decided with the owner (2026-12-09): fix next, API only. `DELETE /places/:id` removes the row (address and coordinates) when no event, template, stamp, match request or location change uses it; otherwise archives as now (the address is still needed for upcoming events and stamps show name and city). Tests: unused place removed, used place archived, owner only. Clearing a used place's address after its events end is left for later (needs a retention rule). Issue api#641, task [place-delete-removes-unused](../../../fox-passport-republic-api/tasks/rmValdez/place-delete-removes-unused.md) (2026-12-09). Correction: no web or mobile code calls `DELETE /places/:id` (checked `main` and `staging`), so the "deleted in the app" above was not an in-app delete; how the place was archived is unconfirmed. Also: after a pull-down the Passport kept showing 4 stamps; an app restart showed 6 (not confirmed whether pull-to-refresh is missing or the swipe missed).
-  2. Remove the worktree `_wt-places-mobile` on the other machine.
-- **Working branches:** library: `docs/rmValdez-foxpassport-workspace`; `fox-passport-republic-mobile`: `feat/places-v1` (`f825a2d`, pushed, clean; this machine: main clone); PR mobile#586 open.
+  2. Done 2026-12-10: worktree `_wt-places-mobile` removed on DESKTOP-RSF6OLI (it was on this machine, clean and merged); branch `feat/places-v1` kept (rmValdez, 2026-12-10).
+- **Working branches:** library: `docs/rmValdez-foxpassport-workspace`; `fox-passport-republic-mobile`: `feat/places-v1` (`f825a2d`, pushed, kept); PR mobile#586 merged.
 - **PR mode:** `auto` (visibility: `ready`, from the project README)
 - **Issues:** `fox-passport-republic-mobile#533` (https://github.com/FORHU/fox-passport-republic-mobile/issues/533), closed (merged to staging). Epic api#517; web counterpart app#444 (PR app#491).
 - **Blockers and open questions:** none.
-- **Last verified:** 2026-12-09
+- **Last verified:** 2026-12-10
 
 ## Objective
 
