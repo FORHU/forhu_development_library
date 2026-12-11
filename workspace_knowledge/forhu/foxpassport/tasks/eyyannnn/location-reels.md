@@ -18,6 +18,7 @@ owner: eyyannnn
 - **PR mode:** `auto` (visibility: `ready`)
 - **Issues:** `fox-passport-republic-api#646` (https://github.com/FORHU/fox-passport-republic-api/issues/646), board status `In progress`
 - **Blockers and open questions:** removing the other existing video posts from the local database before re-seeding is not done.
+- **Library:** [forhu_development_library#205](https://github.com/FORHU/forhu_development_library/pull/205), merged into `staging` 2026-12-11.
 - **Last verified:** 2026-12-11
 
 ## Deliverables & Architecture Reference
