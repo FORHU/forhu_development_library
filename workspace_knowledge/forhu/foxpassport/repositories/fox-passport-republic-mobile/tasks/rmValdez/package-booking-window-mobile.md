@@ -22,7 +22,7 @@ owner: rmValdez
     - No retired Early Bird / Priority Access perks exist on mobile (checked on `staging`).
   - Checks on `ef50285`: gen-l10n, format, analyze (0 errors/warnings; 18 infos already on `staging`), feature isolation (only `auth`), `flutter test` 2402 passed. `event_flow_test` now gives the page a signed-in user (the page reads it). New tests in `test/features/event/booking_window_test.dart` and a stale-refusal test.
   - Local only: `.env.dev` / `.env.prod` copied (git-ignored) from the main clone so tests build.
-  - [PR mobile#647](https://github.com/FORHU/fox-passport-republic-mobile/pull/647) to `staging` (`Closes #646`), not merged (rmValdez, 2026-12-11).
+  - [PR mobile#647](https://github.com/FORHU/fox-passport-republic-mobile/pull/647) to `staging` (`Closes #646`), not merged; CI `build_and_test` passed (7m44s) (rmValdez, 2026-12-11).
 - **Next steps:**
   1. Owner reviews and merges PR mobile#647.
   2. After a build with it: check a package with both dates as a verified and an unverified Citizen.
