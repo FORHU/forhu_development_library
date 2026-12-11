@@ -54,3 +54,19 @@ Open questions (revisions 2 and 3):
 5. `VenuePackage`: build it as Reservation of a Venue's own packages, or remove it (§10)?
 6. Production payout data: counts per category and source domain are needed before any payout-category change (dev has none; production not checked) (§4.4).
 7. Item bookings refunded after completion: their payout isn't reversed by the current refund path (§4.3). Investigate as its own issue?
+
+**Decisions (rmValdez, 2026-12-12).** Recorded in API ADR 0015 ([api#703](https://github.com/FORHU/fox-passport-republic-api/pull/703)). They answer the questions above; they are **not** authorization to implement the migration.
+
+1. **Agreed.** Refunds and disputes stay in the financial lifecycle, not booking-fulfilment states. Event bookings end as **Attended**, applicable item bookings as **Fulfilled**. Financial states still enforce the operational restrictions they need.
+2. **Paid admission:** an attendee name is required on every issued admission ticket. Only authorized Event Foxers create ticketed events. The existing booking platform fee applies at first. Valid payment, ticket ownership, cancellation, refund and admission rules are kept.
+3. **Yes.** Experiences at private Places are only private or invitation-only sessions, never publicly bookable by strangers.
+4. **Expire** eligible legacy open matches with appropriate notice, keeping their history. Paid, financially committed or otherwise active obligations are not expired without a separate migration decision.
+5. **Remove `VenuePackage`** only if dependency analysis (API, web, mobile, database records, existing migrations) confirms it is unused.
+   - **Code analysis (2026-12-12, `staging`): not unused.**
+     - **API:** the `venue_packages` table (migration `20260912164852`) is read through `include: { packages: true }` in 5 queries in `venue.repository.ts`. No API route creates, edits or deletes rows, so rows can only come from seeds or direct database writes.
+     - **Web:** `VenueDetailClient.tsx:301` renders `venue.packages` on the venue detail page.
+     - **Mobile:** no use (its `packages` keys belong to Voice Shop and open packages).
+     - **Database rows:** dev/production counts are unverified and need an authorized administrator (read-only).
+   - **Removal therefore means:** remove the web section and the API includes together, then drop the table with a migration, after confirming no rows need to be kept.
+6. Production access is unconfirmed. Only an authorized infrastructure or database administrator runs the read-only payout count, reporting aggregates only. No production changes.
+7. **Yes.** Tracked as [api#702](https://github.com/FORHU/fox-passport-republic-api/issues/702): transfer reversals, insufficient balances, ledger consistency and idempotency.
