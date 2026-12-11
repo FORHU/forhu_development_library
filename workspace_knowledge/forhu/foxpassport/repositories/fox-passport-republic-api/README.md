@@ -1,8 +1,8 @@
 ---
 title: fox-passport-republic-api
 status: active
-updated: 2026-11-11
-updated_by: [As3l]
+updated: 2026-12-11
+updated_by: [As3l, rmValdez]
 ---
 
 # fox-passport-republic-api
@@ -60,10 +60,24 @@ Outdated: `README.md`'s Auth model and its `ACCESS_TOKEN_SECRET` / `REFRESH_TOKE
 config (JWT removed 21 Oct 2026); current: `docs/BETTER-AUTH-CONSOLIDATION.md`. Open work
 list: `docs/NEXT.md`.
 
+## On a new machine
+
+- **Env files are git-ignored**; copy them from the other machine or the team, never commit
+  them: `.env` (local URLs and keys), `.env.test.local` (from `.env.test.example`), and
+  `.env.docker` for Docker.
+- **Test database:** the suite uses `foxpassportrepublic_test` on the local Postgres
+  (`localhost:5433` here). Without `.env.test.local` it points at the remote database and
+  refuses to seed. Run `pnpm prisma migrate deploy` against it after pulling new migrations.
+- **Run Vitest from an uppercase `C:\` path** (Windows): from `c:\...` the mocks silently
+  don't apply and tests fail for no reason.
+
 ## Current state
 
-- **28 Oct 2026:** `staging` is 3 commits ahead of `main` (including #208, an auth fix);
-  open pull request #209. The local clone is on `main`, clean.
+- **11 Dec 2026:** `staging` at `83f861f`, 12 commits ahead of `main` (`main` has 23 of its
+  own: release merges). Priority booking window (api#675, PR api#690) merged. Release
+  PR api#678 (`staging` to `main`, 10 Dec) merged; nothing newer is released. Audit items waiting on decisions: api#679, api#680, api#684.
+- **Local clone:** on `fix/draft-no-price` (old, merged, clean). Use a worktree from
+  `origin/staging` for new work.
 
 ## Requirements
 
