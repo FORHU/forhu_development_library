@@ -19,6 +19,7 @@ owner: eyyannnn
 - **PR mode:** `auto` (visibility: `ready`)
 - **Issues:** `fox-passport-republic-api#657`, Dev - Done (api#665 and app#533 merged, mobile#617 open); `#658`, Dev - Done (api#673 open); `#659`, In progress
 - **Choices made while building, told to the user 2026-12-10:** a post shared on its own still goes between citizens (no typed note); typed text, captions and photos are refused; groups people make themselves stay typed, so a group of citizens can still type.
+- **Library:** [forhu_development_library#201](https://github.com/FORHU/forhu_development_library/pull/201), merged into `staging` 2026-12-10.
 - **Last verified:** 2026-12-10
 
 ## Objective
