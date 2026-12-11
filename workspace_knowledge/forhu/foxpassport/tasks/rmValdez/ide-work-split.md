@@ -1,7 +1,7 @@
 ---
 title: Work split between the two IDEs (Claude Code in VS Code, and Antigravity)
 status: active     # active while two IDEs work on FoxPassport at once
-updated: 2026-12-11
+updated: 2026-12-12
 created_by: rmValdez
 updated_by: [rmValdez]
 owner: rmValdez
@@ -37,7 +37,14 @@ owner: rmValdez
   - Next separate web/backlog tasks explicitly assigned by the owner in Antigravity.
 - **Shared, with care:** the daily report `report_summary/rmValdez/<date>.md` (both IDEs update it in place, keeping the other's sections) and the library branch `docs/rmValdez-foxpassport-workspace` (fetch and merge `origin/staging` before every commit; never force-push).
 - **Code clones:** the shared clones in `active_workspace/<repo>/` stay on whatever branch they're on. Claude Code works in its own worktrees (`active_workspace/_wt-*`); Antigravity should do the same, so neither IDE switches a branch under the other.
-- **Last verified:** 2026-12-11
+- **Handover review (owner request, 2026-12-12; split stays in effect, Antigravity not confirmed discontinued):**
+  - **Antigravity, open:** only [sync-account-error-handling](../../repositories/fox-passport-republic-app/tasks/rmValdez/sync-account-error-handling.md). The code is merged (app#532); live verification on `dev.foxpassport.com` is pending. Claude Code may only run read-only and browser checks on it and report them here; implementation changes and the record stay with Antigravity unless the owner moves the task.
+  - **Antigravity, finished:** calendar-role-colours (web done; app#526 stays open for Paul's mobile redesign), venue-publish-requires-price (api#688), package-builder-contents (app#540). All archived; nothing to hand over.
+  - **Claude Code, finished since the split:** package-lines-status (app#528) and place-delete-removes-unused (api#642, app#520, mobile#596), both archived.
+  - **Claude Code, open:** foxpassport-local-qa-security-audit, independent-engineering-audit, payment-settlement, experiences-venue-or-place, google-facebook-login, booking-architecture, ui-ux-research-initiative, play-internal-release, partners-app-epic (paused), and the new full-system audit (owner, 2026-12-12).
+  - **If Antigravity is discontinued:** the owner moves sync-account-error-handling to Claude Code here. Antigravity's worktrees (`_wt-agy-*`) aren't on DESKTOP "My PC", so nothing local needs cleaning; its branches are kept.
+  - **Concurrency rule (unchanged):** one task, one agent, its own branch and worktree. The library records are the shared source of truth; fetch and merge `origin/staging` before each library commit.
+- **Last verified:** 2026-12-12
 
 ## Objective
 
