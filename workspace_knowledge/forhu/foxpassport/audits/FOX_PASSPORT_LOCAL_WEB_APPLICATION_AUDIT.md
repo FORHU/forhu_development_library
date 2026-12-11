@@ -18,13 +18,13 @@ The isolated audit verified role approval and package permissions, Venue, Servic
 
 | Reference | API | Web | Meaning |
 |---|---|---|---|
-| Original audited staging | `83f861fbeac8b9b0442db64c000bc2b04aaf13a6` | `566cce895e5853eba604fc07c0d6cfcc93ba86dc` | Baseline used for original defect reproduction; see historical checkpoint below. |
+| Original audited staging | `83f861fbeac8b9b0442db64c000bc2b04aaf13a6` | `566cce895e5853eba604fc07c0d6cfcc93ba86dc` | Baseline used for original defect reproduction; see [checkpoint history](FOX_PASSPORT_LOCAL_WEB_APPLICATION_AUDIT_HISTORY.md). |
 | Remediation branch commits | `f5aa40683b45bb3ed6f6479b41d1789651649ac0` (#695) | `6ad7f8b01c2b4d07385bc0b56736635bd07e9447` (#548); `1de93ab75f7dc5bae4f6620be21f689ecb4c564f` (#549) | Reviewed PR heads. |
-| PR merge commits / latest staging | `4dec238747dc5916a479d236b473e3ca33819847` | #548: `49d5b71a4869cdeffbda18697c5a9e759bb56aff`; #549/latest: `3d36bc931b4af2cd73490b4b7c1dbae1d256ced8` | GitHub-confirmed API #695 and web #548/#549 merge commits; the rightmost web SHA is current staging after both merges. |
-| Post-merge verification | `4dec238747dc5916a479d236b473e3ca33819847` | `3d36bc931b4af2cd73490b4b7c1dbae1d256ced8` | Isolated worktrees and CI verified these refs. API regression: 2/2 tests passed; web focused regressions: 23/23 passed. Latest staging CI passed for both repositories. |
+| PR merge commits (#695, #548/#549) | `4dec238747dc5916a479d236b473e3ca33819847` | #548: `49d5b71a4869cdeffbda18697c5a9e759bb56aff`; #549: `3d36bc931b4af2cd73490b4b7c1dbae1d256ced8` | GitHub-confirmed API #695 and web #548/#549 merge commits. API staging has since advanced (see "API staging after #698/#699"); web `3d36bc93` was the web staging head after both web merges. |
+| Post-merge verification | `4dec238747dc5916a479d236b473e3ca33819847` | `3d36bc931b4af2cd73490b4b7c1dbae1d256ced8` | Isolated worktrees and CI verified these refs. API regression: 2/2 tests passed; web focused regressions: 23/23 passed. Staging CI passed at these refs for both repositories. |
 | Foxer Score fix branch | — | `0b7e15c8e3ef803eaf444b7eb904dfa3cd88b456` | PR #551 targets `staging`; local type-check, lint, diff check, 2 regression tests and GitHub CI passed; PR is clean, open and unmerged as directed. |
 | API remediation branch commits | #698 `1176e3e7`; #699 `af0618e5` | - | Separate guest-ticket activation and moderation-audit PRs to `staging`; full local suites/build/validation passed. GitHub required CI passed for both #698 and #699 (runs [48875999711](https://github.com/FORHU/fox-passport-republic-api/actions/runs/48875999711) and [48876510455](https://github.com/FORHU/fox-passport-republic-api/actions/runs/48876510455)). |
-| Latest API staging | `25161fbe375016488ad502ab7db9b9fa976311f0` | - | GitHub-confirmed merge of API PR #699, after #698 at `3c45881af238250d8bde2224d9c9aa6823941c3e`. |
+| API staging after #698/#699 | `25161fbe375016488ad502ab7db9b9fa976311f0` | - | GitHub-confirmed merge of API PR #699, after #698 at `3c45881af238250d8bde2224d9c9aa6823941c3e`. Latest audited API staging ref as of 2026-12-12. |
 | API remediation verification refs | #698 `1176e3e7`; #699 `af0618e5` | - | Branch heads used for full local verification. Both required PR CI runs and preview checks passed. #698 post-merge run 48882113452 passed; #699 post-merge run 48884154495 completed successfully. |
 | Private-document security fix | `fix/private-document-storage-security`, based on API staging `3c45881a` at branch creation | - | Issue #679 implementation fully passed local tests, validation, lint and build; 329 files passed/1 skipped and 4,360 tests passed/17 skipped. API PR is pending manual creation. Deployment remains blocked because a dedicated private bucket and staging variable are not verified. |
 
@@ -126,7 +126,7 @@ Seeded roles were used for page and API checks. All listed page requests returne
 | DOC-001 | INFO | Documentation inconsistency | Library role summary predated approved ADR 0005/0013 | Corrected in the Library. |
 | UX-001 | INFO | UX opportunity | Mobile landing story is long before the event-category section | Observed; not a confirmed defect |
 
-Severity reflects observed impact, likelihood and workflow reach. SEC-001 is HIGH because pre-hydration submission exposes login credentials in a URL that browser history and request logs can retain. QA-002 and DATA-001 are MEDIUM because moderation is blocked in the browser and overlapping attempts can leave orphan business records. AUTH-LOG, QA-003, SEC-002 and AUDIT-001 are LOW: auth diagnostics exposed email/raw response details without credentials; Foxer Score hides a dashboard card without changing booking/payment state; ticket codes were disclosed before payment but pending/cancelled admission remained refused; missing audit events reduce traceability while moderation authorization remains enforced. DATA-001 requires overlapping requests; the other defects affect ordinary use of their respective workflows.
+Severity reflects observed impact, likelihood and workflow reach. SEC-001 is HIGH because pre-hydration submission exposes login credentials in a URL that browser history and request logs can retain. SEC-003 is HIGH because identity and proof-of-funds documents are highly sensitive, the public-storage fallback occurs whenever the private-bucket setting is absent, and any signed-in user could request links for arbitrary object keys; whether deployed environments are currently affected is unverified. QA-002 and DATA-001 are MEDIUM because moderation is blocked in the browser and overlapping attempts can leave orphan business records. AUTH-LOG, QA-003, SEC-002 and AUDIT-001 are LOW: auth diagnostics exposed email/raw response details without credentials; Foxer Score hides a dashboard card without changing booking/payment state; ticket codes were disclosed before payment but pending/cancelled admission remained refused; missing audit events reduce traceability while moderation authorization remains enforced. DATA-001 requires overlapping requests; the other defects affect ordinary use of their respective workflows.
 
 ### SEC-001 — Pre-hydration login sends credentials in the URL
 
@@ -136,7 +136,7 @@ Severity reflects observed impact, likelihood and workflow reach. SEC-001 is HIG
 - **Actual:** On both 1280px desktop and 390px mobile viewports, Chromium issued `GET /auth` with `email` and `password` query keys. Values were dummy-only and are intentionally excluded from this report. After hydration, the control submission used `POST /api/auth/sign-in/email` without credential query parameters.
 - **Expected:** Login credentials must never be sent in a URL, including before client hydration.
 - **Evidence:** Playwright request capture with an 8-second delay on `/_next/static/**`; both viewports reproduced the GET. The hydrated control used POST. Source review: `src/features/auth/components/LoginForm.tsx` and `src/features/auth/components/MobileAuthPage.tsx` initial login forms omit an explicit method.
-- **Impact:** URLs can be retained in browser history and may be recorded by server/proxy logs or exposed through referrer handling. Treat as a confirmed security defect pending remediation.
+- **Impact:** URLs can be retained in browser history and may be recorded by server/proxy logs or exposed through referrer handling. Confirmed security defect; fixed by PR #545, merged to staging as `ff6f65bc` (see SEC-001 merge review).
 - **Related form review:** The initially server-rendered desktop and mobile login forms contain named email/password inputs and have no method, so both share the pre-hydration behavior. Signup, forgot/reset-password and email-verification views are switched in client state after hydration; they are not present in the initial `/auth` HTML. The protected account-setup form is also client-state gated. The password-change form is rendered only in the client-selected security section and its controlled inputs have no `name` attributes. These code inspections did not reproduce a credential-bearing GET for those other flows; their ordinary successful operation was not audited here.
 - **Scope:** No real account credentials were captured or written to evidence.
 
@@ -188,6 +188,12 @@ At 390×844, the mobile home hero's scroll-driven sequence extends to about 6,21
 
 **Not ready for release sign-off.** SEC-001, DATA-001, QA-002, AUTH-LOG, SEC-002 and AUDIT-001 fixes are confirmed merged into staging; post-merge checks passed for #695/#698/#699. QA-003 has a dedicated staging PR #551 with local and GitHub CI passing; it remains open as directed. SEC-003 is locally implemented and fully validated, but its code PR is pending manual creation and deployment is blocked pending private-storage infrastructure. Browser moderation and three-line quote acceptance passed for the tested fixtures. Genuine payment, webhooks, refunds, transfers, payouts, revenue-share settlement and rewards requiring paid attendance remain BLOCKED on the isolated Stripe sandbox. Guest lifecycle gates and moderation audit records follow the user-approved decisions recorded below.
 
+**Open before sign-off (not yet assessed):**
+
+- **SEC-003 deployed exposure:** Whether deployed staging/production have a private bucket configured, whether the arbitrary-key link endpoint is live there, and whether existing identity or proof-of-funds uploads sit in public storage is unverified. This determines whether SEC-003 needs incident handling in addition to the code fix.
+- **Security areas outside this audit's coverage:** HTTP security headers/CSP, CSRF protection, cookie attributes (`Secure`, `HttpOnly`, `SameSite`), CORS policy, XSS/injection testing, and dependency vulnerability scanning were not assessed.
+- **Object-level authorization:** Cross-account checks were scoped probes and focused suites; a systematic sweep of endpoints accepting record IDs or storage keys has not been done.
+
 ## FX-rate failure investigation
 
 The browser's quote page requested `/api/v1/fx/rates?base=PHP` and received HTTP 502 in the isolated environment. It still displayed and accepted the server-issued PHP quote. In the web app, `CurrencyProvider` uses FX data only to convert display amounts into the viewer's preferred currency; when data is absent, conversion falls back to the base currency. The quote acceptance call sends the quote/request identifiers rather than a client-calculated amount. On the API, booking creation computes totals from stored listing prices and server pricing rules, and payment initialization derives the payable amount/currency from the stored booking; `totalAmount` is explicitly not accepted for template bookings, and venue-booking client totals are ignored. Payment confirmation verifies the Stripe-reported amount/currency. No evidence showed the FX 502 changing an authoritative quotation or booking amount. The provider failure itself remains environment-specific and was not reproducible as a price-integrity defect; live FX provider reliability is not fully exercised.
@@ -219,18 +225,6 @@ The roles-and-relationships guide was corrected to reflect the accepted ADRs.
 - The mobile landing hero is an intentional long scroll-driven story. The “Skip to events” affordance provides a route to the listings, but the “What are you planning?” section begins about 6,218 CSS px down at 390px width (roughly 7.4 viewport heights). This is an **UX opportunity** to review discovery speed, not a confirmed functional defect.
 - UI review remains limited to the home page and existing route smoke tests. Accessibility, keyboard-only use, form loading/error states, and end-to-end workflow usability remain unverified.
 
-## 2026-12-12 post-merge verification and audit checkpoint
-
-**Authorized merges:** GitHub confirmed API PR #695 and web PRs #548/#549 merged to `staging` after unchanged reviewed-head, CI and mergeability checks. The latest staging commits are API `4dec238747dc5916a479d236b473e3ca33819847` and web `3d36bc931b4af2cd73490b4b7c1dbae1d256ced8`. Staging CI passed ([API](https://github.com/FORHU/fox-passport-republic-api/actions/runs/48857915874), [web check 1](https://github.com/FORHU/fox-passport-republic-app/actions/runs/48858128346), [web check 2](https://github.com/FORHU/fox-passport-republic-app/actions/runs/48858118650)).
-
-**Post-merge regression evidence:** The API booking transaction-integrity suite passed 2/2 on the merged API SHA. Focused web moderation/auth/session tests passed 23/23 on the merged web SHA. Three more API suites passed 29/29 for upload validation, session replacement and unpaid cancellation/release; four ownership/authorization suites passed 37/37 for package visibility/redaction, event-request roles, public listing redaction and deleted-listing access. All database tests used only `foxpassport_audit_test`. The upload suite mocked storage, so no real private object-storage upload is claimed.
-
-**Door authorization:** On the merged API SHA, five selected checks passed: door-team check-in succeeds once, duplicate scans fail, an unrelated scanner is denied, and unpaid/cancelled booking tickets are refused. Payout-success tests were excluded. Stamp/reward tests in the API suite cover rule gates and idempotency using fixtures; they do not establish a real paid-attendance/reward lifecycle.
-
-**Additional confirmed fix:** Web PR #551 targets `staging` at head `0b7e15c8e3ef803eaf444b7eb904dfa3cd88b456`. It removes the duplicate `/v1` segment from both Foxer Score API helper paths and adds two regression tests. Local tests (2/2), type-check, targeted lint, diff check and GitHub CI passed; merge state is clean. The PR remains open and unmerged pending further authorization.
-
-**Remaining business-rule and financial limits:** FX-rate requests returned 502, but the rates are used for viewer-facing display conversion only; server-side pricing snapshots and payable records remain authoritative. No incorrect amount was observed. Guest assignment and response are allowed before payment; invitation delivery timing stays unchanged; ticket/admission/rewards activate after valid payment, with confirmed zero-cost bookings as the approved exception. Successful moderation decisions require audit events, now implemented in API #699 and merged into staging. Genuine Stripe payment/webhook/refund/transfer/payout/settlement and paid-attendance reward workflows remain BLOCKED. Partners portal remains deferred. Release sign-off remains NOT READY.
-
 ## SEC-001 merge review
 
 [PR #545](https://github.com/FORHU/fox-passport-republic-app/pull/545) was reviewed at `9b563f91`. GitHub Lint, Build & Test passed. The complete four-file diff is scoped to the desktop and mobile forms, hydration readiness and regression coverage. ESLint returned zero warnings with the limit set to zero across all four files. The four delayed-hydration and disabled-JavaScript checks passed on this same head during the prior checkpoint. Fresh hydrated logins returned 200 at both widths and fixture values were absent from observed request URLs.
@@ -248,89 +242,4 @@ The audit has only a placeholder key, no signing secret, no usable Connect recip
 
 ## Audit history
 
-The checkpoints below preserve the observed sequence. Use the executive summary, current results table and findings register for the latest status.
-
-### Windows workspace resume
-
-Recreated the detached web and API worktrees at the recorded commits and restored disposable loopback-only PostgreSQL, Redis, and Mailpit. All 202 Prisma migrations applied. Redis uses port 46379 on this machine because Windows blocked the original port.
-
-**Event Foxer role approval: PASS for assignment.** A seeded Citizen submitted an Event Foxer application (HTTP 201), a seeded Admin approved it (HTTP 200), and a fresh Citizen session returned the eventFoxer role from the profile endpoint (HTTP 200). Enforcement of the resulting permissions still needs a workflow check. The Partners portal clone is absent from this checkout.
-
-### Role approval and permission enforcement checkpoint
-
-**PASS for package draft permission enforcement.** An approved Event Foxer is expected to manage their own packages. The newly assigned account returned template:manage, created a draft (201), and read it back (200). The persisted draft identified that account as owner. A seeded Provider without Event Foxer permission received 403 for the same normal create action. Deleting the disposable draft returned 200, and the owner read then returned 404. Evidence is from authenticated API responses. Browser and independent SQL verification remain pending.
-
-**DOC-001 corrected.** The Library role guide now explains the vetted Provider specialty and Appointment scopes from ADR 0005, and the Investor and Provider role requirements from ADR 0013.
-
-**Readiness remains not ready.** Listing moderation and publishing, booking eligibility and quotation, payment and settlement, and the end-to-end attendance and rewards journey still require evidence. The Partners portal is a separate audit. Its clone is missing on this machine and its current product scope remains to be confirmed.
-
-### Package publication and booking-window checkpoint
-
-| Workflow | Status | Evidence |
-|---|---|---|
-| Event Foxer package creation, Mayor acceptance and Admin publication | PASS | The newly approved Event Foxer created a draft and attached a seeded Mayor's available venue. Submission while the venue request was pending returned 409 with SUPPLIERS_NOT_READY. The Mayor accepted, the Event Foxer submitted for review, and public detail returned 404 until Admin approval. Public detail then returned 200, and the package title appeared in the browser booking UI. PostgreSQL confirmed published, public, and an accepted venue line. |
-| Booking-window validation and unverified booking eligibility | PASS for the tested account | The API rejected a public opening earlier than priority opening (400 BOOKING_WINDOW_INVALID). As the owner changed the window, the same unverified account received 403 BOOKING_NOT_OPEN before priority and during verified-only access, then received 201 after public opening. PostgreSQL contained one pending event and one pending booking for the fixture. |
-| Verified priority acceptance | PASS for synthetic verified fixture | A seeded Citizen with a temporary local identity flag received 403 before priority opening and 201 during priority access. The Citizen cancelled the unpaid booking (200). SQL confirmed a cancelled booking and event. The fixture identity flag was restored. Identity document review was outside this check. |
-| Payment and settlement | BLOCKED | The audit Stripe configuration contains a placeholder test key, with no webhook signing secret or Connect test setup. The created booking remains unpaid. |
-
-The staged lifecycle fixture remains in the disposable database so later booking checks can continue from its known state. Public browser discovery and package submission were exercised through browser and API checks respectively. At this checkpoint, Admin review UI, event moderation, Venue, Service and Gear moderation, quotation, and administrative audit trails were still open.
-
-### Door check-in and remediation checkpoint
-
-**Guest ticket check-in: PASS for seeded confirmed bookings.** The Event Owner checked in a guest through the ticket endpoint (200), a repeat scan returned 409, and the venue Mayor checked in a second guest (200). PostgreSQL showed both guest records checked in. The standard door seed supplied confirmed bookings. Camera scanning, invitation delivery, Passport stamps and payout integration remain unverified by this test.
-
-**SEC-001 remediation:** [issue #544](https://github.com/FORHU/fox-passport-republic-app/issues/544) and [PR #545](https://github.com/FORHU/fox-passport-republic-app/pull/545), open to staging for manual review. Both viewport sizes passed delayed hydration and disabled JavaScript checks (four browser cases) and normal login against the disposable API. The original hydrated smoke checked console message text. A later structured console check confirmed the account email is present in the existing login response log. No screenshots or traces were captured during credential entry. Architecture validation, type checking, production build and all 1,968 unit/component tests passed using the matching API staging permission reference. Lint passed with 85 warnings across the repository. CI was pending at this historical checkpoint and later passed.
-
-**Partners scope:** The [Republic Events epic](https://github.com/FORHU/fox-passport-republic-partners-app/issues/1) confirms an Investor and Provider workspace backed by the FoxPassport API, with foundation work still tracked. Use ADR 0013 for the current role model. The separate portal audit is deferred by product direction.
-
-**Release readiness: not ready.** The sign-in fix awaits review and staging delivery. Remaining supply and moderation journeys, invitations, Passport rewards, audited settlement and the Partners portal still require evidence.
-
-
-### Match and quotation checkpoint
-
-**PASS for an unpaid venue-only match and quotation.** A Citizen submitted the venue request (201, awaiting Mayor). The Mayor accepted (200, awaiting Event Foxer), the Event Foxer accepted (200, awaiting quotation) and issued the venue-only quote (201). The Citizen accepted it (200). SQL confirmed the accepted request and quote, one venue line and no linked event before payment. The API and database phases were verified. Browser acceptance, quotations with Gear or Service lines, and payment confirmation remain open.
-
-**Readiness remains not ready.** The accepted quote is kept in the disposable database for follow-up. Genuine payment, webhook replay, refunds and payout checks are blocked by the missing Stripe test and Connect configuration.
-
-
-### Review and independent suppliers checkpoint
-
-The isolated API reused the surviving disposable database. Venue creation first enforced the Philippine location fields; the final synthetic Venue used a US location. Local image metadata satisfied listing prerequisites without external storage. Three independent suppliers accepted a PHP package using a separate seeded Philippine Venue. PostgreSQL verified availability, publication and all accepted lines before testing withdrawal. Both the Service rejection and Gear withdrawal persisted with their reason. The Citizen event request was approved while remaining operationally pending. Main-app Investor role and scoped access checks passed.
-
-Next checkpoint: verify independent supplier browser flows, quoted Gear/Service lines, inventory contention, audit records, invitations and rewards. Resume the accepted quotation through external payment and settlement once the consolidated sandbox prerequisites are available. The Partners portal remains deferred.
-
-
-### Staging delivery and concurrent booking checkpoint
-
-PR #545 merged into staging after explicit approval and a fresh CI/head check. The application and audit worktree refs were preserved. Web #546 records pre-existing diagnostics separately. The concurrent Venue test demonstrated that reservation locking prevented a second booking, while the rejected request left an incomplete Event. The guest test used the successful unpaid draft and did not establish payment-triggered invitation delivery or ticket activation. Partners remains deferred. Stripe configuration and external commerce checks remain blocked.
-
-
-### Browser moderation and multi-line quotation checkpoint
-
-Admin pressed Approve in the browser for each pending Venue, Service and Gear fixture. Each request returned 200 and SQL confirmed that all three became available. Package browser moderation could not proceed because the pending Package was absent from the table. The Admin Package endpoints returned the fixture and SQL confirmed it remained pending. The Admin page loads Event data for initial and client refresh while the moderation actions target Event Templates. Web #547 tracks the mismatch.
-
-A multi-role Event Foxer created their own Service and Gear listings and obtained approval. A Citizen requested a separate Venue, the Mayor accepted, and the Foxer accepted and quoted the Venue with both listings. The Citizen accepted the quote. SQL recorded one accepted quote with asset, service and venue lines. This was an API and database check before payment. Aggregate audit-log counts confirmed successful booking creation, booking cancellation, package edits and package line additions. Passport stamps, Tokens, reward side effects and Investor settlement remain open.
-
-Next checkpoint: administrative decision audit, browser quotation, and remaining ticket and reward cases. Retain the accepted quote for genuine test-mode payment when the sandbox is available.
-
-### 2026-12-12 browser, remediation and remaining-rules checkpoint
-
-**Browser Package moderation: PASS for the tested fixture.** On the isolated Admin UI, the pending synthetic Package appeared in the submissions table. Clicking Approve returned HTTP 200; read-only PostgreSQL confirmed `published` and `isPublic=true`. The screenshot is `evidence-admin-package-queue.png`. The package moderation repair is in [web PR #548](https://github.com/FORHU/fox-passport-republic-app/pull/548), based on the latest fetched `staging`; required CI passed and review is pending.
-
-**Browser three-line quotation: PASS through acceptance, unpaid.** A synthetic Citizen submitted a request (201), the Mayor and Event Foxer accepted (200 each), and the Event Foxer issued a quote containing Venue, Service and Gear lines (201). The Citizen accepted it in Chromium (200). Read-only SQL confirmed state history through `accepted`, an accepted quote, line kinds `asset`, `service` and `venue`, and no Event or Booking. The request was then cancelled unpaid. No checkout or payment was started. Screenshot: `evidence-browser-quote-before-acceptance.png`. Ancillary FX-rate requests returned 502 in the isolated environment; they did not prevent quote acceptance and were not separately investigated.
-
-**Administrative decision audit: PARTIAL.** The approved Package's audit-log rows contained only `package.item.add`; there was no explicit moderation-decision row. The reviewed approved documentation did not establish a specific audit event requirement, so this is recorded as a coverage gap without a speculative defect issue.
-
-**Invitation timing: PARTIAL; rule clarification remains.** The pending booking's lock operation sent zero invitations, consistent with the API's payment gate. The matching-account attendee-ID path nevertheless showed/accepted the guest before `invitedAt`; the local SQL row had `inviteStatus=accepted`, `invitedAt=null` and a ticket code. The unrelated account received 404. Existing approved rules do not say whether this separate in-app answer path must wait for payment; no new rule or defect is inferred. Paid invitation delivery and ticket activation remain blocked.
-
-**Investor and reward rules reviewed.** ADR 0014 and the passing API suite cover owner consent, the combined revenue-share cap, and the 30-day withdrawal notice evaluated against booking payment time. No Stripe transfer/payout was invoked. Daily-login rules require a paid attended booking before granting Tokens; no genuine paid attendance exists in this disposable run. Passport stamps and attendance rewards from a paid booking therefore remain unverified rather than simulated.
-
-**Additional confirmed dashboard defect.** Chromium observed `GET /api/v1/v1/foxer-score/me` returning 404. The web API helper adds `/v1` to a proxy whose configured API base already includes `/api/v1`; the reputation card silently disappears on error. [Web issue #550](https://github.com/FORHU/fox-passport-republic-app/issues/550) records the route and reproduction, related to historical dashboard issue #221.
-
-**Focused remediation PRs (historical checkpoint):** [API #695](https://github.com/FORHU/fox-passport-republic-api/pull/695) contains the booking transaction fix; [web #548](https://github.com/FORHU/fox-passport-republic-app/pull/548) fixes Package moderation; [web #549](https://github.com/FORHU/fox-passport-republic-app/pull/549) removes personal data and raw response details from auth diagnostics. At this checkpoint they were open with required CI passed; they were subsequently merged into `staging` as recorded in the current status section. The separate Partners portal remains deferred; the isolated Stripe sandbox is still unavailable.
-
-## Chronological checkpoint — 2026-12-12, remediation CI and remaining lifecycle limits
-
-- API PR #698 required GitHub CI passed (run [48875999711](https://github.com/FORHU/fox-passport-republic-api/actions/runs/48875999711)); API PR #699 required GitHub CI passed (run [48876510455](https://github.com/FORHU/fox-passport-republic-api/actions/runs/48876510455)). Preview checks passed. Both PRs remain open and unmerged as directed.
-- Local suites cover guest assignment, invitation response, ticket visibility, zero-cost activation, unpaid/cancelled restrictions, unauthorized access, moderation approval/rejection and denied actor behavior. API check-in cases and browser check-in for authorized Event Owner/Mayor passed. Camera-based QR scanning was not verified; reward rules passed within the API suite, but real paid-attendance rewards remain BLOCKED on Stripe.
-- No production credentials, payment simulation or financial transaction was used. #551 remains open by direction. Partners portal remains deferred. FoxPassport remains NOT READY for release sign-off.
+Dated checkpoints, including the original reproduction sequence and the post-merge verification runs, are in [FOX_PASSPORT_LOCAL_WEB_APPLICATION_AUDIT_HISTORY.md](FOX_PASSPORT_LOCAL_WEB_APPLICATION_AUDIT_HISTORY.md). This report holds current status only.
