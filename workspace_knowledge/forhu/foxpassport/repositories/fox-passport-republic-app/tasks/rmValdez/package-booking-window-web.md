@@ -1,6 +1,6 @@
 ---
 title: Priority and public booking dates on packages, web (app#538)
-status: active     # active until State is done, then archived
+status: archived
 updated: 2026-12-11
 created_by: rmValdez
 updated_by: [rmValdez]
@@ -11,7 +11,7 @@ owner: rmValdez
 
 ## Status and resume point
 
-- **State:** in review: [PR app#542](https://github.com/FORHU/fox-passport-republic-app/pull/542) to `staging` (`Closes #538`), CI `Lint, Build & Test` passed (5m52s). PR app#541 was merged into `feat/package-builder-contents` after app#540 had already merged, so it never reached `staging`; app#542 carries the same commit `99d60ec4`, no rebase needed (rmValdez, 2026-12-11)
+- **State:** done (PR app#542 merged to `staging` 2026-12-11 as `0373a456`; issue app#538 closed, board `Dev - Done`) (rmValdez, 2026-12-11)
 - **IDE:** Claude Code (own task, follow-up of api#675).
 - **Done so far:**
   - Issue created after the owner's review (consistent web/mobile behaviour, API-defined identity verification only, boundary and stale-state tests, packages only); board `To-Do` (rmValdez, 2026-12-11).
@@ -23,12 +23,10 @@ owner: rmValdez
   - Checks on `99d60ec4`: validate, type-check, lint (0 errors, 85 warnings as the base), test (269 files; permissions parity against the API's `staging` list via `API_REPO_DIR`, the local API clone is on an old branch), build: all passed. New tests: `src/__tests__/event/bookingWindow.test.ts`, `bookingWindowUi.test.tsx` (22).
   - [PR app#541](https://github.com/FORHU/fox-passport-republic-app/pull/541) opened, **stacked**: base `feat/package-builder-contents` (app#469, [PR app#540](https://github.com/FORHU/fox-passport-republic-app/pull/540)) so its diff is only app#538. CI: BLOCKED (expected checks missing): `ci.yml` runs only on PRs into `main` / `staging`, so it runs once app#541 is retargeted. Base app#540 CI `Lint, Build & Test` passed (rmValdez, 2026-12-11).
 - **Next steps:**
-  1. Owner reviews and merges PR app#542.
-  2. Then close app#538 and move it to `Dev - Done`.
-  3. After merge and release to dev: check a package with both dates as a verified and an unverified Citizen.
-- **Working branches:** library: `docs/rmValdez-foxpassport-workspace`; `fox-passport-republic-app`: `feat/package-booking-window` (`99d60ec4`, pushed, clean) in `active_workspace/_wt-app-538`.
+  1. After the next dev release: check a package with both dates as a verified and an unverified Citizen.
+- **Working branches:** library: `docs/rmValdez-foxpassport-workspace`; `fox-passport-republic-app`: `feat/package-booking-window` (`99d60ec4`, merged; worktree `active_workspace/_wt-app-538` can be removed).
 - **PR mode:** `auto` (visibility: `ready`, from the project README)
-- **Issues:** `fox-passport-republic-app#538` (https://github.com/FORHU/fox-passport-republic-app/issues/538), board `In progress`. Follows api#675; mobile counterpart mobile#646.
+- **Issues:** `fox-passport-republic-app#538` (https://github.com/FORHU/fox-passport-republic-app/issues/538), closed (merged to staging), board `Dev - Done`. Follows api#675; mobile counterpart mobile#646.
 - **Blockers and open questions:** none.
 - **Last verified:** 2026-12-11
 
