@@ -1,7 +1,7 @@
 ---
 title: fox-passport-republic-app
 status: active
-updated: 2026-11-02
+updated: 2026-12-11
 ---
 
 # fox-passport-republic-app
@@ -63,12 +63,32 @@ The team's main open-work list is `docs/NEXT.md` (§2 verification, §3 decision
 the auth section of `docs/ARCHITECTURE.md` (describes the `fox_token` cookies removed
 21 Oct 2026).
 
+## On a new machine
+
+- **Env file is git-ignored:** copy `.env` (from `.env.example`; `NEXT_PUBLIC_API_URL`,
+  `NEXT_PUBLIC_MAPBOX_TOKEN` and the rest) into the clone and into every new worktree, or
+  `pnpm build` fails. Never commit it.
+- **Run Vitest from an uppercase `C:\` path** (Windows): from `c:\...` React loads twice
+  ("Invalid hook call") and component tests fail.
+- **Permissions test reads the API:** `src/__tests__/data/permissions.test.ts` compares with
+  `../fox-passport-republic-api/src/types/permissions.ts`. If that clone isn't on current
+  `staging`, set `API_REPO_DIR` to a folder holding the API's `staging` copy.
+- **CI runs only on pull requests into `main` or `staging`** (`ci.yml`): a PR stacked on a
+  feature branch gets no checks until it targets `staging`. Merge the base first, then open
+  the stacked PR against `staging`; a PR merged into a feature branch never reaches `staging`.
+- `middlewareSecrets.test.ts` ("no source file anywhere reads it") can time out under the full
+  suite (5 s limit); it passes alone.
+- Dev site: `deploy-dev.yml` builds from `main` (or `workflow_dispatch`) with secrets from
+  the GitHub `dev` environment, including `NEXT_PUBLIC_MAPBOX_TOKEN`.
+
 ## Current state
 
-- **28 Oct 2026:** `staging` is 13 commits ahead of `main` (including #195, an auth fix);
-  open pull request #196.
-- **Local clone:** on `fix/remove-stale-nav-and-routes` (from `staging`, pushed, clean);
-  pull request #197 into `staging` waits for the team lead.
+- **11 Dec 2026:** `staging` at `78de136a`, 35 commits ahead of `main` (`main` has 15 of its
+  own: release merges). Merged today: package builder contents (#540), booking dates (#542),
+  admin review fields (#543). Release PR app#535 (`staging` to `main`) is open and also
+  carries 7 commits by Ian (eyyannnn): confirm with him before merging.
+- **Local clone:** on `fix/clear-location-filter` (old, merged, clean). New work uses
+  worktrees `active_workspace/_wt-*` from `origin/staging`.
 
 ## Tasks
 

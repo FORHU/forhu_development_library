@@ -1,9 +1,9 @@
 ---
 title: fox-passport-republic-partners-app
 status: active     # active | archived
-updated: 2026-12-01
+updated: 2026-12-11
 created_by: rmValdez
-updated_by: [Luwijiiiiiiii]
+updated_by: [Luwijiiiiiiii, rmValdez]
 ---
 
 # fox-passport-republic-partners-app
@@ -71,6 +71,8 @@ Pending (only `README.md` so far).
 
 - Default branch `main`; integration branch `staging`. Private. Linked to board `FORHU`
   project 29 (2026-11-27). [PR #7](https://github.com/FORHU/fox-passport-republic-partners-app/pull/7) (template set-up, #2) merged to `staging`.
+- **On a new machine:** copy the git-ignored `.env.local` (from `.env.example`) before `pnpm dev`; never commit it.
+- **11 Dec 2026:** [PR #11](https://github.com/FORHU/fox-passport-republic-partners-app/pull/11) (Next 16, Tailwind 4, Storybook 9; issue #8) open into `staging`, waiting for review; the local clone is on its branch `chore/next-16-tailwind-4`, pushed, clean.
 - Domain `republicevents.com` (separate from `foxpassport.com`, so sign-in goes through the app's server). Open: hosting and staging address (#9); Next 16 upgrade (#8).
 
 ## Tasks

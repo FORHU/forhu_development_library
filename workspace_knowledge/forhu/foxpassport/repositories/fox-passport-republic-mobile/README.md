@@ -1,8 +1,8 @@
 ---
 title: fox-passport-republic-mobile
 status: active
-updated: 2026-10-29
-updated_by: [eyyannnn]
+updated: 2026-12-11
+updated_by: [eyyannnn, rmValdez]
 ---
 
 # fox-passport-republic-mobile
@@ -81,7 +81,24 @@ See the project README's [Where the docs live](../../README.md#where-the-docs-li
 Scope and progress: `docs/CITIZEN_CORE_PORT_PLAN.md` (the bottom bar is to become Home ·
 Search · Bookings · Messages · Passport, milestone 11).
 
+## On a new machine
+
+- **Env files are git-ignored:** copy `.env.dev` and `.env.prod` (from `.env.example`;
+  `BASE_URL`, `MAPBOX_ACCESS_TOKEN`) into the clone and every new worktree, or
+  `flutter test` fails to build. Never commit them.
+- Run `flutter gen-l10n` after pulling; it may leave line-ending-only changes in
+  `lib/l10n/generated/`, which can be discarded.
+
 ## Current state
+
+- **11 Dec 2026:** `staging` at `85048a6`, 28 commits ahead of `main` (`main` has 17 of its
+  own: release merges). Package booking window (mobile#646, PR mobile#647) merged. Release
+  PR mobile#625 (`staging` to `main`, 10 Dec) merged; nothing newer is released. The mobile calendar colours (app#526) are
+  Paul's redesign: uncommitted edits in `_wt-agy-mobile-526` on the first machine are not
+  ours to push.
+- **Local clone:** on `fix/place-delete-removes-unused` (old, merged, clean).
+
+### History
 
 - **29 Oct 2026:** all work is merged into `staging` (HEAD `97f4301`, confirmed with `git
   fetch`); per the developer, no open pull requests and CI on `staging` is green. `main` is
