@@ -32,11 +32,11 @@ owner: rmValdez
 - **Antigravity** owns:
   - Takeover of Jahzel's (`As3l`) and Luigi's (`Luwijiiiiiiii`) tasks: all resolved/merged; [sync-account-error-handling](../../repositories/fox-passport-republic-app/tasks/rmValdez/sync-account-error-handling.md) (`app#531` / PR `app#532` merged to `staging`) stays `active` awaiting live deployment check on `dev.foxpassport.com`.
   - [calendar-role-colours](calendar-role-colours.md) (`app#526` web half done & merged via PR `app#534`; mobile half belongs to Paul's mobile redesign).
-  - [venue-publish-requires-price](../../repositories/fox-passport-republic-api/tasks/rmValdez/venue-publish-requires-price.md) (`api#662` — venues cannot be published without a positive price; assigned by owner 2026-12-11, isolated in `active_workspace/_wt-agy-api-662`).
+  - [venue-publish-requires-price](../../repositories/fox-passport-republic-api/tasks/rmValdez/venue-publish-requires-price.md) (`api#662` — done & merged to `staging` via PR `api#688` / `3fbf4cb`, `Dev - Done`, archived).
   - Next separate web/backlog tasks explicitly assigned by the owner in Antigravity.
 - **Shared, with care:** the daily report `report_summary/rmValdez/<date>.md` (both IDEs update it in place, keeping the other's sections) and the library branch `docs/rmValdez-foxpassport-workspace` (fetch and merge `origin/staging` before every commit; never force-push).
 - **Code clones:** the shared clones in `active_workspace/<repo>/` stay on whatever branch they're on. Claude Code works in its own worktrees (`active_workspace/_wt-*`); Antigravity should do the same, so neither IDE switches a branch under the other.
-- **Last verified:** 2026-12-10
+- **Last verified:** 2026-12-11
 
 ## Objective
 
