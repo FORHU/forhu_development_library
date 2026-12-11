@@ -35,7 +35,7 @@ The first Playwright run completed with **36 passed, 1 failed, 1 skipped (38 tot
 | External effects | Test Stripe keys only; no real charge/refund/payout attempted. Email captured locally. External object storage, map, Google, and live notification integrations unavailable/disabled. |
 | Browser | Playwright Chromium; headless launch required elevated execution. |
 
-The audit worktrees are `active_workspace/_wt-foxpassport-audit-web` and `active_workspace/_wt-foxpassport-audit-api`. Their local `.env`, dependencies, and test artifacts are isolated to those worktrees. Original feature worktrees and branches were preserved. The web audit worktree also has six untracked screenshots (`audit-desktop*.png`, `audit-laptop.png`, `audit-mobile*.png`, `audit-tablet.png`); review them on resume before deciding whether to add them as evidence. The original blocked-only record is preserved separately as `FOX_PASSPORT_LOCAL_WEB_APPLICATION_AUDIT_BLOCKED_2026-12-11.md`.
+The audit worktrees are `active_workspace/_wt-foxpassport-audit-web` and `active_workspace/_wt-foxpassport-audit-api`. Their local `.env`, dependencies, and test artifacts are isolated to those worktrees. Original feature worktrees and branches were preserved. Six duplicate screenshot artifacts in the web worktree were verified byte-for-byte against the canonical evidence images in this library and removed from the worktree; all screenshot evidence remains in this report's library folder. The original blocked-only record is preserved separately as `FOX_PASSPORT_LOCAL_WEB_APPLICATION_AUDIT_BLOCKED_2026-12-11.md`.
 
 ## Inventory and role/permission checks
 
