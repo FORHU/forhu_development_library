@@ -11,7 +11,7 @@ owner: rmValdez
 
 ## Status and resume point
 
-- **State:** in progress (audit complete; fixed on `staging`: INT-01 to INT-05, SEC-01, SEC-02, SEC-05, DB-01, DB-02; open: SEC-03 api#679 (needs a dev private bucket), SEC-04 api#680 (Provider fields decision) and app#536 (web part in review: PR app#543, branch `fix/admin-review-all-fields` `c3fbb057`, CI passed, 2026-12-11), DB-03 api#684 (anonymisation rules))
+- **State:** in progress (audit complete; fixed on `staging`: INT-01 to INT-05, SEC-01, SEC-02, SEC-05, DB-01, DB-02; open: SEC-03 api#679 (needs a dev private bucket), SEC-04 api#680 (Provider fields decision) (app#536, the web part, merged to `staging` via PR app#543 `78de136a`, issue closed, 2026-12-11), DB-03 api#684 (anonymisation rules))
 - **IDE:** Claude Code owns this task and its fix tracks; Antigravity owns the As3l/Luwijiiiiiiii takeover ([ide-work-split](ide-work-split.md)).
 - **Done so far:**
   - Completed a strictly read-only, independent 13-section software engineering audit across all four repositories (`fox-passport-republic-api`, `fox-passport-republic-app`, `fox-passport-republic-mobile`, `fox-passport-republic-partners-app`), approved requirements, and 16 ADRs. Saved to [`audit-report.md`](../../deliverables/rmValdez/2026-12-10-independent-engineering-audit/audit-report.md).

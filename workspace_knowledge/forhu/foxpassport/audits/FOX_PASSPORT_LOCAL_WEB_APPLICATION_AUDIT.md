@@ -1,102 +1,110 @@
 # FoxPassport Local Web Application QA, Business Flow & Security Audit
 
-> **Status: BLOCKED at Phase 1 (environment verification).** This is a partial audit record, not a completed QA or security assessment. No application workflows, API mutations, database queries, or automated tests were run.
+> **Status: PARTIAL — isolated staging audit completed for reachable UI, selected role permissions, and regression suite.** Core commerce, payment, cross-account ownership, data consistency, and several security areas remain untested. This is not a release certification.
 
-## A. Executive Summary
+## Executive summary
 
-The local audit could not safely proceed. Both expected localhost endpoints were unreachable, and the API clone's `.env` configures PostgreSQL at host `13.250.56.66` (database `foxpassport_dev`), not a local database. The environment therefore cannot be confirmed as local development. Per the audit rules, testing stopped before any mutation or interaction with that database.
+The audit resumed against detached worktrees at the latest `origin/staging` commits using an ephemeral PostgreSQL 15 database bound to loopback. No shared or production database was contacted. The official migrations and seed completed successfully. Local API and web services responded on ports 6002 and 6001. Stripe credentials were verified as test-mode prefixes; email was captured locally and external storage/notification integrations were disabled or pointed at non-existent local endpoints.
 
-- Confirmed application bugs: **0** (none tested; this is not evidence of absence).
-- Confirmed security vulnerabilities: **0** (none tested).
-- Environment blockers: **1 high severity operational blocker** preventing safe execution.
-- Incomplete workflows: all authentication, role, business, booking, payment, privacy, rewards, admin, responsive, API/database consistency, and runtime security workflows.
-- Overall readiness: **NOT READY for this audit run** because its environment safety gate is not satisfied. This is not a finding that the product itself is unsafe or defective.
+The existing Playwright suite completed with **36 passed, 1 failed, 1 skipped**. The one timeout occurred on the cold/loaded Admin Dashboard sequence; a standalone retry passed. A pre-hydration login form submission was reproduced as a GET containing credential fields in the query string. This is a confirmed security issue requiring remediation review. No application source was changed and no issues or PRs were created.
 
-## B. Environment Information
+**Readiness: NOT READY for release sign-off from this audit.** This reflects one confirmed security finding and substantial untested financial, ownership, and data-integrity flows; it is not a claim that every untested area is defective.
+
+## Environment and scope
 
 | Item | Observed |
 |---|---|
-| Library branch / commit | `docs/rmValdez-foxpassport-workspace` / `046a78195575e7e56cab79aef902021d3a36364d` |
-| Web repo branch / commit | `fix/clear-location-filter` / `5f13ae5e28bdf327187090c707be556bbac18488` |
-| API repo branch / commit | `fix/draft-no-price` / `f39d856aae8cc9785523d2ba16da1078a13cad82` |
-| Web working tree | Clean at inspection |
-| API working tree | Clean at inspection |
-| Expected web URL | `http://localhost:6001` — unreachable (HTTP request failed) |
-| Expected API URL | `http://localhost:6002` — unreachable (HTTP request failed) |
-| App API configuration | `http://localhost:6002/api/v1` |
-| API runtime config | `NODE_ENV=development`, `PORT=6002` |
-| Database config | PostgreSQL host `13.250.56.66`, port `5432`, database `foxpassport_dev`; not local |
-| Browser / evidence | No live browser session or application evidence collected; endpoints were unavailable |
-| Test accounts | Not identified; no account discovery was attempted against the nonlocal database |
+| Web branch / commit | Detached `origin/staging`, `566cce895e5853eba604fc07c0d6cfcc93ba86dc` |
+| API branch / commit | Detached `origin/staging`, `83f861fbeac8b9b0442db64c000bc2b04aaf13a6` |
+| Existing feature worktrees | Preserved; not modified |
+| Web/API URLs | `http://localhost:6001` / `http://localhost:6002` |
+| API base | `http://localhost:6002/api/v1` |
+| Database | Disposable PostgreSQL 15, `127.0.0.1:55432`, database `foxpassport_audit`; ephemeral container, no volume |
+| Migrations / seed | 202 migrations deployed; official development seed completed on the disposable DB |
+| Other local services | Redis at `127.0.0.1:56379`; Mailpit SMTP/UI at `127.0.0.1:11025` / `127.0.0.1:18025` |
+| External effects | Test Stripe keys only; no real charge/refund/payout attempted. Email captured locally. External object storage, map, Google, and live notification integrations unavailable/disabled. |
+| Browser | Playwright Chromium; headless launch required elevated execution. |
 
-The `.env` file was read only to identify endpoint/environment metadata. Credential values were not displayed or recorded. No connection to the configured database was attempted.
+The audit worktrees are `active_workspace/_wt-foxpassport-audit-web` and `active_workspace/_wt-foxpassport-audit-api`. Their local `.env`, dependencies, and test artifacts are isolated to those worktrees. Original `.env` files and branches were preserved.
 
-## C. Application Inventory
+## Inventory and role/permission checks
 
-The project registry describes a Next.js web application backed by the FoxPassport API. The requested audit inventory of live pages and modules was not collected because the app did not respond and the environment safety gate failed.
+The staging implementation exposes public/catalog and authentication pages, Citizen/community and booking areas, creator dashboards for Event Foxer, Venue Foxer/Mayor, Provider, Event Coordinator and Investor specialties, and an Admin console with secretary/admin permission separation. The approved role model in `roles-and-relationships.md` treats Event Coordinator as an appointment-scoped role, Investor as a distinct supply role, and Admin Secretary as queue/moderation access without user administration.
 
-Roles requested for audit: Citizen/User, Event Foxer, Venue Foxer/Mayor, Provider Foxer specialties, Admin Secretary, and Admin. Their runtime permissions remain unverified.
+Seeded roles were used for page and API checks. All listed page requests returned HTTP 200 without uncaught page errors, except the Admin Secretary direct `/admin/citizens` navigation redirected to `/admin` as expected by the guard. API checks returned `/profile` 200 for each role. Admin Secretary and Admin could read aggregate `/admin/stats` and pending asset queue; ordinary marketplace roles received 403 for those admin APIs. `/users` returned 403 to Admin Secretary and marketplace roles and 200 to Admin. The stats response contains aggregate counts/revenue/category summaries rather than user-level records; its `admin:access` gate is consistent with the implemented role permission. These checks are route/authorization smoke coverage, not exhaustive object-level authorization tests.
 
-## D. Business Flow Results
+| Role | Representative UI routes checked | API authorization observations |
+|---|---|---|
+| Citizen | bookings, rewards, community, settings, protected admin path | Profile 200; unauthorized admin access covered by E2E |
+| Event Foxer | events, check-in | Admin stats/assets/users 403 |
+| Venue Foxer / Mayor | venues, earnings | Admin stats/assets/users 403 |
+| Provider Foxer | services, assets | Admin stats/assets/users 403 |
+| Event Coordinator | team, event studio route | Admin stats/assets/users 403; studio rendering not fully established |
+| Investor | partnerships, investments | Admin stats/assets/users 403 |
+| Admin Secretary | needs-review; citizens route redirected | Stats/assets queue 200; users 403 |
+| Admin | citizens, reports | Stats/assets/users 200 |
 
-| Workflow | Role | Result | Evidence |
-|---|---|---|---|
-| Application available | All | BLOCKED | `http://localhost:6001` unreachable |
-| API available | All | BLOCKED | `http://localhost:6002` unreachable |
-| Registration and authentication | Citizen | BLOCKED | Environment gate failed; not attempted |
-| Citizen booking and attendance | Citizen | BLOCKED | Environment gate failed; not attempted |
-| Event creation and check-in | Event Foxer | BLOCKED | Environment gate failed; not attempted |
-| Venue and reservations | Venue Foxer/Mayor | BLOCKED | Environment gate failed; not attempted |
-| Provider services and earnings | Provider Foxer | BLOCKED | Environment gate failed; not attempted |
-| Investment | Investor specialty | BLOCKED | Environment gate failed; not attempted |
-| Administration | Admin / Admin Secretary | BLOCKED | Environment gate failed; not attempted |
-| Payment, refunds, payouts | Relevant roles | BLOCKED | No test-mode confirmation; no transactions attempted |
-| Place privacy and address access | Relevant roles | BLOCKED | No API/browser access attempted |
-| Rewards and community | Citizen / Foxers | BLOCKED | Environment gate failed; not attempted |
-| Responsive/UI and console/network review | All | BLOCKED | No live app available |
+## Business-flow results
 
-## E. Findings Register
+| Area | Result | Evidence / limit |
+|---|---|---|
+| Public pages, catalog/search, legal pages | PASS (covered routes) | Existing Playwright suite |
+| Login UI validation and unauthenticated guards | PASS (covered cases) | Existing Playwright suite |
+| Citizen pages: settings, community, bookings, rewards | PASS (page-level) | Does not establish full purchase/refund lifecycle |
+| Creator and admin route visibility | PASS (covered routes) | E2E and role route sweep; not all mutations exercised |
+| Admin Dashboard cold run | INCONCLUSIVE / harness timeout | Initial route timed out amid cold compile and transient proxy 503s; standalone rerun passed in 31.5s |
+| Mobile route overflow | PASS for covered 390×844 routes | Existing suite checks nine routes |
+| Desktop/tablet/mobile visual snapshots | CAPTURED | Home page snapshots at 1920×1080, 1366×768, 768×1024 and 390×844 |
+| Authentication pre-hydration | FAIL | Reproducible credential-bearing GET documented under SEC-001 |
+| Registration, identity verification, role application/approval | NOT TESTED | No complete end-to-end mutation flow run |
+| Event/package/venue/place/service/gear CRUD and cross-role approvals | NOT TESTED | Route access only; no business mutations |
+| Booking windows, direct/package bookings, match requests | NOT TESTED | No full journey performed |
+| Charges, cancellations, refunds, payout holds, revenue sharing | BLOCKED / NOT TESTED | Test mode only; no Stripe webhook/Connect lifecycle configured or exercised |
+| QR tickets, attendance, stamps, Tokens, vouchers, reviews | NOT TESTED | No end-to-end lifecycle verification |
+| Investments, partnerships, withdrawals | NOT TESTED | Investor pages/API restrictions only |
+| Admin audit trails and moderation mutations | NOT TESTED | Route/UI coverage only |
+| IDOR, ownership boundaries, concurrency, duplicate payment prevention | NOT TESTED | No controlled cross-account object probes or concurrent transaction tests |
+| Read-only database consistency inspection | NOT TESTED | Migrations and seed verified; no post-workflow integrity claims |
+| Rate limiting, session lifecycle, upload validation | NOT TESTED | Beyond the login pre-hydration observation |
 
-| ID | Severity | Module | Finding | Reproducible |
+## Findings register
+
+| ID | Severity | Type | Finding | Status |
 |---|---|---|---|---|
-| ENV-001 | HIGH (audit blocker) | Environment configuration | Local audit cannot be run safely: expected local services are unreachable and API `.env` points to a nonlocal PostgreSQL host. | Yes; confirmed by endpoint probes and sanitized config inspection |
+| SEC-001 | HIGH | Confirmed security vulnerability | Login form can submit credentials in URL query before hydration | Reproduced |
+| QA-001 | LOW | Test harness / runtime observation | One Admin Dashboard E2E sequence timed out on first run, then passed standalone | Not reproduced on retry |
+| ENV-001 | Resolved | Environment blocker | Previous audit had no verified local environment; isolated loopback-only environment now prepared | Resolved for this run |
 
-## F. Detailed Findings
+### SEC-001 — Pre-hydration login sends credentials in the URL
 
-### ENV-001 — Local environment cannot be verified; API database target is nonlocal
+- **Severity:** HIGH (credential disclosure if a user submits before hydration; practical exposure depends on request logging/history/referrer context).
+- **Role / environment:** Any unauthenticated user, local staging web build.
+- **Reproduction:** Open `/auth`; delay Next.js static script requests; enter dummy credentials and submit while the form is visible before React hydration.
+- **Actual:** Browser issued `GET /auth` with `email` and `password` query keys. Values were dummy-only and are intentionally excluded from this report. After hydration, the control submission used `POST /api/auth/sign-in/email` without credential query parameters.
+- **Expected:** Login credentials must never be sent in a URL, including before client hydration.
+- **Evidence:** Playwright request capture with an 8-second delay on `/_next/static/**`; control after `networkidle` used POST. Source review: `src/features/auth/components/LoginForm.tsx` form lacks an explicit safe method.
+- **Impact:** URLs can be retained in browser history and may be recorded by server/proxy logs or exposed through referrer handling. Treat as a confirmed security defect pending remediation.
+- **Scope:** No real account credentials were captured or written to evidence.
 
-- **Severity:** HIGH (blocks audit; not a product vulnerability finding)
-- **Affected module:** Local development environment
-- **Role:** Auditor / all roles
-- **Environment:** Local workstation, web and API clones
-- **Reproduction:**
-  1. Request `http://localhost:6001` and `http://localhost:6002`; both fail to connect.
-  2. Inspect only the API `.env` endpoint metadata; `DATABASE_URL` resolves to host `13.250.56.66`, database `foxpassport_dev`.
-- **Expected:** Web/API respond locally and the API is configured to a verified local development database before testing.
-- **Actual:** Neither service responds on the expected ports; database target is a public IP and cannot be established as local from available evidence.
-- **Evidence:** PowerShell `Invoke-WebRequest` probes failed for both ports; sanitized `.env` parsing returned PostgreSQL host, port, and database name.
-- **API endpoint:** Not reached.
-- **Relevant source/config:** `active_workspace/fox-passport-republic-api/.env` (local configuration; secrets intentionally excluded).
-- **Business impact:** No workflows can be validated.
-- **Security impact:** Testing against an unverified remote database risks interacting with shared or nonlocal data. No such interaction was made.
-- **Recommended remediation:** Start the approved local web/API stack and configure the API to a confirmed local disposable/development database. Verify the target before creating test data.
-- **Reproducible:** Yes.
+### QA-001 — Admin Dashboard first-run timeout
 
-## G. Security Findings
+The Admin Dashboard sequence timed out under the suite’s 45-second limit while the app was cold/compiling and some proxied requests returned temporary 503 responses. Retrying that sequence alone with a 120-second timeout passed. Direct API probes also returned 200 afterward. This is recorded as a test/environment reliability issue, not a confirmed product defect.
 
-No runtime security checks were performed. There are no confirmed vulnerabilities. Authorization, IDOR, session, privacy, payment, upload, validation, and rate-limit behavior are **untested**, not passed.
+## Regression results and evidence
 
-## H. Incomplete or Untested Features
+- Existing staging E2E: **36 passed, 1 failed, 1 skipped** (39 total); the failed Admin Dashboard path passed in isolated retry. Venue Studio edit was skipped because the multirole account had no venue.
+- Nine mobile viewport route checks passed without horizontal overflow at 390×844.
+- The SEC-001 pre-hydration reproduction and post-hydration control were observed in Chromium.
+- Screenshots: `evidence-admin-retry.png`, `evidence-home-desktop.png`, `evidence-home-laptop.png`, `evidence-home-tablet.png`, `evidence-home-mobile.png`.
+- Temporary seeded test data exists only in the disposable local database.
 
-All requested user journeys and security checks remain untested because Phase 1 did not establish a safe local environment. In particular, no test account was used, no browser session was opened, no API request was sent to the configured remote host, no database query was executed, and no payment operation was attempted.
+## Priorities and release readiness
 
-## I. Recommended Remediation Plan
+1. **P0:** Review and remediate SEC-001, then add a regression check for submission before hydration.
+2. **P0:** Complete authenticated cross-account ownership and authorization checks for booking, listing, event, place, and ticket objects.
+3. **P0:** Exercise payment confirmation, webhook idempotency, cancellation/refund, payout holds, and database transaction consistency with test-mode integrations.
+4. **P1:** Complete role application/approval and cross-role event/package flows, including booking windows and match requests.
+5. **P1:** Verify privacy, upload validation, rate limits, session behavior, and administrative audit trails.
+6. **P2:** Finish visual, loading/error/empty-state review at desktop, tablet, and mobile sizes.
 
-- **P0:** Confirm the database target is local and safe; start the app on the expected local ports or provide the verified local URLs.
-- **P1:** Provide approved test accounts and role coverage once the local environment is confirmed. Use Stripe test mode only.
-- **P2:** Resume the audit phases in the requested order and record browser/API/database evidence per workflow.
-- **P3:** Capture responsive screenshots and UI observations after core flows are available.
-
-## J. Final QA Verdict
-
-**NOT READY — for this audit run only.** The required environment safety gate failed, so no product readiness conclusion can be made. This verdict does not claim that the application has a confirmed critical defect. Resume only after the web/API endpoints and local database target are verified.
+**Verdict: NOT READY for release sign-off based on the evidence collected.** One high-severity security finding is confirmed, and core financial and object-ownership workflows remain untested. Passing page and regression checks must not be interpreted as passing those workflows.
