@@ -3,13 +3,13 @@ title: Roles and how they work together
 status: active
 created: 2026-11-26
 created_by: rmValdez
-updated: 2026-11-26
-updated_by: []
+updated: 2026-12-11
+updated_by: [rmValdez]
 ---
 
 # FoxPassport roles and how they work together
 
-Everything a person can be on FoxPassport, what each can do, and how they meet in one event. Checked against the code on `staging` on 2026-11-26 (API, web and mobile). Where the code and an older document disagree, the code wins and the gap is listed in [section 9](#9-where-older-documents-are-out-of-date). Domain words follow the API's `CONTEXT.md`; this page adds the relationships and flows around them.
+Everything a person can be on FoxPassport, what each can do, and how they meet in one event. Checked against the code on `staging` on 2026-11-26 (API, web and mobile). Where the code and an older document disagree, the code wins and the gap is listed in [section 9](#9-where-older-documents-are-out-of-date). The Coordinator and Investor descriptions incorporate the accepted API ADR 0005 update and ADR 0013. Domain words follow the API's `CONTEXT.md`; this page adds the relationships and flows around them.
 
 ## 1. The picture in one paragraph
 
@@ -22,7 +22,7 @@ Every account has exactly one **system role** and any number of **supply roles**
 | | System role (`SystemRole`) | Supply role (`RoleType`) |
 |---|---|---|
 | What it governs | Running the platform | Taking part in the marketplace |
-| Values | `user` (everyone), `admin_secretary`, `admin` | `providerFoxer`, `venueFoxer`, `eventFoxer`, `organizer`, `investor` |
+| Values | `user` (everyone), `admin_secretary`, `admin` | `providerFoxer`, `venueFoxer`, `eventFoxer`, `investor` |
 | How many | One | None, one or several at once (additive) |
 | How you get it | Set by an admin | Apply, send documents, an admin approves |
 
@@ -38,9 +38,9 @@ What a person may do is decided by the API only (`src/types/permissions.ts`): sy
 | **Provider Foxer** | `providerFoxer` | Supplies things and people. Four kinds of work, shown as subsections: **Equipment & Gear**, **Talent & Services** (catering, design, photography, staff), **Live Entertainment** (DJ, band, MC, stage acts), and **Event Coordinator** (applied for separately, see below) | `asset:manage`, `service:manage`, `performer:manage`, `bid:submit-asset`, `bid:submit-service`, `promotions:manage-own`, `payouts:onboard` | Their listing price, when booked directly, through a package line, or through an accepted bid |
 | **Venue Foxer** | `venueFoxer` | Owns or runs venues. Called the **Mayor** of each venue they own | `venue:manage`, `promotions:manage-own`, `payouts:onboard` | Their venue price, when a package with their venue is booked, or a direct venue booking |
 | **Event Foxer** | `eventFoxer` | Builds and runs events: bundles a venue plus Providers into one bookable package. Called the **Event Owner** of each event they create | `template:manage`, `bid:manage`, `booking:check-in`, `payouts:onboard` | Their **commission**: one percentage they set, charged on each supplier's price |
-| **Event Coordinator** | `organizer` | Helps run other people's events or venues on site. Shown in the Provider subsection. The role alone gives nothing; an **Appointment** to a specific event or venue does | none by role; per Appointment (section 4) | Paid by the Event Owner or Mayor; not a FoxPassport payout line |
+| **Event Coordinator** | `providerFoxer` with `event_coordinators` specialty | A Provider Foxer vetted through background clearance and admin review, eligible for a Venue or Event **Appointment** | Coordinator permissions come from the active Appointment (section 4) | Paid by the Event Owner or Mayor; not a FoxPassport payout line |
 | **Check-in Helper** | no role | Anyone a Mayor or Event Owner adds to scan guests in | `booking:check-in` on that event or venue only | — |
-| **Partner Foxer** (Investor) | `investor` | Funds things: inventory hubs, venue equity, event sponsorships. **Hidden** from role selection since 2026-11-23 | `partnership:propose`, `payouts:onboard` | Their partnership terms |
+| **Investor** | `investor` and `providerFoxer` | An approved Provider Foxer who also funds inventory hubs, venues or events. The Investor role is incompatible with Venue Foxer and Event Foxer. | Provider permissions plus Investor actions such as `partnership:propose` and registering investments | Their partnership terms |
 | **Admin secretary** | `admin_secretary` | Reviews queues and moderates | `admin:access`, `queue:read`, `queue:decide`, `content:moderate` | — |
 | **Admin** | `admin` | Runs the platform | Everything in the admin list: users and roles, categories, cancellation policies, all bookings and payments, refunds and disputes, fees, promotions, rewards settings, moderation, investments, check-in | — |
 
@@ -55,7 +55,7 @@ These are not roles anyone applies for. They describe a person's link to one ven
 | **Mayor** | The Venue Foxer who owns a venue | Exactly one per venue. Only the Mayor sets its price and makes or ends Appointments on it |
 | **Event Owner** | The Event Foxer who created an event (`Event.organizerId` in code, a legacy name) | Exactly one per event. Only they agree prices with suppliers, accept bids, and receive the commission |
 | **Supplier** | The Mayor of the event's venue and every Provider in it (or bidding to be) | Accepts or declines being in a package; can decline a booking with a reason |
-| **Appointed Event Coordinator** | An approved `organizer` the Owner or Mayor appointed | On an **event**: check in, approve bookings, message guests and suppliers, manage bids (not accept), view sales. On a **venue**: check in, calendar, approve partnerships, reply, edit the listing, view bookings. Either side can start it (invite or request); it's active once the other accepts; either can end it |
+| **Appointed Event Coordinator** | A vetted Event Coordinator the Owner or Mayor appointed | On an **event**: check in, approve bookings, message guests and suppliers, manage bids (not accept), view sales. On a **venue**: check in, calendar, approve partnerships, reply, edit the listing, view bookings. Either side can start it (invite or request); it's active once the other accepts; either can end it |
 | **Check-in Helper** | Anyone added for the door | Check-in only. An Event Coordinator is never also a Check-in Helper |
 | **Venue partner** | An Event Foxer with an **approved partnership** (affiliation) on a venue | With `template:attach` the venue joins their packages at once at the agreed price; with `calendar:block` they can hold dates |
 | **Shared Inbox** members | The Owner or Mayor plus current Coordinators | One conversation space per event or venue with guests (and, for an event, its suppliers); replies show who sent them |
@@ -72,7 +72,7 @@ flowchart LR
     EC[Event Coordinator]
     CH[Check-in Helper]
     AD[Admin / Admin secretary]
-    PA[Partner Foxer - hidden]
+    PA[Investor with Provider role]
   end
   subgraph Listings
     V[Venue]
@@ -108,7 +108,7 @@ flowchart LR
 1. A Citizen picks a role on onboarding and fills its application (business details, tax ID, valid ID, police clearance, business permit, selfie; Event Foxers add a bio and optional portfolio). Providers choose at least one **specialty** (sub-category) and may have many.
 2. It's a **role request**: `pending`, then an admin `approved`, `rejected`, or flags specific documents.
 3. Identity documents are a separate **identity verification**; only an approved ID shows the **Verified** tag.
-4. Approved: the role is added to `roleType`. To be paid, the Foxer finishes **Stripe Connect** payout setup (`payouts:onboard`).
+4. Approval adds the applicable role to `roleType`. For Event Coordinator, approval vets the Provider specialty through a Provider application or a separate Coordinator application for an existing Provider. The specialty cannot be self-assigned from the profile. Losing the specialty or Provider role ends active Appointments. To be paid, the Foxer finishes **Stripe Connect** payout setup (`payouts:onboard`).
 5. **Specializations** show on profiles and listings: claimed (up to 3 per role, from the application) and earned (automatic after 3 completed bookings in a category with 4.0+ rating).
 
 ### 6.2 Listing a venue, gear or a service
@@ -143,8 +143,8 @@ flowchart LR
 - **Direct bookings**: Citizens book a Provider's gear (`AssetBooking`) or service (`ServiceBooking`) on its own, and a venue directly (a `Booking` with a venue and no event). Citizens can request changes to these; the owner approves.
 - **Bids**: an event's open supply slots are listed; Providers **bid**. The Event Owner accepts (sets the agreed price); Coordinators can view and reject.
 
-### 6.7 Partner Foxer (hidden)
-Partner Foxers send **partnership proposals** and record **investments**: equipment inventory hubs, venue equity, event sponsorships. The role is hidden from role selection; its data and API remain.
+### 6.7 Investor
+An existing Provider Foxer can apply to become an Investor. Approval adds `investor` alongside `providerFoxer`. Investors can continue listing and operating as Providers, send partnership proposals, and record investments. Revenue sharing requires the recipient owner's consent. Remove Investor before revoking Provider. Role writes and database constraints enforce the Provider prerequisite and the exclusion of Venue Foxer and Event Foxer.
 
 ### 6.8 Admins
 - **Queues**: role requests, identity documents, venues, packages and events (approve or reject; approving a package publishes it and notifies).
@@ -183,14 +183,14 @@ The canonical rewards spec is [requirements/xp-and-coins.md](requirements/xp-and
 | Document | Says | Code on `staging` (2026-11-26) |
 |---|---|---|
 | API `CONTEXT.md` (updated 2026-08-27) | Venue Foxers have no standalone booking path | Direct venue bookings exist (`Booking` with a venue and no event; `BookingEditRequest` targets them). `Pending`: confirm this is still intended |
-| API `CONTEXT.md` | Organizer | Shown to people as **Event Coordinator**, under Provider |
+| API `CONTEXT.md` | Organizer | Vetted Provider specialty under ADR 0005. Any legacy `organizer` value is compatibility data and grants no Coordinator permissions |
 | API `CONTEXT.md` | Lists `user`/`admin` only | `admin_secretary` exists |
-| API `CONTEXT.md` | Investor is a normal role | Hidden as **Partner Foxer** since 2026-11-23 |
+| API `CONTEXT.md` | Investor is a normal role | Investor also holds Provider Foxer under ADR 0013 and cannot hold Venue Foxer or Event Foxer |
 | Deliverable 2026-11-23 (roles naming) | Event Foxer shown as "Event Manager" | Web and mobile show **Event Foxer** |
 
 ## 10. Sources
 
-- API: `prisma/schema/*.prisma` (enums `RoleType`, `SystemRole`, statuses), `src/types/permissions.ts` (all grants), `CONTEXT.md`, `src/modules/` (one folder per domain), ADR 0005 (organizer), ADR 0008 (retired supply roles).
+- API: `prisma/schema/*.prisma` (enums `RoleType`, `SystemRole`, statuses), `src/types/permissions.ts` (all grants), `CONTEXT.md`, `src/modules/` (one folder per domain), [ADR 0005](https://github.com/FORHU/fox-passport-republic-api/blob/staging/docs/adr/0005-organizer-role-and-appointments.md), ADR 0008 (retired supply roles), and [ADR 0013](https://github.com/FORHU/fox-passport-republic-api/blob/staging/docs/adr/0013-investor-is-a-provider.md).
 - Web: `src/shared/data/roleCatalog.ts`, `src/shared/constants/roles.ts`, `docs/RBAC.md`, `docs/ROLE_FLOWS.md`, `docs/roles-and-spaces.md`.
 - Mobile: `lib/shared/roles/role_catalog.dart`.
 - Library: [architecture.md](architecture.md), [event-venue-rule.md](requirements/event-venue-rule.md), [xp-and-coins.md](requirements/xp-and-coins.md).
