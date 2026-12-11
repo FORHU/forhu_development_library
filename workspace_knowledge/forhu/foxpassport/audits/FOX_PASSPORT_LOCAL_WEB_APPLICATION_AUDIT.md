@@ -207,3 +207,38 @@ The initial desktop and mobile login forms rendered by `/auth` omit an explicit 
 ## Audit checkpoint / resume point
 
 The disposable services were recreated after the previous `--rm` containers had been stopped; migrations and seed were rerun from scratch. The current live audit state is at the two commit hashes in Environment and Scope. Registration/email verification, Event Foxer application/withdrawal, Service/Venue/package draft create/owner-read/unrelated-read/delete, public package and direct Venue pending-booking/cancel lifecycles, package match-request submit/cancel, Place privacy, booking ticket ownership/visibility/status and guest/invitation/ticket-code/door-access API suites, focused role/application/appointment/investor rules, and focused auth/session/rate-limit tests are covered. The selected API regression scope totals **457 passed across 30 files**, in addition to the web E2E results above. Resume with admin role approval and resulting permission checks, published listing moderation, event creation, dynamic priority-window enforcement, Mayor/Foxer responses and quotations, and further state transitions; then test Stripe test-mode/webhook behavior where the integration permits, and continue live QR check-in and Passport stamps, administrative audit trails, additional upload validation, database integrity, and broader UI/UX review. The registered partners portal (`fox-passport-republic-partners-app`) is an additional repository that still needs its own isolated staging audit; its existing feature clone and PR #11 must remain untouched. Do not repeat completed baseline E2E, role/auth-focused suites, booking ownership/status and guest/ticket/door API suites, or the SEC-001 desktop/mobile reproduction unless code changes change the audited commit.
+
+### Windows workspace resume
+
+Recreated the detached web and API worktrees at the recorded commits and restored disposable loopback-only PostgreSQL, Redis, and Mailpit. All 202 Prisma migrations applied. Redis uses port 46379 on this machine because Windows blocked the original port.
+
+**Event Foxer role approval: PASS for assignment.** A seeded Citizen submitted an Event Foxer application (HTTP 201), a seeded Admin approved it (HTTP 200), and a fresh Citizen session returned the eventFoxer role from the profile endpoint (HTTP 200). Enforcement of the resulting permissions still needs a workflow check. The Partners portal clone is absent from this checkout.
+
+### Role approval and permission enforcement checkpoint
+
+**PASS for package draft permission enforcement.** An approved Event Foxer is expected to manage their own packages. The newly assigned account returned template:manage, created a draft (201), and read it back (200). The persisted draft identified that account as owner. A seeded Provider without Event Foxer permission received 403 for the same normal create action. Deleting the disposable draft returned 200, and the owner read then returned 404. Evidence is from authenticated API responses. Browser and independent SQL verification remain pending.
+
+**DOC-001 corrected.** The Library role guide now explains the vetted Provider specialty and Appointment scopes from ADR 0005, and the Investor and Provider role requirements from ADR 0013.
+
+**Readiness remains not ready.** Listing moderation and publishing, booking eligibility and quotation, payment and settlement, and the end-to-end attendance and rewards journey still require evidence. The Partners portal is a separate audit. Its clone is missing on this machine and its current product scope remains to be confirmed.
+
+### Package publication and booking-window checkpoint
+
+| Workflow | Status | Evidence |
+|---|---|---|
+| Event Foxer package creation, Mayor acceptance and Admin publication | PASS | The newly approved Event Foxer created a draft and attached a seeded Mayor's available venue. Submission while the venue request was pending returned 409 with SUPPLIERS_NOT_READY. The Mayor accepted, the Event Foxer submitted for review, and public detail returned 404 until Admin approval. Public detail then returned 200, and the package title appeared in the browser booking UI. PostgreSQL confirmed published, public, and an accepted venue line. |
+| Booking-window validation and unverified booking eligibility | PASS for the tested account | The API rejected a public opening earlier than priority opening (400 BOOKING_WINDOW_INVALID). As the owner changed the window, the same unverified account received 403 BOOKING_NOT_OPEN before priority and during verified-only access, then received 201 after public opening. PostgreSQL contained one pending event and one pending booking for the fixture. |
+| Verified priority acceptance | NOT TESTED | The seed database had zero identity-verified accounts. Testing this branch requires a synthetic verified fixture or local identity approval with disposable private object storage. |
+| Payment and settlement | BLOCKED | The audit Stripe configuration contains a placeholder test key, with no webhook signing secret or Connect test setup. The created booking remains unpaid. |
+
+The staged lifecycle fixture remains in the disposable database so later booking checks can continue from its known state. Public browser discovery and package submission were exercised through browser and API checks respectively. Admin review UI, event publishing, Venue, Service and Gear moderation, quotation, and administrative audit-trail evidence remain open.
+
+### Door check-in and remediation checkpoint
+
+**Guest ticket check-in: PASS for seeded confirmed bookings.** The Event Owner checked in a guest through the ticket endpoint (200), a repeat scan returned 409, and the venue Mayor checked in a second guest (200). PostgreSQL showed both guest records checked in. The standard door seed supplied confirmed bookings. Camera scanning, invitation delivery, Passport stamps and payout integration remain unverified by this test.
+
+**SEC-001 remediation:** [issue #544](https://github.com/FORHU/fox-passport-republic-app/issues/544) and [PR #545](https://github.com/FORHU/fox-passport-republic-app/pull/545), open to staging for manual review. Both viewport sizes passed delayed hydration and disabled JavaScript checks (four browser cases) and normal login against the disposable API. The hydrated smoke check observed no fixture credential values in request URLs, browser console messages or page errors. No screenshots or traces were captured during credential entry. Architecture validation, type checking, production build and all 1,968 unit/component tests passed using the matching API staging permission reference. Lint passed with 85 warnings across the repository. CI was pending when checked.
+
+**Partners scope:** The [Republic Events epic](https://github.com/FORHU/fox-passport-republic-partners-app/issues/1) confirms an Investor and Provider workspace backed by the FoxPassport API, with foundation work still tracked. Use ADR 0013 for the current role model. The clone is absent and launch inclusion still needs confirmation.
+
+**Release readiness: not ready.** The sign-in fix awaits review and staging delivery. Verified-priority acceptance, remaining supply and moderation journeys, quotations, invitations, Passport rewards, audited settlement and the Partners portal still require evidence.
