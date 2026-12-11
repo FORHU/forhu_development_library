@@ -1,0 +1,25 @@
+---
+title: Voice packages and Token top-up on web (app#529)
+status: active     # active until State is done, then archived
+updated: 2026-12-11
+created_by: eyyannnn
+updated_by: []
+owner: eyyannnn
+---
+
+# Voice packages and Token top-up on web (app#529)
+
+## Status and resume point
+
+- **State:** in progress: [app#537](https://github.com/FORHU/fox-passport-republic-app/pull/537) open; browser check left.
+- **Done so far:** (eyyannnn, 2026-12-11) pay bar, shop, payment return and 7 tests; type-check, eslint, validate, build pass, tests 1,940 of 1,940. Committed, pushed, PR opened.
+- **Next steps:** merge after api#689; try it in a browser against a local API with charging on.
+- **Working branches:** library: `docs/eyyannnn-foxpassport-workspace`; `fox-passport-republic-app`: `feat/voice-shop` (clone `fox-passport-republic-app-notif`)
+- **PR mode:** `auto` (visibility: `ready`)
+- **Issues:** `fox-passport-republic-app#529` (https://github.com/FORHU/fox-passport-republic-app/issues/529), board status `Dev - Done`
+- **Blockers and open questions:** the shop needs api#689 on `staging`.
+- **Last verified:** 2026-12-11
+
+## Deliverables & Architecture Reference
+
+[Deliverables package](../../deliverables/eyyannnn/2026-12-11-voice-shop-web/architecture.md)
