@@ -23,10 +23,10 @@ owner: rmValdez
   - Checks on `5e19514`: `validate`, `validate:rbac`, `lint` (0 errors, 6 warnings as `staging`), `build` passed; `test` 323 files / 4326 tests passed (local `_test` DB). CI on api#690: `Lint, Build & Test` (7m51s) and Vercel passed.
 - **Next steps:**
   1. Done: api#690 merged into `staging` (`83f861f`, 2026-12-11), api#675 closed.
-  2. Still to do (owner to confirm): follow-up issues for web (package builder date fields, package page shows windows) and mobile (package page), with `/create-issue`.
+  2. Done 2026-12-11: follow-up issues created after the owner's review (consistent Book-button behaviour on web and mobile, API-defined identity verification only, boundary and stale-state tests, packages only): web [app#538](https://github.com/FORHU/fox-passport-republic-app/issues/538) (Size M) and mobile [mobile#646](https://github.com/FORHU/fox-passport-republic-mobile/issues/646) (Size S, adds the two fields to the package model; mobile has no retired perks to remove), cross-linked, board `To-Do`, assigned to rmValdez. Implementation not started.
 - **Working branches:** library: `docs/rmValdez-foxpassport-workspace`; `fox-passport-republic-api`: `feat/priority-booking-window` (worktree `_wt-api-priority`, `5e19514` pushed, clean), PR api#690 merged.
 - **PR mode:** `auto` (visibility: `ready`, from the project README)
-- **Issues:** `fox-passport-republic-api#675` (https://github.com/FORHU/fox-passport-republic-api/issues/675), closed (merged to staging), board `Dev - Done`. Follows api#672 (audit SEC-01).
+- **Issues:** `fox-passport-republic-api#675` (https://github.com/FORHU/fox-passport-republic-api/issues/675), closed (merged to staging), board `Dev - Done`. Follows api#672 (audit SEC-01). Follow-ups: `fox-passport-republic-app#538` (https://github.com/FORHU/fox-passport-republic-app/issues/538), `fox-passport-republic-mobile#646` (https://github.com/FORHU/fox-passport-republic-mobile/issues/646), both board `To-Do`.
 - **Blockers and open questions:** none. Note: verified identity now unlocks a booking privilege while ID document storage is still open (SEC-03, api#679).
 - **Last verified:** 2026-12-11
 
