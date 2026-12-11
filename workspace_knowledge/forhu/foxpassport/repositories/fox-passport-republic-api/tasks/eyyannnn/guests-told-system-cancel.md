@@ -21,6 +21,7 @@ owner: eyyannnn
 - **PR mode:** `auto` (visibility: `ready`), from the project README
 - **Issues:** `fox-passport-republic-api#596` (https://github.com/FORHU/fox-passport-republic-api/issues/596), closed (merged to staging), board status `Merged at staging`
 - **Blockers and open questions:** none.
+- **Library:** [forhu_development_library#201](https://github.com/FORHU/forhu_development_library/pull/201), merged into `staging` 2026-12-10.
 - **Last verified:** 2026-12-10
 
 ## Objective
