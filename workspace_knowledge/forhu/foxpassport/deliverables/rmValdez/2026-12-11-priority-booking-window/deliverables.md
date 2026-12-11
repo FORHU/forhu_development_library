@@ -28,4 +28,4 @@ Repository: `fox-passport-republic-api`, branch `feat/priority-booking-window` (
 ## Phase 4: verify and PR
 - [x] `pnpm validate`, `validate:rbac`, `lint`, `test`, `build`.
 - [x] `/code-reviewer`; PR to `staging` (`Closes #675`, PR mode `auto`): [api#690](https://github.com/FORHU/fox-passport-republic-api/pull/690), CI green.
-- [ ] Follow-up issues: web (builder dates, package page), mobile (package page).
+- [x] Follow-up issues: web [app#538](https://github.com/FORHU/fox-passport-republic-app/issues/538), mobile [mobile#646](https://github.com/FORHU/fox-passport-republic-mobile/issues/646) (board `To-Do`).
