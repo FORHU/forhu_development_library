@@ -1,9 +1,9 @@
 ---
 title: Night out redesign M3b — Comments and share
-status: active
-updated: 2026-12-10
+status: done
+updated: 2026-12-11
 created_by: Justieean
-updated_by: []
+updated_by: [Justieean]
 owner: Justieean
 ---
 
@@ -11,23 +11,20 @@ owner: Justieean
 
 ## Status and resume point
 
-- **State:** in progress. Built and verified once, but Justieean closed [PR mobile#623](https://github.com/FORHU/fox-passport-republic-mobile/pull/623) unmerged on 2026-12-10 to pause the work; to continue on 2026-12-11.
+- **State:** done (PR mobile#623 merged into `staging` 2026-12-11; issue #619 closed; worktree removed, branch kept)
 - **Done so far:**
   - Issue [mobile#619](https://github.com/FORHU/fox-passport-republic-mobile/issues/619) created under epic #597 (Justieean, 2026-12-10).
   - Worktree created from `origin/staging` 3e080b1, after M0a, M0b and M1 merged (Justieean, 2026-12-10).
-  - Built: TikTok-style comments sheet (Creator chip, collapsed replies, likes, long-press menu with send/copy/edit/delete) and the sectioned share sheet (send in Messages, repost with Undo, save, plan one like this, copy link, text, email) (Justieean, 2026-12-10).
+  - Built: TikTok-style comments sheet and the sectioned share sheet; reopened 2026-12-11 after merging staging (api#644 Foxer-only repost kept; #617 voice-only rules ported; rmValdez's matching test fix merged in) (Justieean, 2026-12-10).
   - Checks passed locally: gen-l10n, format, analyze, feature isolation, full `flutter test`. Visual check with a dev account not done.
-  - Commit `4ea6bd2` pushed; [PR mobile#623](https://github.com/FORHU/fox-passport-republic-mobile/pull/623) to `staging` (`Closes #619`); CI pending at time of writing.
-- **Next steps:**
-  1. Re-run the full checks in the worktree (`flutter gen-l10n`, `dart format --set-exit-if-changed .`, `flutter analyze`, `bash tools/check_feature_isolation.sh`, `flutter test`), then commit the merge.
-  2. Ask Justieean whether to reopen PR mobile#623 (`gh pr reopen 623`) or keep working first; then push the branch.
-  3. When reopened and verified, move #619 to `Dev - Done`. After a human merge into `staging`, close #619 and remove the worktree (keep the branch).
+  - Commit `de3ec44` pushed; [PR mobile#623](https://github.com/FORHU/fox-passport-republic-mobile/pull/623) to `staging` (`Closes #619`); CI `build_and_test` passed.
+- **Next steps:** none.
 - **Notes for review:** No comment pin or report (no API), no Liked-by-creator data, no More apps (no share_plus), no reposted-state icon (no isRepostedByMe). Repost is instant with an empty caption.
 - **Working branches:**
   - library: `docs/Justieean-foxpassport-workspace`;
   - `fox-passport-republic-mobile`: `feat/night-out-m3b-comments-share`, in worktree `active_workspace/fox-passport-republic-mobile.worktrees/m3b-comments-share`; working tree: merge of `origin/staging` in progress and NOT committed: conflict in `post_actions.dart` resolved (kept staging's Foxer-only repost rule, api#644, with the new share sheet); post-merge checks were stopped before finishing.
 - **PR mode:** `auto` (visibility: ready), inherited from the project README.
-- **Issues:** `fox-passport-republic-mobile#619` (https://github.com/FORHU/fox-passport-republic-mobile/issues/619), board status `In progress` (moved back 2026-12-10 after the PR was closed).
+- **Issues:** `fox-passport-republic-mobile#619` (https://github.com/FORHU/fox-passport-republic-mobile/issues/619), board status `Dev - Done`; closed (merged to staging).
 - **Blockers and open questions:** see the PR body.
 - **Last verified:** 2026-12-10
 
