@@ -17,7 +17,7 @@ owner: rmValdez
 - **Working branches:** Library `docs/rmValdez-foxpassport-workspace`; API `fix/private-document-storage-security` in `active_workspace/_wt-private-document-storage-security`, with verified uncommitted implementation changes.
 - **PR mode:** `manual`; PR creation is pending `/commit-pr-workspace`. Do not merge without approval.
 - **Issues:** API #679 (https://github.com/FORHU/fox-passport-republic-api/issues/679), board status `In progress`.
-- **Blockers and open questions:** The API repository/staging Actions variable inventory had no `AWS_S3_PRIVATE_BUCKET` variable. A dedicated non-public, no-CDN bucket and its environment value must be provisioned before deployment. No shared or production storage access is authorized. The separate #699 post-merge CI terminal result is unverified due GitHub network/proxy failure.
+- **Blockers and open questions:** The API repository/staging Actions variable inventory had no `AWS_S3_PRIVATE_BUCKET` variable. A dedicated non-public, no-CDN bucket and its environment value must be provisioned before deployment. No shared or production storage access is authorized. API #699 post-merge CI passed (run 48884154495).
 - **Last verified:** 2026-12-12
 
 ## Objective
@@ -66,6 +66,7 @@ The existing S3 utility documents the media bucket as CDN-readable and currently
 - Implemented on isolated branch `fix/private-document-storage-security`: production rejects missing or media-alias private bucket; dev workflow includes `AWS_S3_PRIVATE_BUCKET`; arbitrary-key download route removed; applicant proof-of-funds projection omits storage key while the administrator detail query remains unchanged.
 - Focused regressions passed: 3 files, 6 tests. Full API suite: 329 files passed, 1 skipped; 4,360 tests passed, 17 skipped. `pnpm validate`, `pnpm validate:rbac`, `pnpm lint`, `pnpm build`, and `git diff --check` passed. Lint has 6 existing warnings; RBAC validation reported the existing authenticated-route inventory and zero banned-guard hits.
 - Validation used disposable loopback-only Postgres/Redis. No production or shared object storage was accessed. Code PR is pending manual creation; no code changes were committed or pushed.
+- Library documentation checkpoint commit `5b552f5` was pushed. The Sync workspace knowledge workflow completed successfully (run 48887589210) and synced the documentation to Library staging at `ccb9047`; local Library staging was fast-forwarded.
 
 ## Known limitations
 
