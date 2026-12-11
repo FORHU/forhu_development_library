@@ -1,9 +1,9 @@
 ---
 title: Show when a package opens for booking, mobile (mobile#646)
-status: active     # active until State is done, then archived
+status: archived
 updated: 2026-12-11
 created_by: rmValdez
-updated_by: []
+updated_by: [rmValdez]
 owner: rmValdez
 ---
 
@@ -11,7 +11,7 @@ owner: rmValdez
 
 ## Status and resume point
 
-- **State:** in progress (PR open, waiting for review; not merged)
+- **State:** done (PR mobile#647 merged to `staging` 2026-12-11 as `85048a61`; issue mobile#646 closed, board `Dev - Done`) (rmValdez, 2026-12-11)
 - **IDE:** Claude Code (own task, follow-up of api#675).
 - **Done so far:**
   - Issue created after the owner's review; board `To-Do` (rmValdez, 2026-12-11).
