@@ -21,7 +21,7 @@ owner: rmValdez
     - Rule and wording in `src/features/event/utils/bookingWindow.ts`, the same as mobile#646 and the API. Refusals keep the API's message (existing booking-page toast).
     - Retired `early_bird` / `priority_access` removed from `passportData.ts`.
   - Checks on `99d60ec4`: validate, type-check, lint (0 errors, 85 warnings as the base), test (269 files; permissions parity against the API's `staging` list via `API_REPO_DIR`, the local API clone is on an old branch), build: all passed. New tests: `src/__tests__/event/bookingWindow.test.ts`, `bookingWindowUi.test.tsx` (22).
-  - [PR app#541](https://github.com/FORHU/fox-passport-republic-app/pull/541) opened, **stacked**: base `feat/package-builder-contents` (app#469, [PR app#540](https://github.com/FORHU/fox-passport-republic-app/pull/540)) so its diff is only app#538 (rmValdez, 2026-12-11).
+  - [PR app#541](https://github.com/FORHU/fox-passport-republic-app/pull/541) opened, **stacked**: base `feat/package-builder-contents` (app#469, [PR app#540](https://github.com/FORHU/fox-passport-republic-app/pull/540)) so its diff is only app#538. CI: BLOCKED (expected checks missing): `ci.yml` runs only on PRs into `main` / `staging`, so it runs once app#541 is retargeted. Base app#540 CI `Lint, Build & Test` passed (rmValdez, 2026-12-11).
 - **Next steps:**
   1. Owner reviews PR app#541 (after or with app#540).
   2. When app#540 merges: rebase `feat/package-booking-window` onto `origin/staging`, retarget app#541 to `staging`, rerun the five checks and CI.
