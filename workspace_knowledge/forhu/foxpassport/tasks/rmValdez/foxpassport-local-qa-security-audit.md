@@ -1,7 +1,7 @@
 ---
 title: FoxPassport local QA, business-flow and security audit
 status: in progress
-updated: 2026-12-11
+updated: 2026-12-12
 created_by: rmValdez
 updated_by: [rmValdez]
 owner: rmValdez
@@ -12,24 +12,26 @@ owner: rmValdez
 ## Status and resume point
 
 - **State:** in progress
-- **Done so far:** Prepared and reverified isolated staging worktrees and disposable PostgreSQL/Redis/Mailpit services; migrations deployed (rmValdez, 2026-12-11). Ran full browser baseline, targeted role and API regressions, signup/email verification, Event Foxer application/withdrawal, Service draft CRUD and Venue/package draft create/read/ownership/delete probes, public package and direct Venue pending-booking/cancel journeys, package match-request submit/cancel, Place privacy, booking ticket ownership/visibility/status suites, invalid identity-upload rejection, SEC-001 repro, and reviewed role ADR alignment (rmValdez, 2026-12-11).
-- **Done at this checkpoint:** Confirmed Event Foxer permission enforcement, Mayor acceptance and package publication with browser/API/SQL evidence, both verified and unverified booking-window enforcement, unpaid cancellation, the venue-only match and accepted quotation lifecycle, and guest ticket check-in on a seeded confirmed booking. Corrected DOC-001.
-- **Next steps:** Continue Event, Venue, Service and Gear moderation, and verify the browser match and quotation journey with service and gear lines. Continue invitation and attendance, Passport and administrative audit-trail journeys. The disposable database retains the published package, unpaid booking and accepted venue-only quote for follow-up.
-- **Working branches:** Library `docs/rmValdez-foxpassport-workspace`. Audit web/API are detached at the recorded hashes. Web remediation is in its own worktree on `fix/auth-form-fallback`, commit `9b563f91`.
-- **PR mode:** Manual. [Web PR #545](https://github.com/FORHU/fox-passport-republic-app/pull/545) is open for staging review.
-- **Issues:** [Web #544](https://github.com/FORHU/fox-passport-republic-app/issues/544), in progress.
-- **Blockers:** The Stripe key is a placeholder and no webhook secret or Connect test setup is configured. The Partners portal clone is absent and its launch inclusion is unconfirmed. Keep that audit separate.
-- **Last verified:** 2026-12-11
+- **Done so far:** Prepared and reverified isolated staging worktrees and disposable PostgreSQL/Redis/Mailpit services; migrations deployed. Ran browser and API route checks, registration/verification, role approval, listing moderation, package publication, booking-window and unpaid cancellation journeys, quotation and ownership checks, invitations/check-in, inventory contention, and documentation alignment.
+- **Done at this checkpoint:** Browser Admin Package approval returned 200 and SQL confirmed published/public state. A Citizen accepted a three-line Venue/Service/Gear quotation in Chromium (200); SQL confirmed accepted quote/history, all line kinds and no Event/Booking. It was cancelled unpaid. Reviewed investor share-consent/withdrawal rules, invitation timing, and moderation audit records. Captured a confirmed Foxer Score duplicate-prefix 404.
+- **Latest remediation:** DATA-001 API fix committed as `f5aa4068`, [PR #695](https://github.com/FORHU/fox-passport-republic-api/pull/695). QA-002 web fix committed as `6ad7f8b0`, [PR #548](https://github.com/FORHU/fox-passport-republic-app/pull/548). AUTH-LOG web fix committed as `1de93ab7`, [PR #549](https://github.com/FORHU/fox-passport-republic-app/pull/549). All target `staging`, are based on fetched current staging heads, and required CI passed on 2026-12-12. They remain unmerged for review.
+- **Latest audit:** Read-only SQL found no explicit audit decision row for Package approval (only `package.item.add`); no approved audit-event rule was found, so this remains a coverage gap. A matching guest account answered by attendee ID with `invitedAt` null on a pending booking; whether in-app responses are payment-gated needs an approved rule interpretation. Chromium confirmed the Foxer Score `/api/v1/v1/foxer-score/me` 404; [web #550](https://github.com/FORHU/fox-passport-republic-app/issues/550) tracks it.
+- **Next steps:** Track review feedback on PRs #695/#548/#549; continue the remaining safe cross-account, invitation and audit coverage. Keep genuine payment, paid-attendance rewards, transfer, refund, payout and settlement BLOCKED until isolated Stripe test/Connect credentials and webhooks are configured. Keep the Partners portal audit deferred.
+- **Working branches:** Library `docs/rmValdez-foxpassport-workspace`. Audit web/API worktrees remain at the reported staging hashes. Remediation branches: API `fix/booking-transaction-integrity`; web `fix/admin-package-moderation`; web `fix/login-diagnostics`.
+- **PR mode:** Manual. [Web PR #545](https://github.com/FORHU/fox-passport-republic-app/pull/545) merged into staging at `ff6f65bc`.
+- **Issues:** [Web #544](https://github.com/FORHU/fox-passport-republic-app/issues/544) is closed after PR #545 merged to staging. [Web #546](https://github.com/FORHU/fox-passport-republic-app/issues/546), [web #547](https://github.com/FORHU/fox-passport-republic-app/issues/547), and [API #694](https://github.com/FORHU/fox-passport-republic-api/issues/694) remain open pending their remediation PRs. [Web #550](https://github.com/FORHU/fox-passport-republic-app/issues/550) tracks the newly confirmed Foxer Score route defect.
+- **Blockers:** Stripe remains a placeholder with no webhook signing secrets or Connect test recipients; genuine commerce/settlement and paid-attendance reward flows remain blocked. The three remediation PRs await human review/merge. The Partners portal audit is deferred.
+- **Last verified:** 2026-12-12
 
 ## Objective
 
-Complete a safe, evidence-based QA and security audit of FoxPassport staging without changing application source or contacting shared/production data or services. Keep verified results distinct from blocked and untested workflows.
+Complete a safe, evidence-based QA and security audit of FoxPassport staging without contacting shared/production data or services. The user additionally authorized focused remediation branches for DATA-001, QA-002 and AUTH-LOG; keep those separate from the pinned audit worktrees and do not merge them. Keep verified results distinct from blocked and untested workflows.
 
 ## Affected repositories
 
 - `fox-passport-republic-app`: pinned staging web client under audit.
 - `fox-passport-republic-api`: pinned staging API and disposable database workflows under audit.
-- `fox-passport-republic-partners-app`: registered Investor/Provider portal repository, identified as an additional audit target on 2026-12-11; not yet audited. Keep its existing feature branch/PR intact and use a separate staging worktree when continuing.
+- `fox-passport-republic-partners-app`: Investor/Provider portal audit is deferred by product direction; preserve its existing feature branch/PR.
 
 ## Deliverables & Architecture Reference
 
@@ -40,14 +42,14 @@ Complete a safe, evidence-based QA and security audit of FoxPassport staging wit
 ## Requirements
 
 - **In scope:** Isolated staging UI/API checks, selected business flows, security/ownership probes, test-mode financial behavior where genuinely available, regression evidence, and audit documentation.
-- **Out of scope:** Source fixes, live/production data or external financial side effects, creating issues/PRs, or claiming untested integrations passed.
+- **Out of scope:** Unrelated source/architecture changes, live/production data or financial side effects, merging remediation PRs, and claiming untested integrations passed. Focused remediation PRs and issues for confirmed defects are authorized in isolated worktrees.
 
 ## Acceptance criteria
 
 - Evidence and exact audited commits are recorded in the canonical audit report.
 - Results are marked PASS, FAIL, BLOCKED, NOT TESTED, or PARTIAL according to actual evidence.
-- SEC-001 has a reviewed issue draft; issue creation waits for user approval.
-- No application source, shared database, or production integration is modified.
+- Confirmed audit findings have reproducible evidence and linked issues; focused fixes are in reviewable staging PRs.
+- No shared database, production credential or production integration is used; remediation code remains on separate branches.
 - Remaining coverage gaps and readiness limits remain explicit.
 
 ## Testing requirements
@@ -61,7 +63,7 @@ Use the isolated audit worktrees and disposable databases only. Run authorized r
 
 ## Implementation notes
 
-This is an audit task, not an implementation task. Current canonical results and the compact resume point are maintained in [the audit report](../../audits/FOX_PASSPORT_LOCAL_WEB_APPLICATION_AUDIT.md). The original blocked-only report is retained separately as historical evidence.
+This remains an audit task; the narrowly authorized remediation changes are in separate repository worktrees and PRs. Current canonical results and the compact resume point are maintained in [the audit report](../../audits/FOX_PASSPORT_LOCAL_WEB_APPLICATION_AUDIT.md). The original blocked-only report is retained separately as historical evidence.
 
 ## QA outcomes
 
@@ -76,11 +78,18 @@ This is an audit task, not an implementation task. Current canonical results and
 - Package match request: passed through submission and Citizen cancellation (HTTP 201, state awaiting_mayor; HTTP 200, final state cancelled); no approval or payment was attempted.
 - Identity verification: authenticated status read passed; invalid synthetic text file rejected with HTTP 400 before storage; valid private-document submission and admin approval remain blocked by disabled object storage.
 - SEC-001 pre-hydration credential query exposure: reproduced with dummy values on desktop and mobile.
+- Browser Admin Package approval: HTTP 200; SQL confirmed published/public state.
+- Browser quotation: accepted Venue, Service and Gear lines (HTTP 200); SQL confirmed accepted state/history and no booking/event; then cancelled unpaid.
+- Booking integrity fix regression: API full suite 326 files passed, 4,351 passed and 17 skipped; validate, RBAC validation, lint and build passed.
+- Admin Package moderation web branch: 273 files, 1,980 tests passed; type-check/build/validate passed; lint 0 errors, 85 existing warnings.
+- Auth diagnostics web branch: 271 files, 1,978 tests passed; type-check/build/validate passed; lint 0 errors, 85 existing warnings.
+- Chromium observed a Foxer Score request at `/api/v1/v1/foxer-score/me` returning 404; issue #550 opened with route/source evidence.
+- Investor share logic is covered by the passing API suite and ADR 0014; no real transfers/payouts. Daily login requires paid attendance, which was not simulated; attendance reward/stamp lifecycle remains unverified.
 - Full business-flow and release criteria: pending; audit verdict remains not ready for release sign-off.
 
 ## Known limitations
 
-Live Stripe charge, webhook, refund, payout and settlement integration remains unverified. Event/package/venue booking lifecycle, ticket ownership/check-in/stamps, upload validation, broad IDOR coverage, audit trails, and complete accessibility/UX review remain incomplete.
+Live Stripe charge, webhook, refund, transfer, payout and settlement integration remains unverified. Payment-dependent stamps/rewards and invitation delivery remain incomplete. Guest answer timing for an unissued invite needs an approved rule clarification. Explicit moderation decision audit events were not observed, but no approved requirement was found. Remaining ownership cases, upload edge cases, and full accessibility/UX review remain incomplete.
 
 ## Permanent documentation updated
 
