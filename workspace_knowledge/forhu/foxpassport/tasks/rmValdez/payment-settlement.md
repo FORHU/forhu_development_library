@@ -1,7 +1,7 @@
 ---
 title: One payment-settlement rule (api#562, api#563)
-status: active     # active until State is done, then archived
-updated: 2026-12-10
+status: archived     # active until State is done, then archived
+updated: 2026-12-12
 created_by: rmValdez
 updated_by: [rmValdez]
 owner: rmValdez
@@ -11,7 +11,7 @@ owner: rmValdez
 
 ## Status and resume point
 
-- **State:** in progress (code done: api#587 and follow-up [api#602](https://github.com/FORHU/fox-passport-republic-api/pull/602) merged to `staging`; released to `main` 2026-12-07, migration applied on dev; only the dev-site test remains)
+- **State:** done (2026-12-12) — both payment paths verified on dev (PaymentIntent 2026-12-09, hosted Checkout 2026-12-12); api#635 closed.
 - **Done so far:**
   - Bugs found and confirmed with throwaway integration tests (real handlers, Stripe mocked; deleted after): the central event checkout (`POST /v1/events/:eventId/checkout`, the web's `EventPaymentPanel`) charges but never confirms the booking (`WebhookSvc.handlePaymentSuccess` has no booking step), so no check-in and no stamp; legacy `/v1/matches` payments confirm the booking but leave its lines `pending`. Filed api#562 and api#563 (rmValdez, 2026-12-02).
   - Double charge confirmed: after a booking is paid by PaymentIntent, the event checkout still opens a full-amount payment (`PAYABLE_STATUSES` counts `approved` lines as payable; it checks only its own invoices), and completing it records a second paid payment; the reverse order too (event checkout paid, booking still `pending`, PaymentIntent still allowed). Already safe: repeated and concurrent checkouts reuse one invoice (advisory lock); a redelivered webhook adds no payment. #562 retitled "[api] Event checkout payment can double-charge and fails to confirm bookings" and extended (rmValdez, 2026-12-02).
@@ -37,7 +37,9 @@ owner: rmValdez
   - Issues: #562 and #563 closed (delivered to `staging` by #587), board `Dev - Done`; #562's description updated with the verified behaviour and #602; eyyannnn notified on #568 (Guest Management unblocked).
   - Earlier local test runs were unstable because another agent (Antigravity, `api-merge-wt` worktree) shared the clone's `node_modules` and edited a test in the clone; resolved by testing in a separate checkout. That stray edit (identical to `staging`) was restored with rmValdez's OK.
   - api#602 merged to `staging` (2026-12-04 01:49 UTC). The dev deploy (`deploy-dev.yml`, on `main`) runs `prisma migrate deploy` itself, so step 1 below is the check before that release, not the only way the migration lands (checked 2026-12-04).
+  - hosted Checkout path verified on dev in Stripe test mode: seed booking `4d0b2c70-…` paid on Stripe's page, `checkout.session.completed` `evt_1UlczHAN…` accepted (`pending_webhooks` 0), booking confirmed by the webhook alone, invoice `paid`; [api#635](https://github.com/FORHU/fox-passport-republic-api/issues/635) closed (`Dev - Done`). Cleanup by the supported cancel routes found [api#704](https://github.com/FORHU/fox-passport-republic-api/issues/704) (a paid event's cancellation leaves its booking `confirmed`). (rmValdez, 2026-12-12)
 - **Next steps:**
+  0. **Closed 2026-12-12.** Follow-ups live in their own issues: api#704 (cancelled event leaves booking confirmed; ₱0 refund marks the invoice `partially_refunded`), api#702 (payout not reversed after refunding a completed item booking). Open product question: should a venue with no cancellation policy refund 0%?
   1. PaymentIntent path checked on dev 2026-12-09 (match-request pay on bookings `207d7ed0-…` ₱61,020 and `72cf8a06-…` ₱7,020, test mode): after payment `openPaymentIntentId` is null, `stripePaymentId` holds the `pi_`, one `paid` Payment each; no booking on dev holds an open intent (rmValdez, 2026-12-09). The set-while-unpaid state was not observed (both were confirmed in the same minute).
   2. Checkout Session path (Stripe hosted page) on dev: no longer blocked, api#635 fixed 2026-12-10 (below); the owner runs the hosted-checkout check later, then close api#635. Background: the owner first chose to leave it (2026-12-10). That path settles only through `checkout.session.completed` (the adapter's `getPaymentStatus` has no caller), and dev has never accepted a Stripe webhook. Found read-only with the shared test account's key (2026-12-10): two enabled test endpoints for `https://dev.foxpassport.com/api/v1/payments/webhook`, both created 2026-11-19 06:39 UTC (one `account.updated`, one with the 9 payment events). Every subscribed event since then (34 on 12-03, and the ones on 11-20, 11-24, 11-25, 12-04, 12-07 and 12-09) still has `pending_webhooks: 1`. Dev answers a fake signature with "No signatures found matching the expected signature", so `STRIPE_WEBHOOK_SECRET` / `STRIPE_CONNECT_WEBHOOK_SECRET` (GitHub secrets, written by `deploy-dev.yml`) most likely aren't those endpoints' signing secrets. Fix: put the endpoint's signing secret in the repo secret (reveal it in the Dashboard, or create a new endpoint through the API, which returns the secret once), redeploy dev, then run this check.
      **Fixed 2026-12-10 (owner: "proceed"; testing comes after).** The `staging` environment's `STRIPE_WEBHOOK_SECRET` had been overwritten at 13:24 on 11-19, 7 hours after the endpoints were made. Done:
@@ -52,7 +54,7 @@ owner: rmValdez
 - **PR mode:** `auto` (visibility: `ready`, from the project README)
 - **Issues:** `fox-passport-republic-api#562` (https://github.com/FORHU/fox-passport-republic-api/issues/562), board `Dev - Done`, closed (merged to staging); `fox-passport-republic-api#563` (https://github.com/FORHU/fox-passport-republic-api/issues/563), board `Dev - Done`, closed (merged to staging). Both assigned rmValdez, priority High.
 - **Blockers and open questions:** none. Guest Management (api#568, eyyannnn) depends on this.
-- **Last verified:** 2026-12-07
+- **Last verified:** 2026-12-12
 
 ## Objective
 
