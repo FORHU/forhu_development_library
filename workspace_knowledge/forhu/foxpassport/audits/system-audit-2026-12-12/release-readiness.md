@@ -2,7 +2,7 @@
 title: FoxPassport release readiness
 created_by: rmValdez
 updated_by: rmValdez
-updated: 2026-12-12
+updated: 2026-12-13
 status: active
 ---
 
@@ -10,7 +10,7 @@ status: active
 
 The short list for release review. Scope is release stabilisation: security, money, core flows and data integrity. Everything else is in the post-release backlog at the end. The full detail stays in [findings.md](findings.md).
 
-**Verdict: not ready yet.** The ten approved fixes are merged into `staging`, and the combined staging suite is green. The remaining release blockers each have a PR waiting on review (section 2). The external checks in section 4 still need people.
+**Verdict: not ready yet.** Every code fix in scope is merged, released to `main` and running on dev (2026-12-13). What's left is external: the private storage bucket (section 4, api#737), Stripe Connect payouts, and the owner's Facebook and Play Store checks.
 
 ## 1. Merged into `staging` (owner-approved, 2026-12-12)
 
@@ -31,19 +31,28 @@ The short list for release review. Scope is release stabilisation: security, mon
 - **Issues closed and moved to Dev-Done:** #704, #705, #706, #708, #709, #684, #720, #723.
 - **Nothing deployed:** `deploy-dev` runs only from `main`.
 
-## 2. Release blockers: PRs open for review (not merged)
+## 2. Released to `main` and deployed to dev (2026-12-13)
 
-| PR | Fixes | Area | Tests |
-|---|---|---|---|
-| #731 | #711: another user's passport no longer shows their Token balance (DEC-002) | Privacy | CI pass; full suite 4,410 passed (its one failure fixed) |
-| #732 | #719: reviews only for what the booking included; rating a whole number 1 to 5 | Data integrity | CI pass; full suite 4,424 passed, 0 failed |
-| #734 | #718: admin approves only a submitted package whose required Suppliers accepted | Core flow | Full suite 4,410 passed; its 2 fixture failures fixed (37/37) |
-| #735 | #680: Foxer applications need ID, NBI, TIN, BIR permit and selfie; an approved identity check covers ID and selfie | Policy / security | Full suite 4,414 passed, 0 failed |
-| #736 | #710: refunds use the cancellation policy agreed when the customer paid, on bookings, Gear, Services and every event line (option B) | Money | Full suite 4,412 passed, 0 failed; test fails without the fix |
-| web #556 | web#554: anti-framing, HSTS, nosniff and referrer headers; `dev.foxpassport.com` sent none | Security | CI pass; headers checked on a local run |
-| #700 | #679: identity documents kept out of the public bucket | Security | Other agent's PR |
+Owner-merged. Each was green in CI and in a full local suite before merging.
 
-Kept open by owner decision: web #551 (Foxer Score paths), until you approve it.
+| PR | Fixes | Area |
+|---|---|---|
+| #731 | #711, #712: another user's passport hides both Token balances (DEC-002). Checked live on dev: an anonymous read shows neither. | Privacy |
+| #732 | #719: reviews only for what the booking included; rating a whole number 1 to 5 | Data integrity |
+| #734 | #718: admin approves only a submitted package whose required Suppliers accepted | Core flow |
+| #735 | #680: Foxer applications need ID, NBI, TIN, BIR permit and selfie; an approved identity check covers ID and selfie | Policy / security |
+| #736 | #710: refunds use the cancellation policy agreed when the customer paid, on every booking type (option B) | Money |
+| #700 | #679: identity documents go only to a private bucket; the open download-link route is gone. Full suite 4,453 passed after merging `staging` in. | Security |
+| #703 | ADR 0015, booking decisions (docs) | Architecture |
+| web #556 | web#554: anti-framing, HSTS, nosniff and referrer headers | Security |
+| #742 | api#741: dev starts without the private bucket while `AWS_S3_PRIVATE_BUCKET` is unset; confidential uploads stay off | Deploy |
+
+- **Releases:** API #740 and #743, web #535. Deploy Dev ran eight migrations (including `users.deletedAt` and the cancellation-policy snapshot); `staging` and `main` hold identical files.
+- **Dev outage, 2026-12-13:** after #740 the dev API returned 502. #700 refuses to start in production mode without a private bucket, and dev has none. #742 restored it (health 200); the bucket itself is api#737.
+- **Issues closed and moved to Dev-Done:** #680, #710, #711, #712, #718, #719, web #554; #741 closed.
+- **Closed as duplicates:** #714 (kept #731), #722 (Beehtrix's #719 fix; kept #732). Branches kept.
+- **Still held:** web #551 (Foxer Score paths), until the owner approves it.
+- **Mobile:** release PR #651 (`staging` to `main`) opened 2026-12-13; merging it uploads to Play internal.
 
 **#710, bookings paid before the fix:** what was agreed then was never recorded. They keep reading the listing's current policy, as before; nothing is backfilled or guessed.
 
@@ -59,7 +68,7 @@ Kept open by owner decision: web #551 (Foxer Score paths), until you approve it.
 
 | Item | Who | Issue |
 |---|---|---|
-| Is the deployed storage bucket public, and are existing identity documents in it? ([checklist](infra-checklist-private-storage.md)) | Infra admin (Clyde) | api#737 |
+| **Create the dev private bucket and set `AWS_S3_PRIVATE_BUCKET`** (identity-document uploads are off on dev until then); is the deployed storage bucket public, and are existing identity documents in it? ([checklist](infra-checklist-private-storage.md)) | Infra admin (Clyde) | api#737 |
 | Stripe Connect payouts, live end to end | Needs Connect sandbox onboarding | api#738 |
 | Real Facebook sign-in | Owner | mobile#44 |
 | Play internal testers; Joel's signing key and backup; devrm PC cleanup | Owner, Joel | mobile#518 |

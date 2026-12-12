@@ -1,7 +1,7 @@
 ---
 title: Private document storage security
 status: in progress
-updated: 2026-12-12
+updated: 2026-12-13
 created_by: rmValdez
 updated_by: [rmValdez]
 owner: rmValdez
@@ -10,6 +10,10 @@ owner: rmValdez
 # Private document storage security
 
 ## Status and resume point
+
+- **Update (2026-12-13, Claude Code):** PR #700 is merged into `staging` (`4fe3e524`) and released to `main` in #740. Before merging, `staging` was merged into the branch (`9643141c`): one conflict in `src/modules/s3/s3.controller.ts`, resolved by keeping the removal of the open `getGetUrl` route; full suite 4,453 passed, CI green. Issue #679 is closed.
+  - Dev has no private bucket, so the strict startup check stopped the dev API (502, api#741). #742 / #743 let the dev deploy start while `AWS_S3_PRIVATE_BUCKET` is unset; confidential uploads and links fail closed there.
+  - **Remaining:** api#737 (In progress): the infra admin creates the private bucket, grants the API role access, sets the repository variable `AWS_S3_PRIVATE_BUCKET` (not SSM; each deploy overwrites it) and re-runs Deploy Dev. Then verify anonymous-read denial and signed-link expiry on dev, and check whether existing documents sit in the public bucket.
 
 - **State:** local implementation is complete and pushed to existing API PR #700. Required CI passed on commit `5d491114` (run `48905353430`); the PR remains open. Storage deployment, direct-object denial and signed-link expiry verification remain blocked.
 - **Done so far:** Confirmed API issue [#679](https://github.com/FORHU/fox-passport-republic-api/issues/679) and reviewed the source fallback, public media-bucket policy, deployment workflow and exposure paths. Created isolated branch `fix/private-document-storage-security` at staging commit `3c45881af238250d8bde2224d9c9aa6823941c3e`; this was the latest staging SHA when the branch was created. The existing PR #700 targets `staging`. Its implementation removes the arbitrary-key link route and private-key response exposure, requires production bucket configuration, and wires the setting into deployment. This continuation removes the development fallback to public media, enforces a five-minute signed-link TTL, records link issuance in `AuditLog`, and adds route plus isolated LocalStack coverage. The synthetic PDF uploaded through the API service, was reviewed through the admin route, and fetched through its signed link. The audit row contains no URL/key. The local bucket had no public ACL grant or bucket policy. The emulator returned HTTP 200 for an unsigned object request because LocalStack Community does not enforce IAM; direct-object denial is therefore not verified. Full API suite and required local quality gates pass. Commit `5d49111438860960eda393424975ab1c8b0761f3` is pushed to PR #700. GitHub confirms the PR open, based on `staging`, mergeable, with CI passed (run `48905353430`); no review decision is recorded.
