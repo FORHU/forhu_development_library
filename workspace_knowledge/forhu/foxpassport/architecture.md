@@ -1,7 +1,7 @@
 ---
 title: FoxPassport Architecture & Stack
 status: active
-updated: 2026-12-11
+updated: 2026-12-12
 updated_by: [rmValdez, eyyannnn, Luwijiiiiiiii, As3l, Justieean]
 ---
 
@@ -20,7 +20,7 @@ Implemented technologies are taken from each repository's dependencies.
 | Backend | Node.js, Express 4, TypeScript; Socket.io (realtime) | |
 | Database | PostgreSQL via Prisma 7 (schema split by domain in `prisma/schema/`) | |
 | Cache and queues | Redis; AWS SQS (`src/infrastructure/queue/`) | |
-| Storage and mail | AWS S3 presigned uploads, optionally behind CloudFront; Resend and Nodemailer | Static images to S3/CloudFront (open item) |
+| Storage and mail | Existing AWS S3 provider: public marketplace media may use CDN delivery; confidential identity, clearance, proof-of-funds and application files require a dedicated private bucket, no CDN/public access, database object keys and five-minute backend-signed reads after authorization; Resend and Nodemailer | Dedicated staging/production private buckets and existing-document inventory remain operational prerequisites; local private operations fail closed without a separate bucket |
 | Infrastructure | Docker images in Amazon ECR, deployed through AWS SSM to one shared dev EC2 instance (ap-southeast-1), on pushes to `main` (API and web `deploy-dev.yml`). CI on every repository; an API health-check workflow | Production deployment: Pending |
 | Authentication | Better Auth (API, web, mobile); the custom JWT system was removed on 21 Oct 2026 | Native Google/Facebook sign-in on a device |
 | Payments | Stripe, with Stripe Connect payouts (API, web; `flutter_stripe` on mobile) | |
