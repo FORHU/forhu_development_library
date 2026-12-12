@@ -54,26 +54,26 @@ API-level role checks (all roles):
 | 4 | Identity verification with private storage | PASS | E2E local (LocalStack S3) | File lands in private bucket only; admin approve sets `identityVerifiedAt` |
 | 5 | Foxer applications (Event, Venue, Provider, Investor) | PARTIAL | Code | Identity documents optional for Event/Venue/Provider today (only Organizer requires them); decision 2a tracked in api#680. Submission and approval NOT TESTED |
 | 6 | Venue / Place CRUD, blocked dates | NOT TESTED | | |
-| 7 | Service / Gear listings | NOT TESTED | | |
+| 7 | Service / Gear listings | PASS | API local | Provider creates a service (with image); client-sent `available` forced to `pending`; owner can't publish by update (403); Citizen can't approve (403); Admin Secretary approves (200, `queue:decide`) |
 | 8 | Package (template) creation and approval | NOT TESTED | | |
 | 9 | Supplier requests: accept, reject, withdraw | NOT TESTED | | |
 | 10 | Discovery, search, filters, categories | PARTIAL | E2E pages load | SYS-003 categories call 404 |
-| 11 | Match requests, quotes, negotiation | NOT TESTED | | |
+| 11 | Match requests, quotes, negotiation | PASS | API local + genuine Stripe test PaymentIntent | Own-idea request needs one of the Citizen's Places; unrelated Foxer can't read/accept/quote (404); quote with another provider's listing refused; other Citizen can't accept or pay; double accept 409; pay creates booking + PaymentIntent (`metadata.bookingId` matches); same Foxer same day refused 409; webhook confirms booking with ticket. Invoice stays `pending` (api#705) |
 | 12 | Book a package (from template) | PASS | API local + dev | |
 | 13 | Same slot booked concurrently | PASS | API local, 6 parallel | 1 succeeds, 5 get 409 |
 | 14 | Hosted Checkout payment → confirmation | PASS | E2E dev (api#635) and local; genuine Stripe sandbox | SYS-005 second pending invoice |
 | 15 | Webhook signature, replay, idempotency | PASS | API local, real Stripe event | |
 | 16 | Cancel a pending booking; slot released | PASS | API local | |
-| 17 | Cancel a paid event; refunds | FAIL | E2E dev | SYS-001 (api#704) booking stays confirmed; SYS-002 ₱0 refund marks invoice partially refunded; DEC-001 |
-| 18 | Item (asset/service) bookings | NOT TESTED | | |
+| 17 | Cancel a paid event; refunds | FAIL | E2E dev + API local | SYS-001 (api#704) booking stays confirmed; SYS-002 ₱0 refund marks invoice partially refunded; paid booking cancel 10 months ahead refunds 0% (DEC-001); admin bookkeeping refund unbounded (DEC-004). A real Stripe refund path (with a policy that refunds) NOT TESTED |
+| 18 | Item (asset/service) bookings | PASS | API local | Book, cancel; fake PI 502, real PI from another booking 403, cash 400, other user 400/404, renter can't set `confirmed` (409); 4-way stock race → 1 succeeds |
 | 19 | Waitlist: join, view, claim | FAIL | E2E browser + API routes | SYS-004 (web#552) |
 | 20 | Guests, invitations, tickets | NOT TESTED | | |
 | 21 | Check-in, attendance, completion | PASS | API local; event day simulated by moving one local booking's start time | Unrelated Foxer 403, ticket holder 403, unknown ticket 404, organizer 200 → booking `completed`; re-scan answers 200 "already settled" with no side effects (idempotent by design); 3 concurrent re-scans add nothing |
 | 22 | Passport stamps, Tokens, badges, vouchers, rewards | NOT TESTED | | Pages load for all signed-in roles. Seed events award no stamp by design ("Seeded activity, no stamp"), so stamps need a non-seed event |
 | 23 | Reviews, Foxer Score | PARTIAL | E2E pages | QA-003 Foxer Score 404 (fix held in web#551) |
-| 24 | Investor partnerships, revenue share, withdrawals | NOT TESTED | | |
+| 24 | Investor partnerships, revenue share, withdrawals | PARTIAL | API local | Create offer: Citizen and Event Foxer refused (400 "Only Partner Foxers"; nit: should be 403), Investor 201; another user can't cancel/archive/delete (403) or accept (only target Mayor/Owner); public detail exposes only public partner fields; owner cancel 200. Partnership proposals, Stripe partnership checkout, revenue share payouts and withdrawals NOT TESTED |
 | 25 | Ledger, transfers, payouts, settlement | PARTIAL | dev payment ledger checked | Payout reversal on refund: api#702 |
-| 26 | Notifications, email delivery | NOT TESTED | | |
+| 26 | Notifications, email delivery | FAIL | API local + Mailpit | Verification, reset, approval and cancellation notices/emails arrive; booking confirmation is silent when the webhook confirms (api#707) |
 | 27 | Admin moderation, audit trail | NOT TESTED | | |
 | 28 | Account deletion / anonymization | FAIL | API local | Admin delete of a user with a booking: 500, nothing removed, session still valid (api#684); raw Prisma error in response (api#706). No self-service deletion endpoint |
 | 29 | Stripe Connect onboarding (Foxer) | BLOCKED | | Needs a Connect test account walk-through in a browser; e2e key fixed late (OBS-009) |
@@ -98,7 +98,7 @@ API-level role checks (all roles):
 
 | Phase | Status |
 |---|---|
-| Database and architecture | NOT TESTED (SYS-005 found incidentally) |
-| UI/UX at 3 widths, accessibility | NOT TESTED (desktop width only so far) |
+| Database and architecture | PARTIAL: integrity queries on the e2e DB pass (135 tables, all with PKs, 291 FKs; no orphan bookings, duplicate tickets or ticketed pending bookings; unique indexes on payment references, Stripe event ids, ticket codes). 3 pending invoices hold paid payments (api#705). Transaction/rollback review, job reliability and performance NOT TESTED |
+| UI/UX at 3 widths, accessibility | PARTIAL: 73 pages at 1366/820/390 px with no overflow; keyboard sign-in PASS; naming gaps web#555; console/API failures per role in findings (SYS-003, SYS-004). Manual heuristic review of each journey (friction, empty/error states) NOT TESTED |
 | Mobile (Flutter) | BLOCKED: no emulator run yet; physical device needs a person |
 | Partners app | N/A: paused by owner decision 9c |

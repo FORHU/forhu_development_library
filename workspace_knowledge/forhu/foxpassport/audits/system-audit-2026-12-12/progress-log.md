@@ -49,3 +49,39 @@ Dated checkpoints for the full-system audit, kept here rather than in the daily 
 9. UI/UX at 3 widths.
 10. Database checks (orphans, duplicates, constraints).
 11. Mobile, final report.
+
+## 2026-12-12 (later) — Claude Code
+
+**Done:**
+- item bookings: payment forgery, stock race;
+- listing creation and moderation; Place creation;
+- own-idea match request → quote → accept → PaymentIntent paid with a Stripe test card, webhook confirmed;
+- paid-booking cancel; admin bookkeeping refunds;
+- investor offers;
+- DB integrity queries;
+- responsive scan (4 role/width combinations × 73 pages);
+- keyboard sign-in;
+- notifications and email check.
+
+**Filed or updated:** api#705 widened to both payment paths; api#707 (no confirmation notice on webhook confirmation); web#555 (accessibility). DEC-004 recorded (bookkeeping refunds unbounded).
+
+**Local test data added:**
+- service `6b9988e1…` (Audit Catering Service, approved);
+- Place "Audit Home Garden";
+- match requests `e47d1622…` (booking `7bf6f911…` paid, then cancelled) and `488ec2e9…`;
+- 7 bookkeeping refund rows on `7bf6f911…`;
+- a cancelled investment offer `4a99f273…`.
+
+**Still NOT TESTED:**
+- guests and invitations;
+- venue CRUD and blocked dates as owner;
+- package creation and approval;
+- supplier requests;
+- Foxer application submission → approval;
+- admin moderation beyond services;
+- reviews / Foxer Score data;
+- stamps on a non-seed event;
+- Stripe Connect onboarding;
+- a refund that pays out (no package has a cancellation policy);
+- rate limiting (needs production mode);
+- mobile.
