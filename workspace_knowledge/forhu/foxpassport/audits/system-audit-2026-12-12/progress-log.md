@@ -85,3 +85,30 @@ Dated checkpoints for the full-system audit, kept here rather than in the daily 
 - a refund that pays out (no package has a cancellation policy);
 - rate limiting (needs production mode);
 - mobile.
+
+## 2026-12-12 (evening) — Claude Code
+
+**Done:**
+- Event Foxer application → approval;
+- venue creation, moderation and blocked dates;
+- direct venue booking with a genuine Stripe test payment, server-set amount (₱1 refused), and a 100% policy refund through Stripe;
+- guests, invitation email, guest check-in;
+- passport stamp for a non-seed Citizen.
+
+Interim consolidated report: [report.md](report.md).
+
+**Local test data added:**
+- venue `75b44837…` (Audit Garden Hall, Flexible 100%/24 h);
+- fresh accounts `audit.booker.*`, `audit.guest.*`, `audit.apply.*`;
+- bookings on 2027-11-20, 2027-11-24, 2027-12-04, 2027-12-08 and 2027-12-12. Several of these were moved to "today" for check-in tests.
+
+**Next, in order:**
+1. Package creation and approval, then supplier requests.
+2. Reviews / Foxer Score data; Tokens and rewards.
+3. Partnership proposals, revenue share, withdrawals.
+4. Admin moderation of events, reports and users.
+5. Provider, Venue and Investor applications.
+6. Stripe Connect onboarding in a browser.
+7. Production-mode run for rate limiting.
+8. Mobile on an emulator.
+9. Heuristic UX review.
