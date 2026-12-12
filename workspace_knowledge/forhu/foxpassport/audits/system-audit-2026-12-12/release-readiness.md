@@ -57,12 +57,13 @@ Kept open by owner decision: web #551 (Foxer Score paths), until you approve it.
 
 ## 4. Needs a person (external)
 
-| Item | Who |
-|---|---|
-| Is the deployed storage bucket public, and are existing identity documents in it? ([checklist](infra-checklist-private-storage.md)) | Infra admin (Clyde) |
-| Stripe Connect payouts, live end to end | Needs Connect sandbox onboarding |
-| Real Facebook sign-in; Play internal testers; Joel's signing key and backup | Owner |
-| Android SDK licences (`flutter doctor --android-licenses`) and a `pk_test_` key for mobile card payments | Owner |
+| Item | Who | Issue |
+|---|---|---|
+| Is the deployed storage bucket public, and are existing identity documents in it? ([checklist](infra-checklist-private-storage.md)) | Infra admin (Clyde) | api#737 |
+| Stripe Connect payouts, live end to end | Needs Connect sandbox onboarding | api#738 |
+| Real Facebook sign-in | Owner | mobile#44 |
+| Play internal testers; Joel's signing key and backup; devrm PC cleanup | Owner, Joel | mobile#518 |
+| Card payment in the app (`pk_test_` key; Android SDK licences) | Owner | mobile#650 |
 
 ## 5. Post-release backlog (not blocking)
 
