@@ -256,3 +256,9 @@ All on the staging API (6012, `25161fbe`) against the isolated e2e database, unl
 - **Stripe secret check:** closed. No exposure (see release-readiness section 2).
 - **Deferred:** #724 and #725 are deferred, with comments on the issues.
 - **Resume:** watch CI on #727–#730 and mobile #649. Get the owner's call on #711, #719, #718 and #680. Fix the agreed ones as small targeted PRs.
+
+## Checkpoint 2026-12-12: stabilisation merges and blocker PRs
+
+- Merged into `staging` (owner-approved): API #730, #728, #729, #715, #713, #717, #721, #726, #727; mobile #649. Staging suite at `038c452e`: 4,409 passed, 0 failed.
+- Release blocker PRs opened (not merged): #731 (#711), #732 (#719), #734 (#718), #735 (#680), web #556 (web#554). #710 (option B, owner-chosen) on `fix/keep-agreed-cancellation-policy`, full suite running.
+- Resume: when the #710 suite is green, push and open its PR; then the owner reviews the blocker PRs. External items in release-readiness.md section 4 are unchanged.
