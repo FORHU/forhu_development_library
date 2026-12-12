@@ -55,6 +55,8 @@ Confirmed defects (reproduced, root cause known, filed), then improvements, open
 | Listing moderation can't be bypassed | **API** local | **PASS**: create forces `pending`; owner update can't publish |
 | Quotation integrity | **API** local | **PASS**: only own listings; only the addressed Foxer quotes; only the requester accepts/pays; Foxer double-booking refused |
 | Refund permissions | **API** local | **PASS**: Citizen and Admin Secretary get 403 on manual refunds |
+| Payment amount set by the server | **API** local | **PASS**: client-sent ₱1 refused (409 "The amount to pay is 21000 PHP"); the PaymentIntent charges the booking total |
+| Policy refund through Stripe | **E2E** genuine Stripe test payment and refund | **PASS**: 100% refund issued once; repeat cancel refused |
 | Responsive layout | **E2E** 73 static pages × (Citizen 390 px, Citizen 820 px, Event Foxer 390 px, guest 390 px) | **PASS**: no horizontal overflow on any page; all images have `alt`; `lang="en"` set |
 | Keyboard-only sign-in | **E2E** Tab/Enter only on `/auth` | **PASS**: logical order (header → sign-in/up → Google/Facebook → email → password), visible focus style on every stop, Enter submits, lands on `/search` |
 | Investment ownership | **API** local | **PASS**: only Investors create offers; others can't cancel/archive/delete (403) or accept; public detail shows public partner fields only |
@@ -82,3 +84,5 @@ Confirmed defects (reproduced, root cause known, filed), then improvements, open
 | OBS-008 | For guests, `/republic/saved` calls `GET /feed/saved` (401) before redirecting home; the call should wait for the session. |
 | OBS-009 | The e2e environment's Stripe key was a placeholder, so Stripe Connect onboarding pages returned 400 ("malformed API key") for Foxers until the real test key was set. Environment only, not a defect. |
 | OBS-010 | Sign-up (422) and password reset (404) both reveal whether an email has an account. A code comment says this is accepted; it should be an explicit product decision, since it enables account enumeration (rate limiting is the only brake). |
+| OBS-011 | An Event Foxer application with no data at all (no specializations, documents or bio) is accepted (201); the code treats a missing list as "none" by design and an admin reviews it. Decision 2a (identity documents for every Foxer, api#680) will tighten this. |
+| OBS-012 | `POST /bookings/:id/attendees` validates `userId` as a UUID, but accounts created through sign-up get 32-character random ids (only seed accounts have UUIDs), so a real account can't be added by `userId`. Latent: neither web nor mobile sends `userId` today. |
