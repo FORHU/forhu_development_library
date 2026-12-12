@@ -260,5 +260,5 @@ All on the staging API (6012, `25161fbe`) against the isolated e2e database, unl
 ## Checkpoint 2026-12-12: stabilisation merges and blocker PRs
 
 - Merged into `staging` (owner-approved): API #730, #728, #729, #715, #713, #717, #721, #726, #727; mobile #649. Staging suite at `038c452e`: 4,409 passed, 0 failed.
-- Release blocker PRs opened (not merged): #731 (#711), #732 (#719), #734 (#718), #735 (#680), web #556 (web#554). #710 (option B, owner-chosen) on `fix/keep-agreed-cancellation-policy`, full suite running.
-- Resume: when the #710 suite is green, push and open its PR; then the owner reviews the blocker PRs. External items in release-readiness.md section 4 are unchanged.
+- Release blocker PRs opened (not merged): #731 (#711), #732 (#719), #734 (#718), #735 (#680), web #556 (web#554). #736 (#710, option B), full suite 4,412 passed.
+- Resume: the owner reviews the blocker PRs (#731, #732, #734, #735, #736, web #556). External items in release-readiness.md section 4 are unchanged.

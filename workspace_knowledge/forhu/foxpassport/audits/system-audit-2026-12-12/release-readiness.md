@@ -39,7 +39,7 @@ The short list for release review. Scope is release stabilisation: security, mon
 | #732 | #719: reviews only for what the booking included; rating a whole number 1 to 5 | Data integrity | CI pass; full suite 4,424 passed, 0 failed |
 | #734 | #718: admin approves only a submitted package whose required Suppliers accepted | Core flow | Full suite 4,410 passed; its 2 fixture failures fixed (37/37) |
 | #735 | #680: Foxer applications need ID, NBI, TIN, BIR permit and selfie; an approved identity check covers ID and selfie | Policy / security | Full suite 4,414 passed, 0 failed |
-| #710 PR | #710: refunds use the cancellation policy agreed when the customer paid, on bookings, Gear, Services and every event line (option B) | Money | PENDING_710 |
+| #736 | #710: refunds use the cancellation policy agreed when the customer paid, on bookings, Gear, Services and every event line (option B) | Money | Full suite 4,412 passed, 0 failed; test fails without the fix |
 | web #556 | web#554: anti-framing, HSTS, nosniff and referrer headers; `dev.foxpassport.com` sent none | Security | CI pass; headers checked on a local run |
 | #700 | #679: identity documents kept out of the public bucket | Security | Other agent's PR |
 
