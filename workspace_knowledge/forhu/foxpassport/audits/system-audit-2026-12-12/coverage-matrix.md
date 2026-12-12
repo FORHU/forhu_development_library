@@ -102,8 +102,24 @@ API-level role checks (all roles):
 |---|---|
 | Database and architecture | PARTIAL: integrity queries on the e2e DB pass (135 tables, all with PKs, 291 FKs; no orphan bookings, duplicate tickets or ticketed pending bookings; unique indexes on payment references, Stripe event ids, ticket codes). 3 pending invoices hold paid payments (api#705). Transaction/rollback review, job reliability and performance NOT TESTED |
 | UI/UX at 3 widths, accessibility | PARTIAL: 73 pages at 1366/820/390 px with no overflow; keyboard sign-in PASS; naming gaps web#555; console/API failures per role in findings (SYS-003, SYS-004). Manual heuristic review of each journey (friction, empty/error states) NOT TESTED |
-| Mobile (Flutter) | PARTIAL: Android emulator (Pixel 7, API 36), debug build of mobile staging `cfd94e8` against the local staging API. Welcome, email sign-in (seed Citizen), location prompt, home tour, Bookings (needs-you, upcoming) and the booking pass with QR all PASS and match API data. Card payment BLOCKED (no `pk_test` key locally). iOS and physical device NOT TESTED; Android SDK licences unaccepted (owner action) |
+| Mobile (Flutter) | PARTIAL: Android emulator (Pixel 7, API 36), debug build of mobile staging `cfd94e8` against the local staging API. Welcome, email sign-in (seed Citizen), location prompt, home tour, Bookings (needs-you, upcoming, history with cancelled bookings), own profile (coins shown only to the owner, Saved marked private) and the booking pass with QR all PASS and match API data. Card payment BLOCKED (no `pk_test` key locally). iOS and physical device NOT TESTED; Android SDK licences unaccepted (owner action) |
 | Partners app | N/A: paused by owner decision 9c |
+
+### Web section pass (2026-12-12 evening, local staging web 6011 / API 6012)
+
+- **Admin:** all 21 `/admin/<section>` pages load. 0 console errors, 0 failed API calls. PASS.
+- **Admin Secretary:** redirected to `/admin` from 7 sections:
+  - citizens, bookings, disputes, payouts, refunds, platform-fees, promotions.
+  - Matches the Secretary's narrower permissions; the API 403s are covered in row "Admin-only endpoints as the Admin Secretary". PASS.
+- **Foxer dashboards:** checked 15 creator-dashboard and Foxer pages each for Event Foxer, Mayor, Coordinator (Provider) and Investor.
+  - Each role is redirected from sections it doesn't hold:
+    - the Event Foxer from services, assets, venues, promotions and marketplace requests;
+    - the Mayor from events, services and assets;
+    - Providers from events and venues;
+    - only the Investor reaches `/foxer/create-investment`; the others go to `/foxer/apply-investor`.
+  - PASS for gating.
+  - The only failed request is `GET /api/proxy/v1/foxer-score/me` 404 on the dashboard. It's the known Foxer Score path bug fixed by web#551, kept open by the owner.
+- **Not covered:** this pass checks loading and gating, not every form submission. Those flows were run through the API (see findings "Security controls verified").
 
 ## 5. Fixture manipulation (read before trusting a check-in result)
 

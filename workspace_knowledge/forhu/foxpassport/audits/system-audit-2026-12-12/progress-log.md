@@ -239,10 +239,20 @@ All on the staging API (6012, `25161fbe`) against the isolated e2e database, unl
   - sign-in, home, bookings and booking pass PASS;
   - observations OBS-020 and OBS-021.
 
-**Next**
+**Superseded 2026-12-12 night:** scope cut to release stabilisation; see release-readiness.md.
+
+**Next (old)**
 1. Full suites: `_wt-account-anonymise`, `_wt-safe-errors`, `_wt-reward-redeem-race`, then `_wt-revenue-share`. Logs: `scratchpad/full3-<wt>.log`. If green, push and open PRs for #684, #706, #720 and #723, without merging.
    - The account-anonymise run overlapped a second suite on the same test DB for a few minutes; re-run any failing file alone before treating it as real.
 2. Mobile: guest list, Requests and History tabs, profile and passport privacy (DEC-002) on device. Card payment waits for a `pk_test` key in `_wt-mobile-audit/.env.dev` (`STRIPE_PUBLISHABLE_KEY`).
 3. Browser pass of package, Coordinator and admin web pages (6011).
 
 **Local data note:** seed Citizen `user@` display name is "CSRF test" from the CSRF probe; restore to the seed value before handing the DB over.
+
+## Checkpoint 2026-12-12 (night): scope cut to release stabilisation
+
+- The owner stopped expanding the audit. [release-readiness.md](release-readiness.md) is now the single list.
+- **New PRs:** #726 (#684), #727 (#706), #728 (#720), #729 (#723), #730 (flaky invitation test), mobile #649 (env secret guard). None merged.
+- **Stripe secret check:** closed. No exposure (see release-readiness section 2).
+- **Deferred:** #724 and #725 are deferred, with comments on the issues.
+- **Resume:** watch CI on #727–#730 and mobile #649. Get the owner's call on #711, #719, #718 and #680. Fix the agreed ones as small targeted PRs.
