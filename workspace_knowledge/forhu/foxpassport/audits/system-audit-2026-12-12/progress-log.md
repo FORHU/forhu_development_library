@@ -223,3 +223,26 @@ All on the staging API (6012, `25161fbe`) against the isolated e2e database, unl
 2. Browser pass of the package, Coordinator and admin pages.
 3. Native mobile emulator readiness.
 4. UX audit.
+
+## Checkpoint 2026-12-12 (evening): DEC-005 to DEC-008, native mobile
+
+**Done**
+- **DEC-007 and the symmetric notice:**
+  - built on `fix/revenue-share-limit` (`ae2113d7`, ADR 0014 amendment `eb8cd3d7`), issue api#723;
+  - 9 new tests (limit, notice-period shares, exact 100%, three acceptances at once, investor 30-day withdrawal and owner notice, duplicate refused, archive and delete blocked, authz) plus 98 existing investment tests pass;
+  - no target over 100% in the isolated DB.
+- **DEC-005, first step:**
+  - deletion refused while obligations are open, on the api#684 branch (`206aa5e7`); 6 new tests;
+  - the pending-deletion state is api#724.
+- **DEC-006:** api#725 (design first).
+- **Native Android, on the emulator:**
+  - sign-in, home, bookings and booking pass PASS;
+  - observations OBS-020 and OBS-021.
+
+**Next**
+1. Full suites: `_wt-account-anonymise`, `_wt-safe-errors`, `_wt-reward-redeem-race`, then `_wt-revenue-share`. Logs: `scratchpad/full3-<wt>.log`. If green, push and open PRs for #684, #706, #720 and #723, without merging.
+   - The account-anonymise run overlapped a second suite on the same test DB for a few minutes; re-run any failing file alone before treating it as real.
+2. Mobile: guest list, Requests and History tabs, profile and passport privacy (DEC-002) on device. Card payment waits for a `pk_test` key in `_wt-mobile-audit/.env.dev` (`STRIPE_PUBLISHABLE_KEY`).
+3. Browser pass of package, Coordinator and admin web pages (6011).
+
+**Local data note:** seed Citizen `user@` display name is "CSRF test" from the CSRF probe; restore to the seed value before handing the DB over.
