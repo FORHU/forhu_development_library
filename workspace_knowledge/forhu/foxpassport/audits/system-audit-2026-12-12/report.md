@@ -16,22 +16,28 @@ Evidence and per-item detail: [coverage-matrix.md](coverage-matrix.md) and [find
 
 | Group | Open items |
 |---|---|
-| HIGH | api#704, SEC-003 (#679/#700), api#684 |
-| MEDIUM | api#705, api#706, api#707, web#552, web#554 |
+| HIGH | SYS-001/api#704, SYS-005/api#705, SEC-004/api#706, SYS-006/api#684, SYS-008/api#708, SYS-009/api#709, SEC-003/api#679/#700 |
+| MEDIUM | SYS-004/web#552, SEC-005/web#554, SYS-007/api#707, SEC-006/api#711/#712 (PR #714) |
+| LOW–MEDIUM / LOW | SYS-003/web#553, UX-001/web#555; SYS-002/api#704, QA-003/web#550/#551 |
+| Open financial verification | api#702: completed Service/Gear refund versus already-created/transferred payout requires approved lifecycle rule and genuine sandbox verification |
 | Unverified essential workflows | Stripe Connect payouts; rate limiting; mobile; deployed storage exposure |
 
-The three HIGH items:
+The highest-impact findings:
 - **api#704:** a cancelled paid event still admits its guests.
-- **SEC-003 (#679, PR #700):** identity documents may sit in the public bucket on deployed environments.
+- **SEC-003 (#679, PR #700):** deployed identity-document exposure is unverified; the public-bucket fallback and link authorization path require the isolated security gate.
 - **api#684:** account deletion fails.
+- **api#705:** paid booking invoices remain pending on both payment paths.
+- **api#706:** production errors can disclose raw database/runtime details.
+- **api#708 / api#709:** manual refunds were uncapped and no-policy cancellations returned 0%; fixes are in review.
 
 What held up well:
-- authentication and route permissions on all 571 endpoints;
+- authentication on the 493 endpoints that require sign-in (78 of the 571 are public by design), and role guards on 166 for Citizen and Admin Secretary. Resource ownership was runtime-tested on only 43 read and 19 write endpoints;
 - object-level access on reads and listing writes;
 - webhook signature, replay and idempotency;
 - payment-amount integrity, including forged and reused PaymentIntents;
 - inventory and venue races;
 - upload content validation;
+- Favorites lists remain caller-scoped; the new cross-account path regression passed.
 - listing moderation;
 - check-in authorization;
 - the real Stripe refund path.
@@ -72,7 +78,7 @@ All 12 accounts sign in through the real web form and land on the right home. Ro
 ## 4. Security assessment
 
 **PASS:**
-- authentication on every endpoint;
+- authentication on every endpoint that requires it (not resource ownership on every endpoint);
 - role permissions;
 - Admin vs Admin Secretary boundary;
 - IDOR on reads and listing writes;
@@ -90,7 +96,8 @@ All 12 accounts sign in through the real web form and land on the right home. Ro
 - SEC-003, private documents: fix in PR #700 (owned by the other agent); deployed exposure unverified (needs the infra admin).
 - SEC-004, raw 500 errors in production (api#706).
 - SEC-005, missing web security headers (web#554).
-- DEC-002 / DEC-003: public coin balance and favourites.
+- SEC-006 / DEC-002: Passport Token balances were exposed publicly. Existing api#711 tracks the same defect; this continuation also opened duplicate audit issue api#712 and PR #714. PR #714 is open and mergeable to `staging`; required CI run 48942299051 and Vercel checks passed, but review is pending and no merge was performed.
+- DEC-003 is resolved: Favorites are private by default and the route returns the caller's own list.
 - OBS-010: account enumeration accepted by design.
 - Rate limiting untested: it is off in development mode.
 
@@ -103,7 +110,7 @@ Integrity checks on the e2e database:
 
 Open:
 - **Financial state is inconsistent:** paid bookings keep a `pending` invoice on both payment paths (api#705). A cancelled paid event leaves the booking `confirmed` (api#704).
-- **Bookkeeping refunds have no balance check** (DEC-004).
+- **Manual bookkeeping refunds were not capped** (SYS-008/api#708); the focused fix is in review and is not merged.
 - **Not reviewed:** transaction and rollback behaviour, background jobs, performance and scale.
 
 ## 6. UI/UX and accessibility assessment
@@ -122,7 +129,7 @@ All checks were scripted against the running system, with database rows verified
 | Kind | Coverage |
 |---|---|
 | Browser | 12 accounts × 73 pages; 4 role/width combinations × 73 pages; keyboard sign-in; Stripe hosted Checkout ×2 (dev, local) |
-| API + database | 571-endpoint authN sweep; 166 permission routes as Citizen; Admin Secretary boundary; 54 IDOR reads; listing-write IDOR; ~20 flow scripts |
+| API + database | authN sweep of 493 sign-in endpoints (of 571); 166 permission routes as Citizen; Admin Secretary boundary; 54 IDOR reads; listing-write IDOR; ~20 flow scripts |
 | Payments (genuine Stripe test mode) | 2 hosted Checkout payments; 4 PaymentIntents confirmed with `pm_card_visa`; 1 policy refund ₱21,000. Real Stripe events forwarded to the signed local webhook ("forwarded", as `stripe listen` does) |
 | Simulated | Event day, by moving the start time of 3 local bookings |
 | Not used | Mocked or seeded results as evidence of a pass |
@@ -135,30 +142,36 @@ Existing automated suites were not re-run in this pass. PR #700's own run: 29/29
 |---|---|---|
 | HIGH | SYS-001 | api#704 |
 | HIGH | SEC-003 | api#679 / PR #700 |
+| HIGH | SYS-005 | api#705 |
+| HIGH | SEC-004 | api#706 |
 | HIGH | SYS-006 | api#684 |
+| HIGH | SYS-008 | api#708 |
+| HIGH | SYS-009 | api#709 |
 | MEDIUM | SYS-004 | web#552 |
-| MEDIUM | SYS-005 | api#705 |
-| MEDIUM | SEC-004 | api#706 |
 | MEDIUM | SEC-005 | web#554 |
 | MEDIUM | SYS-007 | api#707 |
-| MEDIUM (open decision) | — | api#702 payout not reversed on refund |
+| MEDIUM | SEC-006 | api#711 / api#712; PR #714 |
+| LOW–MEDIUM | SYS-003 | web#553 |
+| LOW–MEDIUM | UX-001 | web#555 |
 | LOW | SYS-002 | in api#704 |
-| LOW | SYS-003 | web#553 |
-| LOW | QA-003 | web#551 |
-| LOW | UX-001 | web#555 |
+| LOW | QA-003 | web#550 / web#551 |
+| UNVERIFIED | — | api#702 payout reversal; lifecycle rule and genuine sandbox verification remain outstanding |
 
 ## 9. GitHub issues and PRs
 
 **Filed in this audit:**
-- API: #701, #702, #704, #705, #706, #707;
+- API: #701, #702, #704, #705, #706, #707, #708, #709, #712;
 - web: #552, #553, #554, #555;
 - partners app: #12.
+
+**Existing related privacy issue:** API #711 already tracks the Passport Token balance exposure. PR #714 links both #711 and the duplicate continuation record #712; the work on #711 was left untouched.
 
 **Commented:** api#684, #680, #653, #654.
 
 **PRs:**
 - api#700 (#679), being hardened by the other agent;
 - api#703 (ADR 0015, docs);
+- api#714 (Passport balance privacy; open to staging, required CI and Vercel checks passed, review pending);
 - web#551, held for your approval.
 
 ## 10. Unverified workflows and blockers
@@ -182,18 +195,19 @@ Existing automated suites were not re-run in this pass. PR #700's own run: 29/29
 ## 11. Recommended remediation order
 
 1. **api#704:** cancelled paid events must stop admitting, and refunds must be recorded correctly.
-2. **SEC-003:** merge PR #700 once verified, provision the private bucket, then check existing uploads.
+2. **SEC-003:** merge PR #700 only after its security gates pass; provision the private bucket and check existing uploads through an authorized owner.
 3. **api#684:** account deletion and anonymization, per decision 2b.
-4. **api#705 + api#702:** make invoices, refunds and payouts consistent.
-5. **api#706 + web#554:** quick hardening wins.
-6. **api#707 and web#552:** the user-facing notification gap and the broken waitlist page.
-7. **Decisions DEC-001 to DEC-004.**
+4. **api#705 + api#702:** make invoices, refunds and payouts consistent; #702 remains unverified pending its lifecycle rule and genuine sandbox checks.
+5. **api#708 + api#709:** verify the focused refund-cap and no-policy refund fixes on staging.
+6. **api#706 + web#554 + SEC-006:** verify safe errors, web security headers and Passport-balance privacy. PR #714 remains unmerged pending review and owner approval.
+7. **api#707 and web#552:** the user-facing notification gap and the broken waitlist page.
 8. **LOW issues and accessibility.**
 
 ## 12. Production-readiness assessment
 
 **Not ready:**
-- 3 HIGH and 5 MEDIUM confirmed defects are open;
+- 7 HIGH and 4 MEDIUM confirmed defects remain open or in review;
+- Passport balance privacy is under review in PR #714; issue #711 is the existing finding, and #712 is a duplicate audit record;
 - Stripe Connect payouts, rate limiting and mobile are unverified;
 - deployed document-storage exposure is unknown.
 
