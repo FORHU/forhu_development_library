@@ -11,6 +11,15 @@ owner: rmValdez
 
 ## Status and resume point
 
+- **Claude Code checkpoint (2026-12-12, release stabilisation):** Ten owner-approved PRs are merged into `staging`: API #730, #728, #729, #715, #713, #717, #721, #726, #727 and mobile #649. The combined staging suite at `038c452e` is green (4,409 passed, 0 failed). Release-blocker PRs are open for review and not merged; all pass CI:
+  - API #731 (#711);
+  - #732 (#719);
+  - #734 (#718);
+  - #735 (#680);
+  - #736 (#710, option B, owner-chosen);
+  - web #556 (web#554).
+
+  External checks are tracked as issues: api#737 (deployed bucket, Clyde), api#738 (Stripe Connect payouts), mobile#650 (in-app card payment), mobile#44 (Facebook), mobile#518 (Play release). **Open question for the owner:** API PR #714 (other agent) and #731 both fix #711; merge only one. **Next:** the owner reviews the blocker PRs; after merging, re-run the full suite on `staging`. Details: [release-readiness.md](../../audits/system-audit-2026-12-12/release-readiness.md).
 - **Current resume checkpoint (2026-12-12):** API issue [#733](https://github.com/FORHU/fox-passport-republic-api/issues/733) tracks the confirmed High-severity Multer parser DoS. Local fix is on `fix/multer-parser-dos`, based on staging `038c452e`: upgrade to Multer 2.5.0, require `fieldArrayIndexLimit: 0` through a typed wrapper on every parser, and reject the reproduced oversized multipart array index. Focused regression passed 2/2; full API suite passed (337 files passed, 1 skipped; 4,411 tests passed, 17 skipped). `validate`, RBAC validation, lint, typecheck, build, Prettier and `git diff --check` passed. The full suite used a nonfunctional local Stripe SDK sentinel only for module initialization; no payment or webhook success was simulated and no real Stripe credentials were used. `pnpm audit --prod` is blocked by the configured local proxy refusing `registry.npmjs.org`; no CI has run because the fix is not in a PR. The fix is not committed or pushed; project PR mode remains Manual.
 - **E2E configuration recheck:** Web `.env` has a loopback `NEXT_PUBLIC_API_URL`, but `E2E_BASE_URL` and `E2E_PASSWORD` are absent. Playwright would otherwise default to shared `https://dev.foxpassport.com`, so signed-in tests were not run. Set `E2E_BASE_URL` to the local web server (expected `http://localhost:6011`) and the ignored `.env` to the local test-account password before resuming those tests. No credential value was read or recorded.
 - **PR #714 review:** Read-only review of the privacy patch found no blocking issue; GitHub CI and Vercel checks pass. No GitHub review was submitted. PR remains open and unmerged; do not merge without approval.
