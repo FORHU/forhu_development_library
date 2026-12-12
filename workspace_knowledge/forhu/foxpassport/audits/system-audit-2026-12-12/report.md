@@ -97,6 +97,7 @@ All 12 accounts sign in through the real web form and land on the right home. Ro
 - SEC-004, raw 500 errors in production (api#706).
 - SEC-005, missing web security headers (web#554).
 - SEC-006 / DEC-002: Passport Token balances were exposed publicly. Existing api#711 tracks the same defect; this continuation also opened duplicate audit issue api#712 and PR #714. PR #714 is open and mergeable to `staging`; required CI run 48942299051 and Vercel checks passed, but review is pending and no merge was performed.
+- Dependency scanning: `pnpm audit --prod` reported API 85 entries (5 low, 40 moderate, 36 high, 4 critical) and web 116 entries (12 low, 61 moderate, 39 high, 4 critical). Critical-alert reachability triage is partial; reviewed package advisories have no confirmed attacker-controlled application path under the current code/configuration, while test/build-tool exposure and all remaining advisories still require review. This is not a security clearance.
 - DEC-003 is resolved: Favorites are private by default and the route returns the caller's own list.
 - OBS-010: account enumeration accepted by design.
 - Rate limiting untested: it is off in development mode.
@@ -208,6 +209,7 @@ Existing automated suites were not re-run in this pass. PR #700's own run: 29/29
 **Not ready:**
 - 7 HIGH and 4 MEDIUM confirmed defects remain open or in review;
 - Passport balance privacy is under review in PR #714; issue #711 is the existing finding, and #712 is a duplicate audit record;
+- dependency scanning reports unresolved high and critical alerts; reachability review is incomplete;
 - Stripe Connect payouts, rate limiting and mobile are unverified;
 - deployed document-storage exposure is unknown.
 
