@@ -1,0 +1,74 @@
+---
+title: FoxPassport full-system audit — findings register
+status: in progress
+updated: 2026-12-12
+created_by: rmValdez
+updated_by: [rmValdez]
+---
+
+# Findings register
+
+Confirmed defects (reproduced, root cause known, filed), then improvements, open business decisions, and verified-correct security controls. Severity weighs impact, likelihood and how far the workflow reaches. Findings from the earlier audit are re-checked here, not copied.
+
+## Confirmed defects
+
+| ID | Severity | Area | Finding | Evidence | Issue / PR | Status |
+|---|---|---|---|---|---|---|
+| SYS-001 | HIGH | Payments / admission / payouts | Cancelling a **paid** event (`POST /events/:id/cancel`) leaves its Booking `confirmed`. Door check-in (`assertDoorOpen`) checks only the booking's status, never the event's, so on the event date the ticket can still be admitted and `checkInAndSettle` releases the payout for a cancelled event. | **E2E on dev** (Stripe test mode, seed accounts): booking `4d0b2c70…` confirmed by webhook, event cancelled (200), booking still `confirmed` with a ticket code. The admission and payout part is **Code** (event date 2027). | [api#704](https://github.com/FORHU/fox-passport-republic-api/issues/704) | Open |
+| SYS-002 | LOW | Finance records | A ₱0 policy refund (no cancellation policy) sets the invoice to `partially_refunded` with no Stripe refund. | E2E on dev (same run) | api#704 (also observed) | Open |
+| SEC-003 (re-check) | HIGH | Private documents | Identity documents fell back to public media when `AWS_S3_PRIVATE_BUCKET` was unset; a signed-in user could request a link for any key; applicant responses exposed proof-of-funds keys. | Source/config inventory; new synthetic LocalStack upload/review confirmed the API path. Admin signed-link issuance and AuditLog passed; ACL/policy had no public grants. The emulator allowed unsigned GET, so actual denial and expiry remain unverified. Deployed bucket and existing object state were not accessed. | api#679, [api#700](https://github.com/FORHU/fox-passport-republic-api/pull/700) | Additional hardening in local PR branch; final CI and security review pending; deployment exposure needs authorized infrastructure inventory |
+| QA-003 (re-check) | LOW | Web dashboard | Foxer Score requests `/api/v1/v1/…` (404). | Earlier audit | web#550, web#551 | Fix in review (held by owner) |
+| SYS-003 | LOW | Web discovery | `/categories` requests `GET /venues/category/<slug>`, which the API has never had: 404 and a console error on every visit, and venues don't change with the chosen category (falls back to server-rendered list). | **E2E** browser, all 12 accounts incl. guest | web#553 | Open |
+| SYS-004 | MEDIUM | Web booking / waitlist | `/booking/waitlist` calls `GET /waitlist/user`, `GET /waitlist/notification` and `POST /waitlist/claim`; the API only has `GET /`, `POST /`, `DELETE /:id`. The page always errors; a Citizen can't see or claim a waitlist spot. Web hooks match only MSW mocks. | **E2E** browser (Citizen, Event Foxer, Venue Foxer) + API route check | web#552 | Open |
+| SYS-005 | MEDIUM | Finance records | Booking a package creates a placeholder invoice + `pending` payment; paying via event checkout creates a second invoice for the same amount. Only the checkout invoice is marked paid, so every paid package booking keeps a `pending` ₱-full-amount invoice. | **E2E** genuine Stripe sandbox payment on local env, real event forwarded to the signed webhook; DB rows checked | api#705 | Open |
+| SEC-004 | MEDIUM | API error handling | About 68 controller catch blocks in 26 files return `err.message` on 500 in every environment, bypassing the production-safe helper in `utils/errors.ts`. Prisma errors (server path, model, query shape) reach the client. Regression of #139. | **API** local: admin delete of a user with a booking returned the raw `prisma.user.delete()` text | api#706 | Open |
+| SEC-005 | MEDIUM | Web hardening | Web pages send no `X-Frame-Options`/`frame-ancestors`, HSTS or `nosniff`; `X-Powered-By: Next.js` is on. The sign-in and payment pages can be framed (clickjacking). The API's own headers are fine. | Read-only header check on dev + local web | web#554 | Open |
+| SYS-006 (re-check) | HIGH | Account deletion | Admin delete of a user with any booking fails with 500; user, booking and sessions remain, session keeps working. | **API** local | api#684 (commented) | Open; owner decision 2b recorded |
+
+## Security controls verified (no defect)
+
+| Control | Method | Result |
+|---|---|---|
+| Route authentication on all 571 endpoints | **API** sweep: every `auth`/`perm:*` endpoint called with no session | **PASS**: all 493 returned 401 (webhook excluded; tested separately) |
+| Route permissions | **API** sweep: every `perm:*` endpoint (166) called as a plain Citizen | **PASS**: all 403 |
+| Admin vs Admin Secretary boundary | **API** sweep: endpoints needing only admin permissions called as the Admin Secretary | **PASS**: all 403 |
+| Cross-account reads of private records | **API**: Citizen requesting other users' bookings (7 endpoints), asset/service bookings, payments and events (6 endpoints), using real IDs from the database | **PASS**: all denied. Profiles return public fields only (name, username, city). |
+| Login sends credentials by POST after hydration | **E2E** browser sign-in on the baseline | **PASS**: `POST …/sign-in/email` 200 (SEC-001 fix holds) |
+| Stripe webhook signature | **API**: real `checkout.session.completed` posted with no signature, a forged `v1`, a wrong secret, and a 1-hour-old timestamp | **PASS**: all 400; booking unchanged (`pending`) |
+| Webhook replay / idempotency | **API**: the same real event forwarded once, then 3× concurrently | **PASS**: one `payment_provider_events` row, booking/invoice/payment counts unchanged; log shows "already processed. Skipping." |
+| Booking confirmation by webhook only | **E2E**: hosted Checkout paid in Chromium with test card (livemode false), event forwarded | **PASS**: booking `confirmed`, checkout invoice `paid`, payment `pi_…` paid (see SYS-005 for the second invoice) |
+| Venue double-booking under concurrency | **API**: 6 Citizens book the same package and slot at once | **PASS**: 1 × 201, 5 × 409 "already booked"; one booking, one event |
+| Slot release after cancel | **API**: owner cancels the pending booking; another Citizen books the slot | **PASS**: cancel 200 → `cancelled`; new booking 201 (then cancelled) |
+| Cancel someone else's booking | **API**: another Citizen calls `POST /bookings/:id/cancel` | **PASS** (denied, 400, booking unchanged). Nit: 403 would be clearer |
+| Web route guards per role | **E2E** browser: 12 accounts × 73 static pages | **PASS**: guests sent home from private pages; Citizens sent away from `/admin`, `/creator-dashboard`; Secretary kept out of `/admin/refunds`; Foxer create pages show an "apply first" gate to non-Foxers |
+| Registration and email verification | **E2E** API + Mailpit | **PASS**: 12-char minimum enforced; sign-up returns no session; duplicate 422; unverified sign-in 403; OTP email delivered; wrong OTP 400; correct OTP verifies; sign-in 200 |
+| OTP brute force | **API**: 5 wrong codes, then the right one | **PASS**: 403 `TOO_MANY_ATTEMPTS` |
+| Password reset | **E2E** API + Mailpit | **PASS**: reset OTP emailed; reset revokes existing sessions; old password 401, new 200. Unknown email gets 404 (account existence is revealed by design, per a code comment; OBS-010) |
+| Session cookie flags | Read-only sign-in on dev | **PASS**: `__Secure-` prefix, `HttpOnly`, `Secure`, `SameSite=Lax`, 7 days |
+| CSRF / CORS | **API**: cookie-authenticated POSTs with a foreign Origin, no Origin, and the app Origin | **PASS**: foreign Origin 403 (also on dev); Better Auth refuses a missing Origin; non-auth routes accept a missing Origin, but browsers always send one on cross-site POSTs and SameSite=Lax withholds the cookie |
+| Upload validation | **API**: real PNG, HTML disguised as PNG, SVG with script, HTML, EXE bytes as PDF, on public and private upload routes | **PASS**: only the real image accepted on both |
+| Cross-account writes on listings | **API**: Gear, Service, Event and Venue Foxers edit/delete another Foxer's asset, service, package, package place, venue and blocked dates | **PASS**: all denied, victims' rows byte-identical (md5). Nit: asset update answers 400 "Unauthorized" instead of 403 |
+| Door check-in authorization | **API** local, simulated event day | **PASS**: only the event organizer can check in; wrong ticket 404; repeat scans idempotent |
+
+## Open business decisions (not defects)
+
+| ID | Question | Context |
+|---|---|---|
+| DEC-001 | Should a venue with **no cancellation policy** refund 0% when a paid event is cancelled? | Current behaviour ("No cancellation policy matched — 0% refund"); seen on dev, api#704 |
+| DEC-002 | Is another user's **passport coin balance** (`coins`, `purchasedCoins`) meant to be public? | `GET /passport/:userId` returns it to any signed-in user; no other personal data |
+| DEC-003 | Is another user's **favorites list** meant to be public? | `GET /favorites/user/:userId` returns 200 to any signed-in user (empty in seed) |
+
+## Improvements / observations
+
+| ID | Observation |
+|---|---|
+| OBS-001 | 20 endpoints are mounted outside `/api/v1` (`/api/perks`, `/api/rewards`, `/api/achievements`, `/api/onboarding`, `/api/leaderboard`). The inconsistent versioning invites client path bugs like QA-003; check each client call in Phase 2. |
+| OBS-002 | The global rate limiter is off whenever `NODE_ENV` is development. Dev runs `production`, so it's on there. Local tests can't exercise it; it needs a separate check. |
+| OBS-003 | The web socket URL (`NEXT_PUBLIC_SOCKET_URL`) defaults to `localhost:6002` instead of following `NEXT_PUBLIC_API_URL`. Not a production issue, but local setups on other ports silently connect to the wrong API. |
+| OBS-004 | The hosted-Checkout payment path leaves `booking.stripePaymentId` null (the PaymentIntent path sets it). Refunds use the invoice Payment, so nothing broke; worth aligning. |
+| OBS-005 | The seeded `admin@example.com` also holds venue, event and provider Foxer roles. Admin-only behaviour should be tested with a pure admin account. |
+| OBS-006 | `/scanner` and `/creator-dashboard/check-in` open for every signed-in account, Citizens included. Likely intended (Event Coordinators can be Citizens, ADR 0005) and the API checks the appointment, but a Citizen with no appointment sees a working scanner with no explanation. |
+| OBS-007 | A Citizen on `/creator-dashboard/check-in` sees the Creator Studio frame labelled "Regular User Creator". |
+| OBS-008 | For guests, `/republic/saved` calls `GET /feed/saved` (401) before redirecting home; the call should wait for the session. |
+| OBS-009 | The e2e environment's Stripe key was a placeholder, so Stripe Connect onboarding pages returned 400 ("malformed API key") for Foxers until the real test key was set. Environment only, not a defect. |
+| OBS-010 | Sign-up (422) and password reset (404) both reveal whether an email has an account. A code comment says this is accepted; it should be an explicit product decision, since it enables account enumeration (rate limiting is the only brake). |
