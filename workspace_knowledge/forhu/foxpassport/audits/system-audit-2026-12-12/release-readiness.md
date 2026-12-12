@@ -22,11 +22,11 @@ The short list for release review. Scope is release stabilisation: security, mon
 | #717 | #704: cancelling a paid event cancels and refunds its bookings; no admission | Core flow / money | CI pass; full suite 0 failed |
 | #721 | #709: no cancellation policy means a full refund before the event | Money | CI pass; full suite 0 failed |
 | #726 | #684: account deletion anonymises; refused while obligations are open | Privacy / data | CI pass |
-| #727 | #706: no raw database errors sent to clients | Security | CI running |
-| #728 | #720: simultaneous reward redemptions can't overspend | Money | CI running; full suite 0 failed |
-| #729 | #723: revenue shares capped at 100%; 30-day notice for both sides | Money | CI running; full suite 0 failed |
-| #730 | Flaky invitation test (test-only) | Test reliability | 3 runs green |
-| mobile #649 | Android build refuses backend secrets in bundled `.env` files | Security | Build fails with a planted fake, passes clean |
+| #727 | #706: no raw database errors sent to clients | Security | CI pass |
+| #728 | #720: simultaneous reward redemptions can't overspend | Money | CI pass; full suite 0 failed |
+| #729 | #723: revenue shares capped at 100%; 30-day notice for both sides | Money | CI pass; full suite 0 failed |
+| #730 | Flaky invitation test (test-only) | Test reliability | CI pass; 3 local runs green |
+| mobile #649 | Android build refuses backend secrets in bundled `.env` files | Security | CI pass; build fails with a planted fake, passes clean |
 
 Kept open by owner decision: web #551 (Foxer Score paths), until you approve it.
 
@@ -68,4 +68,5 @@ Kept open by owner decision: web #551 (Foxer Score paths), until you approve it.
 - web#555: accessibility labels.
 - OBS-020: mobile home fetches up to 18 feed pages when there are no video posts.
 - OBS-021: Facebook SDK warning in debug builds.
+- Flaky `favorite.integration.test.ts` "adds race" test: failed CI once on #729 and once before; passed on rerun.
 - Test databases shared between agents (one flaky collision seen): give each agent its own database when it becomes a real cost.
