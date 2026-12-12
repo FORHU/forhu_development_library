@@ -20,10 +20,12 @@ Confirmed defects (reproduced, root cause known, filed), then improvements, open
 | QA-003 (re-check) | LOW | Web dashboard | Foxer Score requests `/api/v1/v1/…` (404). | Earlier audit | web#550, web#551 | Fix in review (held by owner) |
 | SYS-003 | LOW | Web discovery | `/categories` requests `GET /venues/category/<slug>`, which the API has never had: 404 and a console error on every visit, and venues don't change with the chosen category (falls back to server-rendered list). | **E2E** browser, all 12 accounts incl. guest | web#553 | Open |
 | SYS-004 | MEDIUM | Web booking / waitlist | `/booking/waitlist` calls `GET /waitlist/user`, `GET /waitlist/notification` and `POST /waitlist/claim`; the API only has `GET /`, `POST /`, `DELETE /:id`. The page always errors; a Citizen can't see or claim a waitlist spot. Web hooks match only MSW mocks. | **E2E** browser (Citizen, Event Foxer, Venue Foxer) + API route check | web#552 | Open |
-| SYS-005 | MEDIUM | Finance records | Booking a package creates a placeholder invoice + `pending` payment; paying via event checkout creates a second invoice for the same amount. Only the checkout invoice is marked paid, so every paid package booking keeps a `pending` ₱-full-amount invoice. | **E2E** genuine Stripe sandbox payment on local env, real event forwarded to the signed webhook; DB rows checked | api#705 | Open |
+| SYS-005 | MEDIUM | Finance records | Paid bookings keep a `pending` invoice on **both** payment paths. Event checkout creates a second invoice and settles only that one; on the PaymentIntent path (web/mobile) nothing settles the booking invoice at all. Reports built on `invoices.status` overstate receivables. | **E2E** genuine Stripe test payments on both paths (hosted Checkout; PaymentIntent confirmed with `pm_card_visa`), real events forwarded to the signed webhook, DB rows checked | api#705 (widened) | Open |
 | SEC-004 | MEDIUM | API error handling | About 68 controller catch blocks in 26 files return `err.message` on 500 in every environment, bypassing the production-safe helper in `utils/errors.ts`. Prisma errors (server path, model, query shape) reach the client. Regression of #139. | **API** local: admin delete of a user with a booking returned the raw `prisma.user.delete()` text | api#706 | Open |
 | SEC-005 | MEDIUM | Web hardening | Web pages send no `X-Frame-Options`/`frame-ancestors`, HSTS or `nosniff`; `X-Powered-By: Next.js` is on. The sign-in and payment pages can be framed (clickjacking). The API's own headers are fine. | Read-only header check on dev + local web | web#554 | Open |
 | SYS-006 (re-check) | HIGH | Account deletion | Admin delete of a user with any booking fails with 500; user, booking and sessions remain, session keeps working. | **API** local | api#684 (commented) | Open; owner decision 2b recorded |
+| SYS-007 | MEDIUM | Notifications | The "Booking confirmed" notifications (guest + host) and email are sent only when the client calls `POST /bookings/:id/confirm`. Bookings confirmed by the Stripe webhook (hosted Checkout, closed tab/app) produce no notice or email. | **E2E** two genuine Stripe test payments (hosted Checkout + PaymentIntent) on local env; `notifications` table and Mailpit checked | api#707 | Open |
+| UX-001 | LOW | Accessibility | Unnamed icon buttons on Republic posts (17 per load at 390 px), unnamed Settings switch, unlabeled leaderboard filters and Foxer-application document uploads. | **E2E** browser scan, visible elements only | web#555 | Open |
 
 ## Security controls verified (no defect)
 
@@ -49,14 +51,22 @@ Confirmed defects (reproduced, root cause known, filed), then improvements, open
 | Upload validation | **API**: real PNG, HTML disguised as PNG, SVG with script, HTML, EXE bytes as PDF, on public and private upload routes | **PASS**: only the real image accepted on both |
 | Cross-account writes on listings | **API**: Gear, Service, Event and Venue Foxers edit/delete another Foxer's asset, service, package, package place, venue and blocked dates | **PASS**: all denied, victims' rows byte-identical (md5). Nit: asset update answers 400 "Unauthorized" instead of 403 |
 | Door check-in authorization | **API** local, simulated event day | **PASS**: only the event organizer can check in; wrong ticket 404; repeat scans idempotent |
+| Item payment confirmation can't be forged | **API** local, real Stripe test PI | **PASS**: unknown PI refused; a real succeeded PI for another booking 403 "not made for this booking"; unsupported method 400 |
+| Listing moderation can't be bypassed | **API** local | **PASS**: create forces `pending`; owner update can't publish |
+| Quotation integrity | **API** local | **PASS**: only own listings; only the addressed Foxer quotes; only the requester accepts/pays; Foxer double-booking refused |
+| Refund permissions | **API** local | **PASS**: Citizen and Admin Secretary get 403 on manual refunds |
+| Responsive layout | **E2E** 73 static pages × (Citizen 390 px, Citizen 820 px, Event Foxer 390 px, guest 390 px) | **PASS**: no horizontal overflow on any page; all images have `alt`; `lang="en"` set |
+| Keyboard-only sign-in | **E2E** Tab/Enter only on `/auth` | **PASS**: logical order (header → sign-in/up → Google/Facebook → email → password), visible focus style on every stop, Enter submits, lands on `/search` |
+| Investment ownership | **API** local | **PASS**: only Investors create offers; others can't cancel/archive/delete (403) or accept; public detail shows public partner fields only |
 
 ## Open business decisions (not defects)
 
 | ID | Question | Context |
 |---|---|---|
-| DEC-001 | Should a venue with **no cancellation policy** refund 0% when a paid event is cancelled? | Current behaviour ("No cancellation policy matched — 0% refund"); seen on dev, api#704 |
+| DEC-001 | Should a venue with **no cancellation policy** refund 0% when a paid event is cancelled? | Current behaviour ("No cancellation policy matched — 0% refund"); seen on dev, api#704 | Re-seen locally: a Citizen cancelling a paid own-idea booking ₱12,960, 7,137 hours ahead, gets 0% ("No refund available under the applicable cancellation policy"). The preview warns before cancelling, and a second cancel is refused.
 | DEC-002 | Is another user's **passport coin balance** (`coins`, `purchasedCoins`) meant to be public? | `GET /passport/:userId` returns it to any signed-in user; no other personal data |
 | DEC-003 | Is another user's **favorites list** meant to be public? | `GET /favorites/user/:userId` returns 200 to any signed-in user (empty in seed) |
+| DEC-004 | Should the admin **bookkeeping refund** (`POST /admin/refunds/manual`) be capped at what was paid and blocked from repeating? By design it makes no Stripe call and has "no remaining-balance check" (code comment). It accepted ₱99,999 on a ₱12,960 payment and 4 concurrent ₱4,000 entries, all stored as `succeeded`, for ₱117,999 "refunded" while Stripe refunded ₱0. No web screen calls it today. | **API** local, admin account; Stripe refund list checked |
 
 ## Improvements / observations
 
