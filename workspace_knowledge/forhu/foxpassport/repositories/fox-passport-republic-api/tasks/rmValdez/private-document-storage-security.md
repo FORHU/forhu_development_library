@@ -1,9 +1,9 @@
 ---
 title: Private document storage security
-status: done
+status: in progress
 updated: 2026-12-12
 created_by: rmValdez
-updated_by: []
+updated_by: [rmValdez]
 owner: rmValdez
 ---
 
@@ -11,13 +11,13 @@ owner: rmValdez
 
 ## Status and resume point
 
-- **State:** implementation verified; delivery pending manual PR creation
-- **Done so far:** Confirmed API issue [#679](https://github.com/FORHU/fox-passport-republic-api/issues/679) is open, assigned to rmValdez and on the FoxPassport project board; moved it to `In progress`. Reviewed the source fallback, public media-bucket policy, deployment workflow and exposure paths. Created isolated branch `fix/private-document-storage-security` at staging commit `3c45881af238250d8bde2224d9c9aa6823941c3e`; this was the latest staging SHA when the branch was created. Implemented production fail-closed validation, dev deployment variable wiring, removal of the arbitrary-key download URL route and safe proof-of-funds projection. Added three focused test files (six cases); all focused tests passed. `pnpm validate`, `pnpm validate:rbac`, `pnpm lint`, `pnpm build`, `pnpm test`, and `git diff --check` passed. Full suite: 329 files passed, 1 skipped; 4,360 tests passed, 17 skipped. Lint produced 6 existing warnings; RBAC validation had zero banned-guard hits and reported the existing route inventory.
-- **Next steps:** Create the code PR through the project's manual `/commit-pr-workspace` workflow when requested. Do not deploy until a dedicated private bucket is confirmed and configured. Keep existing documents on shared dev infrastructure out of scope until separately inventoried.
-- **Working branches:** Library `docs/rmValdez-foxpassport-workspace`; API `fix/private-document-storage-security` in `active_workspace/_wt-private-document-storage-security`, with verified uncommitted implementation changes.
-- **PR mode:** `manual`; PR creation is pending `/commit-pr-workspace`. Do not merge without approval.
+- **State:** local implementation is complete and pushed to existing API PR #700. Required CI passed on commit `5d491114` (run `48905353430`); the PR remains open. Storage deployment, direct-object denial and signed-link expiry verification remain blocked.
+- **Done so far:** Confirmed API issue [#679](https://github.com/FORHU/fox-passport-republic-api/issues/679) and reviewed the source fallback, public media-bucket policy, deployment workflow and exposure paths. Created isolated branch `fix/private-document-storage-security` at staging commit `3c45881af238250d8bde2224d9c9aa6823941c3e`; this was the latest staging SHA when the branch was created. The existing PR #700 targets `staging`. Its implementation removes the arbitrary-key link route and private-key response exposure, requires production bucket configuration, and wires the setting into deployment. This continuation removes the development fallback to public media, enforces a five-minute signed-link TTL, records link issuance in `AuditLog`, and adds route plus isolated LocalStack coverage. The synthetic PDF uploaded through the API service, was reviewed through the admin route, and fetched through its signed link. The audit row contains no URL/key. The local bucket had no public ACL grant or bucket policy. The emulator returned HTTP 200 for an unsigned object request because LocalStack Community does not enforce IAM; direct-object denial is therefore not verified. Full API suite and required local quality gates pass. Commit `5d49111438860960eda393424975ab1c8b0761f3` is pushed to PR #700. GitHub confirms the PR open, based on `staging`, mergeable, with CI passed (run `48905353430`); no review decision is recorded.
+- **Next steps:** Obtain an isolated S3 backend with authorization enforcement to verify anonymous-read denial and signed-link expiry. Merge only if all approved security criteria and any required review are satisfied. Do not deploy or inspect shared/production storage. Keep existing-document exposure and migration assessment blocked until an authorized infrastructure owner can inspect deployed configuration and inventories.
+- **Working branches:** Library `docs/rmValdez-foxpassport-workspace`; API `fix/private-document-storage-security` in `active_workspace/_wt-private-document-storage-security`, committed and pushed at `5d491114`.
+- **PR mode and authorization:** Project mode is `manual`. The user explicitly approved updating and conditionally merging PR #700 into `staging` after review, passing required CI, and satisfying the storage security criteria. This does not authorize production deployment or changes to shared infrastructure.
 - **Issues:** API #679 (https://github.com/FORHU/fox-passport-republic-api/issues/679), board status `In progress`.
-- **Blockers and open questions:** The API repository/staging Actions variable inventory had no `AWS_S3_PRIVATE_BUCKET` variable. A dedicated non-public, no-CDN bucket and its environment value must be provisioned before deployment. No shared or production storage access is authorized. API #699 post-merge CI passed (run 48884154495).
+- **Blockers and open questions:** The API repository/staging Actions variable inventory had no `AWS_S3_PRIVATE_BUCKET` variable. A dedicated non-public, no-CDN bucket and its environment value must be provisioned before deployment. LocalStack Community cannot verify that anonymous object reads are denied; use an AWS-compatible isolated account or emulator with authorization enforcement before merge. Existing deployed document locations and accessibility remain unverified. No shared or production storage access is authorized. API #699 post-merge CI passed (run 48884154495).
 - **Last verified:** 2026-12-12
 
 ## Objective
@@ -36,16 +36,16 @@ Keep government IDs, clearances, proof-of-funds files and other private document
 
 ## Requirements
 
-- **In scope:** API issue #679; production config fail-closed validation; deployment variable wiring; removal of the open link endpoint; safe response projection; isolated regression coverage.
+- **In scope:** API issue #679; fail-closed private bucket selection in all environments; deployment variable wiring; removal of the open link endpoint; safe response projection; five-minute authorized review links and access audit records; isolated regression coverage.
 - **Out of scope:** Bucket provisioning or policy changes, access to shared/production object storage, moving existing documents, schema changes and changes to role-review business rules.
 
 ## Acceptance criteria
 
-- Production startup rejects missing or media-alias private bucket configuration.
+- Production startup rejects missing or media-alias private bucket configuration; all private operations reject missing configuration and never fall back to public media.
 - `/s3/get-cloudfront-url` is removed.
 - User role-request responses omit the private `storageKey`.
-- Authorized document upload and review-link behavior remain covered.
-- Required API validation passes. Code PR creation is pending the manual workflow; do not merge without approval.
+- Authorized document upload and review-link behavior use the existing provider, private bucket, five-minute URLs, and audit link issuance.
+- Required API validation and regression checks pass. PR #700 may merge to `staging` only after final review, required CI and all applicable security acceptance criteria pass; production deployment remains separate and unauthorized.
 
 ## Testing requirements
 
@@ -59,15 +59,16 @@ Run all five checks required by API `AGENTS.md`: `pnpm validate`, `pnpm validate
 
 ## Implementation notes
 
-The existing S3 utility documents the media bucket as CDN-readable and currently falls back to it for private files when `AWS_S3_PRIVATE_BUCKET` is missing. The existing API issue also records the unrestricted link route and `storageKey` projection. Preserve separate staging and production delivery gates.
+The existing S3 media bucket is CDN-readable. Private document operations now fail closed when `AWS_S3_PRIVATE_BUCKET` is absent and reject a value that aliases `AWS_S3_BUCKET`; local startup for unrelated features may continue. Preserve separate staging and production delivery gates.
 
 ## QA outcomes
 
-- Implemented on isolated branch `fix/private-document-storage-security`: production rejects missing or media-alias private bucket; dev workflow includes `AWS_S3_PRIVATE_BUCKET`; arbitrary-key download route removed; applicant proof-of-funds projection omits storage key while the administrator detail query remains unchanged.
-- Focused regressions passed: 3 files, 6 tests. Full API suite: 329 files passed, 1 skipped; 4,360 tests passed, 17 skipped. `pnpm validate`, `pnpm validate:rbac`, `pnpm lint`, `pnpm build`, and `git diff --check` passed. Lint has 6 existing warnings; RBAC validation reported the existing authenticated-route inventory and zero banned-guard hits.
-- Validation used disposable loopback-only Postgres/Redis. No production or shared object storage was accessed. Code PR is pending manual creation; no code changes were committed or pushed.
+- Existing branch changes: production rejects a missing or media-alias private bucket; the dev deployment workflow accepts `AWS_S3_PRIVATE_BUCKET`; arbitrary-key download route removed; applicant proof-of-funds projection omits its storage key.
+- This continuation: no public-media fallback in development; five-minute link TTL; link-issuance `AuditLog` entry without URL or key; unauthorized route checks; synthetic upload, admin review, signed GET, no-public-ACL/no-policy checks in LocalStack. Focused run passed 14/14. Full API suite passed: 332 files, 4,370 tests passed, 18 skipped. Commit `5d491114` is on PR #700; required CI is running.
+- `pnpm validate` passed (409 files); `pnpm validate:rbac` passed with zero banned-guard hits and the existing inventory of 171 authenticated routes without `requirePermission` or allow-list entries; lint passed with 0 errors and 6 existing warnings; `pnpm build` and `git diff --check` passed.
+- No production or shared object storage was accessed. PR #700 exists; local hardening changes are uncommitted on its branch.
 - Library documentation checkpoint commit `5b552f5` was pushed. The Sync workspace knowledge workflow completed successfully (run 48887589210) and synced the documentation to Library staging at `ccb9047`; local Library staging was fast-forwarded.
 
 ## Known limitations
 
-No shared bucket access was performed. Whether previously uploaded documents are publicly reachable and whether they need migration remain unverified. The private bucket and staging Actions variable are not provisioned/verified, so the change is not deployed and object-storage behavior remains blocked.
+No shared bucket access was performed. Whether previously uploaded documents are publicly reachable and whether they need migration remain unverified. The dedicated private bucket and staging Actions variable are not provisioned/verified, so the change is not deployed. LocalStack proves synthetic upload and authorized link retrieval, but cannot verify denial of anonymous direct-object reads; this acceptance criterion remains BLOCKED.
