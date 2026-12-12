@@ -129,6 +129,13 @@ Interim consolidated report: [report.md](report.md).
 - PR #714 remains OPEN, mergeable, based on `staging` at head `c0a41d91`; no review decision is recorded. No merge or deployment occurred.
 - PR #714 links the existing api#711 finding and duplicate audit record api#712. The existing #711 work remains untouched.
 
+## 2026-12-12 — dependency scan and critical-alert triage
+
+- Read-only `pnpm audit --prod` reported API 85 entries (5 low, 40 moderate, 36 high, 4 critical) and web 116 entries (12 low, 61 moderate, 39 high, 4 critical); the command exits nonzero because advisories remain.
+- Reviewed critical package paths for `proxy-addr`, `handlebars`, Prisma's `cross-spawn`, Cesium's `protobufjs`, and the web test-tool `vitest`/`tinypool` chain. The current API trust-proxy setting does not match the reviewed `proxy-addr` trigger; no app code references Handlebars; no attacker-controlled protobuf schema path or Vitest Browser Mode was found. Test/build-tool exposure remains in scope for remediation review.
+- This is partial reachability triage, not a cleared scan. No manifest or lockfile changes were made; remaining advisories and CI exposure require review.
+- Rechecked the updated web E2E `.env` by variable name only: the file exists and includes the API URL, but `E2E_PASSWORD` is absent from the file and current process. Signed-in browser tests remain blocked; no secret value was read or printed.
+
 ## 2026-12-12 (night) — Claude Code: remediation PRs and production-mode run
 
 **Remediation branches** (API, each in its own worktree under `active_workspace/_wt-*`, all to `staging`, none merged):
@@ -178,3 +185,41 @@ Interim consolidated report: [report.md](report.md).
 6. Admin workflows.
 7. Native mobile on an emulator.
 8. UX audit.
+
+## 2026-12-12 (night, continued) — Claude Code: package, Coordinator, review, reward, investor and admin flows
+
+All on the staging API (6012, `25161fbe`) against the isolated e2e database, unless noted. Scripts are in the session scratchpad (`flow-package*.mjs`, `flow-coordinator.mjs`, `flow-coord-join.mjs`, `flow-review*.mjs`, `flow-rewards.mjs`, `flow-investor*.mjs`, `flow-admin.mjs`, `flow-apply.mjs`).
+
+**New defects filed:** api#716 (LOW, bad input → 500), api#718 (MEDIUM, admin publishes an unsubmitted package without Supplier consent), api#719 (MEDIUM, reviews of unrelated targets, rating unchecked), api#720 (HIGH, reward redemption race). All on the board.
+
+**PRs:**
+- #717 (#704) opened. Full suite 4,360 passed.
+- #721 (#709, DEC-001) opened. Full suite 4,360 passed.
+- #713 got a follow-up `c8779c8f`: remaining shows 0.00, never a negative.
+
+**Fix branches not yet pushed:**
+- `fix/safe-error-responses` (#706): the full suite found that converting 4xx routes to `sendFailure` changed AppError statuses (409 where the route always sent 400). Fixed in `e593c7f1` with `sendClientError`, which keeps each route's status and only reroutes Prisma errors. The 4 failing tests pass, and the new helper tests pass in dev and production mode. Full suite rerun pending.
+- `fix/account-deletion-anonymise` (#684): full suite running.
+- `fix/reward-redeem-race` (#720), worktree `_wt-reward-redeem-race`: conditional `updateMany` decrement. The new real-DB test fails on the old code (6/6 succeed) and passes on the fix (2 of 6 on a 250 balance). Full suite pending.
+
+**Flow results:** see findings.md "Security controls verified" (package consent, pricing, Supplier withdrawal, Coordinator, review guards, investor share, admin role changes) and OBS-015 to OBS-019.
+
+**New decisions needed:**
+- DEC-006: a pending booking when a Supplier leaves.
+- DEC-007: revenue shares over 100%.
+- OBS-018: an investor cancelling instantly.
+
+**Local test-data changes (isolated e2e DB only):**
+- Packages: `77de1b3c…` (published, then back to draft after the Service Foxer left), `b9af9566…` (draft), `ce2a3252…` (admin-published with pending Suppliers; evidence for #718).
+- Bookings: `3a46e17c…` and `1bc62a9c…` (pending, from packages).
+- Appointments: on `seed-event-bulk-2` / `-5` (ended or removed); a check-in helper on bulk-2. `acceptsOrganizerRequests` was turned back off.
+- Investments: `0566b38b…` (10%, withdrawn, ends 2027-01-11); `b9cb35f3…` and `6548df25…` (cancelled).
+- investor@ coins: −500 after the race test, reset to 0. 6 `coin_redemptions` and promotions left as evidence.
+- The Coordinator's clearance file `58ff3ec2…` was un-deleted, after the earlier #684 test had soft-deleted it. The seed Coordinator is approved again.
+- user@ was promoted to Secretary and back (sessions were revoked by the demotion). An Event Foxer test application was withdrawn.
+
+**Next:**
+1. Full suites for `fix/safe-error-responses` and `fix/reward-redeem-race`, then push and PR them, with #684 when its suite finishes.
+2. Browser pass of the package, Coordinator and admin pages.
+3. Native mobile emulator readiness.
+4. UX audit.
