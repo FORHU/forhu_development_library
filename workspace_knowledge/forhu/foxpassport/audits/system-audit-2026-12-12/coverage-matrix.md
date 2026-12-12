@@ -102,7 +102,7 @@ API-level role checks (all roles):
 |---|---|
 | Database and architecture | PARTIAL: integrity queries on the e2e DB pass (135 tables, all with PKs, 291 FKs; no orphan bookings, duplicate tickets or ticketed pending bookings; unique indexes on payment references, Stripe event ids, ticket codes). 3 pending invoices hold paid payments (api#705). Transaction/rollback review, job reliability and performance NOT TESTED |
 | UI/UX at 3 widths, accessibility | PARTIAL: 73 pages at 1366/820/390 px with no overflow; keyboard sign-in PASS; naming gaps web#555; console/API failures per role in findings (SYS-003, SYS-004). Manual heuristic review of each journey (friction, empty/error states) NOT TESTED |
-| Mobile (Flutter) | BLOCKED: no emulator run yet; physical device needs a person |
+| Mobile (Flutter) | PARTIAL: Android emulator (Pixel 7, API 36), debug build of mobile staging `cfd94e8` against the local staging API. Welcome, email sign-in (seed Citizen), location prompt, home tour, Bookings (needs-you, upcoming) and the booking pass with QR all PASS and match API data. Card payment BLOCKED (no `pk_test` key locally). iOS and physical device NOT TESTED; Android SDK licences unaccepted (owner action) |
 | Partners app | N/A: paused by owner decision 9c |
 
 ## 5. Fixture manipulation (read before trusting a check-in result)
