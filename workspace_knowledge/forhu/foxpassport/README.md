@@ -58,6 +58,11 @@ use; the name and role come from the developer, never guessed from the login.
 - **Authentication:** Better Auth across stack; no custom JWT logic.
 - **Cross-repository:** Coordinated features use identical branch names across repositories.
 - **PR mode:** auto (visibility: ready)
+- **Release stabilisation (owner, 2026-12-12):**
+  - Fix demonstrated problems in security, money, core flows and data integrity, with targeted changes. No new abstractions, states or documents unless a real requirement needs them.
+  - Test in proportion to risk.
+  - Everything else goes to the post-release backlog.
+  - Current list: [release-readiness.md](audits/system-audit-2026-12-12/release-readiness.md).
 
 ## Current status and references
 
