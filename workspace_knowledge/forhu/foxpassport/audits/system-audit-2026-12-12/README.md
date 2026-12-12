@@ -14,11 +14,11 @@ Owner request of 2026-12-12: audit the whole system again from the start, coveri
 |---|---|
 | [README.md](README.md) | Plan, scope, baseline, environment, method, resume instructions (this file) |
 | [inventory.md](inventory.md) | Roles and permissions, web pages, API summary |
-| [endpoints.md](endpoints.md) | All 571 API endpoints with their guard and test status (generated) |
+| [endpoints.md](endpoints.md) | All 571 API endpoints with their guard and the runtime evidence each has |
 | [report.md](report.md) | Interim consolidated report (12 sections) and production-readiness verdict |
 | [progress-log.md](progress-log.md) | Dated checkpoints, local test data left behind, next steps |
 | [coverage-matrix.md](coverage-matrix.md) | Role coverage matrix and business-flow coverage matrix |
-| [findings.md](findings.md) | Findings register: confirmed defects, improvements, open decisions |
+| [findings.md](findings.md) | Findings register: confirmed defects, improvements, resolved decisions and open decisions |
 | `evidence/` | Screenshots and run logs (no credentials, no personal data) |
 
 The earlier, narrower audit is in [../FOX_PASSPORT_LOCAL_WEB_APPLICATION_AUDIT.md](../FOX_PASSPORT_LOCAL_WEB_APPLICATION_AUDIT.md). Its findings are inputs to re-check, not results to copy.
@@ -71,7 +71,7 @@ The earlier audit's environment (`_wt-foxpassport-audit-*`, ports 6001/6002, dat
 | 0. Baseline, environment, inventory | done, 2026-12-12 |
 | 1. Role-by-role browser and API pass (all 9 roles) | browser pass done for 12 accounts × 73 pages; role-specific flows partly done (see coverage matrix) |
 | 2. Business flows end to end | in progress: booking, payment, webhook, concurrency, cancel, identity done; 20 of 29 flows not yet tested |
-| 3. Security sweep (authZ/IDOR across 571 endpoints, uploads, storage, payments, webhooks) | in progress: private upload/review checked; direct-read denial and expiry blocked by emulator behavior |
+| 3. Security sweep (authN on all 493 sign-in endpoints; IDOR on 62, uploads, storage, payments, webhooks) | in progress: private upload/review checked; direct-read denial and expiry blocked by emulator behavior |
 | 4. Database and architecture | not started |
 | 5. UI/UX and accessibility (all 104 pages × 3 widths) | not started |
 | 6. Mobile (emulator; physical device needs a person) | not started |

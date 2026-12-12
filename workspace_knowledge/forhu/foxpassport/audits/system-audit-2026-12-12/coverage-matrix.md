@@ -42,7 +42,7 @@ API-level role checks (all roles):
 | 493 authenticated endpoints with no session | PASS: all 401 |
 | 166 permission endpoints as a Citizen | PASS: all 403 |
 | Admin-only endpoints as the Admin Secretary | PASS: all 403 |
-| Other users' private records (54 requests) | PASS: denied. Open questions DEC-002 and DEC-003 |
+| Other users' private records (54 requests) | PARTIAL: the prior 54 probes were denied; Passport `coins`/`purchasedCoins` were newly reproduced as public to anonymous and cross-account callers (SEC-006, api#711/#712; PR #714 open). Favorites remain caller-scoped (DEC-003). |
 
 ## 2. Business-flow matrix
 
@@ -82,7 +82,9 @@ API-level role checks (all roles):
 
 | Area | Status | Notes |
 |---|---|---|
-| Authentication on every endpoint | PASS | 571-endpoint sweep |
+| Authentication on the 493 sign-in-required endpoints | PASS | 401 sweep; 78 public endpoints are open by design |
+| Role guards (166 `perm:*` endpoints) | PASS for Citizen and Admin Secretary | 403 sweep; other roles not swept route by route |
+| Resource ownership (IDOR) | PARTIAL | 43 read and 19 write endpoints runtime-tested, all denied; 474 endpoints have only the guard check (endpoints.md) |
 | Role permissions | PASS | Citizen and Secretary sweeps |
 | Object-level access (IDOR), seeded records, reads and listing writes | PASS | Records the seed lacks (conversations, match requests, places, proposals, funding, redemptions) NOT TESTED |
 | Private documents / storage | PARTIAL | Local fix verified; deployed exposure BLOCKED (infra admin); PR #700 owned by the other agent |
@@ -91,7 +93,7 @@ API-level role checks (all roles):
 | Upload validation (type, size, content) | PASS | Content-sniffed on public and private routes |
 | Rate limiting | BLOCKED | Off when `NODE_ENV=development` (OBS-002); needs dev or a production-mode local run |
 | Headers / CSP, CSRF, cookies, CORS | PARTIAL | API headers, cookies, CORS, CSRF PASS; web headers missing (web#554) |
-| Sensitive data in responses | FAIL | Raw 500 errors (api#706); DEC-002 coins, DEC-003 favorites |
+| Sensitive data in responses | FAIL (fixes in review) | Raw errors api#706; Passport Token balances api#711/#712, fix in PR #714 (required CI and Vercel passed; review pending); Favorites list privacy verified (DEC-003). |
 | Audit logging | NOT TESTED | |
 
 ## 4. Other phases
@@ -102,3 +104,16 @@ API-level role checks (all roles):
 | UI/UX at 3 widths, accessibility | PARTIAL: 73 pages at 1366/820/390 px with no overflow; keyboard sign-in PASS; naming gaps web#555; console/API failures per role in findings (SYS-003, SYS-004). Manual heuristic review of each journey (friction, empty/error states) NOT TESTED |
 | Mobile (Flutter) | BLOCKED: no emulator run yet; physical device needs a person |
 | Partners app | N/A: paused by owner decision 9c |
+
+## 5. Fixture manipulation (read before trusting a check-in result)
+
+Some results were reached by **changing dates directly in the isolated test database** (`foxpassport_e2e`), not through the product:
+
+| Test | What was changed | Why |
+|---|---|---|
+| Guest check-in and stamps (`flow-guests`, `flow-stamp`) | `bookings."startAt"` set to 5 minutes ago and `"endAt"` to 3 hours ahead, for the booking under test | The door only opens from 3 h before the start to 3 h after the end; the bookings were months away |
+| Booking `570d7e06…` check-in (`flow-checkin`) | Its start time moved to today | Same |
+| Other bookings dated 2027-11-20 to 2027-12-12 | Several moved to today | Same |
+
+Only the booking row was moved, not its event, so these runs show what the door does **inside** the window. They do not prove the window itself. That logic (`assertDoorOpen`) has one existing HTTP test for "too early" (`booking.door-personal-code.http.spec.ts`) and none for "event is over". A live check of both edges, without moving any dates, is in the next round.
+
