@@ -262,3 +262,7 @@ All on the staging API (6012, `25161fbe`) against the isolated e2e database, unl
 - Merged into `staging` (owner-approved): API #730, #728, #729, #715, #713, #717, #721, #726, #727; mobile #649. Staging suite at `038c452e`: 4,409 passed, 0 failed.
 - Release blocker PRs opened (not merged): #731 (#711), #732 (#719), #734 (#718), #735 (#680), web #556 (web#554). #736 (#710, option B), full suite 4,412 passed.
 - Resume: the owner reviews the blocker PRs (#731, #732, #734, #735, #736, web #556). External items in release-readiness.md section 4 are unchanged.
+
+## 2026-12-13: targeted release-validation pass planned (not started)
+
+Owner chose Option A: one final, release-critical pass (package lifecycle, supplier requests and withdrawal, admin moderation; smoke tests of account settings, Venue/Service/Gear listings, Event Coordinator permissions and production-mode rate limiting). The local test stack is updated to `staging` (API `089cff18`, web `dbf4d1f0`) and its database migrated. No results yet. The ordered task list, routes and seed accounts are in the task record's resume point.
