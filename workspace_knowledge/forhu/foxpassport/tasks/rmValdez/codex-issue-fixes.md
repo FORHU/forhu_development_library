@@ -13,11 +13,12 @@ pr_mode: manual — Codex opens PRs to staging, never merges
 
 ## Status and resume point
 
-- **State:** assigned to Codex by the owner on 2026-12-13. Not started.
-- **Next action:** read the rules below, then start with issue 1 in the queue.
+- **State:** assigned to Codex by the owner on 2026-12-13. Not started; GitHub CLI authentication is blocked on this PC.
+- **Next action:** on the other PC, run `gh auth status`; if the saved `rmValdez` token is invalid, run `gh auth refresh -h github.com`. Then fetch the library and code remotes and start with api#702 in the queue.
 - **Done so far:** nothing yet. Codex updates this section after each issue: issue, branch, PR, checks, result.
-- **Blockers:** none known.
-- **Last verified:** 2026-12-13
+- **Blockers:** this PC's `gh auth status` reports the active `rmValdez` account has an invalid keyring token; GitHub API access and `git fetch origin` fail. The library tree also contains a pre-existing modification to the Claude Code QA audit task and an untracked `.pnpm-store/` directory; preserve both and don't include them in Codex commits.
+  - **Owner note (2026-12-13, Claude Code):** on the same PC, `gh auth status` from Claude Code's terminal shows `rmValdez` logged in with a valid keyring token (scopes include `repo`, `project`, `workflow`), and `git fetch origin` works. The token is fine; Codex's sandbox most likely blocks the Windows keyring and network. Run Codex with network access allowed (or approve `gh`/`git fetch` outside the sandbox) rather than refreshing the token.
+- **Last verified:** 2026-12-13 (Codex terminal check)
 
 ## Who you are and what you own
 

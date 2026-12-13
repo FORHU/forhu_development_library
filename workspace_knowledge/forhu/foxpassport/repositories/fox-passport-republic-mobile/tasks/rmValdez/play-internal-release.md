@@ -1,7 +1,7 @@
 ---
 title: Release to Google Play internal testing (mobile#518)
 status: active     # active until State is done, then archived
-updated: 2026-12-01
+updated: 2026-12-13
 created_by: rmValdez
 updated_by: [rmValdez]
 owner: rmValdez
@@ -11,6 +11,7 @@ owner: rmValdez
 
 ## Status and resume point
 
+- **Update (2026-12-13, Claude Code):** release PR mobile#651 (`staging` to `main`) is merged, and the Release Android run [49031177452](https://github.com/FORHU/fox-passport-republic-mobile/actions/runs/49031177452) finished with success (2026-12-12 22:15 UTC), so the upload to Play internal testing ran. **Next:** confirm in Play Console that the new build is in Internal testing and roll it out; then mark this task done and close mobile#518.
 - **State:** in progress. **First automated upload accepted by Play** (2026-11-27 09:24 UTC): `com.forhu.foxpassport` 1.0.0 (1003) is a **draft** in Internal testing, waiting to be rolled out in Play Console. The new-app plan (PR mobile#554) is no longer needed.
 - **Done so far:**
   - mobile#520 merged to `staging`; environment and one secret created; bundle 1.0.0 (10) built and refused by Play for its signing key (rmValdez, 2026-11-25).
