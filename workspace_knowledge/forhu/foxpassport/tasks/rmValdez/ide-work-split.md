@@ -1,7 +1,7 @@
 ---
 title: Work split between the two IDEs (Claude Code in VS Code, and Antigravity)
 status: active     # active while two IDEs work on FoxPassport at once
-updated: 2026-12-12
+updated: 2026-12-13
 created_by: rmValdez
 updated_by: [rmValdez]
 owner: rmValdez
@@ -35,6 +35,10 @@ owner: rmValdez
   - [venue-publish-requires-price](../../repositories/fox-passport-republic-api/tasks/rmValdez/venue-publish-requires-price.md) (`api#662` — done & merged to `staging` via PR `api#688` / `3fbf4cb`, `Dev - Done`, archived).
   - [package-builder-contents](../../repositories/fox-passport-republic-app/tasks/rmValdez/package-builder-contents.md) (`app#469` — Event Foxer package builder selection & Citizen-identical "What's in this package" preview using `packageContents`; assigned by owner 2026-12-11, isolated in `active_workspace/_wt-agy-app-469`).
   - Next separate web/backlog tasks explicitly assigned by the owner in Antigravity.
+- **Codex** owns (owner, 2026-12-13: "instruct Codex with its tasks, we need to finish all fixes in the GitHub issues project"):
+  - [codex-issue-fixes](codex-issue-fixes.md): the open defect queue (api#702, #707, #716, #484; app#550, #552, #553, #555, #557; partners-app#12) and the report-only reconciliation of the old mobile tracking issues #148–#259. api#702 moves here from Claude Code's booking-architecture track.
+  - Worktrees `active_workspace/_wt-cdx-<slug>`; its own test database, never `foxpassport_e2e`. Opens PRs to `staging`, never merges.
+  - Self-identification: if you are **Codex**, resume only this column and [codex-issue-fixes](codex-issue-fixes.md).
 - **Shared, with care:** the daily report `report_summary/rmValdez/<date>.md` (both IDEs update it in place, keeping the other's sections) and the library branch `docs/rmValdez-foxpassport-workspace` (fetch and merge `origin/staging` before every commit; never force-push).
 - **Code clones:** the shared clones in `active_workspace/<repo>/` stay on whatever branch they're on. Claude Code works in its own worktrees (`active_workspace/_wt-*`); Antigravity should do the same, so neither IDE switches a branch under the other.
 - **Handover review (owner request, 2026-12-12; split stays in effect, Antigravity not confirmed discontinued):**
