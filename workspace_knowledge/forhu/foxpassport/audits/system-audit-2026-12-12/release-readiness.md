@@ -86,13 +86,13 @@ All other release-critical workflows passed (coverage matrix section 6: package 
 
 From the final validation pass (2026-12-14):
 
-- api#744: role-application and identity-verification decisions write no audit event.
-- Listing rejections (venue, service, gear) and role-application rejections accept no reason; only package rejection requires one (rule is only in a draft requirement).
-- Submit message says "Waiting on <name>" for a Supplier who already declined; it should say the line was declined and must be removed or replaced.
-- The admin package queue is cached 30 s and submit doesn't clear it, so the live refresh shows the old list for up to 30 s.
+- api#744: role-application and identity-verification decisions write no audit event. **Fixed in PR [api#757](https://github.com/FORHU/fox-passport-republic-api/pull/757)** (open).
+- Listing rejections (venue, service, gear) and role-application rejections accept no reason; only package rejection requires one (rule is only in a draft requirement). **Owner decision D6** in the [register](../../owner-decisions-and-actions.md).
+- Submit message says "Waiting on <name>" for a Supplier who already declined. **api#748**, fixed in PR [api#765](https://github.com/FORHU/fox-passport-republic-api/pull/765) (open).
+- The admin package queue is cached 30 s and submit doesn't clear it. **api#749**, fixed in PR [api#764](https://github.com/FORHU/fox-passport-republic-api/pull/764) (open); affected venues, gear, services and role applications too.
 - A Supplier leaving an approved package leaves existing bookings untouched and the Citizen uninformed (covered by DEC-006 / api#725).
 - Sign-in allows 3 tries per 10 s per IP (Better Auth default); many guests behind one venue Wi-Fi could hit it. Revisit if door sign-ins are reported failing.
-- Test tooling: `pnpm seed:organizers` cast can't sign in (password on `users`, not `accounts`) and its Organizers aren't Event Coordinators under the current rule.
+- Test tooling: `pnpm seed:organizers` cast couldn't sign in and its Organizers weren't Event Coordinators. **api#747**, fixed in PR [api#763](https://github.com/FORHU/fox-passport-republic-api/pull/763) (open).
 
 Earlier:
 
@@ -104,5 +104,5 @@ Earlier:
 - web#555: accessibility labels.
 - OBS-020: mobile home fetches up to 18 feed pages when there are no video posts.
 - OBS-021: Facebook SDK warning in debug builds.
-- Flaky `favorite.integration.test.ts` "adds race" test: failed CI once on #729 and once before; passed on rerun.
+- Flaky `favorite.integration.test.ts` "adds race" test: a real defect, concurrent adds failed with P2002 (158 of 200 in a repro). **api#759**, fixed in PR [api#762](https://github.com/FORHU/fox-passport-republic-api/pull/762) (open).
 - Test databases shared between agents (one flaky collision seen): give each agent its own database when it becomes a real cost.
