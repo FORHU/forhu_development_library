@@ -22,15 +22,16 @@ Owner decision D10, revised: "Retain the existing AWS S3 bucket. The dedicated p
 
 **Code merged into `staging` (2026-12-14):** [api#771](https://github.com/FORHU/fox-passport-republic-api/pull/771) `ba77d2f0` and admin web [app#566](https://github.com/FORHU/fox-passport-republic-app/pull/566) `a936ce73`. Not on dev until the owner releases `staging` to `main`.
 
-**For Clyde, in this order** (**authorized by the owner, 2026-12-14**). If any check fails, stop before step 7 and report the blocker:
+**Final (owner, 2026-12-14, latest): one bucket, one bucket setting.** `AWS_S3_PRIVATE_BUCKET` is removed entirely (API PR on branch `fix/737-one-bucket-setting`); documents always use `AWS_S3_BUCKET` under `users/<id>/private/`. Clyde sets **no variable**. **Once that change is released, document uploads switch on by themselves, so the rule below must be applied and verified before `staging` with that change is released to `main`.**
+
+**For Clyde, in this order** (**authorized by the owner, 2026-12-14**). If any check fails, stop and report the blocker; the release then waits:
 
 1. Review who legitimately reads the media bucket today: the dev API's instance role ARN, and any backup, replication, analytics or console principals.
 2. Add the Deny statement below to the media bucket's policy for `users/*/private/*`, excepting the API's instance role (and any principal from step 1 that must keep reading).
 3. Anonymous S3 access denied: `HEAD` of an existing `users/*/private/*` object by S3 URL returns 403.
 4. Anonymous CDN access denied, including cached copies: the same object by CDN URL returns 403. If CloudFront still serves a cached copy, invalidate `/users/*/private/*` and check again.
-5. API signed links work: with a synthetic document, a link the API issues opens (200) and is refused after 5 minutes. This step needs the release; until then, check that the instance role can `GetObject` the prefix.
+5. The API's role can still read the prefix (`GetObject` as the instance role succeeds). After the release, Claude Code checks a real signed link with a synthetic document.
 6. Public media and other storage operations unaffected: a public listing photo returns 200; uploads and other services keep working.
-7. **Only after 3–6 pass:** set the GitHub variable `AWS_S3_PRIVATE_BUCKET` (environment `staging`) to the media bucket's name. The dev deploy then stops adding `ALLOW_MISSING_PRIVATE_BUCKET` by itself. Setting it earlier would put new identity documents in a publicly served prefix.
 
 Optional, read-only, any time: count the identity documents uploaded before 2026-10-01 under `users/<id>/uploads/` (not covered by the rule; A6, deferred).
 
