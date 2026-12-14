@@ -11,6 +11,8 @@ owner: rmValdez
 
 ## Status and resume point
 
+- **2026-12-14, local only.** The 13 Sync Account tests passed. Live verification remains pending. Wait for the owner to confirm a refreshed Citizen test session before checking the failure toast and successful user refresh on dev. Keep this task active until both checks pass.
+
 - **Handover (2026-12-14, owner):** Antigravity isn't used any more; the remaining live check on dev moves to **Codex (ChatGPT)**, item 11 in [codex-issue-fixes](../../../../tasks/rmValdez/codex-issue-fixes.md).
 - **State:** merged to `staging` (PR [app#532](https://github.com/FORHU/fox-passport-republic-app/pull/532) merged `2026-12-10T07:41:18Z`, CI `Lint, Build & Test` passed; issue `app#531` closed / `Dev - Done`; kept `active` pending `/checkpoint` and live verification after next `staging` → `main` deploy to `dev.foxpassport.com`)
 - **Done so far:**
@@ -27,8 +29,8 @@ owner: rmValdez
 - **Working branches:** library: `docs/rmValdez-foxpassport-workspace`; `fox-passport-republic-app`: `fix/sync-account-error-toast` in `active_workspace/_wt-agy-app-sync-account` (commit `9e9efb94`, merged via [app#532](https://github.com/FORHU/fox-passport-republic-app/pull/532); branch preserved).
 - **PR mode:** `auto` (visibility: `ready`, from project README; code PRs are never auto-merged)
 - **Issues:** `fox-passport-republic-app#531` (https://github.com/FORHU/fox-passport-republic-app/issues/531), closed (merged to staging), board `Dev - Done`. PR: `fox-passport-republic-app#532` (https://github.com/FORHU/fox-passport-republic-app/pull/532, merged). References `app#356` (closed `NOT_PLANNED`) and `api#158` / PR `api#414` (merged).
-- **Blockers and open questions:** none.
-- **Last verified:** 2026-12-10
+- **Blocker:** Waiting for owner confirmation before the live check.
+- **Last verified:** Local regression tests only, 2026-12-14.
 
 ## Objective
 

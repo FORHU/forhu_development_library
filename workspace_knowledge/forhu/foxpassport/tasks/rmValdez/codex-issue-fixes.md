@@ -6,19 +6,20 @@ created_by: rmValdez
 updated_by: [rmValdez]
 owner: rmValdez     # worked by Codex; see ide-work-split.md
 agent: Codex
-pr_mode: manual — Codex opens PRs to staging, never merges
+pr_mode: manual # Owner holds all pushes and merges until explicit instruction
 ---
 
 # Codex — finish the open defect fixes on the FoxPassport board
 
 ## Status and resume point
 
-- **State:** assigned to Codex by the owner on 2026-12-13. Not started; GitHub CLI authentication is blocked on this PC.
-- **Next action:** on the other PC, run `gh auth status`; if the saved `rmValdez` token is invalid, run `gh auth refresh -h github.com`. Then fetch the library and code remotes and start with api#702 in the queue.
-- **Done so far:** nothing yet. Codex updates this section after each issue: issue, branch, PR, checks, result.
-- **Blockers:** this PC's `gh auth status` reports the active `rmValdez` account has an invalid keyring token; GitHub API access and `git fetch origin` fail. The library tree also contains a pre-existing modification to the Claude Code QA audit task and an untracked `.pnpm-store/` directory; preserve both and don't include them in Codex commits.
-  - **Owner note (2026-12-13, Claude Code):** on the same PC, `gh auth status` from Claude Code's terminal shows `rmValdez` logged in with a valid keyring token (scopes include `repo`, `project`, `workflow`), and `git fetch origin` works. The token is fine; Codex's sandbox most likely blocks the Windows keyring and network. Run Codex with network access allowed (or approve `gh`/`git fetch` outside the sandbox) rather than refreshing the token.
-- **Last verified:** 2026-12-13 (Codex terminal check)
+- **State:** in progress. The five Codex issue branches have separate commits and pushed branches; five pull requests are open against `staging`.
+- **Owner instruction, 2026-12-14:** Controlled checkpointing and PR preparation approved. Never merge or deploy. Keep #707 and #716 incomplete and in draft PRs until their full-suite failures are resolved.
+- **Next action:** Check CI on PRs #768–#770 and #561–#562; investigate the remaining full-suite failures; wait for the owner to refresh the #531 Citizen session and decide the D9 waitlist policies.
+- **Done so far:** API #702: full suite 4,487 passed/1 skipped, final focus 35 passed, build passed; commit `e64f2e72`, PR [api#768](https://github.com/FORHU/fox-passport-republic-api/pull/768), CI pending. API #707: settlement focus 22 passed/build passed, the two previously timing-out match-request cases passed in isolation; commit `479b56fb`, draft PR [api#769](https://github.com/FORHU/fox-passport-republic-api/pull/769), full suite still has 3 failed tests plus hook timeouts, CI pending. API #716: focus 8 passed/build passed and the two brute-force cases passed in isolation; commit `cdf80913`, draft PR [api#770](https://github.com/FORHU/fox-passport-republic-api/pull/770), full suite still has 2 failed tests and a bidding cleanup hook timeout, CI pending. Web #552: full suite 1,986 passed, focus 23 passed, type-check/lint passed; commit `89af035d`, PR [app#561](https://github.com/FORHU/fox-passport-republic-app/pull/561), CI pending. Web #553: 3 tests, type-check, lint and production build passed; commit `69c8bd83`, PR [app#562](https://github.com/FORHU/fox-passport-republic-app/pull/562), CI pending. API #484 was not reproduced in 39 isolated checks; Web #557 passed four public dev checks. Web #531 has 13 passing local tests and waits for refreshed session confirmation. The overall waitlist remains partially implemented.
+- **Issues:** [app#552](https://github.com/FORHU/fox-passport-republic-app/issues/552) and [api#752](https://github.com/FORHU/fox-passport-republic-api/issues/752), [app#559](https://github.com/FORHU/fox-passport-republic-app/issues/559), [api#753](https://github.com/FORHU/fox-passport-republic-api/issues/753), [api#754](https://github.com/FORHU/fox-passport-republic-api/issues/754), [api#755](https://github.com/FORHU/fox-passport-republic-api/issues/755), [api#751](https://github.com/FORHU/fox-passport-republic-api/issues/751), [mobile#656](https://github.com/FORHU/fox-passport-republic-mobile/issues/656), [app#560](https://github.com/FORHU/fox-passport-republic-app/issues/560).
+- **Blockers:** Product rules for later waitlist phases remain open under [D9](../../owner-decisions-and-actions.md).
+- **Last verified:** 2026-12-14. All eight waitlist follow-ups assigned to rmValdez on project 29 in To-Do.
 
 ## Who you are and what you own
 
@@ -45,7 +46,7 @@ You are **Codex**, the third agent on FoxPassport, next to Claude Code (VS Code)
 | 2 | api#707 | Medium | Send the booking-confirmed notifications and email when the Stripe webhook confirms a paid booking, not only on `POST /bookings/:id/confirm`. Make it idempotent: a booking confirmed by both paths notifies once. |
 | 3 | api#716 | Low | `GET /payouts/me?page=-1` and follow lists for an unknown user must return 400/404, not 500. Validate the input. |
 | 4 | api#484 | Check first | Venue creation upload failure seen on `main` in November. Confirm whether it still happens on `staging`; fix only if it reproduces. |
-| 5 | app#552 | Medium | My Waitlist page calls three API routes that don't exist. Point it at the real waitlist routes; if the API lacks list/claim, record that under **Questions for the owner** rather than inventing endpoints. |
+| 5 | app#552 | Medium | Phase 1 approved 2026-12-14. Join, leave and check membership per template with loading, empty, success and error states. No unsupported requests or simulated claims. |
 | 7 | app#557 | Check first | Login form on dev has no `method`/`action` without JavaScript, and 4 Playwright login checks fail. Find whether it's a real defect or a test expectation; fix whichever is wrong. Don't sign in on dev. |
 | 8 | app#553 | Low | `/categories` calls `/venues/category/:slug`, which doesn't exist. Use the existing venue list filter. |
 | 11 | app#531 (closed) | Check only | Moved from Antigravity by the owner on 2026-12-14: [sync-account-error-handling](../../repositories/fox-passport-republic-app/tasks/rmValdez/sync-account-error-handling.md). The fix (PR app#532) is merged and released. On `dev.foxpassport.com`, check that Sync Account shows a clear error toast on failure and keeps the signed-in user on success. Use your own test account; never change other users' data. Record pass or fail in that task; if it passes, set it to `archived`. |
@@ -66,8 +67,12 @@ Leave these alone even if they look fixable:
 
 ## Questions for the owner
 
-_None yet._
+See [D9](../../owner-decisions-and-actions.md) for pending waitlist policies. FIFO is proposed only.
 
 ## Log
+
+- 2026-12-14: [API #484](https://github.com/FORHU/fox-passport-republic-api/issues/484#issuecomment-7687044549) did not reproduce on isolated staging 273daf3. The 39 checks covered uploads, rejection cases, stored WebP and venue association. No code change.
+
+- 2026-12-14: [Web #557](https://github.com/FORHU/fox-passport-republic-app/issues/557#issuecomment-7686933974) passed four public checks on dev. No change needed. Web #531 passed 13 local tests and remains pending live verification.
 
 - 2026-12-13: Task created by the owner (via Claude Code) and assigned to Codex.
