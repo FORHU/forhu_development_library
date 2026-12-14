@@ -1,7 +1,7 @@
 ---
 title: FoxPassport full-system audit — coverage matrix
 status: in progress
-updated: 2026-12-12
+updated: 2026-12-14
 created_by: rmValdez
 updated_by: [rmValdez]
 ---
@@ -133,3 +133,19 @@ Some results were reached by **changing dates directly in the isolated test data
 
 Only the booking row was moved, not its event, so these runs show what the door does **inside** the window. They do not prove the window itself. That logic (`assertDoorOpen`) has one existing HTTP test for "too early" (`booking.door-personal-code.http.spec.ts`) and none for "event is over". A live check of both edges, without moving any dates, is in the next round.
 
+
+## 6. Final release-validation pass (2026-12-14)
+
+Environment: rebuilt on DESKTOP-RSF6OLI. API `staging` `089cff1` (= `main`), web `staging` `dbf4d1f0`, database `foxpassport_e2e` freshly migrated and seeded, plus `pnpm seed:organizers` for task 6. Evidence level **API** throughout (direct calls with database checks); no browser pass this round. Scripts: scratchpad `e2e/t1a`–`t7.mjs` (not kept in the library). No dates were moved in the database: Jazz Night (organizer scenario) is seeded as happening now.
+
+| # | Workflow | Result | Evidence and notes |
+|---|---|---|---|
+| 1 | Package lifecycle | **PASS** | Citizen can't create; submit refused until every required Supplier accepts (`SUPPLIERS_NOT_READY`); decline needs a reason; another Supplier can't answer; declined line must be removed by the Event Foxer; admin approves only a submitted package (#718); browse shows it; Citizen booking persisted with three line transactions; a same-day venue clash refused. Listings that accepted this Event Foxer before are accepted automatically (by design). |
+| 2 | Supplier withdrawal | **PASS** (access); behaviour recorded | Only the line's Supplier can leave, with a reason, once; the package returns to draft and leaves browse; new bookings refused; Event Foxer notified. Existing booking untouched and the Citizen not told (DEC-006, api#725). |
+| 3 | Admin moderation | **PASS** / identity decision **PARTIAL** | Package reject needs a reason; Secretary approves and rejects packages and listings; all `moderation.*` audited; #735 document rule holds (files in the private bucket); Secretary refused role applications and identity review. Admin identity decision not exercised (no record in seed). Gap: role-application and identity decisions unaudited (api#744). |
+| 4 | Account settings and profile (Citizen, Service Foxer) | **PASS** | Edit persists; `systemRole`/`email`/`coins` refused (400); bio limit; username taken refused; wrong current password and mismatch refused; commission 403 for Citizen, 200 for Event Foxer. |
+| 5 | Create and edit Venue, Service, Gear; no self-approval | **FAIL (Gear)** / PASS (Venue, Service) | Venue: `status: available` kept `pending` on create and edit. Service: created `pending`; edit to `available` 403 `INVALID_STATUS_TRANSITION`. **Gear: created and edited straight to `available`, public in the gear list, no moderation record** (`asset.service.ts` has no status rule). Other owners refused (403). |
+| 6 | Event Coordinator appointment and check-in | **PASS** | Only approved Event Coordinators can be appointed or accept (Provider + specialty + approved clearance); invited-but-not-accepted refused at the door; accepted coordinator checks in; removed coordinator refused; Check-in Helper works; Citizen, other Event Foxer, unteamed Organizer and guest refused. Venue-team staff may check in on the event's day (Ben, by design). |
+| 7 | Rate limiting, production mode (port 6014, `foxpassport_e2e`, throwaway secret) | **PASS** | Global 1,000/15 min per IP (429 at the 1,000th); sign-in: Better Auth 3 per 10 s per IP (default, keyed on `X-Forwarded-For`), app limit 30 failures per account per 15 min (429 on the 31st, across IPs), `Retry-After` set. |
+
+**Tooling found broken (not product):** `pnpm seed:organizers` writes the password on `users` but sign-in reads `accounts`, so its cast can't sign in; its Organizers also predate the Event Coordinator rule (specialty and clearance), so Ben can't accept his invitation. Credential rows were added by hand in `foxpassport_e2e` for this run.
