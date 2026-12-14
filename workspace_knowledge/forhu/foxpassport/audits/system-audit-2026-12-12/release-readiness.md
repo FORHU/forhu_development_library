@@ -2,7 +2,7 @@
 title: FoxPassport release readiness
 created_by: rmValdez
 updated_by: rmValdez
-updated: 2026-12-13
+updated: 2026-12-14
 status: active
 ---
 
@@ -10,7 +10,7 @@ status: active
 
 The short list for release review. Scope is release stabilisation: security, money, core flows and data integrity. Everything else is in the post-release backlog at the end. The full detail stays in [findings.md](findings.md).
 
-**Verdict: not ready yet.** Every code fix in scope is merged, released to `main` and running on dev (2026-12-13). What's left is external: the private storage bucket (section 4, api#737), Stripe Connect payouts, and the owner's Facebook and Play Store checks.
+**Verdict: not ready yet.** Every code fix in scope is merged, released to `main` and running on dev (2026-12-13). The final validation pass (2026-12-14, section 6) found **one new release blocker**: a Gear Foxer can publish gear without admin approval. Also left, all external: the private storage bucket (section 4, api#737), Stripe Connect payouts, and the owner's Facebook and Play Store checks.
 
 ## 1. Merged into `staging` (owner-approved, 2026-12-12)
 
@@ -64,6 +64,14 @@ Owner-merged. Each was green in CI and in a full local suite before merging.
   - They have been removed from the local file. No rotation is needed.
   - PR #649 stops a repeat.
 
+## 3b. Release blocker found 2026-12-14 (final validation pass)
+
+| Finding | Evidence | Issue | Fix |
+|---|---|---|---|
+| **A Gear Foxer can publish gear without admin approval.** `POST /asset/create` or `PUT /asset/:id` with `status: "available"` saves it live; it shows in the public gear list with no moderation record. Venues and Services already refuse this. | Coverage matrix section 6, task 5 | Not filed yet (owner to approve) | Simplest: copy the Venue rule into `asset.service.ts` (new gear is `draft` or `pending`; an edit moves only between `draft` and `pending`). |
+
+All other release-critical workflows passed (coverage matrix section 6: package lifecycle, supplier withdrawal, admin moderation, profile, Venue and Service listings, Event Coordinator check-in, production rate limits).
+
 ## 4. Needs a person (external)
 
 | Item | Who | Issue |
@@ -75,6 +83,18 @@ Owner-merged. Each was green in CI and in a full local suite before merging.
 | Card payment in the app (`pk_test_` key; Android SDK licences) | Owner | mobile#650 |
 
 ## 5. Post-release backlog (not blocking)
+
+From the final validation pass (2026-12-14):
+
+- api#744: role-application and identity-verification decisions write no audit event.
+- Listing rejections (venue, service, gear) and role-application rejections accept no reason; only package rejection requires one (rule is only in a draft requirement).
+- Submit message says "Waiting on <name>" for a Supplier who already declined; it should say the line was declined and must be removed or replaced.
+- The admin package queue is cached 30 s and submit doesn't clear it, so the live refresh shows the old list for up to 30 s.
+- A Supplier leaving an approved package leaves existing bookings untouched and the Citizen uninformed (covered by DEC-006 / api#725).
+- Sign-in allows 3 tries per 10 s per IP (Better Auth default); many guests behind one venue Wi-Fi could hit it. Revisit if door sign-ins are reported failing.
+- Test tooling: `pnpm seed:organizers` cast can't sign in (password on `users`, not `accounts`) and its Organizers aren't Event Coordinators under the current rule.
+
+Earlier:
 
 - api#724: pending-deletion state (deferred).
 - api#725: supplier replacement (deferred).

@@ -1,9 +1,9 @@
 ---
 title: Fix Sync Account error handling and safe user merge (app#531)
 status: active
-updated: 2026-12-10
+updated: 2026-12-14
 created_by: rmValdez
-updated_by: []
+updated_by: [rmValdez]
 owner: rmValdez
 ---
 
@@ -11,6 +11,7 @@ owner: rmValdez
 
 ## Status and resume point
 
+- **Handover (2026-12-14, owner):** Antigravity isn't used any more; the remaining live check on dev moves to **Codex (ChatGPT)**, item 11 in [codex-issue-fixes](../../../../tasks/rmValdez/codex-issue-fixes.md).
 - **State:** merged to `staging` (PR [app#532](https://github.com/FORHU/fox-passport-republic-app/pull/532) merged `2026-12-10T07:41:18Z`, CI `Lint, Build & Test` passed; issue `app#531` closed / `Dev - Done`; kept `active` pending `/checkpoint` and live verification after next `staging` → `main` deploy to `dev.foxpassport.com`)
 - **Done so far:**
   - Re-verified historical investigation [As3l/sync-account-error.md](../As3l/sync-account-error.md) against `origin/staging` (2026-12-10): confirmed API side is already fixed (`api#158` / PR `api#414`), while web error handling and safe user merge remain outstanding. Preserved `As3l`'s Nov 4 record (`status: verified-fix-required`) and added the December 10 verification section.
