@@ -1,6 +1,6 @@
 ---
 title: Private document storage — infrastructure verification checklist
-status: deferred
+status: in progress
 created: 2026-12-12
 updated: 2026-12-14
 created_by: rmValdez
@@ -14,28 +14,22 @@ updated_by: [rmValdez]
 
 **Rules for this check:** read-only. Don't change any setting, bucket policy or object. Don't download or open any document. Report counts and settings only, never file names or contents. If any identity document turns out to be publicly readable, **stop and escalate it as a security incident** (step 5) before anything else.
 
-## DEFERRED (owner, 2026-12-14): nothing for Clyde to do
+## CURRENT (owner, 2026-12-14, latest): one bucket, documents restored
 
-The owner deferred the private storage initiative: "Private storage initiative deferred. Existing storage infrastructure retained. Proposed dedicated and shared-bucket protection implementations are not proceeding at this time. Existing compatibility and security risks remain subject to review."
+Owner decision D10, revised: "Retain the existing AWS S3 bucket. The dedicated private bucket initiative is deferred. Align document storage with the existing infrastructure while preserving ownership, authorization, audit logging, and appropriate object-level access protection." This replaces the earlier "nothing for Clyde" hold.
 
-- **Clyde: hold everything below.** No bucket, no policy change, no new variable, no document count for now.
-- The sections below are kept for when the initiative resumes; they are not current instructions.
-- Still open: documents uploaded before 2026-10-01 are publicly reachable through their saved links. This is an **open security risk**, deferred, not resolved (register A6).
-- Current behaviour on dev (identity uploads off, admin application list failing) and the compatibility options: [storage task](../../repositories/fox-passport-republic-api/tasks/rmValdez/private-document-storage-security.md), register A7.
+**Code:** [api#771](https://github.com/FORHU/fox-passport-republic-api/pull/771), revised to the minimum. The only behaviour change: `AWS_S3_PRIVATE_BUCKET` may now name the media bucket. Keys (`users/<id>/private/`), authorization, 5-minute links and audit are unchanged. The runtime probe from the first version was removed: the bucket policy is what protects the documents.
 
-## (Deferred) For Clyde: what was left (2026-12-14)
+**For Clyde, in this order** (proposed; needs the owner's go-ahead before anything is applied):
 
-No new bucket. Three things, in any order (until all three are done, document uploads and links on dev fail closed, so nothing is exposed):
+1. **Bucket policy first.** Add the Deny statement below to the media bucket's policy, with the API's **instance role ARN** (not a session ARN). Public media paths are untouched.
+2. **Check it** (read-only, no document opened): anonymous `HEAD` of one existing object under `users/*/private/`, by S3 URL and by CDN URL → 403; a public listing photo → 200.
+3. **Only then set the variable:** GitHub variable `AWS_S3_PRIVATE_BUCKET` (environment `staging`) = the same value as `AWS_S3_BUCKET`. Setting it before step 1 would store new identity documents in a publicly served prefix: the code no longer checks this itself.
+4. Optional, read-only: count the identity documents uploaded **before 2026-10-01** (stored as ordinary media under `users/<id>/uploads/`, `isPrivate` false). The Deny doesn't cover them; moving them stays deferred (register A6).
 
-1. Set the GitHub variable `AWS_S3_PRIVATE_BUCKET` (environment `staging`) to the same value as `AWS_S3_BUCKET`.
-2. Add the Deny statement below to the media bucket's policy, with the API's **instance role ARN** (not a session ARN). Public media paths are untouched.
-3. Count, read-only, the identity documents uploaded **before 2026-10-01**. They were stored as ordinary media (`users/<id>/uploads/…`, public link saved, `isPrivate` false) and never moved, so the Deny doesn't cover them. Report counts only; moving them waits for the owner's approval (register A6, details on api#737).
+**Compatibility with the real setup:** the API signs its links with the instance role, so `aws:PrincipalArn` matches and its links keep working. CloudFront (OAC as the `cloudfront.amazonaws.com` service, or an OAI user) never matches the role, so the CDN is denied for the private prefix only.
 
-**Compatibility with the real setup:** the API signs its links with the instance role, so `aws:PrincipalArn` matches and its links keep working. CloudFront (OAC as the `cloudfront.amazonaws.com` service, or an OAI user) never matches the role, so the CDN is denied for the private prefix only. The API needs `s3:PutObject` on `users/_storage-check/private/probe.txt`, which it already has. Once the D10 code is deployed, it reads that probe without a signature over S3 and the CDN, and refuses all document handling unless both answer 4xx.
-
-**Check after applying:** anonymous `HEAD` of `users/_storage-check/private/probe.txt` by S3 URL and by CDN URL → 403; a public listing photo → 200. Then Claude Code runs the verification table below on dev, after the owner releases to `main`.
-
-**Already verified on an isolated copy (2026-12-14):** the D10 branch against a local MinIO that enforces bucket policies, with documents in the media bucket. With the bucket readable by anyone, a Foxer application with all five documents was refused, and no object or application was stored. With the Deny in place, every row of the verification table passed, including link expiry: a link 334 s old was refused (403). The CDN rows can only be checked on dev (no CDN locally).
+**Verified on an isolated copy (2026-12-14):** documents in the media bucket on a local MinIO that enforces bucket policies, with the Deny in place: every row of the verification table below passed, including link expiry. The CDN rows can only be checked on dev.
 
 ## Revised design (owner decision D10, 2026-12-14)
 
@@ -57,7 +51,7 @@ No new bucket. Three things, in any order (until all three are done, document up
 1. **The code refuses to use the media bucket for documents.** `readPrivateBucketEnv` throws when `AWS_S3_PRIVATE_BUCKET` equals `AWS_S3_BUCKET`, and dev starts with `ALLOW_MISSING_PRIVATE_BUCKET=true` and no private bucket, so **identity-document uploads are switched off on dev today** (they fail closed).
 2. **Tying a document to a `user_id` doesn't stop direct reads.** The media bucket is served publicly (CDN, and in local setups an anonymous-read policy). Anyone holding a document's object URL could read it without going through the API. Documents uploaded before api#700 already sit at this same prefix in this bucket (when no private bucket was set, which is the case on dev); their rows hold only the key, but the route removed by api#700 could mint a CDN link for any key.
 
-**Smallest changes (owner-approved 2026-12-14; code PR opened [api#771](https://github.com/FORHU/fox-passport-republic-api/pull/771), which keeps `ALLOW_MISSING_PRIVATE_BUCKET` in the dev deploy until the variable is set, and checks the prefix at runtime instead of trusting the setting):**
+**Smallest changes (owner-approved 2026-12-14; code PR [api#771](https://github.com/FORHU/fox-passport-republic-api/pull/771), which keeps `ALLOW_MISSING_PRIVATE_BUCKET` in the dev deploy until the variable is set; the policy, not the code, protects the prefix):**
 
 - **Code (one small API PR):** accept `AWS_S3_PRIVATE_BUCKET` set to the media bucket's name (keep the production refusal when it's unset); remove `ALLOW_MISSING_PRIVATE_BUCKET=true` from the dev deploy; update the two env tests. No change to keys, authorization, links or audit.
 - **Configuration (Clyde, or whoever has AWS access):**

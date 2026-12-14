@@ -10,16 +10,17 @@ status: active
 
 The short list for release review. Scope is release stabilisation: security, money, core flows and data integrity. Everything else is in the post-release backlog at the end. The full detail stays in [findings.md](findings.md).
 
-**Verdict (2026-12-14, after the owner deferred the storage initiative): `staging` 6f2299a8 is ready to release for every flow except identity documents, which are temporarily unavailable and stay that way after the release.** Releasing doesn't make them worse, because #700 has been on `main` since 2026-12-13. The release still needs the owner's authorization and, after it, smoke tests on dev.
+**Verdict (2026-12-14, latest: owner chose one bucket and restored identity flows): `staging` is ready to release for every flow except identity documents. Those are restored in code by two PRs waiting for review, and need one bucket-policy change before they're switched on.** Releasing `staging` alone doesn't make identity flows worse, because #700 has been on `main` since 2026-12-13.
 
 | Category | Items |
 |---|---|
 | **Engineering fixes verified on `staging` 6f2299a8** (merged, not deployed) | Gear approval (#745/#746), role and identity decision audit (#744/#757), favourite race (#759/#762), admin queue refresh (#749/#764), decline message (#748/#765), coordinator test data (#747/#763). All five checks pass: 4,492 tests, 0 failed |
 | **Available for release** (verified on isolated `staging`) | Sign-in and permissions, Event Coordinator eligibility for existing coordinators, gear creation and approval, package submission and supplier answers, the admin package queue, favourites, booking and payment regression tests, public media upload and URLs |
-| **Temporarily unavailable** (already on dev, unchanged by this release) | New Foxer applications, identity verification, private document uploads (so no new Event Coordinators), and the admin Foxer application list once any application has a stored document (tracker F15). Options C1–C3 wait on the owner (register A7, [storage task](../../repositories/fox-passport-republic-api/tasks/rmValdez/private-document-storage-security.md)) |
-| **Deferred improvements** | Private storage initiative (api#737; [api#771](https://github.com/FORHU/fox-passport-republic-api/pull/771) draft, not to be merged); legacy document move (A6); DEC-006 supplier replacement; D1–D9 |
-| **Unresolved security risks** | Identity documents uploaded before 2026-10-01 are publicly reachable through their saved links (A6, deferred). Documents from 2026-10-01 until #700 sit under `users/<id>/private/` in the media bucket; their keys are random and never returned to clients, but no policy protects that prefix |
-| **Release blockers** | None in code. The owner's release authorization; the owner's decision on whether to release with identity flows unavailable (A7); then the dev smoke tests |
+| **Restored, PRs ready for review** (verified locally on MinIO, not on AWS) | New Foxer applications, identity verification, supporting-document uploads (so new Event Coordinators again), admin application and identity lists, opening documents, approve and reject: [api#771](https://github.com/FORHU/fox-passport-republic-api/pull/771) (one bucket) and [app#566](https://github.com/FORHU/fox-passport-republic-app/pull/566) (expired 5-minute links refreshed in open reviews). 18/18 MinIO checks, link expiry (311 s → 403), approve and reject audited |
+| **Temporarily unavailable on dev until applied** | The flows above, until api#771 and app#566 are merged and released **and** Clyde applies the bucket policy, then sets `AWS_S3_PRIVATE_BUCKET` (in that order; [infra checklist](infra-checklist-private-storage.md)) |
+| **Deferred improvements** | Dedicated private bucket; legacy document move (A6); C1/C2 (api#773/#774, on hold); DEC-006 supplier replacement; D1–D9 |
+| **Unresolved security risks** | Identity documents uploaded before 2026-10-01 are publicly reachable through their saved links (A6, deferred). Documents from 2026-10-01 until #700 sit under `users/<id>/private/` in the media bucket; their keys are random and never returned to clients, but **no policy protects that prefix until Clyde's Deny is applied**. Random addresses are not access control. S3 and CDN denial is verified only on MinIO so far |
+| **Release blockers** | None in code for `staging`. For identity flows: owner review and merge of api#771 and app#566, the owner's go-ahead for the bucket policy, Clyde applying it (policy, check, then variable), the release, then the dev checks of S3 and CDN denial |
 
 ## 1. Merged into `staging` (owner-approved, 2026-12-12)
 
@@ -85,7 +86,7 @@ All other release-critical workflows passed (coverage matrix section 6: package 
 
 | Item | Who | Issue |
 |---|---|---|
-| ~~Private document storage (api#737)~~ **Deferred by the owner 2026-12-14**: no storage work from Clyde. Identity flows stay unavailable on dev (tracker F15, register A7) | — | api#737 (deferred) |
+| Private document storage (api#737): **one bucket** (owner, D10 revised 2026-12-14). Code ready for review (api#771, app#566); Clyde applies the bucket policy, then the variable (register A2) | Owner, Clyde | api#737 (in progress) |
 | Stripe Connect payouts, live end to end | Needs Connect sandbox onboarding | api#738 |
 | Real Facebook sign-in | Owner | mobile#44 |
 | Play internal testers; Joel's signing key and backup; devrm PC cleanup | Owner, Joel | mobile#518 |
