@@ -1,6 +1,6 @@
 ---
 title: Private document storage security
-status: deferred
+status: in progress
 updated: 2026-12-14
 created_by: rmValdez
 updated_by: [rmValdez]
@@ -10,6 +10,18 @@ owner: rmValdez
 # Private document storage security
 
 ## Status and resume point
+
+- **CURRENT (owner, D10 revised again, 2026-12-14, latest):** "Retain the existing AWS S3 bucket. The dedicated private bucket initiative is deferred. Align document storage with the existing infrastructure while preserving ownership, authorization, audit logging, and appropriate object-level access protection." A7 revised: restore the flows rather than suspend them. C1/C2 (api#773, api#774) superseded, on Backlog, code kept local; no C3.
+  - **Confirmed root cause:** api#700's `readPrivateBucketEnv` refuses `AWS_S3_PRIVATE_BUCKET` equal to `AWS_S3_BUCKET`, and dev runs with the variable unset (`ALLOW_MISSING_PRIVATE_BUCKET=true`), so every document operation fails closed and the admin application list fails when it tries to link a stored document.
+  - **Before #700:** with no private bucket set, documents went to the media bucket under `users/<id>/private/` (from 2026-10-01; before that as ordinary media under `users/<id>/uploads/`, A6). **After #700:** a separate bucket was required, and none exists.
+  - **Fix:** [api#771](https://github.com/FORHU/fox-passport-republic-api/pull/771), revised: drops the equality refusal only. Runtime probe removed (owner: no runtime probes; the policy protects). Same keys, authorization, 5-minute links, audit; production still refuses to start without the variable. Files: `src/config.ts`, `src/utils/private-bucket-env.ts`, `src/utils/s3.ts` (comments), `tests/private-bucket-env.spec.ts`.
+  - **Security trade-off (owner to confirm):** without the probe, nothing in code stops documents going to a publicly readable prefix if the variable is set before the bucket policy. Mitigation: the documented order (policy, check, then variable) in the [infra checklist](../../../../audits/system-audit-2026-12-12/infra-checklist-private-storage.md).
+  - **Infrastructure needed (owner go-ahead, then Clyde):** one Deny statement on the media bucket for `users/*/private/*` except the API role; then `AWS_S3_PRIVATE_BUCKET` = media bucket name on dev.
+- **Done 2026-12-14 (owner kept 5-minute links):**
+  - [api#771](https://github.com/FORHU/fox-passport-republic-api/pull/771) revised, merged with latest `staging` (`44383899`), pushed, **ready for review** (not merged). Checks: validate, validate:rbac, lint, build pass; tests 350 files, 4,496 passed, 0 failed.
+  - Local MinIO (bucket readable by anyone plus the Deny on `users/*/private/*`), isolated `foxpassport_e2e`, applicant `org.lea`: 18 of 18 checks pass. Foxer application 201 with 5 documents under the applicant's private prefix; identity verification 201; supporting upload 201 with no URL/key; all 8 documents 403 unsigned; public media 200; admin lists 200 with signed 300 s links that open; each link audited; applicant, other user and Admin Secretary 403; other user can't mint a link (404). Not AWS and no CDN.
+  - Admin web: [app#565](https://github.com/FORHU/fox-passport-republic-app/issues/565), PR [app#566](https://github.com/FORHU/fox-passport-republic-app/pull/566) (`fix/565-admin-document-links`, worktree `_wt-app-565`): expired links refreshed on demand (list fetched again when links are older than 4 minutes, before a review, preview or new tab opens); review state kept; no polling, no API change. Checks: validate, lint, type-check, test (277 files, 1,996), build pass.
+- **Very next action:** owner reviews api#771 and app#566; owner go-ahead for Clyde's policy step (A2); after release, verify the real S3 and CDN on dev.
 
 - **DEFERRED (owner decision D10, revised 2026-12-14):** "Private storage initiative deferred. Existing storage infrastructure retained. Proposed dedicated and shared-bucket protection implementations are not proceeding at this time. Existing compatibility and security risks remain subject to review." api#737 is deferred (comment posted, board Backlog; Clyde asked to hold). [api#771](https://github.com/FORHU/fox-passport-republic-api/pull/771) is deferred and must not be merged: converted to draft and kept open with its verification. Register A6 (documents uploaded before 2026-10-01) is deferred, and its exposure stays an **open security risk**.
 - **api#700 compatibility review (2026-12-14, Claude Code)**, on `staging` `6f2299a8` (same storage code as `main`), isolated database `foxpassport_e2e`, private bucket unset with `ALLOW_MISSING_PRIVATE_BUCKET=true` as on dev:
@@ -30,7 +42,7 @@ owner: rmValdez
     - **C2:** the three upload routes answer 503 with a plain message ("Foxer applications and ID verification are temporarily unavailable"), instead of a 400/500 that names a server setting.
     - **C3 (optional, web/mobile owners):** hide or disable the apply and verify buttons with the same notice.
     - **Not recommended:** pointing `AWS_S3_PRIVATE_BUCKET` at the media bucket. That would store new identity documents in the publicly served bucket with nothing protecting the prefix, now that the protection is deferred.
-- **Very next action:** owner decides on C1–C3 (register A7). Nothing else on this task until the initiative is resumed.
+- (Superseded) owner decides on C1–C3 (register A7).
 
 - **Update (2026-12-14, Claude Code): rescoped by owner decision D10.** The dedicated private bucket is **deferred**; documents stay in the existing media bucket under `users/<id>/private/`, protected by the API's ownership and role checks, audited 5-minute links, and one bucket-policy Deny for everyone but the API role. Review of api#700 on `staging` `273daf3`: keys, authorization, links and audit already meet D10. Two gaps: the code refuses the media bucket as the document bucket (so uploads are off on dev), and nothing yet blocks direct anonymous or CDN reads of the private prefix. Design, proposed code change, policy statement and checks: [infra checklist](../../../../audits/system-audit-2026-12-12/infra-checklist-private-storage.md).
   - **Implemented (owner approved 2026-12-14):** branch `fix/737-documents-in-media-bucket` (worktree `_wt-api-737`, from `staging` `6f2299a8`), PR [api#771](https://github.com/FORHU/fox-passport-republic-api/pull/771), refs api#737. `AWS_S3_PRIVATE_BUCKET` may name the media bucket. The removed refusal is replaced by a runtime check (`src/utils/private-prefix-check.ts`): before any document is stored or linked, the API writes a probe under `users/_storage-check/private/` and reads it unsigned over S3 and the CDN. Only a 4xx passes; anything else fails closed with a generic message. `ALLOW_MISSING_PRIVATE_BUCKET` stays in the dev deploy. Verified on the isolated MinIO (shared bucket):
