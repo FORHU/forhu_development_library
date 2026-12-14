@@ -3,7 +3,7 @@ title: Roles and how they work together
 status: active
 created: 2026-11-26
 created_by: rmValdez
-updated: 2026-12-11
+updated: 2026-12-14
 updated_by: [rmValdez]
 ---
 
@@ -134,7 +134,7 @@ flowchart LR
 3. **Checkout** with Stripe. The Stripe webhook confirms the booking (`confirmed`), or marks failures and refunds.
 4. Suppliers can still **decline a booked event** with a reason (a venue can also block the day). The Event Foxer then swaps or reschedules within a replacement deadline; conflicts are flagged.
 5. Citizens can propose **edits** (guests, dates) and Event Foxers can propose **reschedules**; the other side approves.
-6. A full event offers a **waitlist** and an "Ask the Event Foxer" chat.
+6. A full event offers a **waitlist** and an "Ask the Event Foxer" chat. The [Citizen waitlist](deliverables/rmValdez/2026-12-14-citizen-waitlist/architecture.md) is partially implemented. Citizens can join, check membership or leave per package. Membership does not guarantee space, confirm a booking or charge anyone. The target journey adds availability notices and a time-limited claim before normal booking and payment. An expired claim releases capacity once for the next eligible Citizen.
 7. The event runs: `ongoing`, then `completed` (its status follows its bookings). Guests are **checked in** by the Owner, appointed Coordinators or Check-in Helpers. Each attended booking gets a **passport stamp**, which always names its venue.
 8. After the event: **payouts** to each Supplier and the Event Foxer's commission through Stripe Connect. Refunds and disputes are handled by admins.
 

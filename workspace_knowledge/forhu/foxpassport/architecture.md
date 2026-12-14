@@ -1,7 +1,7 @@
 ---
 title: FoxPassport Architecture & Stack
 status: active
-updated: 2026-12-12
+updated: 2026-12-14
 updated_by: [rmValdez, eyyannnn, Luwijiiiiiiii, As3l, Justieean]
 ---
 
@@ -65,6 +65,12 @@ Feature-specific designs and plans live in their own `deliverables/<github-usern
 
 | Deliverable | Date | Developer | Scope | Architecture & Roadmap |
 | :--- | :--- | :--- | :--- | :--- |
+| Booking confirmation notices | 2026-12-14 | rmValdez | api | [Architecture](repositories/fox-passport-republic-api/deliverables/rmValdez/2026-12-14-booking-confirmation-notices/architecture.md), [Checks](repositories/fox-passport-republic-api/deliverables/rmValdez/2026-12-14-booking-confirmation-notices/deliverables.md), [Flow](repositories/fox-passport-republic-api/deliverables/rmValdez/2026-12-14-booking-confirmation-notices/diagrams.md) |
+| Payout and follow input validation | 2026-12-14 | rmValdez | api | [Architecture](repositories/fox-passport-republic-api/deliverables/rmValdez/2026-12-14-payout-follow-validation/architecture.md), [Checks](repositories/fox-passport-republic-api/deliverables/rmValdez/2026-12-14-payout-follow-validation/deliverables.md), [Flow](repositories/fox-passport-republic-api/deliverables/rmValdez/2026-12-14-payout-follow-validation/diagrams.md) |
+| Venue upload verification | 2026-12-14 | rmValdez | api | [Architecture](repositories/fox-passport-republic-api/deliverables/rmValdez/2026-12-14-venue-upload-verification/architecture.md), [Checks](repositories/fox-passport-republic-api/deliverables/rmValdez/2026-12-14-venue-upload-verification/deliverables.md), [Flow](repositories/fox-passport-republic-api/deliverables/rmValdez/2026-12-14-venue-upload-verification/diagrams.md) |
+| Venue category filter | 2026-12-14 | rmValdez | app | [Architecture](repositories/fox-passport-republic-app/deliverables/rmValdez/2026-12-14-venue-category-filter/architecture.md), [Checks](repositories/fox-passport-republic-app/deliverables/rmValdez/2026-12-14-venue-category-filter/deliverables.md), [Flow](repositories/fox-passport-republic-app/deliverables/rmValdez/2026-12-14-venue-category-filter/diagrams.md) |
+| Citizen waitlist | 2026-12-14 | rmValdez | API, Web, Mobile | [Decision](deliverables/rmValdez/2026-12-14-citizen-waitlist/architecture.md), [Dependencies](deliverables/rmValdez/2026-12-14-citizen-waitlist/deliverables.md), [Journey](deliverables/rmValdez/2026-12-14-citizen-waitlist/diagrams.md) |
+| Item payout refunds (api#702) | 2026-12-14 | rmValdez | api | [Architecture](repositories/fox-passport-republic-api/deliverables/rmValdez/2026-12-14-item-payout-refunds/architecture.md), [Delivery plan](repositories/fox-passport-republic-api/deliverables/rmValdez/2026-12-14-item-payout-refunds/deliverables.md), [Diagrams](repositories/fox-passport-republic-api/deliverables/rmValdez/2026-12-14-item-payout-refunds/diagrams.md) |
 | Private document storage security (api#679) | 2026-12-12 | rmValdez | api | [architecture.md](repositories/fox-passport-republic-api/deliverables/rmValdez/2026-12-12-private-document-storage-security/architecture.md), [deliverables.md](repositories/fox-passport-republic-api/deliverables/rmValdez/2026-12-12-private-document-storage-security/deliverables.md), [diagrams.md](repositories/fox-passport-republic-api/deliverables/rmValdez/2026-12-12-private-document-storage-security/diagrams.md) |
 | FoxPassport local QA and security audit (in progress) | 2026-12-11 | rmValdez | app, api | [architecture.md](deliverables/rmValdez/2026-12-11-foxpassport-qa-audit/architecture.md), [deliverables.md](deliverables/rmValdez/2026-12-11-foxpassport-qa-audit/deliverables.md), [diagrams.md](deliverables/rmValdez/2026-12-11-foxpassport-qa-audit/diagrams.md) |
 | Night out redesign on mobile (mobile#597, 22 milestones) | 2026-12-10 | Justieean | mobile | [architecture.md](repositories/fox-passport-republic-mobile/deliverables/Justieean/2026-12-10-night-out-redesign/architecture.md), [deliverables.md](repositories/fox-passport-republic-mobile/deliverables/Justieean/2026-12-10-night-out-redesign/deliverables.md), [diagrams.md](repositories/fox-passport-republic-mobile/deliverables/Justieean/2026-12-10-night-out-redesign/diagrams.md) |
