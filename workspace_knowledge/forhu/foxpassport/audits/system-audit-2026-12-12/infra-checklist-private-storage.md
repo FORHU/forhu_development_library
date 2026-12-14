@@ -1,6 +1,6 @@
 ---
 title: Private document storage — infrastructure verification checklist
-status: waiting on owner approval and infrastructure administrator
+status: deferred
 created: 2026-12-12
 updated: 2026-12-14
 created_by: rmValdez
@@ -14,7 +14,16 @@ updated_by: [rmValdez]
 
 **Rules for this check:** read-only. Don't change any setting, bucket policy or object. Don't download or open any document. Report counts and settings only, never file names or contents. If any identity document turns out to be publicly readable, **stop and escalate it as a security incident** (step 5) before anything else.
 
-## For Clyde: what's left (2026-12-14, owner-approved)
+## DEFERRED (owner, 2026-12-14): nothing for Clyde to do
+
+The owner deferred the private storage initiative: "Private storage initiative deferred. Existing storage infrastructure retained. Proposed dedicated and shared-bucket protection implementations are not proceeding at this time. Existing compatibility and security risks remain subject to review."
+
+- **Clyde: hold everything below.** No bucket, no policy change, no new variable, no document count for now.
+- The sections below are kept for when the initiative resumes; they are not current instructions.
+- Still open: documents uploaded before 2026-10-01 are publicly reachable through their saved links. This is an **open security risk**, deferred, not resolved (register A6).
+- Current behaviour on dev (identity uploads off, admin application list failing) and the compatibility options: [storage task](../../repositories/fox-passport-republic-api/tasks/rmValdez/private-document-storage-security.md), register A7.
+
+## (Deferred) For Clyde: what was left (2026-12-14)
 
 No new bucket. Three things, in any order (until all three are done, document uploads and links on dev fail closed, so nothing is exposed):
 
