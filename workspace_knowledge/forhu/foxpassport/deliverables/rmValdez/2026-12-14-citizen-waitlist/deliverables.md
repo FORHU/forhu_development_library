@@ -3,12 +3,12 @@ title: Citizen waitlist — deliverables
 status: active
 updated: 2026-12-14
 created_by: rmValdez
-updated_by: []
+updated_by: [rmValdez]
 ---
 
 ## Phase 1
 
-[Web #552](https://github.com/FORHU/fox-passport-republic-app/issues/552) can ship independently when per-template join, leave, membership, account isolation, duplicate submission prevention, loading, empty, success and error handling pass. No new endpoints or booking changes. Require local tests, CI and owner review. Keep the full feature partially implemented until cross-platform verification passes.
+[Web #552](https://github.com/FORHU/fox-passport-republic-app/issues/552) can ship independently when per-template join, leave, membership, account isolation, duplicate submission prevention, loading, empty, success and error handling pass. Its issue description now records this approved scope and links the follow-ups. No new endpoints or booking changes. Require local tests, CI and owner review. Keep the full feature partially implemented until cross-platform verification passes.
 
 ## Approved follow-ups
 
