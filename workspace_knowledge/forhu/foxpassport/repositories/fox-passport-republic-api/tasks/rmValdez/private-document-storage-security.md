@@ -1,7 +1,7 @@
 ---
 title: Private document storage security
 status: in progress
-updated: 2026-12-13
+updated: 2026-12-14
 created_by: rmValdez
 updated_by: [rmValdez]
 owner: rmValdez
@@ -10,6 +10,9 @@ owner: rmValdez
 # Private document storage security
 
 ## Status and resume point
+
+- **Update (2026-12-14, Claude Code): rescoped by owner decision D10.** The dedicated private bucket is **deferred**; documents stay in the existing media bucket under `users/<id>/private/`, protected by the API's ownership and role checks, audited 5-minute links, and one bucket-policy Deny for everyone but the API role. Review of api#700 on `staging` `273daf3`: keys, authorization, links and audit already meet D10. Two gaps: the code refuses the media bucket as the document bucket (so uploads are off on dev), and nothing yet blocks direct anonymous or CDN reads of the private prefix. Design, proposed code change, policy statement and checks: [infra checklist](../../../../audits/system-audit-2026-12-12/infra-checklist-private-storage.md).
+  - **Very next action:** the owner approves the small API change (accept the media bucket's name in `AWS_S3_PRIVATE_BUCKET`, drop `ALLOW_MISSING_PRIVATE_BUCKET` from the dev deploy, update two env tests). Then Clyde adds the Deny statement and sets the dev variable, and Claude Code runs the read-only verification on dev. api#737 is rescoped to this. The older bullets below are history.
 
 - **Update (2026-12-13, Claude Code):** PR #700 is merged into `staging` (`4fe3e524`) and released to `main` in #740. Before merging, `staging` was merged into the branch (`9643141c`): one conflict in `src/modules/s3/s3.controller.ts`, resolved by keeping the removal of the open `getGetUrl` route; full suite 4,453 passed, CI green. Issue #679 is closed.
   - Dev has no private bucket, so the strict startup check stopped the dev API (502, api#741). #742 / #743 let the dev deploy start while `AWS_S3_PRIVATE_BUCKET` is unset; confidential uploads and links fail closed there.

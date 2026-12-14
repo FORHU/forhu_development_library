@@ -1,7 +1,7 @@
 ---
 title: FoxPassport release readiness
 created_by: rmValdez
-updated_by: rmValdez
+updated_by: [rmValdez]
 updated: 2026-12-14
 status: active
 ---
@@ -10,7 +10,7 @@ status: active
 
 The short list for release review. Scope is release stabilisation: security, money, core flows and data integrity. Everything else is in the post-release backlog at the end. The full detail stays in [findings.md](findings.md).
 
-**Verdict: not ready yet.** Every code fix in scope is merged, released to `main` and running on dev (2026-12-13). The final validation pass (2026-12-14, section 6) found one new release blocker (gear self-approval, api#745), **fixed and merged into `staging` 2026-12-14** (api#746; not yet on `main`/dev). Left, all external: the private storage bucket (section 4, api#737), Stripe Connect payouts, and the owner's Facebook and Play Store checks.
+**Verdict: not ready yet.** Every code fix in scope is merged, released to `main` and running on dev (2026-12-13). The final validation pass (2026-12-14, section 6) found one new release blocker (gear self-approval, api#745), **fixed and merged into `staging` 2026-12-14** (api#746; not yet on `main`/dev). Five follow-up fix PRs (api#757, #762, #763, #764, #765) passed CI and review and wait for the owner to merge. **Identity-document storage was redirected by owner decision D10 (2026-12-14): the dedicated private bucket is deferred, and documents stay in the existing bucket.** That still needs one small API change (proposed) and one bucket-policy Deny plus a dev variable (Clyde), then an anonymous-read check. Until then identity-document uploads are off on dev and the security audit is not fully verified. Also left, external: Stripe Connect payouts, and the owner's Facebook and Play Store checks. Release needs: the PRs merged, combined verification on the merged `staging`, the D10 storage checks passed, then the owner's release to `main`.
 
 ## 1. Merged into `staging` (owner-approved, 2026-12-12)
 
@@ -76,7 +76,7 @@ All other release-critical workflows passed (coverage matrix section 6: package 
 
 | Item | Who | Issue |
 |---|---|---|
-| **Create the dev private bucket and set `AWS_S3_PRIVATE_BUCKET`** (identity-document uploads are off on dev until then); is the deployed storage bucket public, and are existing identity documents in it? ([checklist](infra-checklist-private-storage.md)) | Infra admin (Clyde) | api#737 |
+| **Revised by D10 (2026-12-14), no new bucket:** the owner approves the small API change; then add the `users/*/private/*` Deny to the media bucket policy and set the dev variable `AWS_S3_PRIVATE_BUCKET` to the media bucket's name; then confirm anonymous reads of a private object return 403 (identity-document uploads are off on dev until then) ([checklist](infra-checklist-private-storage.md)) | Owner (code approval), infra admin (Clyde) | api#737 (rescoped) |
 | Stripe Connect payouts, live end to end | Needs Connect sandbox onboarding | api#738 |
 | Real Facebook sign-in | Owner | mobile#44 |
 | Play internal testers; Joel's signing key and backup; devrm PC cleanup | Owner, Joel | mobile#518 |
