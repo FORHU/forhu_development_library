@@ -14,6 +14,20 @@ updated_by: [rmValdez]
 
 **Rules for this check:** read-only. Don't change any setting, bucket policy or object. Don't download or open any document. Report counts and settings only, never file names or contents. If any identity document turns out to be publicly readable, **stop and escalate it as a security incident** (step 5) before anything else.
 
+## For Clyde: what's left (2026-12-14, owner-approved)
+
+No new bucket. Three things, in any order (until all three are done, document uploads and links on dev fail closed, so nothing is exposed):
+
+1. Set the GitHub variable `AWS_S3_PRIVATE_BUCKET` (environment `staging`) to the same value as `AWS_S3_BUCKET`.
+2. Add the Deny statement below to the media bucket's policy, with the API's **instance role ARN** (not a session ARN). Public media paths are untouched.
+3. Count, read-only, the identity documents uploaded **before 2026-10-01**. They were stored as ordinary media (`users/<id>/uploads/…`, public link saved, `isPrivate` false) and never moved, so the Deny doesn't cover them. Report counts only; moving them waits for the owner's approval (register A6, details on api#737).
+
+**Compatibility with the real setup:** the API signs its links with the instance role, so `aws:PrincipalArn` matches and its links keep working. CloudFront (OAC as the `cloudfront.amazonaws.com` service, or an OAI user) never matches the role, so the CDN is denied for the private prefix only. The API needs `s3:PutObject` on `users/_storage-check/private/probe.txt`, which it already has. Once the D10 code is deployed, it reads that probe without a signature over S3 and the CDN, and refuses all document handling unless both answer 4xx.
+
+**Check after applying:** anonymous `HEAD` of `users/_storage-check/private/probe.txt` by S3 URL and by CDN URL → 403; a public listing photo → 200. Then Claude Code runs the verification table below on dev, after the owner releases to `main`.
+
+**Already verified on an isolated copy (2026-12-14):** the D10 branch against a local MinIO that enforces bucket policies, with documents in the media bucket. With the bucket readable by anyone, a Foxer application with all five documents was refused, and no object or application was stored. With the Deny in place, every row of the verification table passed, including link expiry: a link 334 s old was refused (403). The CDN rows can only be checked on dev (no CDN locally).
+
 ## Revised design (owner decision D10, 2026-12-14)
 
 **The dedicated private bucket is deferred.** Identity documents stay in the existing media bucket. The 2026-12-12 design below is kept for history; where they differ, this section wins. Section 2 (the private bucket itself) is not needed for this release.
@@ -34,7 +48,7 @@ updated_by: [rmValdez]
 1. **The code refuses to use the media bucket for documents.** `readPrivateBucketEnv` throws when `AWS_S3_PRIVATE_BUCKET` equals `AWS_S3_BUCKET`, and dev starts with `ALLOW_MISSING_PRIVATE_BUCKET=true` and no private bucket, so **identity-document uploads are switched off on dev today** (they fail closed).
 2. **Tying a document to a `user_id` doesn't stop direct reads.** The media bucket is served publicly (CDN, and in local setups an anonymous-read policy). Anyone holding a document's object URL could read it without going through the API. Documents uploaded before api#700 already sit at this same prefix in this bucket (when no private bucket was set, which is the case on dev); their rows hold only the key, but the route removed by api#700 could mint a CDN link for any key.
 
-**Smallest changes (proposed, not started; need owner approval):**
+**Smallest changes (owner-approved 2026-12-14; code PR opened [api#771](https://github.com/FORHU/fox-passport-republic-api/pull/771), which keeps `ALLOW_MISSING_PRIVATE_BUCKET` in the dev deploy until the variable is set, and checks the prefix at runtime instead of trusting the setting):**
 
 - **Code (one small API PR):** accept `AWS_S3_PRIVATE_BUCKET` set to the media bucket's name (keep the production refusal when it's unset); remove `ALLOW_MISSING_PRIVATE_BUCKET=true` from the dev deploy; update the two env tests. No change to keys, authorization, links or audit.
 - **Configuration (Clyde, or whoever has AWS access):**
