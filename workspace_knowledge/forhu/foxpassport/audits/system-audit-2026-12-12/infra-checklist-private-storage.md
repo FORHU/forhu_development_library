@@ -1,8 +1,8 @@
 ---
 title: Private document storage — infrastructure verification checklist
-status: waiting on infrastructure administrator
+status: waiting on owner approval and infrastructure administrator
 created: 2026-12-12
-updated: 2026-12-12
+updated: 2026-12-14
 created_by: rmValdez
 updated_by: [rmValdez]
 ---
@@ -13,6 +13,59 @@ updated_by: [rmValdez]
 **Why:** api#679 / PR #700 moves identity documents to a private bucket in **code**. Nobody has yet confirmed what the **deployed** environments use, or where documents uploaded before the fix are stored. The code fix does not move documents already uploaded.
 
 **Rules for this check:** read-only. Don't change any setting, bucket policy or object. Don't download or open any document. Report counts and settings only, never file names or contents. If any identity document turns out to be publicly readable, **stop and escalate it as a security incident** (step 5) before anything else.
+
+## Revised design (owner decision D10, 2026-12-14)
+
+**The dedicated private bucket is deferred.** Identity documents stay in the existing media bucket. The 2026-12-12 design below is kept for history; where they differ, this section wins. Section 2 (the private bucket itself) is not needed for this release.
+
+**What api#700 (merged, on `main` since 2026-12-13) already does** (reviewed on `staging` 273daf3):
+
+| Requirement | Status in code |
+|---|---|
+| Document tied to its owner | The API writes it to `users/<session user id>/private/<random id>` and records `isPrivate`, `storageKey` and `userId` on the File row. The key comes from the session, never from the request |
+| Clients can't reach the key | The key is removed from every response. Client uploads can only register keys under `users/<own id>/uploads/`; the old route that minted a CDN link for any key is gone (a request for another user's private key returns 404) |
+| Only authorized admins read documents | Role-application and identity-review endpoints need a session plus the role-request or user-management permission; only those responses carry links |
+| Short-lived links | Presigned `GetObject`, 5 minutes, minted per request |
+| Audit | Every link issued is audited (file id and type); decisions are audited once api#757 merges |
+| Public media unaffected | Listing photos, avatars and post media keep using `users/<id>/uploads/` and the CDN |
+
+**Two gaps against D10:**
+
+1. **The code refuses to use the media bucket for documents.** `readPrivateBucketEnv` throws when `AWS_S3_PRIVATE_BUCKET` equals `AWS_S3_BUCKET`, and dev starts with `ALLOW_MISSING_PRIVATE_BUCKET=true` and no private bucket, so **identity-document uploads are switched off on dev today** (they fail closed).
+2. **Tying a document to a `user_id` doesn't stop direct reads.** The media bucket is served publicly (CDN, and in local setups an anonymous-read policy). Anyone holding a document's object URL could read it without going through the API. Documents uploaded before api#700 already sit at this same prefix in this bucket (when no private bucket was set, which is the case on dev); their rows hold only the key, but the route removed by api#700 could mint a CDN link for any key.
+
+**Smallest changes (proposed, not started; need owner approval):**
+
+- **Code (one small API PR):** accept `AWS_S3_PRIVATE_BUCKET` set to the media bucket's name (keep the production refusal when it's unset); remove `ALLOW_MISSING_PRIVATE_BUCKET=true` from the dev deploy; update the two env tests. No change to keys, authorization, links or audit.
+- **Configuration (Clyde, or whoever has AWS access):**
+  1. Set the dev GitHub variable `AWS_S3_PRIVATE_BUCKET` to the same value as `AWS_S3_BUCKET` (staging environment), and the same on production when it exists.
+  2. Add one statement to the media bucket's policy, so only the API's role can read the private prefix. It blocks anonymous S3 reads and CloudFront reads of that prefix, including any CDN link handed out by the old route, while the API's 5-minute links keep working:
+
+```json
+{
+  "Sid": "DenyPrivateDocumentsExceptApi",
+  "Effect": "Deny",
+  "Principal": "*",
+  "Action": "s3:GetObject",
+  "Resource": "arn:aws:s3:::<media bucket>/users/*/private/*",
+  "Condition": { "ArnNotEquals": { "aws:PrincipalArn": "<API instance role ARN>" } }
+}
+```
+
+  Add a break-glass admin role ARN to the condition list if someone must read documents from the console.
+
+**Verification once both are in place (on dev, read-only, no document opened):**
+
+| Check | Expected |
+|---|---|
+| Anonymous `HEAD` of one existing private object, by S3 URL and by CDN URL | 403 |
+| Anonymous `HEAD` of a public listing photo | 200 |
+| Admin opens a Foxer application's documents in the admin app | Loads; link stops working after 5 minutes |
+| A Citizen or another applicant requests those documents | 403 or 404 |
+| A new Foxer application with all five documents | Accepted; object lands under `users/<id>/private/` |
+| Audit log | One entry per link issued |
+
+Until this passes, the security audit is **not fully verified**.
 
 ## Approved design (owner, 2026-12-12)
 
