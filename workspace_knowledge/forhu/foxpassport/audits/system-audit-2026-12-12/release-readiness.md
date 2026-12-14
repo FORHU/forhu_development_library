@@ -10,7 +10,7 @@ status: active
 
 The short list for release review. Scope is release stabilisation: security, money, core flows and data integrity. Everything else is in the post-release backlog at the end. The full detail stays in [findings.md](findings.md).
 
-**Verdict: not ready yet.** Every code fix in scope is merged, released to `main` and running on dev (2026-12-13). The final validation pass (2026-12-14, section 6) found **one new release blocker**: a Gear Foxer can publish gear without admin approval. Also left, all external: the private storage bucket (section 4, api#737), Stripe Connect payouts, and the owner's Facebook and Play Store checks.
+**Verdict: not ready yet.** Every code fix in scope is merged, released to `main` and running on dev (2026-12-13). The final validation pass (2026-12-14, section 6) found one new release blocker (gear self-approval, api#745), **fixed and merged into `staging` 2026-12-14** (api#746; not yet on `main`/dev). Left, all external: the private storage bucket (section 4, api#737), Stripe Connect payouts, and the owner's Facebook and Play Store checks.
 
 ## 1. Merged into `staging` (owner-approved, 2026-12-12)
 
@@ -68,7 +68,7 @@ Owner-merged. Each was green in CI and in a full local suite before merging.
 
 | Finding | Evidence | Issue | Fix |
 |---|---|---|---|
-| **A Gear Foxer can publish gear without admin approval.** `POST /asset/create` or `PUT /asset/:id` with `status: "available"` saves it live; it shows in the public gear list with no moderation record. Venues and Services already refuse this. | Coverage matrix section 6, task 5 | Not filed yet (owner to approve) | Simplest: copy the Venue rule into `asset.service.ts` (new gear is `draft` or `pending`; an edit moves only between `draft` and `pending`). |
+| **A Gear Foxer can publish gear without admin approval.** `POST /asset/create` or `PUT /asset/:id` with `status: "available"` saves it live; it shows in the public gear list with no moderation record. Venues and Services already refuse this. | Coverage matrix section 6, task 5 | [api#745](https://github.com/FORHU/fox-passport-republic-api/issues/745), closed | **Fixed** by [api#746](https://github.com/FORHU/fox-passport-republic-api/pull/746), merged into `staging` 2026-12-14: new gear is `draft` or `pending`; an owner can't move gear to live; approved gear still toggles among live states. |
 
 All other release-critical workflows passed (coverage matrix section 6: package lifecycle, supplier withdrawal, admin moderation, profile, Venue and Service listings, Event Coordinator check-in, production rate limits).
 
