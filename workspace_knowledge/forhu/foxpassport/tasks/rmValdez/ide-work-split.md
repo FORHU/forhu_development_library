@@ -1,7 +1,7 @@
 ---
 title: Work split between the two IDEs (Claude Code in VS Code, and Antigravity)
 status: active     # active while two IDEs work on FoxPassport at once
-updated: 2026-12-13
+updated: 2026-12-14
 created_by: rmValdez
 updated_by: [rmValdez]
 owner: rmValdez
@@ -11,6 +11,7 @@ owner: rmValdez
 
 ## Status and resume point
 
+- **Owner update (2026-12-14):** "we are not working on Antigravity": the second agent now is **Codex (ChatGPT)**, alongside Claude Code. Antigravity is not in use; its column below is kept for history. Its one open record, sync-account-error-handling (live check on dev only), moved to Codex on the owner's instruction (item 11 in codex-issue-fixes).
 - **State:** in effect (owner, 2026-12-10: "I want you to have separate tasks")
 - **Self-identification on `/resume` (any PC):**
   - Check your own agent identity on startup: if you are **Claude Code (running in VS Code or CLI)**, resume only the **Claude Code (VS Code)** column below; if you are **Antigravity (Google Antigravity IDE)**, resume only the **Antigravity** column below. State which column you own when reporting `/resume`.
