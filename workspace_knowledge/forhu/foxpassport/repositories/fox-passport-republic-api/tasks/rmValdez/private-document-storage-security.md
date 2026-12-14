@@ -1,6 +1,6 @@
 ---
 title: Private document storage security
-status: in progress
+status: deferred
 updated: 2026-12-14
 created_by: rmValdez
 updated_by: [rmValdez]
@@ -10,6 +10,27 @@ owner: rmValdez
 # Private document storage security
 
 ## Status and resume point
+
+- **DEFERRED (owner decision D10, revised 2026-12-14):** "Private storage initiative deferred. Existing storage infrastructure retained. Proposed dedicated and shared-bucket protection implementations are not proceeding at this time. Existing compatibility and security risks remain subject to review." api#737 is deferred (comment posted, board Backlog; Clyde asked to hold). [api#771](https://github.com/FORHU/fox-passport-republic-api/pull/771) is deferred and must not be merged: converted to draft and kept open with its verification. Register A6 (documents uploaded before 2026-10-01) is deferred, and its exposure stays an **open security risk**.
+- **api#700 compatibility review (2026-12-14, Claude Code)**, on `staging` `6f2299a8` (same storage code as `main`), isolated database `foxpassport_e2e`, private bucket unset with `ALLOW_MISSING_PRIVATE_BUCKET=true` as on dev:
+
+  | Workflow | Result | Users see |
+  |---|---|---|
+  | Foxer application (`POST /role-requests/apply`, 5 documents) | **Unavailable:** 400, nothing saved | "AWS_S3_PRIVATE_BUCKET is not set. Refusing to handle confidential documents." |
+  | Identity verification (`POST /identity-verification`, ID + selfie) | **Unavailable:** 400, nothing saved | Same message |
+  | Private document upload (`POST /files/upload-private`: clearances, proof of funds, CV) | **Unavailable:** 500 | Same message |
+  | Admin list of Foxer applications (`GET /role-requests/list`, any status filter) | **Broken: 500 for the whole list** as soon as any listed application has a stored private document | Admins can't see or open any application |
+  | Admin list of identity verifications | 200 while none has a private document; by the same code, 500 once one does | — |
+  | Public media upload (`POST /files/upload-direct`) and its public URL | **Works:** 201, URL 200 | — |
+
+  - **Merged storage changes (#700, on `main` since 2026-12-13):** documents only to `AWS_S3_PRIVATE_BUCKET` (no media-bucket fallback), keys never returned, 5-minute links for admins only, link audit, the any-key CDN link route removed, production refuses to start without the variable unless `ALLOW_MISSING_PRIVATE_BUCKET=true` (set by the dev deploy). **Required variables:** `AWS_S3_BUCKET` for media; `AWS_S3_PRIVATE_BUCKET` for documents, so documents stay off while it's unset.
+  - **Knock-on effects:** no new Foxer of any kind, no new identity verification, and no new Event Coordinator (that needs an approved Provider application with a clearance file). Ownership (`uploadedBy`), authorization and audit are intact, and nothing is exposed by the current behaviour. Dev is likely affected now: documents uploaded between 2026-10-01 and the #700 release were stored as private files, which is what breaks the admin list. Confirm by opening the Foxer applications list in the dev admin app.
+  - **Minimum compatibility changes (proposed, need owner approval; no new storage architecture, no rollback of #700, no anonymous access):**
+    - **C1:** the admin application and identity lists show the applications even when a document link can't be made. That document is marked "unavailable" with no link, and nothing is audited, since no link is issued. This restores the admin's ability to see, hold or reject applications; documents still can't be viewed.
+    - **C2:** the three upload routes answer 503 with a plain message ("Foxer applications and ID verification are temporarily unavailable"), instead of a 400/500 that names a server setting.
+    - **C3 (optional, web/mobile owners):** hide or disable the apply and verify buttons with the same notice.
+    - **Not recommended:** pointing `AWS_S3_PRIVATE_BUCKET` at the media bucket. That would store new identity documents in the publicly served bucket with nothing protecting the prefix, now that the protection is deferred.
+- **Very next action:** owner decides on C1–C3 (register A7). Nothing else on this task until the initiative is resumed.
 
 - **Update (2026-12-14, Claude Code): rescoped by owner decision D10.** The dedicated private bucket is **deferred**; documents stay in the existing media bucket under `users/<id>/private/`, protected by the API's ownership and role checks, audited 5-minute links, and one bucket-policy Deny for everyone but the API role. Review of api#700 on `staging` `273daf3`: keys, authorization, links and audit already meet D10. Two gaps: the code refuses the media bucket as the document bucket (so uploads are off on dev), and nothing yet blocks direct anonymous or CDN reads of the private prefix. Design, proposed code change, policy statement and checks: [infra checklist](../../../../audits/system-audit-2026-12-12/infra-checklist-private-storage.md).
   - **Implemented (owner approved 2026-12-14):** branch `fix/737-documents-in-media-bucket` (worktree `_wt-api-737`, from `staging` `6f2299a8`), PR [api#771](https://github.com/FORHU/fox-passport-republic-api/pull/771), refs api#737. `AWS_S3_PRIVATE_BUCKET` may name the media bucket. The removed refusal is replaced by a runtime check (`src/utils/private-prefix-check.ts`): before any document is stored or linked, the API writes a probe under `users/_storage-check/private/` and reads it unsigned over S3 and the CDN. Only a 4xx passes; anything else fails closed with a generic message. `ALLOW_MISSING_PRIVATE_BUCKET` stays in the dev deploy. Verified on the isolated MinIO (shared bucket):
