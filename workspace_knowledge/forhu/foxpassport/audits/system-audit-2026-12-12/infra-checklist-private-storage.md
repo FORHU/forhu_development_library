@@ -20,7 +20,7 @@ Owner decision D10, revised: "Retain the existing AWS S3 bucket. The dedicated p
 
 **Code:** [api#771](https://github.com/FORHU/fox-passport-republic-api/pull/771), revised to the minimum. The only behaviour change: `AWS_S3_PRIVATE_BUCKET` may now name the media bucket. Keys (`users/<id>/private/`), authorization, 5-minute links and audit are unchanged. The runtime probe from the first version was removed: the bucket policy is what protects the documents.
 
-**For Clyde, in this order** (proposed; needs the owner's go-ahead before anything is applied):
+**For Clyde, in this order** (**approved by the owner, 2026-12-14**):
 
 1. **Bucket policy first.** Add the Deny statement below to the media bucket's policy, with the API's **instance role ARN** (not a session ARN). Public media paths are untouched.
 2. **Check it** (read-only, no document opened): anonymous `HEAD` of one existing object under `users/*/private/`, by S3 URL and by CDN URL → 403; a public listing photo → 200.
@@ -28,6 +28,13 @@ Owner decision D10, revised: "Retain the existing AWS S3 bucket. The dedicated p
 4. Optional, read-only: count the identity documents uploaded **before 2026-10-01** (stored as ordinary media under `users/<id>/uploads/`, `isPrivate` false). The Deny doesn't cover them; moving them stays deferred (register A6).
 
 **Compatibility with the real setup:** the API signs its links with the instance role, so `aws:PrincipalArn` matches and its links keep working. CloudFront (OAC as the `cloudfront.amazonaws.com` service, or an OAI user) never matches the role, so the CDN is denied for the private prefix only.
+
+**Scope, checked against the code (2026-12-14):**
+- The API writes only two prefixes to the media bucket: `users/<id>/uploads/` (all public media: avatars, event, venue, package and gear images) and `users/<id>/private/` (documents). Videos use their own bucket. The rule matches only `users/*/private/*`, so public media is untouched.
+- The rule denies reads (`s3:GetObject`) only. Uploads, deletes and the API's own reads (signed links, signature checks) keep working through the instance role.
+- Existing documents under `users/*/private/` are covered where they are: nothing is moved, and their database references are unchanged.
+- Before applying, Clyde confirms: the dev API's instance role ARN; any other principal that legitimately reads the bucket (backup, replication, analytics, console users), to add to the exception list or knowingly exclude; and the CloudFront origin setup.
+- The dev EC2 instance runs every project's dev environment under one instance role, so other dev containers on that instance keep the same read access they already have today. The rule blocks the public and the CDN, not other services on that instance.
 
 **Verified on an isolated copy (2026-12-14):** documents in the media bucket on a local MinIO that enforces bucket policies, with the Deny in place: every row of the verification table below passed, including link expiry. The CDN rows can only be checked on dev.
 
