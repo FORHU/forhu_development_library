@@ -1,9 +1,9 @@
 ---
 title: Smooth on low-end Android phones (mobile#585)
 status: active     # active until State is done, then archived
-updated: 2026-12-07
+updated: 2026-12-14
 created_by: eyyannnn
-updated_by: []
+updated_by: [eyyannnn]
 owner: eyyannnn
 ---
 
@@ -11,11 +11,12 @@ owner: eyyannnn
 
 ## Status and resume point
 
-- **State:** in progress (measured; the first-frame cost is found but not yet traced or fixed)
+- **State:** paused 2026-12-14 at the user's request (moved to payout, group chat and voice messaging). Direction changed: instead of more optimizing, enforce minimum requirements (see below).
 - **Done so far:** (eyyannnn, 2026-12-07)
   - Read the code for causes: fonts fetched at runtime, Stripe awaited before the first screen, three poster images decoded at full size, a WebView globe on home and search; R8 is already on.
   - Wrote the quick-win patch and applied it in the perf worktree; analyze clean.
   - Measured on a real low-end phone (realme RMX3231, 1.8 GB, 32-bit ARM, profile build, five cleared-data first launches each): time to the first frame about 5.30 s before and 5.39 s after, so the quick wins don't change it. About 4.3 s of it is building the first screen, with a janky frame of 4.3 to 4.6 s in 5 of 10 runs. No bundled-font error in the after runs.
+- **Paused work (eyyannnn, 2026-12-14):** first launch after clearing data waits about 4 s on `SharedPreferences` (Android main thread blocked); a warm launch is 0.4 s to the first frame. Moving Stripe after the first frame and full AOT did not change it; the system trace did not include the app's process, so the cause is unknown. Temporary timing logs removed from the perf worktree (analyze clean). **Min-requirements work, uncommitted in the worktree, not run on a device:** `minSdk 26` (Android 8), `MainActivity.kt` channel `com.forhu.foxpassport/device` returning RAM and free storage, `lib/core/services/device_requirements.dart` (3 GB RAM = under 2600 MB reported, 1 GB free storage), `lib/shared/widgets/unsupported_device_app.dart`, hook in `bootstrap.dart`, 4 unit tests pass. The user asked for numbers that keep the app smooth, but smoothness at 3 GB / Android 8 is not measured. Not yet decided by the user: final numbers. Branch is about 90 commits behind staging.
 - **Next steps:**
   1. Trace the first frame on the phone (DevTools timeline, Impeller on and off) to find what takes the 4.3 s (guess: the welcome carousel's painting or shader compilation).
   2. Fix the cause, then re-measure the same way.
