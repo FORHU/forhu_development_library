@@ -10,7 +10,16 @@ status: active
 
 The short list for release review. Scope is release stabilisation: security, money, core flows and data integrity. Everything else is in the post-release backlog at the end. The full detail stays in [findings.md](findings.md).
 
-**Verdict: not ready yet.** Every code fix in scope is merged, released to `main` and running on dev (2026-12-13). The final validation pass (2026-12-14, section 6) found one new release blocker (gear self-approval, api#745), **fixed and merged into `staging` 2026-12-14** (api#746; not yet on `main`/dev). Five follow-up fix PRs (api#757, #762, #763, #764, #765) were **merged into `staging`** on 2026-12-14 with the owner's approval, and the combined verification on `staging` `6f2299a8` passed (validate, validate:rbac, lint, build; 4,492 tests, 0 failed). They are **not deployed to dev** yet. **Identity-document storage follows owner decision D10 (2026-12-14): the dedicated private bucket is deferred, and documents stay in the existing bucket.** The approved code change is in a PR ([api#771](https://github.com/FORHU/fox-passport-republic-api/pull/771)) and verified on an isolated MinIO. Clyde still has to add the bucket-policy Deny and the dev variable, and count the documents uploaded before 2026-10-01, which sit outside the protected prefix (their move needs owner approval, register A6). Until then identity-document uploads are off on dev and the security audit is not fully verified. Also left, external: Stripe Connect payouts, and the owner's Facebook and Play Store checks. Release needs: the PRs merged, combined verification on the merged `staging`, the D10 storage checks passed, then the owner's release to `main`.
+**Verdict (2026-12-14, after the owner deferred the storage initiative): `staging` 6f2299a8 is ready to release for every flow except identity documents, which are temporarily unavailable and stay that way after the release.** Releasing doesn't make them worse, because #700 has been on `main` since 2026-12-13. The release still needs the owner's authorization and, after it, smoke tests on dev.
+
+| Category | Items |
+|---|---|
+| **Engineering fixes verified on `staging` 6f2299a8** (merged, not deployed) | Gear approval (#745/#746), role and identity decision audit (#744/#757), favourite race (#759/#762), admin queue refresh (#749/#764), decline message (#748/#765), coordinator test data (#747/#763). All five checks pass: 4,492 tests, 0 failed |
+| **Available for release** (verified on isolated `staging`) | Sign-in and permissions, Event Coordinator eligibility for existing coordinators, gear creation and approval, package submission and supplier answers, the admin package queue, favourites, booking and payment regression tests, public media upload and URLs |
+| **Temporarily unavailable** (already on dev, unchanged by this release) | New Foxer applications, identity verification, private document uploads (so no new Event Coordinators), and the admin Foxer application list once any application has a stored document (tracker F15). Options C1–C3 wait on the owner (register A7, [storage task](../../repositories/fox-passport-republic-api/tasks/rmValdez/private-document-storage-security.md)) |
+| **Deferred improvements** | Private storage initiative (api#737; [api#771](https://github.com/FORHU/fox-passport-republic-api/pull/771) draft, not to be merged); legacy document move (A6); DEC-006 supplier replacement; D1–D9 |
+| **Unresolved security risks** | Identity documents uploaded before 2026-10-01 are publicly reachable through their saved links (A6, deferred). Documents from 2026-10-01 until #700 sit under `users/<id>/private/` in the media bucket; their keys are random and never returned to clients, but no policy protects that prefix |
+| **Release blockers** | None in code. The owner's release authorization; the owner's decision on whether to release with identity flows unavailable (A7); then the dev smoke tests |
 
 ## 1. Merged into `staging` (owner-approved, 2026-12-12)
 
@@ -76,7 +85,7 @@ All other release-critical workflows passed (coverage matrix section 6: package 
 
 | Item | Who | Issue |
 |---|---|---|
-| **Revised by D10 (2026-12-14), no new bucket:** the owner approves the small API change; then add the `users/*/private/*` Deny to the media bucket policy and set the dev variable `AWS_S3_PRIVATE_BUCKET` to the media bucket's name; then confirm anonymous reads of a private object return 403 (identity-document uploads are off on dev until then) ([checklist](infra-checklist-private-storage.md)) | Owner (code approval), infra admin (Clyde) | api#737 (rescoped) |
+| ~~Private document storage (api#737)~~ **Deferred by the owner 2026-12-14**: no storage work from Clyde. Identity flows stay unavailable on dev (tracker F15, register A7) | — | api#737 (deferred) |
 | Stripe Connect payouts, live end to end | Needs Connect sandbox onboarding | api#738 |
 | Real Facebook sign-in | Owner | mobile#44 |
 | Play internal testers; Joel's signing key and backup; devrm PC cleanup | Owner, Joel | mobile#518 |
