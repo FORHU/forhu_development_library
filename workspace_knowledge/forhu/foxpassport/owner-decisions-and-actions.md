@@ -2,7 +2,7 @@
 title: FoxPassport decision and action register (owner)
 status: active
 created_by: rmValdez
-updated_by: []
+updated_by: [rmValdez]
 updated: 2026-12-14
 ---
 
@@ -34,7 +34,10 @@ Everything that waits on the owner (rmValdez) or on someone outside the agents. 
 | D6 | Require a reason when rejecting a listing or role application (packages already require one) | Rule only in a draft requirement; [coverage matrix §6, task 3](audits/system-audit-2026-12-12/coverage-matrix.md) | Open |
 | D7 | Let admins add new service and gear listing categories (today fixed in code) | Raised 2026-12-14; not needed for v1 | Open, recommended later |
 | D8 | Restart the Partners app | Paused 2026-12-10, [partners-app-epic](repositories/fox-passport-republic-partners-app/tasks/rmValdez/partners-app-epic.md) | Open |
+| D9 | Approve claim duration, reservation policy, notification channels, Citizen eligibility and ordering. FIFO remains proposed. | [Waitlist roadmap](deliverables/rmValdez/2026-12-14-citizen-waitlist/deliverables.md) | Open. Confirm before implementing these rules |
 
 ## Answered
 
 2026-12-14 — **D10, identity document storage (owner, approved):** the dedicated private bucket (api#737's provisioning) is **deferred**. Identity documents stay in the existing storage, tied to the uploader's `user_id` in the database, readable only through the API's ownership and role checks, with audit logging and 5-minute signed links. Direct public access must still be impossible: if the existing bucket can't block it, the smallest configuration change is proposed rather than assumed. Public media must keep working. Design and checks: [infra checklist](audits/system-audit-2026-12-12/infra-checklist-private-storage.md); flow: tracker F2. **Implementation approved by the owner the same day.** **Revised later on 2026-12-14 (owner): "Private storage initiative deferred. Existing storage infrastructure retained. Proposed dedicated and shared-bucket protection implementations are not proceeding at this time. Existing compatibility and security risks remain subject to review."** The compatibility review is in the [storage task](repositories/fox-passport-republic-api/tasks/rmValdez/private-document-storage-security.md).
+
+2026-12-14 — The owner approved [Web #552](https://github.com/FORHU/fox-passport-republic-app/issues/552) for per-template membership only and approved eight linked follow-ups. Phase 1 may proceed independently while the full experience remains partially implemented. Its review PR is [app#561](https://github.com/FORHU/fox-passport-republic-app/pull/561) (CI pending). Ordering, claim duration, reservation, notification channels and Citizen eligibility remain open under D9. See the [product decision](deliverables/rmValdez/2026-12-14-citizen-waitlist/architecture.md) and [waitlist roadmap](deliverables/rmValdez/2026-12-14-citizen-waitlist/deliverables.md).
