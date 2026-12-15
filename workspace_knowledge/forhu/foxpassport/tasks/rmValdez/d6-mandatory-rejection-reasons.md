@@ -17,9 +17,9 @@ Approved by the owner on 2026-12-15. The rule: trimmed, 10 to 1,000 characters; 
 ## Status and resume point
 
 - **Now (2026-12-15):** PRs open for owner review, **not merged, not deployed**:
-  - API [#784](https://github.com/FORHU/fox-passport-republic-api/pull/784). Local: validate, RBAC and build passed; test 354 files / 4,549 passed. Lint caught one unused import, fixed; re-run clean (0 errors, 6 existing warnings).
-  - Web [#572](https://github.com/FORHU/fox-passport-republic-app/pull/572). Local: validate, lint, type-check, test (282 files / 2,017) and build passed. The build first failed only for a missing worktree `.env`.
-- **Next:** owner review and merge decision. Points to confirm in review:
+  - API [#784](https://github.com/FORHU/fox-passport-republic-api/pull/784). Local: validate, RBAC and build passed; test 354 files / 4,549 passed. Lint caught one unused import, fixed; re-run clean (0 errors, 6 existing warnings). CI passed.
+  - Web [#572](https://github.com/FORHU/fox-passport-republic-app/pull/572). Local: validate, lint, type-check, test (282 files / 2,017) and build passed. The build first failed only for a missing worktree `.env`. CI passed.
+- **Next action:** wait for the owner's review and merge decision (do not merge). Points to confirm in review:
   - the web listing dialogs go from a 20 to a 10-character minimum;
   - reasons are now in audit metadata, reversing api#744's choice.
 - **After release:** verify on dev: reject a synthetic listing without a reason (400) and with one, then check the owner sees it.
@@ -36,3 +36,5 @@ Approved by the owner on 2026-12-15. The rule: trimmed, 10 to 1,000 characters; 
   - The phone admin view no longer sends "No reason given". Role-application and ID-check dialogs follow the same rule.
   - The applicant sees the reason: role applications on `/kyc`; rejected venues, gear and services on the owner dashboard (`RejectionNote`).
 - **Mobile:** no admin rejection on mobile. The applicant identity page already shows the reason. The Foxer-application rejection reason isn't shown on mobile: coordinate with Paul.
+
+- **Last verified:** 2026-12-15. Library branch `docs/rmValdez-foxpassport-workspace` (no library PR: mid-task). Code worktrees `_wt-api-d6` and `_wt-web-d6` are clean and pushed. Board: api#782 and app#570 In progress.
