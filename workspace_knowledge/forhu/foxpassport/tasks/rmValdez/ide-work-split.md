@@ -11,23 +11,23 @@ owner: rmValdez
 
 ## Status and resume point
 
-- **Owner update (2026-12-15, latest): Antigravity replaces Codex.** Owner: "it replace codex". Codex is no longer working; Antigravity takes over Codex's whole queue and its records ([codex-issue-fixes](codex-issue-fixes.md), the release tracker's waitlist lines, Codex's report sections). Codex's worktrees `_wt-cdx-*` and branches stay as they are; Antigravity works in new `_wt-agy-*` worktrees.
-  - **Antigravity:**
-    - live checks for api#707 (Stripe webhook), app#531 and the waitlist dashboard;
-    - api#484 storage CORS, after Clyde confirms the bucket;
-    - API drafts #769/#770;
-    - the release tracker.
-    - **First:** commit or discard the uncommitted edits Codex left in this working copy (`release-tracker.md`, `codex-issue-fixes.md`, today's report summary). Claude Code doesn't touch them.
-  - **Claude Code:**
-    - D5 supplier withdrawal (api#725);
-    - the seed correction and the seed-credential finding;
-    - D3 follow-ups: unearned referrals, author cards, achievements;
-    - D6 follow-ups: specialty and dispute rejection reasons;
-    - F8: now testable on dev, since the waitlist safeguards (#779, #780) reached dev in the 14:25 release (API #789, App #573).
-  - **Boundaries:**
-    - Antigravity takes no booking or event-template work: D5 is changing those files.
-    - Refund code is in eyyannnn's api#791.
-    - Neither agent touches the other's worktrees or uncommitted records.
+- **Owner update (2026-12-15, latest — Three-Agent Release Stabilization Split):**
+  - **Claude Code (Implementation):**
+    - **D10** seed account correction ([api#792](https://github.com/FORHU/fox-passport-republic-api/issues/792) / [PR api#793](https://github.com/FORHU/fox-passport-republic-api/pull/793), CI passed, awaiting review + controlled credential remediation plan for the 149 dev seed logins before any Dev execution);
+    - **D5** supplier withdrawal ([api#725](https://github.com/FORHU/fox-passport-republic-api/issues/725) / [PR api#796](https://github.com/FORHU/fox-passport-republic-api/pull/796), CI passed, awaiting review);
+    - **D3/D6** merged to `staging` (`api#783`/`#784`, `app#571`/`#572`); owns follow-ups [api#794](https://github.com/FORHU/fox-passport-republic-api/issues/794) and [api#795](https://github.com/FORHU/fox-passport-republic-api/issues/795).
+  - **Codex (Reliability & Verification):**
+    - **API #707** duplicate booking email regression (`_wt-cdx-707`, branch `test/707-notification-failures`, local commit `8ac8e9ca`);
+    - **App #531 & #559** live checks (pending authorized Citizen session) and **API #707** live Stripe webhook check (pending owner test booking);
+    - Owns committing/checkpointing its 3 modified library files (`release-tracker.md`, `report_summary/rmValdez/2026-12-15.md`, `codex-issue-fixes.md`).
+    - *(Corrected: `api#769` and `api#770` are already merged and released to `main` in API `#776` `77a0d799`; Codex was NOT replaced by Antigravity.)*
+  - **Antigravity (Independent Quality Control, Reconciliation & Coordination):**
+    - Independent review of financial PRs ([api#791](https://github.com/FORHU/fox-passport-republic-api/pull/791), [api#790](https://github.com/FORHU/fox-passport-republic-api/pull/790)) and Claude Code PRs (`api#793`, `api#796`) without modifying other agents' code or merging;
+    - Development Library reconciliation, stale issue verification/closure (`app#550`, `app#557`, `api#773`, `api#774`), branch divergence assessment, and Claim-Before-Code coordination design/testing.
+  - **Clyde (Infrastructure):** `api#737` (block unsigned CloudFront reads of `users/*/private/*`), `api#484` (Dev S3 CORS), `mobile#518` (canonical production API hostname), and historical pre-2026-10-01 public-prefix identity-document scope assessment (A6).
+  - **Paul (`Justieean`) & Ian (`eyyannnn`):** Paul owns mobile compatibility & UI PRs (`mobile#676`, `#673`, `#671`); Ian owns financial fixes (`api#790`, `#791`), `app#568`, and mobile voice/perf PRs (`mobile#675`, `#669`, `#667`).
+  - **Claim-Before-Code Protocol (approved 2026-12-15):** Before creating a worktree or editing any file, every agent must: (1) check GitHub PRs/issues, `active_workspace/_wt-*`, and `active_workspace/.locks/`; (2) acquire an OS-atomic local lockfile `active_workspace/.locks/<repo>-<issue>.lock` (`O_CREAT | O_EXCL`) recording `{ taskId, repo, agent, branch, worktree, acquiredAt, status }`; (3) post remote visibility on the GitHub issue/board when online (or document offline limitation); (4) never auto-delete another agent's lock merely because it looks old (stale recovery requires explicit owner/agent handoff); (5) release the lock only after safe checkpoint/PR completion. *(Shared `AGENTS.md` / `.claude/skills/*` changes will be proposed via PR to `development_library/staging` per `AGENTS.md` line 5, never committed directly in this project copy.)*
+  - **Release Restrictions:** Production release remains **BLOCKED**. No `staging` → `main` merges, force-pushes, blind resets, or D9 waitlist expansion without explicit owner approval.
 - **Owner assignments (2026-12-15, latest):**
   - **Claude Code:**
     - D3 deleted-account corrections ([task](d3-deleted-account-public-access.md); PRs api#783, app#571);
