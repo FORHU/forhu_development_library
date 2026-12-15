@@ -1,7 +1,7 @@
 ---
 title: Night out UI review fixes (AFK audit, Home, floating nav, fonts)
-status: in progress
-updated: 2026-12-14
+status: done
+updated: 2026-12-15
 created_by: Justieean
 updated_by: []
 owner: Justieean
@@ -11,7 +11,7 @@ owner: Justieean
 
 ## Status and resume point
 
-- **State:** in progress. Four PRs to `staging` are open with `build_and_test` passing (all checked 2026-12-14) and wait for Paul to review and merge.
+- **State:** done. #658, #660, #662 and #665 (and M9b #653) were merged into `staging` on 2026-12-14; verified 2026-12-15.
 - **Done so far:**
   - [#658](https://github.com/FORHU/fox-passport-republic-mobile/pull/658) `fix/afk-design-followups`: AFK design audit fixes and the player top bar (18 commits).
   - [#660](https://github.com/FORHU/fox-passport-republic-mobile/pull/660) `fix/home-interface-review`: `/better-interface` review of Home (toast live region, bell unread label, grid copy and load-more-failed state) and deletion of the old Home code and its 20 unused strings.
@@ -20,9 +20,8 @@ owner: Justieean
   - All four are merged into the local-only `local/night-out-preview` worktree (analyze clean, 2,452 tests pass).
   - Pixel 7a check in airplane mode: welcome screen renders in the bundled fonts. Home map tiles: Mapbox returned 401 on the phone for the dev token, later reported fine by Paul.
 - **Next steps:**
-  1. Paul reviews and merges #658, #660, #662, #665.
-  2. Not done on purpose: tap-active-tab scroll-to-top, role-space and tour icons, dark nav variant; Home focus rings, 320px width and 200% text scale were not checked on a device.
-  3. Open question: `AppTypography.body()` has no 1.45 line height (fixed-height uses); `bodyText()` and the TextTheme have it.
+  1. Not done on purpose: tap-active-tab scroll-to-top, role-space and tour icons, dark nav variant; Home focus rings, 320px width and 200% text scale were not checked on a device.
+  2. Open question: `AppTypography.body()` has no 1.45 line height (fixed-height uses); `bodyText()` and the TextTheme have it.
 - **Working branches:** `fox-passport-republic-mobile` worktrees under `active_workspace/fox-passport-republic-mobile.worktrees/`: `afk-followups`, `home-interface`, `nav-spec`, `bundle-fonts`, `preview`. No linked issue on any of the four PRs.
 - **PR mode:** `auto`, but each PR was opened on Paul's explicit request.
 - **Issues:** none linked.
