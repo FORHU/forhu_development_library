@@ -1,6 +1,6 @@
 ---
 title: D6 mandatory rejection reasons, implementation scope (for owner approval)
-status: proposed
+status: approved # owner, 2026-12-15; built under api#782 and app#570
 updated: 2026-12-15
 created_by: rmValdez
 updated_by: []
@@ -8,7 +8,9 @@ owner: rmValdez
 agent: Claude Code
 ---
 
-# D6: require a reason on every admin rejection (scope for approval)
+# D6: require a reason on every admin rejection (scope, approved 2026-12-15)
+
+> **Approved 2026-12-15** with: minimum 10 and maximum 1,000 characters, trimmed; shown to the applicant; recorded in the audit event; no internal note; no backfill. Found while building: venue, gear and service rejections never stored their reason (only notified it). See the [task](../../../tasks/rmValdez/d6-mandatory-rejection-reasons.md).
 
 Checked against `main` (API `b60e9fff`, web `37155d5e`, mobile `origin/main`) on 2026-12-15. **Not approved yet; nothing will be built until it is.**
 
@@ -22,7 +24,7 @@ Checked against `main` (API `b60e9fff`, web `37155d5e`, mobile `origin/main`) on
 | Service | `PATCH /admin/services/:id/reject` | Optional | `rejectionReason` | To confirm |
 | Event | `PATCH /admin/events/:id/reject` | Optional | `rejectionReason` | To confirm |
 | Role application | `PATCH /role-requests/review/:id` | Optional (`rejectionReason`; admin web sends the review note, which may be empty). Separate "request revision" path sends `revisionNote` + flagged documents | `rejectionReason` | **Not shown** on web or mobile (no applicant view reads it) |
-| Identity check | `PATCH /identity-verification/:id/review` | Optional (`reason`) | `rejectionReason` | Web KYC page, mobile identity page |
+| Identity check | `PATCH /identity-verification/:id/review` | Required, non-empty (corrected 2026-12-15; the first version said optional) | `rejectionReason` | Web KYC page, mobile identity page |
 
 The admin web already sends a trimmed reason from its reject dialogs (`AdminVenuesTable`, `AdminAssetsTable`, `AdminServicesTable`, `AdminEventsTable`, `MobileAdminView`). The audit event for each decision stores no reason text (`recordModerationDecision` metadata: target, decision, before and after status, actor role). No mobile admin rejection exists. Out of scope: a Venue Foxer rejecting a venue affiliation (`rejectionReason` optional there too; not an admin moderation).
 

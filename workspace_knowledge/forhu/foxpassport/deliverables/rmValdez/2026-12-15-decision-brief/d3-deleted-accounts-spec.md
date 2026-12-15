@@ -1,6 +1,6 @@
 ---
 title: D3 deleted-account behaviour, final specification (for owner approval)
-status: proposed
+status: approved # owner, 2026-12-15; built under api#781
 updated: 2026-12-15
 created_by: rmValdez
 updated_by: []
@@ -8,7 +8,9 @@ owner: rmValdez
 agent: Claude Code
 ---
 
-# D3: what a deleted account looks like (specification for approval)
+# D3: what a deleted account looks like (specification, approved 2026-12-15)
+
+> **Approved 2026-12-15:** all four gaps and the name change. Found while building: the `user_profiles` row (photo, phone, address) was also left on deletion; now scrubbed. See the [task](../../../tasks/rmValdez/d3-deleted-account-public-access.md).
 
 Owner direction of 2026-12-15, checked against the deployed code (`main` `b60e9fff`, `src/modules/account-deletion/account-deletion.service.ts`, from api#726 and api#777). **Not approved yet; nothing will be built until it is.** No retention period is set here: record, financial and identity-document retention wait for legal and privacy review.
 
