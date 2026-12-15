@@ -1,7 +1,7 @@
 ---
 title: Google and Facebook login
 status: active
-updated: 2026-12-09
+updated: 2026-12-15
 created_by: rmValdez
 updated_by: [rmValdez]
 owner: rmValdez
@@ -11,6 +11,7 @@ owner: rmValdez
 
 ## Status and resume point
 
+- **Owner, 2026-12-15:** eyyannnn is working on sign-in (mobile Google/Facebook, [social-sign-in-native](../../repositories/fox-passport-republic-mobile/tasks/eyyannnn/social-sign-in-native.md), mobile#657, api#766); the real-account check is with them, not on Claude Code's list.
 - **State:** in progress (code complete: app#505 merged and released to dev 2026-12-09; real-account check left)
 - **Done so far:**
   - Google sign-in linking & email-verification fixes merged (`api#329`, `app#294`, `mobile#417`) and Google sign-in reported working on web and Android; uncommitted Facebook work was discarded on 2026-11-14. Full history in [Luwijiiiiiiii/google-facebook-login.md](../Luwijiiiiiiii/google-facebook-login.md). (Luwijiiiiiiii, 2026-11-20)
