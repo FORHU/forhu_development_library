@@ -1,9 +1,9 @@
 ---
 title: D5 Supplier leaving a package, design plan (for owner approval)
-status: proposed
+status: decided, scope awaiting approval
 updated: 2026-12-15
 created_by: rmValdez
-updated_by: []
+updated_by: [rmValdez]
 owner: rmValdez
 agent: Claude Code
 ---
@@ -61,6 +61,8 @@ DEC-006 agrees: leaving the package **does not release accepted commitments**.
 
 ## Proposed build, once approved (api#725)
 
+*Superseded by "Proposed implementation scope" below (2026-12-15).*
+
 - **API:**
   - `leaveMatch` returns and notifies the list of open bookings;
   - adds the audit event;
@@ -72,7 +74,47 @@ DEC-006 agrees: leaving the package **does not release accepted commitments**.
 
 Estimated size: small to medium (mostly API; the replacement flow already exists).
 
-## Open points for the owner
+## Owner decisions (2026-12-15)
+
+The owner answered the three open points. They are business rules, checked below against API `staging` `02aa6305`.
+
+1. **Existing bookings are never auto-declined or auto-cancelled** because a Supplier leaves, whether unpaid or paid. A pending, unaccepted request follows the existing decline rules. Leaving stops new commitments for that offering. A Supplier who can't fulfil an existing booking goes through the ADR 0010 replacement, cancellation and refund flows.
+2. **A Mayor may decline a pending venue request.** An accepted venue line follows the existing cancellation or replacement flow. A paid, confirmed venue line is never silently declined or removed. An event in progress needs an exceptional intervention, and a completed one can't be declined.
+3. **No early notice to the Citizen** while their booking is unaffected. The Citizen is notified when a commitment can't be fulfilled, a replacement needs their approval, the price or service changes, or the booking is at risk of cancellation or refund. The Event Foxer is notified earlier, about the affected bookings.
+
+## Reconciliation with the code
+
+| Rule | Current code | Status |
+|---|---|---|
+| No auto-decline when a Supplier leaves | `leaveMatch` touches only the package line and never the bookings (`event-template.service.ts` `leaveMatch`) | Already met |
+| Mayor declines a pending venue line; accepted unpaid follows existing rules | `venue:pending:decline` and `venue:approved:decline` (`transaction-status.service.ts`) | Already met |
+| A paid venue line can't be declined | `assertNotPaid` throws `DeclineAfterPaymentError` for any booking past `pending` (paid, in progress, completed) | Already met |
+| Citizen told when a commitment can't be fulfilled | `notifyDeclined` notifies the Event Foxer and the Citizen ("Part of your booking changed"); proposals ask the Citizen | Already met (needs the dev check below) |
+| No early Citizen notice on leave | `leaveMatch` notifies only the Event Foxer | Already met |
+| **Leaving stops new commitments** | A required line or a venue sends the package back to draft, so it can't be booked. **An optional line leaves the package published, and `bookFromTemplate` still books that line**, because it doesn't filter declined lines (`booking.service.ts` escrow rows, via `getPublicTemplateWithItemOwners`). With `AUTO_BOOK_MATCHED_ONLY=false`, the default, the departed Supplier is committed without agreeing | **Gap, confirmed by reading the code; a failing test will prove it first** |
+| Departing Supplier told what they still owe | Not done | Gap |
+| Event Foxer told which bookings are affected | The notice names the package, not the bookings | Gap |
+| Audit record of the withdrawal | None | Gap |
+
+## Proposed implementation scope (awaiting owner approval; nothing built)
+
+**API (`fox-passport-republic-api`, one PR to `staging`, closes api#725):**
+1. Exclude a package line whose Supplier left (`declined` or `expired`) from new bookings and their price: an optional line is left out as if the Citizen had excluded it. Tests come first: booking an optional line its Supplier left must not create a row for that Supplier.
+2. Have `leaveMatch` find the Supplier's open bookings on that package's events (status not cancelled, rejected or completed; unpaid and paid). It returns them, notifies the departing Supplier ("You still owe these N bookings"; decline the unpaid ones, paid ones go through cancellation), and lists them in the Event Foxer's notice.
+3. Record an audit event `package.supplier.left` with the actor, package, line, reason and the count of open bookings, using `recordAudit`.
+4. Tests: leaving with 0, 1 and several open bookings, unpaid and paid; nothing cancelled or declined; notices and audit written; an optional line left out of a new booking.
+
+**Mobile (`fox-passport-republic-mobile`, Paul):** the leave flow is only on mobile (`package_invites_repository.dart` `leave`). Optional: show the returned open bookings after leaving. The API change is additive, so the current app keeps working without it.
+
+**Web:** no leave screen exists; no web change. The Event Foxer sees the new notice text through the existing notifications.
+
+**Not rebuilt:** replacement, repricing, Citizen approval, the 48-hour deadline, and refunds (ADR 0010).
+
+**Dev check before building:** decline one unpaid booking line on dev. Confirm the Citizen and the Event Foxer are notified and `attentionSince` is set.
+
+Estimated size: small to medium, mostly API.
+
+## Open points (answered 2026-12-15, kept for history)
 
 1. Confirm that existing bookings are **never** auto-declined when a Supplier leaves (DEC-006 literal), versus auto-declining only the unpaid ones.
 2. Venue (Mayor) lines: ADR 0010's decline covers assets and services. Whether a Mayor can decline a booked venue line needs checking before build.

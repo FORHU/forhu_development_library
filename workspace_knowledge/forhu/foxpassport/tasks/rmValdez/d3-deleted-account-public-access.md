@@ -19,7 +19,17 @@ Approved by the owner on 2026-12-15 (targeted implementation of the gaps in the 
 - **Now (2026-12-15):** PRs open for owner review, **not merged, not deployed**:
   - API [#783](https://github.com/FORHU/fox-passport-republic-api/pull/783), `fix/deleted-account-public-access`. Local: validate, RBAC, lint, test (354 files / 4,525) and build all passed. CI passed.
   - Web [#571](https://github.com/FORHU/fox-passport-republic-app/pull/571), `fix/deleted-user-label`. Local: validate, lint, type-check and the relevant test passed. Full test and build skipped (copy-only change). CI passed.
-- **Next action:** wait for the owner's review and merge decision (do not merge). Then, after release, verify on dev with a synthetic account: delete it, then check that the profile, passport and QR code answer 404.
+- **Formal review (2026-12-15, independent reviewer agent, read-only):** WARN with one blocker, now fixed.
+  - **Blocker, fixed:** public feed posts (`GET /feed`, `/feed/:id`, signed-out) still carried a deleted author's badges and recent stamps through `AUTHOR_SELECT`. The author card now drops the passport (and `deletedAt`) for a deleted account; the post stays under "Deleted User". Commit `8aad2d6a`; the test fails on the old code and passes with the fix.
+  - **Suggestion, applied:** caches are now cleared before the slower storage removal on deletion.
+  - **Passed:** profile, passport, QR and door, referral, history, Deleted User label, sign-in revocation, active users unaffected, and mobile compatibility (404 handled on `citizen_profile_page.dart` and `check_in_page.dart`).
+  - **Open questions for the owner:**
+    1. Should a deleted user's public posts and comments stay visible under "Deleted User" (current), or be hidden?
+    2. Should a pending referral whose referrer was deleted be voided when payouts are built?
+    3. Do accounts deleted before this PR need a one-off backfill (name, codes, profile)? The new filters already block their lookups.
+  - **Minor, not fixed:** the leaderboard cache can show the old name for up to 5 minutes. Achievement and foxer-score counts stay public; they are numbers only.
+  - **After the fix:** local feed and D3 tests passed (14 files / 123 tests and 14 tests); build and lint passed. The full suite ran 4,524 passed with 2 failed (feed mocks without an author), then those were fixed and the feed tests re-run.
+- **Next action:** wait for the owner's approval of the review results and the merge decision (do not merge). After release, verify on dev with a synthetic account.
 - **API** (`fix/deleted-account-public-access`, worktree `active_workspace/_wt-api-d3`, test DB `foxpassport_d3_test` in `foxpassport-audit-postgres`):
   - Public profile (by id or username) and `GET /passport/:userId` answer 404 for a deleted account.
   - Personal-code and referral-code lookups skip deleted accounts. Deletion replaces the personal code and clears the referral code. Accounts deleted earlier are covered without a backfill. Referrals already made keep their record and rewards.
