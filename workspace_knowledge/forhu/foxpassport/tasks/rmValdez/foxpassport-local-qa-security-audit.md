@@ -5,13 +5,19 @@ updated: 2026-12-15
 created_by: rmValdez
 updated_by: [rmValdez]
 owner: rmValdez
+agent: Claude Code     # Codex: not yours; skip this task on resume
 ---
 
 # FoxPassport local QA, business-flow and security audit
 
 ## Status and resume point
 
-- **Now (2026-12-15, the only current entry; everything below is history):** release validation is done (tasks 1–9); every code blocker found is fixed and merged into `staging` (gear self-approval api#745/#746, follow-ups #757, #762–#765). The dev API outage of 2026-12-13 (api#741) is resolved: dev was restored the same day, and **no dev API health investigation is pending**.
+- **Now (2026-12-15, afternoon; supersedes the morning entry below):** storage restored and verified on dev (12/12; [storage task](../../repositories/fox-passport-republic-api/tasks/rmValdez/private-document-storage-security.md), closed). The audit stays **in progress**: not security-complete.
+  - **Open security findings:** (1) CloudFront serves `users/*/private/*` unsigned (api#737, AWS config, Clyde); (2) A6, documents uploaded before 2026-10-01 stored as public media (deferred by owner).
+  - **Deployed to dev, not yet verified on dev** (on `main` since 2026-12-15 releases API #776, Web #567; checked as ancestors of `origin/main`, both Deploy Dev runs success): F1 gear approval `273daf3`, F3 audit events `281994da`, F4 refund payout `08d57c71`, F5 payment notices `f4f6978b`, F6 bad input 400 `1ba0f786`, F10 categories `b6c69062`, F12 declined-line message `1d19b8d0`, F13 queue cache `ab2f576b`, F14 favourites race `6997b6f0`, waitlist Phase 1 web `29009409`. All were verified on isolated `staging` before release.
+  - **Dev verification done 2026-12-15 (owner-authorized):** [results](../../audits/system-audit-2026-12-12/dev-verification-2026-12-15.md). Pass: F1, F3 (audit row read later the same day by an owner-authorized read-only query), F6, F10, F12, F13, F14. Partial: F8 (no full package on dev; controlled test waits on Codex coordination). Blocked: F4, F5 (Stripe sandbox). No regressions.
+  - **Remaining:** the CloudFront fix, F4/F5/F8 gaps above, test accounts `coordinator@` / `partner@` (seed causes confirmed 2026-12-15; seeder fix and dev re-seed await the owner), D3/D6 PRs in review (api#783/#784, app#571/#572), owner decisions (register D1–D9; [decision brief](../../deliverables/rmValdez/2026-12-15-decision-brief/decision-brief.md)).
+- **Morning entry (2026-12-15):** release validation is done (tasks 1–9); every code blocker found is fixed and merged into `staging` (gear self-approval api#745/#746, follow-ups #757, #762–#765). The dev API outage of 2026-12-13 (api#741) is resolved: dev was restored the same day, and **no dev API health investigation is pending**.
   - **Only remaining item:** private document storage, tracked in [private-document-storage-security](../../repositories/fox-passport-republic-api/tasks/rmValdez/private-document-storage-security.md): PR api#777 → Clyde's bucket rule → owner release → dev smoke tests. The audit is fully verified when those smoke tests pass; then set this task `done`.
   - **Environment:** the audit worktrees `_wt-e2e-api` and `_wt-e2e-web` are **detached by design** (pinned at the `staging` commits that were audited); don't switch them to a branch. Containers `foxpassport-audit-postgres` and `-redis` were restarted 2026-12-15 after a Docker restart.
   - **Owner of this task:** Claude Code. Codex: not yours.

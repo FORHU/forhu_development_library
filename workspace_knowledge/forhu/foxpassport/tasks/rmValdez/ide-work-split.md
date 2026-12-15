@@ -1,7 +1,7 @@
 ---
 title: Work split between the two IDEs (Claude Code in VS Code, and Antigravity)
 status: active     # active while two IDEs work on FoxPassport at once
-updated: 2026-12-14
+updated: 2026-12-15
 created_by: rmValdez
 updated_by: [rmValdez]
 owner: rmValdez
@@ -11,6 +11,39 @@ owner: rmValdez
 
 ## Status and resume point
 
+- **Owner update (2026-12-15, latest — Weekly Two-Agent Split: Codex Builds, Antigravity Independently Reviews; Claude Code Paused):**
+  - **Claude Code:** Paused for this week (historical work, authorship, task records, and checkpoints preserved intact). Unfinished tasks formally transferred below.
+  - **Codex (Implementation Owner):**
+    - Continues: **API #707** (`_wt-cdx-707`, `test/707-notification-failures`, duplicate booking email regression + live webhook check), **API #484** (Dev S3 CORS pending Clyde), **App #531** & **App #559** & **F8** live Dev verification (pending authorized Citizen session).
+    - Transferred from Claude Code (resume existing worktrees/branches — do not recreate):
+      - **P0 Seed Credential Remediation** ([seed-credential-remediation](seed-credential-remediation.md), `_wt-api-seedcred` / `fix/seed-credentials-runtime` / [PR api#800](https://github.com/FORHU/fox-passport-republic-api/pull/800) CI green; plus local uncommitted `_wt-web-seedcred` and `_wt-mob-seedcred` `fix/seed-password-runtime`);
+      - **D10 Seed Account Repair execution prep** (`api#793` merged to `staging` `f4dffd6b`; hold Dev execution pending owner password & rotation approval);
+      - **Queued after P0 security remediation:** **API #794** (`_wt-api-794`, `fix/deleted-account-follow-ups`, 11 uncommitted files) and **API #795** (D6 follow-up; coordinate with Ian's `api#791`).
+  - **Antigravity (Independent Review, QA, Release-Readiness & Library Reconciliation Owner — no duplicate implementation):**
+    - Independent security review of P0 seed credential remediation ([PR api#800](https://github.com/FORHU/fox-passport-republic-api/pull/800)) and Codex's implementation PRs;
+    - Independent review of [api#791](https://github.com/FORHU/fox-passport-republic-api/pull/791) (merge held; re-review when Ian pushes) and open Web/Mobile PRs ([app#568](https://github.com/FORHU/fox-passport-republic-app/pull/568), `mobile#676/#675/#673/#671/#669/#667`);
+    - D3, D5, and D6 release-readiness verification, post-deployment QA preparation, security audit consolidation, and coordinated `staging` → `main` release plan (no merge/deploy without owner authorization);
+    - Maintain & reconcile [release-tracker.md](../../release-tracker.md) and Development Library checkpoints;
+    - **Completed today:** conditional `staging` merges for `api#790` (`cddfe81f`), `api#796` (`7323af30`), `api#793` (`f4dffd6b`); held `api#791`; closed stale issues (`app#550`, `app#557`, `api#773`, `api#774`); opened zero-diff `main` → `staging` reconciliation PRs (`api#797`, `app#574`, `mobile#677`); opened shared Claim-Before-Code PR [rmValdez/development_library#166](https://github.com/rmValdez/development_library/pull/166); unregistered 38 completed/merged local worktrees (preserving all Git branches).
+    - **Multi-PC Handoff Inventory (2026-12-15):**
+      - **Pushed & ready on any PC:** `fox-passport-republic-api` `fix/seed-credentials-runtime` ([PR #800](https://github.com/FORHU/fox-passport-republic-api/pull/800), CI green); `rmValdez/development_library` `feat/claim-before-code-workflow` ([PR #166](https://github.com/rmValdez/development_library/pull/166)); reconciliation PRs `api#797`, `app#574`, `mobile#677`; Codex's `test/707-notification-failures` (`8ac8e9ca`).
+      - **Local-only on this PC (owned by Codex unless noted):** `_wt-api-794` (`fix/deleted-account-follow-ups`, 11 uncommitted files), `_wt-web-seedcred` (`fix/seed-password-runtime`, 2 uncommitted files), `_wt-mob-seedcred` (`fix/seed-password-runtime`, 2 uncommitted files), `fox-passport-republic-api` main clone (`fix/draft-no-price`, 1 uncommitted file), `_wt-cdx-484` (`fix/484-venue-upload`, unpushed), `_wt-codex-resolve-mobile-655` / `-658` (unpushed), `_wt-api-773` / `_wt-api-774` (superseded, kept local). Verified 2026-12-15: `0` uncommitted files in `foxpassport-library` and `16` total uncommitted files across all active code repos (any `6K+` IDE Source Control badge is stale cache from the 38 unregistered/removed worktrees — reload window to clear).
+  - **Clyde (Infrastructure):** `api#737` (block unsigned CloudFront reads of `users/*/private/*`), `api#484` (Dev S3 CORS), `mobile#518` (canonical production API hostname), and historical pre-2026-10-01 public-prefix identity-document scope assessment (A6).
+  - **Paul (`Justieean`) & Ian (`eyyannnn`):** Paul owns mobile compatibility & UI PRs (`mobile#676`, `#673`, `#671`); Ian owns financial fixes (`api#790`, `#791`), `app#568`, and mobile voice/perf PRs (`mobile#675`, `#669`, `#667`).
+  - **Claim-Before-Code Protocol (approved 2026-12-15):** Before creating a worktree or editing any file, every agent must: (1) check GitHub PRs/issues, `active_workspace/_wt-*`, and `active_workspace/.locks/`; (2) acquire an OS-atomic local lockfile `active_workspace/.locks/<repo>-<issue>.lock` (`O_CREAT | O_EXCL`) recording `{ taskId, repo, agent, branch, worktree, acquiredAt, status }`; (3) post remote visibility on the GitHub issue/board when online (or document offline limitation); (4) never auto-delete another agent's lock merely because it looks old (stale recovery requires explicit owner/agent handoff); (5) release the lock only after safe checkpoint/PR completion. *(Shared `AGENTS.md` / `.claude/skills/*` changes will be proposed via PR to `development_library/staging` per `AGENTS.md` line 5, never committed directly in this project copy.)*
+  - **Release Restrictions:** Production release remains **BLOCKED**. No `staging` → `main` merges, force-pushes, blind resets, or D9 waitlist expansion without explicit owner approval.
+- **Owner assignments (2026-12-15, latest):**
+  - **Claude Code:**
+    - D3 deleted-account corrections ([task](d3-deleted-account-public-access.md); PRs api#783, app#571);
+    - D6 mandatory rejection reasons ([task](d6-mandatory-rejection-reasons.md); PRs api#784, app#572);
+    - D5 supplier-withdrawal planning (waits on the owner's three answers);
+    - the seed account investigation (done; [results](../../audits/system-audit-2026-12-12/dev-verification-2026-12-15.md));
+    - F8 dev verification, coordinated with Codex first.
+  - **Codex:** the waitlist implementation (api#751/#779, api#752/#780, app#559/#569).
+  - **Paul:** mobile compatibility for D3 and D6.
+  - **Clyde:** the CloudFront configuration (api#737).
+  - **Owner:** business decisions and release approvals.
+  - Separate branches, worktrees, issues and PRs per task; neither agent touches the other's work.
 - **Owner update (2026-12-14):** "we are not working on Antigravity": the second agent now is **Codex (ChatGPT)**, alongside Claude Code. Antigravity is not in use; its column below is kept for history. Its one open record, sync-account-error-handling (live check on dev only), moved to Codex on the owner's instruction (item 11 in codex-issue-fixes).
 - **Owner update (2026-12-14, roles going forward):** the owner (technical lead) owns business decisions, architecture, merge and release approval. **Claude Code:** security audits, QA and verification, independent fixes, release readiness. **Codex:** its implementation queue, business-flow fixes, feature planning, assigned issues. Shared records: [release tracker](../../release-tracker.md) (status) and [decision and action register](../../owner-decisions-and-actions.md) (what waits on the owner). Each agent keeps its own branches, worktrees and test databases (Claude Code `_wt-api-*` on `foxpassport-audit-postgres` port 55432; Codex `_wt-cdx-*` on its own container, port 55439) and commits only its own library lines.
 - **Claude Code status (2026-12-14, latest):** owns the whole document-storage task end to end, by the owner's explicit exception: API [api#771](https://github.com/FORHU/fox-passport-republic-api/pull/771) (one bucket, documents under `users/<id>/private/`, no runtime probe) **and** the related admin web fix [app#565](https://github.com/FORHU/fox-passport-republic-app/issues/565) (expired 5-minute document links refreshed on demand in the Foxer and ID reviews), on its own branch `fix/565-admin-document-links` and worktree `_wt-app-565`. That is the only web work taken; no other web task moves from Codex. C1/C2 (api#773, #774) on hold. Earlier: the five fixes (api#757, #762, #764, #765, #763) merged into `staging` and verified. Final: `AWS_S3_PRIVATE_BUCKET` removed on `fix/737-one-bucket-setting` (PR pending checks). Note for Codex: a Codex worktree `_wt-cdx-regression-769` sits inside `active_workspace/fox-passport-republic-api/active_workspace/` (created inside the main clone); left untouched.

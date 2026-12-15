@@ -1,0 +1,54 @@
+---
+title: D3 deleted accounts no longer publicly reachable
+status: in progress
+updated: 2026-12-15
+created_by: rmValdez
+updated_by: [rmValdez]
+owner: rmValdez
+agent: Claude Code     # Codex: not yours; skip this task on resume
+issues: [fox-passport-republic-api#781]
+prs: [fox-passport-republic-api#783, fox-passport-republic-app#571]
+---
+
+# D3: deleted accounts no longer publicly reachable
+
+Approved by the owner on 2026-12-15 (targeted implementation of the gaps in the [D3 specification](../../deliverables/rmValdez/2026-12-15-decision-brief/d3-deleted-accounts-spec.md)). Issue: [api#781](https://github.com/FORHU/fox-passport-republic-api/issues/781).
+
+## Status and resume point
+
+- **Latest (checkpoint 2026-12-15, evening): api#794 in progress**, branch `fix/deleted-account-follow-ups`, worktree `_wt-api-794` (from `staging` `f4dffd6b`), test DB `foxpassport_794_test`. Uncommitted:
+  - deletion voids pending referrals that can no longer be earned, on either side (`void`, `account_deleted`); an earned one (the friend's paid booking checked in or stamped) stays pending; rewarded, void and unrelated referrals are untouched; the count goes into the admin audit;
+  - author cards on posts, reposts, media tags and comments carry `isDeleted`, never the date;
+  - `GET /achievements/user/:id` and `GET /foxer-score/:id` answer 404 for a deleted (or unknown) account;
+  - the leaderboard moved onto a versioned cache that deletion clears.
+  - New test `tests/account-deletion.follow-ups.integration.test.ts`. Type-check passed. **Tests not yet passing:** the first run was stopped; it showed one expected failure (`feed.saved-posts.spec` needs `isDeleted` in its expectations) and load failures from a missing worktree `.env` (now restored).
+  - **Next action:** re-run the related tests, update the feed mock expectations, run the full checks, then open the PR (Closes #794). Web and mobile: stop linking an author marked `isDeleted` (mobile with Paul). Content-deletion recommendation for identifying post text and media: still to write.
+
+- **Now (2026-12-15):** PRs open for owner review, **not merged, not deployed**:
+  - API [#783](https://github.com/FORHU/fox-passport-republic-api/pull/783), `fix/deleted-account-public-access`. Local: validate, RBAC, lint, test (354 files / 4,525) and build all passed. CI passed.
+  - Web [#571](https://github.com/FORHU/fox-passport-republic-app/pull/571), `fix/deleted-user-label`. Local: validate, lint, type-check and the relevant test passed. Full test and build skipped (copy-only change). CI passed.
+- **Formal review (2026-12-15, independent reviewer agent, read-only):** WARN with one blocker, now fixed.
+  - **Blocker, fixed:** public feed posts (`GET /feed`, `/feed/:id`, signed-out) still carried a deleted author's badges and recent stamps through `AUTHOR_SELECT`. The author card now drops the passport (and `deletedAt`) for a deleted account; the post stays under "Deleted User". Commit `8aad2d6a`; the test fails on the old code and passes with the fix.
+  - **Suggestion, applied:** caches are now cleared before the slower storage removal on deletion.
+  - **Passed:** profile, passport, QR and door, referral, history, Deleted User label, sign-in revocation, active users unaffected, and mobile compatibility (404 handled on `citizen_profile_page.dart` and `check_in_page.dart`).
+  - **Open questions for the owner:**
+    1. Should a deleted user's public posts and comments stay visible under "Deleted User" (current), or be hidden?
+    2. Should a pending referral whose referrer was deleted be voided when payouts are built?
+    3. Do accounts deleted before this PR need a one-off backfill (name, codes, profile)? The new filters already block their lookups.
+  - **Minor, not fixed:** the leaderboard cache can show the old name for up to 5 minutes. Achievement and foxer-score counts stay public; they are numbers only.
+  - **After the fix:** local feed and D3 tests passed (14 files / 123 tests and 14 tests); build and lint passed. The full suite ran 4,524 passed with 2 failed (feed mocks without an author), then those were fixed and the feed tests re-run.
+- **Merged (owner-approved, 2026-12-15):** API #783 as `30a90cf5` and web #571 as `b3ffaa63`, into `staging`. Pre-merge checks: reviewed head current, CI green, no blockers, merge-tree clean. Staging CI after all four D3/D6 merges passed: API `ce3cd7d1`, web `f2f9787c`. Issue api#781 is closed and on Dev - Done. **Not on `main` or dev:** the 14:25 release (API #789, App #573) went out before these merges.
+- **Owner decisions after the review:** keep public posts under "Deleted User" with no identifying author metadata; void unearned pending referrals and keep earned ones; investigate earlier deletions read-only. Follow-up: [api#794](https://github.com/FORHU/fox-passport-republic-api/issues/794) (To-Do).
+- **Earlier deletions (read-only dev check, 2026-12-15):** dev has **0** deleted accounts and **0** referrals, so there is nothing to clean up.
+- **Next action:** after a release is authorized, verify on dev with a synthetic account. Then api#794.
+- **API** (`fix/deleted-account-public-access`, worktree `active_workspace/_wt-api-d3`, test DB `foxpassport_d3_test` in `foxpassport-audit-postgres`):
+  - Public profile (by id or username) and `GET /passport/:userId` answer 404 for a deleted account.
+  - Personal-code and referral-code lookups skip deleted accounts. Deletion replaces the personal code and clears the referral code. Accounts deleted earlier are covered without a backfill. Referrals already made keep their record and rewards.
+  - Deletion also scrubs the `user_profiles` row (photo, phone, address, city, state, country). This was a gap the spec missed: public views fall back to that row.
+  - Name "Deleted User"; the passport cache is invalidated on deletion.
+  - Test: `tests/account-deletion.public-access.integration.test.ts` (7 tests; 5 fail on the old code, all pass with the fix).
+- **Web** (`fix/deleted-user-label`, worktree `_wt-web-d3`): the "Deleted user" fallback becomes "Deleted User" in two admin and package-history views.
+- **Mobile:** no change needed. A 404 profile shows the same error state as a nonexistent user. To confirm with Paul.
+- **Not covered here:** the deleted account's old avatar file stays in media storage, unreferenced. Retention periods wait for legal and privacy review.
+
+- **Last verified:** 2026-12-15. Library branch `docs/rmValdez-foxpassport-workspace` (no library PR: mid-task). Code worktrees `_wt-api-d3` and `_wt-web-d3` are clean and pushed. Board: api#781 In progress.
