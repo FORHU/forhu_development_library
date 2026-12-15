@@ -11,6 +11,23 @@ owner: rmValdez
 
 ## Status and resume point
 
+- **Owner update (2026-12-15, latest): Antigravity replaces Codex.** Owner: "it replace codex". Codex is no longer working; Antigravity takes over Codex's whole queue and its records ([codex-issue-fixes](codex-issue-fixes.md), the release tracker's waitlist lines, Codex's report sections). Codex's worktrees `_wt-cdx-*` and branches stay as they are; Antigravity works in new `_wt-agy-*` worktrees.
+  - **Antigravity:**
+    - live checks for api#707 (Stripe webhook), app#531 and the waitlist dashboard;
+    - api#484 storage CORS, after Clyde confirms the bucket;
+    - API drafts #769/#770;
+    - the release tracker.
+    - **First:** commit or discard the uncommitted edits Codex left in this working copy (`release-tracker.md`, `codex-issue-fixes.md`, today's report summary). Claude Code doesn't touch them.
+  - **Claude Code:**
+    - D5 supplier withdrawal (api#725);
+    - the seed correction and the seed-credential finding;
+    - D3 follow-ups: unearned referrals, author cards, achievements;
+    - D6 follow-ups: specialty and dispute rejection reasons;
+    - F8: now testable on dev, since the waitlist safeguards (#779, #780) reached dev in the 14:25 release (API #789, App #573).
+  - **Boundaries:**
+    - Antigravity takes no booking or event-template work: D5 is changing those files.
+    - Refund code is in eyyannnn's api#791.
+    - Neither agent touches the other's worktrees or uncommitted records.
 - **Owner assignments (2026-12-15, latest):**
   - **Claude Code:**
     - D3 deleted-account corrections ([task](d3-deleted-account-public-access.md); PRs api#783, app#571);
