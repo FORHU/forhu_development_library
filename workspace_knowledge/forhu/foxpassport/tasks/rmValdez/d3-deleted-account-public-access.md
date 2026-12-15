@@ -29,7 +29,10 @@ Approved by the owner on 2026-12-15 (targeted implementation of the gaps in the 
     3. Do accounts deleted before this PR need a one-off backfill (name, codes, profile)? The new filters already block their lookups.
   - **Minor, not fixed:** the leaderboard cache can show the old name for up to 5 minutes. Achievement and foxer-score counts stay public; they are numbers only.
   - **After the fix:** local feed and D3 tests passed (14 files / 123 tests and 14 tests); build and lint passed. The full suite ran 4,524 passed with 2 failed (feed mocks without an author), then those were fixed and the feed tests re-run.
-- **Next action:** wait for the owner's approval of the review results and the merge decision (do not merge). After release, verify on dev with a synthetic account.
+- **Merged (owner-approved, 2026-12-15):** API #783 as `30a90cf5` and web #571 as `b3ffaa63`, into `staging`. Pre-merge checks: reviewed head current, CI green, no blockers, merge-tree clean. Staging CI after all four D3/D6 merges passed: API `ce3cd7d1`, web `f2f9787c`. Issue api#781 is closed and on Dev - Done. **Not on `main` or dev:** the 14:25 release (API #789, App #573) went out before these merges.
+- **Owner decisions after the review:** keep public posts under "Deleted User" with no identifying author metadata; void unearned pending referrals and keep earned ones; investigate earlier deletions read-only. Follow-up: [api#794](https://github.com/FORHU/fox-passport-republic-api/issues/794) (To-Do).
+- **Earlier deletions (read-only dev check, 2026-12-15):** dev has **0** deleted accounts and **0** referrals, so there is nothing to clean up.
+- **Next action:** after a release is authorized, verify on dev with a synthetic account. Then api#794.
 - **API** (`fix/deleted-account-public-access`, worktree `active_workspace/_wt-api-d3`, test DB `foxpassport_d3_test` in `foxpassport-audit-postgres`):
   - Public profile (by id or username) and `GET /passport/:userId` answer 404 for a deleted account.
   - Personal-code and referral-code lookups skip deleted accounts. Deletion replaces the personal code and clears the referral code. Accounts deleted earlier are covered without a backfill. Referrals already made keep their record and rewards.
