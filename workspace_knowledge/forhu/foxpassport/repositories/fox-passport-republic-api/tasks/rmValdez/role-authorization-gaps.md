@@ -1,7 +1,7 @@
 ---
 title: Role authorization gaps (become-host, approved Event Coordinators, match-request roles, admin reason)
 status: archived     # active until State is done, then archived
-updated: 2026-12-04
+updated: 2026-12-15
 created_by: rmValdez   # who created this task record
 updated_by: [rmValdez]
 owner: rmValdez        # who is working on it now; change it when someone takes over
@@ -24,7 +24,7 @@ owner: rmValdez        # who is working on it now; change it when someone takes 
   - PR api#613 merged to `staging` with the day's other PRs; combined `staging` CI passed (2026-12-04). Seed `coordinator@example.com` added before the PR (approved through the same records a real approval leaves).
 - **Next steps:** none in this task. Before releasing to `main`: the staging data audit below (follow-up in the Organizer migration task, api#614).
 - **Working branches:** library: `docs/rmValdez-foxpassport-workspace`; `fox-passport-republic-api`: `fix/role-authorization-gaps` (merged via PR api#613; branch kept).
-- **Local test data (local database only):** `coordinator@example.com` (seeded, approved), `e2e-coordinator-608@example.com` (approved through the real flow, invited by host@ as organizer), a place "api608 e2e home" for user@; passwords `Password123!`.
+- **Local test data (local database only):** `coordinator@example.com` (seeded, approved), `e2e-coordinator-608@example.com` (approved through the real flow, invited by host@ as organizer), a place "api608 e2e home" for user@; passwords the committed seed password (redacted).
 - **PR mode:** `auto` (visibility: `ready`, from the project README)
 - **Issues:** `fox-passport-republic-api#608` (https://github.com/FORHU/fox-passport-republic-api/issues/608), board `Dev - Done`, closed (merged to staging). Epic api#517. Related, out of scope: `fox-passport-republic-app#482` (https://github.com/FORHU/fox-passport-republic-app/issues/482), the admin role panel keeps the old roles after a save until reload; found while testing, board `To-Do`.
 - **Blockers and open questions:** Before release, someone with staging database credentials must count earned `event_coordinators` rows, coordinator rows without an approved application + clearance, and services in `event_coordinators`.
