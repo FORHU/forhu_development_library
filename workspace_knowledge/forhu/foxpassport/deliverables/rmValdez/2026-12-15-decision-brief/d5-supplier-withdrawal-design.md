@@ -1,6 +1,6 @@
 ---
 title: D5 Supplier leaving a package, design plan (for owner approval)
-status: decided, scope awaiting approval
+status: approved, built (api#796)
 updated: 2026-12-15
 created_by: rmValdez
 updated_by: [rmValdez]
@@ -96,7 +96,7 @@ The owner answered the three open points. They are business rules, checked below
 | Event Foxer told which bookings are affected | The notice names the package, not the bookings | Gap |
 | Audit record of the withdrawal | None | Gap |
 
-## Proposed implementation scope (awaiting owner approval; nothing built)
+## Implementation scope (approved 2026-12-15; built in api#796, not merged)
 
 **API (`fox-passport-republic-api`, one PR to `staging`, closes api#725):**
 1. Exclude a package line whose Supplier left (`declined` or `expired`) from new bookings and their price: an optional line is left out as if the Citizen had excluded it. Tests come first: booking an optional line its Supplier left must not create a row for that Supplier.
