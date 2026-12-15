@@ -3,11 +3,11 @@ title: D5 supplier leaving a package — obligations, notices, audit, no new com
 status: in progress
 updated: 2026-12-15
 created_by: rmValdez
-updated_by: []
+updated_by: [rmValdez]
 owner: rmValdez
 agent: Claude Code     # Antigravity: not yours; skip this task on resume
 issues: [fox-passport-republic-api#725]
-prs: [fox-passport-republic-api#796]
+prs: [fox-passport-republic-api#796, fox-passport-republic-api#798]
 ---
 
 # D5: a Supplier leaving a package
@@ -15,6 +15,14 @@ prs: [fox-passport-republic-api#796]
 The owner approved the four-gap scope on 2026-12-15. The business rules and the check against the code are in the [D5 design record](../../deliverables/rmValdez/2026-12-15-decision-brief/d5-supplier-withdrawal-design.md). Issue: [api#725](https://github.com/FORHU/fox-passport-republic-api/issues/725). This builds on ADR 0010 and DEC-006 and rebuilds none of them.
 
 ## Status and resume point
+
+- **Latest (checkpoint 2026-12-15, evening):** issue api#725 closed (merged to staging), Dev - Done.
+  - **Merged into `staging`:** api#796 at `713ca5aa` (08:32 UTC, owner's account), before the formal review finished. Not on `main` or dev.
+  - **Independent review:** WARN, no blockers. 12 of 14 checks passed. Two points:
+    - **W1 (owner decision):** the check treats *any* declined or expired line as gone, not only a Supplier who left. A Supplier who declined the first invite, or an invite that expired, on a published package now blocks booking (409) instead of being asked again (the old api#459 behaviour). The changed api#459 test is justified by this wider rule, not masking another regression, but the rule is wider than the D5 wording. Narrowing it to real withdrawals needs a marker column (a migration).
+    - **W2:** the price shown before booking still includes a withdrawn optional line; the booking itself charges correctly. A server-only fix would make the web subtract the line twice, so it needs a coordinated web/mobile change.
+  - **Fixed after review:** a departed venue always blocks a booking, even on an old row marked optional, and the 409 message no longer says a Supplier "left". Commit `77633d62`, follow-up PR [api#798](https://github.com/FORHU/fox-passport-republic-api/pull/798) (open, not merged). D5 tests 19/19, type-check and lint clean.
+  - **Next action:** owner decision on W1 and W2; owner review of api#798.
 
 - **Now (2026-12-15):** built on API branch `fix/supplier-withdrawal-obligations`, worktree `active_workspace/_wt-api-d5`, from `staging` `ce3cd7d1` (which includes D3 and D6). Test database `foxpassport_d5_test`.
 - **Gap 1, new bookings (high):**

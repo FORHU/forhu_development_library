@@ -53,6 +53,8 @@ agent: Claude Code
   4. **Don't rewrite Git history** (owner); the old password stays exposed and must never be reused.
   5. **Optional read-only check:** recent sessions of the two admin seed accounts (count and source addresses), to see whether anyone else signed in.
 
+**Remediation progress (2026-12-15, evening):** see the [task record](../../../tasks/rmValdez/seed-credential-remediation.md). Done on dev: `secretary@` password login removed. Blocked: `admin@` rotation (needs a password from the owner). Bulk plan dry-run only (16 rotated, 135 logins removed). Plan files in [seed-credential-remediation/](seed-credential-remediation/).
+
 **A plan only.** Nothing has been built or run. The causes come from the read-only dev check on 2026-12-15 (see `audits/system-audit-2026-12-12/dev-verification-2026-12-15.md`). The code was read on API `staging` `02aa6305`.
 
 ## Are both accounts still needed?
@@ -99,7 +101,7 @@ A new script, `prisma/seeder/fix-seed-logins.ts`, modelled on `mark-seed-users.t
 
 ## Decisions for the owner
 
-1. **Password.** The seed password (`Password123!`) is committed in the repository, and dev is reachable from the internet. The script should read the password from an environment variable at run time, so nothing is committed. Approve that, or say the public seed password is acceptable on dev.
+1. **Password.** The seed password (the committed seed password (redacted)) is committed in the repository, and dev is reachable from the internet. The script should read the password from an environment variable at run time, so nothing is committed. Approve that, or say the public seed password is acceptable on dev.
 2. **Clearance file.** The coordinator's clearance is a database record pointing to `seed/coordinator-background-clearance.pdf`. That object doesn't exist in the dev bucket, so opening the document in admin views on dev will fail. Acceptable for a test account? (Proposed: yes.)
 3. **Go-ahead:**
    - to open the seeder fix and script PR (needs an issue);

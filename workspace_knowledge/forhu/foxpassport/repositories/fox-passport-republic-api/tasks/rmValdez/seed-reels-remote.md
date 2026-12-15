@@ -1,9 +1,9 @@
 ---
 title: Seed sample reels on dev through the API (seed:reels:remote)
 status: done
-updated: 2026-11-10
+updated: 2026-12-15
 created_by: rmValdez
-updated_by: []
+updated_by: [rmValdez]
 owner: rmValdez
 ---
 
@@ -48,7 +48,7 @@ The 5 checks from the API `AGENTS.md`, plus a real run against dev (twice).
 
 ## Dependencies and open questions
 
-- The seeded accounts and the shared seed password (`Password123!`) must exist on the target.
+- The seeded accounts and the shared seed password (the committed seed password (redacted)) must exist on the target.
 
 ## Implementation notes
 
