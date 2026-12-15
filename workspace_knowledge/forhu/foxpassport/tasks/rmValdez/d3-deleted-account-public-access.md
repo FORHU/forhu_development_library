@@ -16,6 +16,14 @@ Approved by the owner on 2026-12-15 (targeted implementation of the gaps in the 
 
 ## Status and resume point
 
+- **Latest (checkpoint 2026-12-15, evening): api#794 in progress**, branch `fix/deleted-account-follow-ups`, worktree `_wt-api-794` (from `staging` `f4dffd6b`), test DB `foxpassport_794_test`. Uncommitted:
+  - deletion voids pending referrals that can no longer be earned, on either side (`void`, `account_deleted`); an earned one (the friend's paid booking checked in or stamped) stays pending; rewarded, void and unrelated referrals are untouched; the count goes into the admin audit;
+  - author cards on posts, reposts, media tags and comments carry `isDeleted`, never the date;
+  - `GET /achievements/user/:id` and `GET /foxer-score/:id` answer 404 for a deleted (or unknown) account;
+  - the leaderboard moved onto a versioned cache that deletion clears.
+  - New test `tests/account-deletion.follow-ups.integration.test.ts`. Type-check passed. **Tests not yet passing:** the first run was stopped; it showed one expected failure (`feed.saved-posts.spec` needs `isDeleted` in its expectations) and load failures from a missing worktree `.env` (now restored).
+  - **Next action:** re-run the related tests, update the feed mock expectations, run the full checks, then open the PR (Closes #794). Web and mobile: stop linking an author marked `isDeleted` (mobile with Paul). Content-deletion recommendation for identifying post text and media: still to write.
+
 - **Now (2026-12-15):** PRs open for owner review, **not merged, not deployed**:
   - API [#783](https://github.com/FORHU/fox-passport-republic-api/pull/783), `fix/deleted-account-public-access`. Local: validate, RBAC, lint, test (354 files / 4,525) and build all passed. CI passed.
   - Web [#571](https://github.com/FORHU/fox-passport-republic-app/pull/571), `fix/deleted-user-label`. Local: validate, lint, type-check and the relevant test passed. Full test and build skipped (copy-only change). CI passed.
