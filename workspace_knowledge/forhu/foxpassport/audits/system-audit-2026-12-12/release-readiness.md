@@ -13,12 +13,17 @@ The short list for release review. Scope is release stabilisation: security, mon
 **Status 2026-12-15 (latest; supersedes the verdict below for dev):**
 - **Released to dev** (`main`, Deploy Dev success), with document storage restored: 12/12 smoke checks ([storage task](../../repositories/fox-passport-republic-api/tasks/rmValdez/private-document-storage-security.md)).
 - **Verified on dev** ([results](dev-verification-2026-12-15.md)): F1, F3 (ID-check rejection; role-application path by integration test on isolated `staging`), F6, F10, F12, F13 and F14.
-- **Not yet verified on dev:** F8 waitlist join and leave (partial; the controlled test waits on Codex coordination; Codex's api#779 safeguards are on `staging`, not dev). F4 and F5 are blocked on a Stripe sandbox.
-- **Blocker for real identity documents:** CloudFront serves `users/*/private/*` unsigned (api#737; AWS configuration, Clyde). A6 stays deferred and unresolved. Only synthetic documents until it's fixed.
-- **In review, not merged:**
-  - D3, deleted accounts no longer publicly reachable: api#783, app#571.
-  - D6, rejection reasons required and shown: see the [D6 task](../../tasks/rmValdez/d6-mandatory-rejection-reasons.md).
-- **Seed accounts:** `coordinator@` and `partner@` can't sign in on dev because of seed causes, not an authentication fault (see results).
+- **Release at 14:25 (API #789 `41c51cd7`, App #573 `475c1f62`; Deploy Dev passed):** brought the waitlist safeguards and list (#779, #780) and the dashboard to dev. **F8 can now be tested on dev** (owner authorization needed for the controlled test data). F4 and F5 are blocked on a Stripe sandbox.
+- **Blocker for real identity documents:** CloudFront serves `users/*/private/*` unsigned (api#737; AWS configuration, Clyde). A6 stays deferred and unresolved. Only synthetic documents until it's fixed; identity document handling is not security-verified.
+- **On `staging`, not on dev (merged 2026-12-15 after the 14:25 release, owner-approved):**
+  - D3, deleted accounts not publicly reachable: api#783, app#571.
+  - D6, rejection reasons required and shown: api#784, app#572.
+  - Staging CI passed: API `ce3cd7d1`, web `f2f9787c`. **Release the API and web together:** an old web build's ID-check dialog can send a reason under 10 characters and gets a 400.
+- **Open PRs, not merged:**
+  - D5 supplier withdrawal: [api#796](https://github.com/FORHU/fox-passport-republic-api/pull/796).
+  - Seed login repair: [api#793](https://github.com/FORHU/fox-passport-republic-api/pull/793).
+- **Security, owner action:** the seed password is in the public API repository, and 149 seed logins on dev, including an admin and an admin_secretary, can probably be used with it. Rotation plan: [seed plan](../../deliverables/rmValdez/2026-12-15-decision-brief/seed-account-correction-plan.md).
+- **Seed accounts:** `coordinator@` and `partner@` can't sign in on dev because of seed causes, not an authentication fault. The repair is api#793; running it on dev needs approval.
 
 **Verdict (2026-12-14, latest: owner chose one bucket and restored identity flows): `staging` is ready to release for every flow except identity documents. Those are restored in code by two PRs waiting for review, and need one bucket-policy change before they're switched on.** Releasing `staging` alone doesn't make identity flows worse, because #700 has been on `main` since 2026-12-13.
 
