@@ -1,7 +1,7 @@
 ---
 title: Private document storage security
 status: in progress
-updated: 2026-12-14
+updated: 2026-12-15
 created_by: rmValdez
 updated_by: [rmValdez]
 owner: rmValdez
@@ -10,6 +10,11 @@ owner: rmValdez
 # Private document storage security
 
 ## Status and resume point
+
+- **Now (2026-12-15, the only current entry; everything below is history):** **the dedicated private bucket stays on hold; documents use the existing (old) bucket.** Owner D10, final (2026-12-14): one bucket and one setting, `AWS_S3_PRIVATE_BUCKET` removed, documents in `AWS_S3_BUCKET` under `users/<id>/private/`. The remaining work only restores saving documents to the old bucket: on `main`/dev today, api#700 requires a private bucket that was never created, so document uploads and the admin application list fail there until api#771 + api#777 are released.
+  - **Code:** api#771 and app#566 are merged into `staging`. The final change is PR [api#777](https://github.com/FORHU/fox-passport-republic-api/pull/777) (`fix/737-one-bucket-setting`, worktree `_wt-api-737b`), `Closes #737`, checks pass locally and GitHub CI passes (Lint, Build & Test; Vercel), not merged.
+  - **Next, in order:** (1) owner reviews and merges api#777; (2) Clyde applies and verifies the bucket-policy Deny on `users/*/private/*` (6 steps, [infra checklist](../../../../audits/system-audit-2026-12-12/infra-checklist-private-storage.md)) **before** `staging` is released to dev, because uploads switch on with this change; (3) owner releases; (4) Claude Code runs the dev smoke tests listed in the next-action entry below.
+  - **Owner of this task:** Claude Code. Codex: not yours (see `codex-issue-fixes.md`, Not yours).
 
 - **CURRENT (owner, D10 revised again, 2026-12-14, latest):** "Retain the existing AWS S3 bucket. The dedicated private bucket initiative is deferred. Align document storage with the existing infrastructure while preserving ownership, authorization, audit logging, and appropriate object-level access protection." A7 revised: restore the flows rather than suspend them. C1/C2 (api#773, api#774) superseded, on Backlog, code kept local; no C3.
   - **Confirmed root cause:** api#700's `readPrivateBucketEnv` refuses `AWS_S3_PRIVATE_BUCKET` equal to `AWS_S3_BUCKET`, and dev runs with the variable unset (`ALLOW_MISSING_PRIVATE_BUCKET=true`), so every document operation fails closed and the admin application list fails when it tries to link a stored document.
@@ -26,7 +31,11 @@ owner: rmValdez
 - **FINAL (owner, 2026-12-14): remove `AWS_S3_PRIVATE_BUCKET` entirely.** Branch `fix/737-one-bucket-setting` (worktree `_wt-api-737b`, from `staging` `ba77d2f0`): documents always use `AWS_S3_BUCKET`; removed `src/utils/private-bucket-env.ts` and its spec, the opt-in LocalStack private-bucket spec (it tested a separate bucket), the variable and `ALLOW_MISSING_PRIVATE_BUCKET` from `deploy-dev.yml` and `.env.example`; account deletion removes documents from the one bucket. Checks running on isolated DB `foxpassport_t737b_test`; then commit, push, PR to `staging` (not merged).
 - **Release order matters now:** with no variable, uploads switch on as soon as this change reaches dev. Clyde's 6 steps (rule plus S3/CDN/role/public checks; [infra checklist](../../../../audits/system-audit-2026-12-12/infra-checklist-private-storage.md)) must pass **before** that release.
 - **On hold, pushed for reference (no PRs):** C1 `fix/773-admin-list-unavailable-documents` `0ba5066a`, C2 `fix/774-document-uploads-503` `86c5adf5`.
-- **Very next action:** finish checks on `fix/737-one-bucket-setting`, open its PR; Clyde's 6 steps; owner release; dev smoke tests (Foxer application, identity verification, supporting upload, Event Coordinator application, admin list, document viewing, expired-link refresh, approve/reject, anonymous and unauthorized access refused, public media; synthetic documents).
+- **2026-12-15:** `fix/737-one-bucket-setting` `1f4af982` checks pass locally (validate, validate:rbac, build; lint 0 errors/6 existing warnings; vitest 349 files, 4,490 passed on `foxpassport_t737b_test`; the first run failed only because the audit Postgres container had stopped, restarted). PR [api#777](https://github.com/FORHU/fox-passport-republic-api/pull/777) opened to `staging`, `Closes #737`, not merged.
+- **Very next action:** owner review/merge of api#777; Clyde's 6 steps (before any release to dev); owner release; dev smoke tests (Foxer application, identity verification, supporting upload, Event Coordinator application, admin list, document viewing, expired-link refresh, approve/reject, anonymous and unauthorized access refused, public media; synthetic documents).
+
+
+### History (older entries, superseded by **Now** above; read only when needed)
 
 - **DEFERRED (owner decision D10, revised 2026-12-14):** "Private storage initiative deferred. Existing storage infrastructure retained. Proposed dedicated and shared-bucket protection implementations are not proceeding at this time. Existing compatibility and security risks remain subject to review." api#737 is deferred (comment posted, board Backlog; Clyde asked to hold). [api#771](https://github.com/FORHU/fox-passport-republic-api/pull/771) is deferred and must not be merged: converted to draft and kept open with its verification. Register A6 (documents uploaded before 2026-10-01) is deferred, and its exposure stays an **open security risk**.
 - **api#700 compatibility review (2026-12-14, Claude Code)**, on `staging` `6f2299a8` (same storage code as `main`), isolated database `foxpassport_e2e`, private bucket unset with `ALLOW_MISSING_PRIVATE_BUCKET=true` as on dev:
