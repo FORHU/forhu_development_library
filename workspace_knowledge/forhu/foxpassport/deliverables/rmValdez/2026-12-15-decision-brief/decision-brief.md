@@ -16,6 +16,8 @@ The order follows the owner's suggested priorities (2026-12-15): security and da
 
 **Two register entries are out of date** (D2, D3): the questions behind their closed issues were already answered on 2026-12-12 and built. What is still genuinely open is stated in each section.
 
+**Follow-up (later 2026-12-15):** the owner's proposed directions are recorded in the register. D2 was verified and closed. Documents for approval: [D3 final specification](d3-deleted-accounts-spec.md), [D5 design plan](d5-supplier-withdrawal-design.md), [D6 implementation scope](d6-rejection-reasons-scope.md).
+
 ---
 
 ## Priority 1: security and data governance

@@ -3,7 +3,7 @@ title: FoxPassport decision and action register (owner)
 status: active
 created_by: rmValdez
 updated_by: [rmValdez]
-updated: 2026-12-14
+updated: 2026-12-15
 ---
 
 # Decision and action register
@@ -26,17 +26,18 @@ Everything that waits on the owner (rmValdez) or on someone outside the agents. 
 
 | # | Decision needed | Context | Status |
 |---|---|---|---|
-| D1 | Approve or reject the booking migration | [ADR 0015](https://github.com/FORHU/fox-passport-republic-api/blob/staging/docs/adr/0015-booking-methods-and-lifecycle-decisions.md), [booking-architecture](tasks/rmValdez/booking-architecture.md) | Open |
-| D2 | Which Provider fields are public | api#680 (SEC-04), [independent-engineering-audit](tasks/rmValdez/independent-engineering-audit.md) | Open |
-| D3 | Anonymisation rules for deleted accounts | api#684 (DB-03), DEC-005 | Open |
-| D4 | Which "Truffle" product the UI/UX research means | [ui-ux-research-initiative](tasks/rmValdez/ui-ux-research-initiative.md) | Open |
-| D5 | Go-ahead to design the supplier-replacement flow | DEC-006, api#725 | Open (decided in principle, building not authorized) |
-| D6 | Require a reason when rejecting a listing or role application (packages already require one) | Rule only in a draft requirement; [coverage matrix §6, task 3](audits/system-audit-2026-12-12/coverage-matrix.md) | Open |
-| D7 | Let admins add new service and gear listing categories (today fixed in code) | Raised 2026-12-14; not needed for v1 | Open, recommended later |
-| D8 | Restart the Partners app | Paused 2026-12-10, [partners-app-epic](repositories/fox-passport-republic-partners-app/tasks/rmValdez/partners-app-epic.md) | Open |
-| D9 | Approve claim duration, reservation policy, notification channels, Citizen eligibility and ordering. FIFO remains proposed. | [Waitlist roadmap](deliverables/rmValdez/2026-12-14-citizen-waitlist/deliverables.md) | Open. Confirm before implementing these rules |
+| D1 | Approve or reject the booking migration | [ADR 0015](https://github.com/FORHU/fox-passport-republic-api/blob/staging/docs/adr/0015-booking-methods-and-lifecycle-decisions.md), [booking-architecture](tasks/rmValdez/booking-architecture.md) | Open. **Proposed direction (2026-12-15, owner, for review):** defer until after v1; keep the existing architecture; do not begin |
+| D3 | Anonymisation rules for deleted accounts | api#684 (DB-03), DEC-005; [final specification](deliverables/rmValdez/2026-12-15-decision-brief/d3-deleted-accounts-spec.md) | Open. **Proposed direction (2026-12-15):** show "Deleted User" and the default avatar, no public profile, personal info removed, anonymised reviews and needed booking/payment history kept, audit and financial records kept with restricted access, no deletion with open obligations. Spec lists 4 gaps (profile and passport by id still public, personal QR and referral codes kept). Retention periods wait for legal and privacy review. Not built until the spec is approved |
+| D4 | Which "Truffle" product the UI/UX research means | [ui-ux-research-initiative](tasks/rmValdez/ui-ux-research-initiative.md) | Open. **Proposed direction (2026-12-15):** defer; keep the research records |
+| D5 | Go-ahead to design the supplier-replacement flow | DEC-006, api#725; [design plan](deliverables/rmValdez/2026-12-15-decision-brief/d5-supplier-withdrawal-design.md) | Open. **Proposed direction (2026-12-15):** design and planning only, no build. Plan: reuse ADR 0010 (decline, swap proposal, Citizen approval, re-pricing, 48-hour deadline, full refund); add the list of open bookings to the leave flow and the Event Foxer notice, plus an audit event |
+| D6 | Require a reason when rejecting a listing or role application (packages already require one) | [Implementation scope](deliverables/rmValdez/2026-12-15-decision-brief/d6-rejection-reasons-scope.md); [coverage matrix §6, task 3](audits/system-audit-2026-12-12/coverage-matrix.md) | Open. **Proposed direction (2026-12-15):** scope for approval: reason required on every admin reject route (API 400 + web dialogs), shown to the applicant (role applications show none today); no internal-note field for now. Not built until approved |
+| D7 | Let admins add new service and gear listing categories (today fixed in code) | Raised 2026-12-14; not needed for v1 | Open. **Proposed direction (2026-12-15):** defer |
+| D8 | Restart the Partners app | Paused 2026-12-10, [partners-app-epic](repositories/fox-passport-republic-partners-app/tasks/rmValdez/partners-app-epic.md) | Open. **Proposed direction (2026-12-15):** keep paused |
+| D9 | Approve claim duration, reservation policy, notification channels, Citizen eligibility and ordering. FIFO remains proposed. | [Waitlist roadmap](deliverables/rmValdez/2026-12-14-citizen-waitlist/deliverables.md) | Open. **Proposed direction (2026-12-15):** defer; don't expand the current waitlist scope |
 
 ## Answered
+
+2026-12-15 — **D2, closed (verified):** the owner decided on api#680 on 2026-12-12: documents required server-side for every Foxer role, an approved ID check reused, and Provider tags are the existing specialty categories; #735 built it. On dev on 2026-12-15, Venue and Event Foxer applications without documents were refused (400, the five missing documents named). The register's old wording, "which Provider fields are public", came from an agent summary (2026-12-14) and matches no record or separate requirement, so no public-visibility decision stays open. Provider case not run live: the test Citizen already has a pending Provider application.
 
 2026-12-14 — **D10, final (owner):** remove the `AWS_S3_PRIVATE_BUCKET` requirement entirely; one bucket, one bucket setting (`AWS_S3_BUCKET`); documents under `users/<id>/private/`; ownership, authorization, audit, 5-minute links and the admin link refresh kept; removing the variable is not removing access control: the bucket rule must be verified before uploads go live. A7: restore flows through this alignment.
 
