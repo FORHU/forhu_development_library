@@ -1,7 +1,7 @@
 ---
 title: Night out redesign M9B — Switch space
-status: in progress
-updated: 2026-12-14
+status: done
+updated: 2026-12-15
 created_by: Justieean
 updated_by: []
 owner: Justieean
@@ -11,7 +11,7 @@ owner: Justieean
 
 ## Status and resume point
 
-- **State:** in progress (PR open, CI passed, waiting for Paul to review and merge).
+- **State:** done. PR #653 merged into `staging` 2026-12-14; issue #652 closed and moved to `Dev - Done` on 2026-12-15 (closed (merged to staging)).
 - **Done so far:**
   - Issue [mobile#652](https://github.com/FORHU/fox-passport-republic-mobile/issues/652) on board 29, `In progress`; worktree and branch from `origin/staging` 859adf7, upstream unset (Justieean, 2026-12-14).
   - Decision (Paul, 2026-12-14): choosing a space switches the whole shell. The switch itself already existed (`activeSpaceProvider` + `router.go(space.root)` + fade), so M9b is the redesign on top of it.
@@ -19,14 +19,13 @@ owner: Justieean
   - Tests: new `test/features/spaces/space_switch_sheet_test.dart` (6); `test/routes/spaces_navigation_test.dart` now finds bar tabs by tooltip. format, gen-l10n, analyze, feature isolation, `flutter test` (2,426) pass. No device or Chrome visual check.
   - PR [#653](https://github.com/FORHU/fox-passport-republic-mobile/pull/653) to `staging`; `build_and_test` SUCCESS and mergeable (checked 2026-12-14). Merged into the local-only `local/night-out-preview` worktree.
 - **Next steps:**
-  1. Paul reviews and merges #653 (agents never merge).
-  2. After the merge: confirm #652 closed, move board 29 to `Dev - Done`, set this task to `done`, remove the `m9b-switch-space` worktree (keep the branch).
-  3. Optional visual check of the sheet and a role shell on a device.
+  1. Remove the `m9b-switch-space` worktree (keep the branch) when Paul agrees.
+  2. Optional visual check of the sheet and a role shell on a device.
 - **Working branches:**
   - library: `docs/Justieean-foxpassport-workspace`;
   - `fox-passport-republic-mobile`: `feat/night-out-m9b-switch-space`, in worktree `active_workspace/fox-passport-republic-mobile.worktrees/m9b-switch-space`.
 - **PR mode:** `auto`, inherited from the project README.
-- **Issues:** `fox-passport-republic-mobile#652`, board status `In progress`.
+- **Issues:** `fox-passport-republic-mobile#652`, board status `Dev - Done`, closed (merged to staging).
 - **Blockers and open questions:** Coordinator keeps its own shell (HANDOFF lists it as "not a space"); no per-role counts in row subtitles (no API for them).
 - **Last verified:** 2026-12-14
 
