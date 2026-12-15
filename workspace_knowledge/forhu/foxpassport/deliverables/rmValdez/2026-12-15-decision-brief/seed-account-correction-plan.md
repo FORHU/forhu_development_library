@@ -22,7 +22,7 @@ agent: Claude Code
   - no full re-seed;
   - the clearance is synthetic, and the actual clearance rule (`isEventCoordinator`) still applies.
 - **Changed from the plan:** the seeded clearance moves from `seed/...` to `users/<id>/private/seed-background-clearance.pdf`. Since the storage change (#777), private documents share the media bucket, and the bucket policy protects only `users/*/private/*`. A `seed/` key would have been outside that protection.
-- **Tests:** 6 integration tests passed, plus type-check, validate and lint (0 errors). CI runs the full suite.
+- **Tests:** 6 integration tests passed, plus type-check, validate and lint (0 errors). **CI passed** on `60a9fb31`, including the full suite.
 - **Dry run on dev (2026-12-15)**, read-only on two levels: a `READ ONLY` transaction, and the connection forced to `default_transaction_read_only`. **Nothing was written.**
 
   | Account | Would write |
