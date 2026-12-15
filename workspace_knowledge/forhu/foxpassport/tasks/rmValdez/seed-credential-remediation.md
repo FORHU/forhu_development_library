@@ -3,11 +3,11 @@ title: P0 seed credential remediation (dev)
 status: in progress
 updated: 2026-12-15
 created_by: rmValdez
-updated_by: []
+updated_by: [rmValdez]
 owner: rmValdez
-agent: Claude Code     # Antigravity: not yours; skip this task on resume
+agent: Antigravity     # Handed off from Claude Code by owner 2026-12-15 (Claude Code paused this week)
 issues: []
-prs: []
+prs: [https://github.com/FORHU/fox-passport-republic-api/pull/800]
 ---
 
 # P0: seed credentials committed to public repositories
@@ -21,8 +21,8 @@ prs: []
 - **Bulk dry run on dev (read-only, nothing written):** 16 accounts keep a login with their own new password (15 updated, 1 inserted for `partner@`); 135 `@foxers.ph` accounts never used lose their password login; 123 sessions end across 14 accounts; 3 pending email codes cleared; one audit record each. Waits for the owner.
 - **Investigation (read-only):** every seed-account session came from addresses the team's own accounts also use; one expired admin session (2026-11-06) has no recorded address or browser and no audit action that day. The API's audit log covers admin actions only; network and server logs need Clyde.
 - **Exposure is wider than the API:** the same password is in the public web repo (`docs/VERIFY.md`, `.claude/settings.json`) and the public mobile repo (end-to-end test default, a unit test mock), and in 8 library files written by others (As3l, eyyannnn, Stripe sandbox guide). Mine are redacted. `admin@`, `user@` and `multirole@` are not flagged `isSeed`. `@foxers.ph` may be a real domain: not checked.
-- **Code (uncommitted, not pushed):**
-  - API `fix/seed-credentials-runtime`, worktree `_wt-api-seedcred`: no seeder has a built-in password (`SEED_PASSWORD` from the environment, full policy, no default, never printed); one guard refuses production and a `?host=` URL; `pnpm seed:rotate-logins` (plan file, own password per account, dry run, dev or local only, checks the connected database, keeps one admin, audit records, passwords only to a new file outside the repo). Its tests pass (20/20); validate, RBAC, lint (0 errors) and build passed. The full suite run was invalid (worktree `.env` missing, now restored): re-run.
+- **Code (committed, pushed, PR open — Antigravity handoff 2026-12-15):**
+  - API `fix/seed-credentials-runtime` (`1b92564f` + `origin/staging` merge `81444ca7`), worktree `_wt-api-seedcred`: [PR api#800](https://github.com/FORHU/fox-passport-republic-api/pull/800) targeting `staging` (open for owner review, not merged; no Dev execution). Local checks passed (`validate`, `validate:rbac`, `lint`, `prisma generate` + `tsc`, `seed-safety.spec.ts` 4/4, `rotate-seed-logins.integration.test.ts` 8/8) and GitHub Actions CI **passed** (`Lint, Build & Test` `8m49s` + `Vercel`).
   - Web `fix/seed-password-runtime`, worktree `_wt-web-seedcred`: the password removed from `docs/VERIFY.md` and the repo's `.claude/settings.json`.
   - Mobile `fix/seed-password-runtime`, worktree `_wt-mob-seedcred`: no default password in the end-to-end test; a dummy in the unit mock. `flutter analyze` clean, the test passes (7/7). Paul to know.
 - **Seed repair:** api#793 merged into `staging` at `60a9fb31` before its security review; review fixes in [api#799](https://github.com/FORHU/fox-passport-republic-api/pull/799) (open). Not run on dev.
