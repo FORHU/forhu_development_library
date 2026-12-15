@@ -11,7 +11,7 @@ owner: eyyannnn
 
 ## Status and resume point
 
-- **State:** paused 2026-12-14 at the user's request (moved to payout, group chat and voice messaging). Direction changed: instead of more optimizing, enforce minimum requirements (see below).
+- **State:** in progress: PR open to `staging` (https://github.com/FORHU/fox-passport-republic-mobile/pull/667), card Dev - Done; the minimum requirements await the owner's confirmation (eyyannnn, 2026-12-15). The notes below about the uncommitted patch are superseded.
 - **Done so far:** (eyyannnn, 2026-12-07)
   - Read the code for causes: fonts fetched at runtime, Stripe awaited before the first screen, three poster images decoded at full size, a WebView globe on home and search; R8 is already on.
   - Wrote the quick-win patch and applied it in the perf worktree; analyze clean.
