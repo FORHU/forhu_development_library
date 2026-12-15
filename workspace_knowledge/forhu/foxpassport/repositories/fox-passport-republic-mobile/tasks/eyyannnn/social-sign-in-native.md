@@ -1,9 +1,9 @@
 ---
 title: Google and Facebook sign-in on mobile (mobile#657, api#766)
 status: done
-updated: 2026-12-14
+updated: 2026-12-15
 created_by: eyyannnn
-updated_by: []
+updated_by: [eyyannnn]
 owner: eyyannnn
 ---
 
@@ -11,7 +11,7 @@ owner: eyyannnn
 
 ## Status and resume point
 
-- **State:** done (works on a real phone; waiting for review and merge)
+- **State:** done: PR mobile#661 merged into `staging`, issue mobile#657 closed, card Merged at staging (2026-12-15)
 - **Done so far:** (eyyannnn, 2026-12-14)
   - Built a browser-based sign-in instead of the native SDKs: API [api#767](https://github.com/FORHU/fox-passport-republic-api/pull/767) (start, complete, one-time-code exchange; also allows Flutter web on localhost) and mobile [mobile#659](https://github.com/FORHU/fox-passport-republic-mobile/pull/659). Tested by code and API probes only.
   - Decided to go back to the native SDKs (browser sheet felt like leaving the app). Native code was already on staging; what was missing was Android setup: Facebook App ID, Client Token and manifest entries. PR [mobile#661](https://github.com/FORHU/fox-passport-republic-mobile/pull/661).
