@@ -2,13 +2,23 @@
 title: FoxPassport release readiness
 created_by: rmValdez
 updated_by: [rmValdez]
-updated: 2026-12-14
+updated: 2026-12-15
 status: active
 ---
 
 # FoxPassport release readiness (2026-12-12)
 
 The short list for release review. Scope is release stabilisation: security, money, core flows and data integrity. Everything else is in the post-release backlog at the end. The full detail stays in [findings.md](findings.md).
+
+**Status 2026-12-15 (latest; supersedes the verdict below for dev):**
+- **Released to dev** (`main`, Deploy Dev success), with document storage restored: 12/12 smoke checks ([storage task](../../repositories/fox-passport-republic-api/tasks/rmValdez/private-document-storage-security.md)).
+- **Verified on dev** ([results](dev-verification-2026-12-15.md)): F1, F3 (ID-check rejection; role-application path by integration test on isolated `staging`), F6, F10, F12, F13 and F14.
+- **Not yet verified on dev:** F8 waitlist join and leave (partial; the controlled test waits on Codex coordination; Codex's api#779 safeguards are on `staging`, not dev). F4 and F5 are blocked on a Stripe sandbox.
+- **Blocker for real identity documents:** CloudFront serves `users/*/private/*` unsigned (api#737; AWS configuration, Clyde). A6 stays deferred and unresolved. Only synthetic documents until it's fixed.
+- **In review, not merged:**
+  - D3, deleted accounts no longer publicly reachable: api#783, app#571.
+  - D6, rejection reasons required and shown: see the [D6 task](../../tasks/rmValdez/d6-mandatory-rejection-reasons.md).
+- **Seed accounts:** `coordinator@` and `partner@` can't sign in on dev because of seed causes, not an authentication fault (see results).
 
 **Verdict (2026-12-14, latest: owner chose one bucket and restored identity flows): `staging` is ready to release for every flow except identity documents. Those are restored in code by two PRs waiting for review, and need one bucket-policy change before they're switched on.** Releasing `staging` alone doesn't make identity flows worse, because #700 has been on `main` since 2026-12-13.
 

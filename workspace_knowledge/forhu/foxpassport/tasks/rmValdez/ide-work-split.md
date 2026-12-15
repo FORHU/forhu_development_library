@@ -1,7 +1,7 @@
 ---
 title: Work split between the two IDEs (Claude Code in VS Code, and Antigravity)
 status: active     # active while two IDEs work on FoxPassport at once
-updated: 2026-12-14
+updated: 2026-12-15
 created_by: rmValdez
 updated_by: [rmValdez]
 owner: rmValdez
@@ -11,6 +11,18 @@ owner: rmValdez
 
 ## Status and resume point
 
+- **Owner assignments (2026-12-15, latest):**
+  - **Claude Code:**
+    - D3 deleted-account corrections ([task](d3-deleted-account-public-access.md); PRs api#783, app#571);
+    - D6 mandatory rejection reasons ([task](d6-mandatory-rejection-reasons.md); PRs api#784, app#572);
+    - D5 supplier-withdrawal planning (waits on the owner's three answers);
+    - the seed account investigation (done; [results](../../audits/system-audit-2026-12-12/dev-verification-2026-12-15.md));
+    - F8 dev verification, coordinated with Codex first.
+  - **Codex:** the waitlist implementation (api#751/#779, api#752/#780, app#559/#569).
+  - **Paul:** mobile compatibility for D3 and D6.
+  - **Clyde:** the CloudFront configuration (api#737).
+  - **Owner:** business decisions and release approvals.
+  - Separate branches, worktrees, issues and PRs per task; neither agent touches the other's work.
 - **Owner update (2026-12-14):** "we are not working on Antigravity": the second agent now is **Codex (ChatGPT)**, alongside Claude Code. Antigravity is not in use; its column below is kept for history. Its one open record, sync-account-error-handling (live check on dev only), moved to Codex on the owner's instruction (item 11 in codex-issue-fixes).
 - **Owner update (2026-12-14, roles going forward):** the owner (technical lead) owns business decisions, architecture, merge and release approval. **Claude Code:** security audits, QA and verification, independent fixes, release readiness. **Codex:** its implementation queue, business-flow fixes, feature planning, assigned issues. Shared records: [release tracker](../../release-tracker.md) (status) and [decision and action register](../../owner-decisions-and-actions.md) (what waits on the owner). Each agent keeps its own branches, worktrees and test databases (Claude Code `_wt-api-*` on `foxpassport-audit-postgres` port 55432; Codex `_wt-cdx-*` on its own container, port 55439) and commits only its own library lines.
 - **Claude Code status (2026-12-14, latest):** owns the whole document-storage task end to end, by the owner's explicit exception: API [api#771](https://github.com/FORHU/fox-passport-republic-api/pull/771) (one bucket, documents under `users/<id>/private/`, no runtime probe) **and** the related admin web fix [app#565](https://github.com/FORHU/fox-passport-republic-app/issues/565) (expired 5-minute document links refreshed on demand in the Foxer and ID reviews), on its own branch `fix/565-admin-document-links` and worktree `_wt-app-565`. That is the only web work taken; no other web task moves from Codex. C1/C2 (api#773, #774) on hold. Earlier: the five fixes (api#757, #762, #764, #765, #763) merged into `staging` and verified. Final: `AWS_S3_PRIVATE_BUCKET` removed on `fix/737-one-bucket-setting` (PR pending checks). Note for Codex: a Codex worktree `_wt-cdx-regression-769` sits inside `active_workspace/fox-passport-republic-api/active_workspace/` (created inside the main clone); left untouched.
