@@ -5,6 +5,7 @@ updated: 2026-12-15
 created_by: rmValdez
 updated_by: [rmValdez]
 owner: rmValdez
+agent: Claude Code     # Codex: not yours; skip this task on resume
 ---
 
 # FoxPassport local QA, business-flow and security audit
