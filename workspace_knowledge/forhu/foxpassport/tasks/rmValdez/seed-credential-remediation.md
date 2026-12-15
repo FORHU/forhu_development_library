@@ -5,7 +5,7 @@ updated: 2026-12-15
 created_by: rmValdez
 updated_by: [rmValdez]
 owner: rmValdez
-agent: Antigravity     # Handed off from Claude Code by owner 2026-12-15 (Claude Code paused this week)
+agent: Codex     # Implementation owner (transferred from Claude Code 2026-12-15); Antigravity owns independent security review
 issues: []
 prs: [https://github.com/FORHU/fox-passport-republic-api/pull/800]
 ---
