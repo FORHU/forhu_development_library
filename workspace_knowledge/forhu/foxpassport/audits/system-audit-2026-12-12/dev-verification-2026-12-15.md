@@ -13,7 +13,7 @@ agent: Claude Code
 Owner-authorized runtime QA of the fixes released to `main` on 2026-12-15 (API #776 `77a0d799`, Web #567 `37155d5e`, API #778 `b60e9fff`) and running on dev.foxpassport.com. CI and deployment were not taken as proof: each item was exercised through the dev API (and the web page for F10).
 
 - **Environment:** dev.foxpassport.com (API `main` `b60e9fff`, web `main` `37155d5e`), 2026-12-15, scripts run from Claude Code (VS Code) on DESKTOP-RSF6OLI.
-- **Accounts (seed test accounts, no real users):** Citizen `user@example.com`; Admin `admin@example.com`; Provider `servicefoxer@example.com`; Gear Provider `gearfoxer@example.com`; Event Foxer `ef-01@foxers.ph`; Venue owner `mayor@example.com`. `coordinator@example.com` and `partner@example.com` can't sign in on dev (401). Cause not established (see Test accounts below).
+- **Accounts (seed test accounts, no real users):** Citizen `user@example.com`; Admin `admin@example.com`; Provider `servicefoxer@example.com`; Gear Provider `gearfoxer@example.com`; Event Foxer `ef-01@foxers.ph`; Venue owner `mayor@example.com`. `coordinator@example.com` and `partner@example.com` can't sign in on dev (401): seed causes, confirmed (see Test accounts below).
 - **Data:** synthetic only, named "QA … (delete me)": 1×1 images, gear listings, packages. Everything created was removed (see Cleanup). No payments, no real documents.
 - **Sign-in rate limit:** dev answers 429 after several sign-ins in a short window (the production limit, F7 of the audit); sessions were reused and sign-ins spaced.
 
@@ -42,13 +42,21 @@ Owner-authorized runtime QA of the fixes released to `main` on 2026-12-15 (API #
 - Left in place: 1×1 image uploads by `gearfoxer@example.com` (one from a run that stopped before creating gear, plus those of the deleted QA gear, if deletion keeps files); the seed Citizen's earlier `providerFoxer` application (pre-existing, untouched).
 - The venue owner `mayor@example.com` accepted two QA venue requests from `ef-01@foxers.ph` (their packages are deleted).
 
-## Test accounts that can't sign in (cause not established)
+## Test accounts that can't sign in (cause confirmed 2026-12-15)
 
-Both answered 401 to `POST /api/auth/sign-in/email` on dev on 2026-12-15 (origin header set; other seed accounts signed in normally in the same run). Not classified as a defect. From the seed code only (dev database not checked):
+Both answered 401 to `POST /api/auth/sign-in/email` on dev (origin header set; other seed accounts signed in normally in the same run). Then, owner-authorized, a read-only transaction on the dev database (rolled back; no password hashes, secrets or personal fields read, only whether rows exist, roles and flags):
 
-- `partner@example.com`: created by `prisma/seeder/partner.seeder.ts`, which sets the old `user.password` column but creates **no** Better Auth credential row (`account`, `providerId: "credential"`). If so, it was never able to sign in: a seed gap, not an authentication fault.
-- `coordinator@example.com`: in `user.seeder.ts` (added 2026-12-04, api#608), which does create a credential. Most likely the dev seed has not been re-run since, so the account doesn't exist on dev.
-- To confirm: a read-only check on dev that each user row exists and whether it has a credential row (not authorized yet). No credentials reset, no roles changed.
+| Account | User row | Sign-in (credential) row | Email verified | Deleted | Roles | Cause |
+|---|---|---|---|---|---|---|
+| `partner@example.com` | Yes (created 2026-10-20) | **None** (no `accounts` row of any kind) | **No** | No | `user`; venue, event and provider Foxer: matches `partner.seeder.ts` | **Seed gap:** `partner.seeder.ts` sets only the old `users.password` column and never creates the Better Auth credential row, nor marks the email verified. It could never sign in, on any environment. Not an authentication fault |
+| `coordinator@example.com` | **None** | None | n/a | n/a | n/a | **Dev seed outdated:** the account was added to `user.seeder.ts` on 2026-12-04 (api#608); dev's seed users all date from 2026-10-20, so the seed has not been re-run on dev since. Not an authentication fault |
+
+For comparison, `servicefoxer@` and `admin@` each have one credential row and a verified email.
+
+**Recommended correction (not done; needs owner approval):**
+- Fix `partner.seeder.ts` to upsert the credential row and set the email verified, as `user.seeder.ts` does (small API change).
+- Then re-run the seed on dev, or a targeted seed for these two accounts. Seeding writes to the dev database: owner's call.
+- Until then, use the other seed accounts.
 
 ## Still needed
 
