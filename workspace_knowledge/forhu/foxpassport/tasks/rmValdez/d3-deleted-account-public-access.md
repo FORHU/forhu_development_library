@@ -1,13 +1,13 @@
 ---
 title: D3 deleted accounts no longer publicly reachable
 status: in progress
-updated: 2026-12-15
+updated: 2026-12-16
 created_by: rmValdez
 updated_by: [rmValdez]
 owner: rmValdez
-agent: Claude Code     # Codex: not yours; skip this task on resume
+agent: Codex (primary active agent; Claude Code historical contributor)
 issues: [fox-passport-republic-api#781]
-prs: [fox-passport-republic-api#783, fox-passport-republic-app#571]
+prs: [fox-passport-republic-api#783, fox-passport-republic-app#571, fox-passport-republic-api#808]
 ---
 
 # D3: deleted accounts no longer publicly reachable
@@ -16,7 +16,8 @@ Approved by the owner on 2026-12-15 (targeted implementation of the gaps in the 
 
 ## Status and resume point
 
-- **Latest (checkpoint 2026-12-15, evening): api#794 in progress**, branch `fix/deleted-account-follow-ups`, worktree `_wt-api-794` (from `staging` `f4dffd6b`), test DB `foxpassport_794_test`. Uncommitted:
+- **Current (2026-12-16):** API follow-up [#808](https://github.com/FORHU/fox-passport-republic-api/pull/808) is open to `staging` at `f8e71651`; exact-head GitHub CI and Vercel passed. The correction ensures only the first paid booking for the referred account determines referral eligibility. Targeted integration tests (7 files / 74 tests), architecture/RBAC, scoped lint and build passed. Worktree `_wt-api-794` is clean. Existing D3 behaviors remain as described below. Web [#571](https://github.com/FORHU/fox-passport-republic-app/pull/571) is open with CI passed; Mobile author-link work remains with Paul. Independent review and owner merge approval remain pending. No merge or deployment.
+- **Prior checkpoint (2026-12-15, evening): api#794 in progress**, branch `fix/deleted-account-follow-ups`, worktree `_wt-api-794` (from `staging` `f4dffd6b`), test DB `foxpassport_794_test`. Uncommitted at that checkpoint:
   - deletion voids pending referrals that can no longer be earned, on either side (`void`, `account_deleted`); an earned one (the friend's paid booking checked in or stamped) stays pending; rewarded, void and unrelated referrals are untouched; the count goes into the admin audit;
   - author cards on posts, reposts, media tags and comments carry `isDeleted`, never the date;
   - `GET /achievements/user/:id` and `GET /foxer-score/:id` answer 404 for a deleted (or unknown) account;
@@ -51,4 +52,4 @@ Approved by the owner on 2026-12-15 (targeted implementation of the gaps in the 
 - **Mobile:** no change needed. A 404 profile shows the same error state as a nonexistent user. To confirm with Paul.
 - **Not covered here:** the deleted account's old avatar file stays in media storage, unreferenced. Retention periods wait for legal and privacy review.
 
-- **Last verified:** 2026-12-15. Library branch `docs/rmValdez-foxpassport-workspace` (no library PR: mid-task). Code worktrees `_wt-api-d3` and `_wt-web-d3` are clean and pushed. Board: api#781 In progress.
+- **Last verified:** 2026-12-16. PR #808 at `f8e71651`; CI and Vercel passed; independent review and owner merge decision pending.
