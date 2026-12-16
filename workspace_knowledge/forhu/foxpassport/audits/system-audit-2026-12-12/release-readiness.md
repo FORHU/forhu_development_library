@@ -2,7 +2,7 @@
 title: FoxPassport release readiness
 created_by: rmValdez
 updated_by: [rmValdez]
-updated: 2026-12-15
+updated: 2026-12-16
 status: active
 ---
 
@@ -10,7 +10,21 @@ status: active
 
 The short list for release review. Scope is release stabilisation: security, money, core flows and data integrity. Everything else is in the post-release backlog at the end. The full detail stays in [findings.md](findings.md).
 
-**Status 2026-12-15 (latest; supersedes the verdict below for dev):**
+**Status 2026-12-16 (Antigravity audit reconciliation — supersedes 2026-12-15 open-PR lines below; preserves historical record):**
+- **Production release:** **BLOCKED** pending Clyde (`api#737` unsigned CloudFront reads on `users/*/private/*`, `api#484` Dev S3 CORS, `mobile#518` canonical prod API hostname, `A6` legacy pre-2026-10-01 public-prefix document count), P0 Dev seed credential rotation (`seed-credential-remediation.md`), and Ian's financial blocker fix on [api#791](https://github.com/FORHU/fox-passport-republic-api/pull/791) (merge held on ambiguous Stripe response / `updatedAt`-keyed retry idempotency + zero-decimal refund currency check).
+- **Merged into `staging` (not yet deployed to dev; API, Web & Mobile `main` → `staging` ancestry reconciled via `api#797` `115e741b`, `app#574` `5fe05012`, `mobile#677` `61dfcedd`):**
+  - D3 deleted accounts: `api#783` (`30a90cf5`), `app#571` (`b3ffaa63`)
+  - D6 mandatory rejection reasons: `api#784` (`ce3cd7d1`), `app#572` (`f2f9787c`) — **release API and Web together**
+  - Non-peso payouts: `api#790` (`cddfe81f`; 1 additive migration `20261215060000_payout_currency`)
+  - D5 supplier withdrawal: `api#796` (`7323af30`) + departed-venue follow-up `api#798` (`de3c156c`)
+  - D10 seed repair & P0 seed credentials: `api#793` (`f4dffd6b`) + hardening `api#799` (`2175b7be`) + runtime `SEED_PASSWORD` / `seed:rotate-logins` `api#800` (`bdf85ae9`) — **staging only; NO Dev execution** without credential rotation approval.
+- **Independently reviewed & CI-green PRs awaiting owner merge approval (`staging` only):**
+  - Web: [app#568](https://github.com/FORHU/fox-passport-republic-app/pull/568) (`.well-known` app links)
+  - Mobile: [mobile#678](https://github.com/FORHU/fox-passport-republic-mobile/pull/678) (mock-gated voice UI), `#676`, `#675`, `#673`, `#671`, `#669`, `#667`
+  - Shared governance: [rmValdez/development_library#166](https://github.com/rmValdez/development_library/pull/166) (Claim-Before-Code atomic lock CLI + rules)
+- **Active implementation queue (Codex — Claude Code paused this week):** `api#707` duplicate booking email fix (`_wt-cdx-707`), Web/Mobile seed-password redactions (`_wt-web-seedcred`, `_wt-mob-seedcred`), `api#794` (`_wt-api-794`), `api#795`, and live Dev checks (`app#531`, `app#559`/F8, `api#707`) once owner provides Citizen session / Stripe test booking.
+
+**Status 2026-12-15 (historical):**
 - **Released to dev** (`main`, Deploy Dev success), with document storage restored: 12/12 smoke checks ([storage task](../../repositories/fox-passport-republic-api/tasks/rmValdez/private-document-storage-security.md)).
 - **Verified on dev** ([results](dev-verification-2026-12-15.md)): F1, F3 (ID-check rejection; role-application path by integration test on isolated `staging`), F6, F10, F12, F13 and F14.
 - **Release at 14:25 (API #789 `41c51cd7`, App #573 `475c1f62`; Deploy Dev passed):** brought the waitlist safeguards and list (#779, #780) and the dashboard to dev. **F8 can now be tested on dev** (owner authorization needed for the controlled test data). F4 and F5 are blocked on a Stripe sandbox.
