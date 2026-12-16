@@ -48,9 +48,9 @@ Not registered (selected out by the developer): `mirror-admin-v2`, `mirror-compa
 
 ## Issue tracking
 
-- **Board:** None. Neither repository is linked to a GitHub Project board (confirmed with the developer on 2026-12-16; the org board #10 "Mirror Api Track" is not used for this project).
-- **Status mapping:** N/A (no board)
-- **Default repository for new issues:** the repository the work belongs to
+- **Board:** `FORHU` project `43` ("mirror-app-v3"), https://github.com/orgs/FORHU/projects/43, given by the developer on 2026-12-16. Linked repositories: `mirror-app-v3` and `fox-passport-republic-api`. The board was created on 2026-12-16 and already holds 42 FoxPassport issues (41 `fox-passport-republic-api`, 1 `fox-passport-republic-mobile`), apparently copied from a FoxPassport board. They were left untouched; Pending: whether they belong there.
+- **Status mapping** (the board's own option names): planned → `Backlog`; in progress → `In progress`; done → `Done`. `Ready` and `In review` are set by people, not agents.
+- **Default repository for new issues:** the repository the work belongs to (`mirror-app-v3` for the Flutter app)
 
 ## Architecture summary
 
