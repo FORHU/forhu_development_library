@@ -1,13 +1,13 @@
 ---
 title: D6 mandatory rejection reasons
 status: in progress
-updated: 2026-12-15
+updated: 2026-12-16
 created_by: rmValdez
 updated_by: [rmValdez]
 owner: rmValdez
-agent: Claude Code     # Codex: not yours; skip this task on resume
+agent: Codex (primary active agent; Claude Code historical contributor)
 issues: [fox-passport-republic-api#782, fox-passport-republic-app#570]
-prs: [fox-passport-republic-api#784, fox-passport-republic-app#572]
+prs: [fox-passport-republic-api#784, fox-passport-republic-app#572, fox-passport-republic-api#811, fox-passport-republic-app#579]
 ---
 
 # D6: every admin rejection needs a reason
@@ -16,6 +16,8 @@ Approved by the owner on 2026-12-15. The rule: trimmed, 10 to 1,000 characters; 
 
 ## Status and resume point
 
+- **Current follow-up (2026-12-16):** API PR [#811](https://github.com/FORHU/fox-passport-republic-api/pull/811) is open against `staging` for provider-specialty rejection reasons, the confirmed duplicate event-rejection email fix, and the dispute-rejection reason contract. API GitHub CI and exact-head local full suite passed on `4a949c68` (363 files / 4,614 tests); focused D6/API tests 27/27; architecture/RBAC, TypeScript/build passed; lint has 0 errors and 6 existing warnings. [Web PR #579](https://github.com/FORHU/fox-passport-republic-app/pull/579) adds the reason field to the existing refund-disputes admin panel and depends on API #811 merging first. Web GitHub CI passed; local full suite passed 284 files / 2,026 tests; type-check, scoped lint, focused test, and production build passed. The Web app has no provider-specialty review queue/dialog, so that specialty UI remains unimplemented.
+- **Current blockers:** Keep #795 open until the provider-specialty queue/UI scope is resolved, the dispute reason and recipient visibility receive independent review (including Ian's financial review where applicable), and owner review/merge order is approved. No merge or deployment is authorized by this checkpoint.
 - **Now (2026-12-15):** PRs open for owner review, **not merged, not deployed**:
   - API [#784](https://github.com/FORHU/fox-passport-republic-api/pull/784). Local: validate, RBAC and build passed; test 354 files / 4,549 passed. Lint caught one unused import, fixed; re-run clean (0 errors, 6 existing warnings). CI passed.
   - Web [#572](https://github.com/FORHU/fox-passport-republic-app/pull/572). Local: validate, lint, type-check, test (282 files / 2,017) and build passed. The build first failed only for a missing worktree `.env`. CI passed.
