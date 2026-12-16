@@ -14,7 +14,7 @@ owner: rmValdez        # who is working on it now; change it when someone takes 
 - **State:** in progress
 - **Done so far:** created issue #1 (rmValdez, 2026-12-16); created `staging` on GitHub from `main` 169d3e6 (rmValdez, 2026-12-16); created task branch `chore/scaffold-from-template` from `origin/staging` (rmValdez, 2026-12-16); scaffolded the deliverables package (rmValdez, 2026-12-16); copied the template from its `main` 5e15e75 without history, leaving out `LICENSE`, `linux/`, `macos/`, `windows/`, `.idea/`, `*.iml` (rmValdez, 2026-12-16); renamed the package to `mirror_app`, the app ID to `com.forhu.mirror`, and the display name to "Mirror" (rmValdez, 2026-12-16); removed `home`, `quiz`, `worldMap`, `profile` and their tests, and added `lib/shared/pages/placeholder_home_page.dart` with logout; the bottom nav is hidden while there's only one tab (rmValdez, 2026-12-16); added `camera` ^0.12.2, the Android `CAMERA` permission, and the iOS camera/microphone usage strings (rmValdez, 2026-12-16); CI now runs on `staging` too and builds web; env examples point at `mirror-api-v2` (`http://localhost:3001/api`); `pubspec.lock` is now tracked; README header updated (rmValdez, 2026-12-16)
 - **Next steps:** 1) manual launch check in Chrome (mobile viewport) and on an Android device/emulator; 2) `/code-reviewer mirror-app-v3`; 3) the developer merges PR #2 into `staging`, then `staging` → `main` (manual on GitHub); 4) separate tasks: the cosmetics plan, and matching auth to v2 QR pairing
-- **Working branches:** library: `docs/rmValdez-mirror-workspace` (pull request to `staging`: opened on 2026-12-16 at the developer's request); `mirror-app-v3`: `chore/scaffold-from-template`, committed 78462dc and pushed; PR [#2](https://github.com/FORHU/mirror-app-v3/pull/2) to `staging` (`Closes #1`), opened at the developer's request before the manual launch check
+- **Working branches:** library: `docs/rmValdez-mirror-workspace` (pull request to `staging`: opened on 2026-12-16 at the developer's request); `mirror-app-v3`: `chore/scaffold-from-template`, committed 78462dc + f7135e3 (CI pin) and pushed; PR [#2](https://github.com/FORHU/mirror-app-v3/pull/2) to `staging` (`Closes #1`), opened at the developer's request before the manual launch check
 - **PR mode:** `auto` (visibility: `ready`; inherits from the project README)
 - **Issues:** `mirror-app-v3#1` (https://github.com/FORHU/mirror-app-v3/issues/1), board `FORHU` project 43, status `In progress`
 - **Blockers and open questions:** how v3 login will work with v2 (socket token delivery, ADR 0002; the template's REST login is kept for now); the cosmetics source is still undecided (separate task). Scope is limited to the initial template and the plan, per the developer on 2026-12-16.
@@ -68,12 +68,13 @@ Run on 2026-12-16 (Flutter 3.44.2, Windows):
 - `flutter build apk --debug`: passed
 - Manual launch in Chrome / Android: pending
 - `/code-reviewer`: pending
-- CI on GitHub: pending (nothing pushed yet)
+- CI on GitHub (PR #2): first run failed: CI installed the latest stable Flutter (3.47+), which deprecates `package:flutter/material.dart`, and the analyzer fails on that. Fixed by pinning CI to `flutter-version: '3.44.2'` (f7135e3); re-run passed (build_and_test, 2m51s).
 
 ## Known limitations
 
 - `image_picker` was not added; `camera` alone covers live capture on web and native. Add `image_picker` with the cosmetics task if gallery upload is needed.
 - A single `BASE_URL` is used for both REST and Socket.IO (template behaviour). v2 uses the same host, so no separate socket URL was added.
+- CI is pinned to Flutter 3.44.2. Raising it past 3.47 requires migrating from `package:flutter/material.dart` to `material_ui` (a separate task). The template repository has the same latent CI failure.
 - The template's docs (`SYSTEM_ARCHITECTURE.md`, `DESIGN_SYSTEM_AND_INTEGRATION.md`, `docs/`) still describe the template in general terms.
 
 ## Permanent documentation updated
