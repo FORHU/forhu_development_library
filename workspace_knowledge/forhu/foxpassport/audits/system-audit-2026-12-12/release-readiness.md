@@ -18,10 +18,12 @@ The short list for release review. Scope is release stabilisation: security, mon
   - Non-peso payouts: `api#790` (`cddfe81f`; 1 additive migration `20261215060000_payout_currency`)
   - D5 supplier withdrawal: `api#796` (`7323af30`) + departed-venue follow-up `api#798` (`de3c156c`)
   - D10 seed repair & P0 seed credentials: `api#793` (`f4dffd6b`) + hardening `api#799` (`2175b7be`) + runtime `SEED_PASSWORD` / `seed:rotate-logins` `api#800` (`bdf85ae9`) — **staging only; NO Dev execution** without credential rotation approval.
-- **Independently reviewed & CI-green PRs awaiting owner merge approval (`staging` only):**
-  - Web: [app#568](https://github.com/FORHU/fox-passport-republic-app/pull/568) (`.well-known` app links)
-  - Mobile: [mobile#678](https://github.com/FORHU/fox-passport-republic-mobile/pull/678) (mock-gated voice UI), `#676`, `#675`, `#673`, `#671`, `#669`, `#667`
-  - Shared governance: [rmValdez/development_library#166](https://github.com/rmValdez/development_library/pull/166) (Claim-Before-Code atomic lock CLI + rules)
+  - Web app links: `app#568` (`0dfe168b`).
+  - Mobile UI/perf/voice fixes: `mobile#667` (`a823a823`), `#669` (`448c211f`), `#671` (`0658c78d`), `#673` (`bc00735f`), `#675` (`1fc561da`), `#676` (`350b4cca`).
+- **Open PRs remaining (`staging` only):**
+  - API: [api#791](https://github.com/FORHU/fox-passport-republic-api/pull/791) (**merge held** on refund-idempotency blocker; awaiting Ian)
+  - Mobile: [mobile#678](https://github.com/FORHU/fox-passport-republic-mobile/pull/678) (mock-gated voice UI — **merge conflicts** after `#669/#673/#675`; awaiting Paul to merge `origin/staging`)
+  - Shared governance: [rmValdez/development_library#166](https://github.com/rmValdez/development_library/pull/166) (Claim-Before-Code atomic lock CLI + rules — awaiting owner merge)
 - **Active implementation queue (Codex — Claude Code paused this week):** `api#707` duplicate booking email fix (`_wt-cdx-707`), Web/Mobile seed-password redactions (`_wt-web-seedcred`, `_wt-mob-seedcred`), `api#794` (`_wt-api-794`), `api#795`, and live Dev checks (`app#531`, `app#559`/F8, `api#707`) once owner provides Citizen session / Stripe test booking.
 
 **Status 2026-12-15 (historical):**
