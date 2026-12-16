@@ -20,6 +20,7 @@ The short list for release review. Scope is release stabilisation: security, mon
   - D10 seed repair & P0 seed credentials: `api#793` (`f4dffd6b`) + hardening `api#799` (`2175b7be`) + runtime `SEED_PASSWORD` / `seed:rotate-logins` `api#800` (`bdf85ae9`) — **staging only; NO Dev execution** without credential rotation approval.
   - Web app links: `app#568` (`0dfe168b`).
   - Mobile UI/perf/voice fixes: `mobile#667` (`a823a823`), `#669` (`448c211f`), `#671` (`0658c78d`), `#673` (`bc00735f`), `#675` (`1fc561da`), `#676` (`350b4cca`).
+  - **Post-merge `staging` CI verified green (2026-12-16):** API `bdf85ae9` ([`49697732956`](https://github.com/FORHU/fox-passport-republic-api/actions/runs/49697732956)), Web `0dfe168b` ([`49698194731`](https://github.com/FORHU/fox-passport-republic-app/actions/runs/49698194731)), Mobile `350b4cca` ([`49698312872`](https://github.com/FORHU/fox-passport-republic-mobile/actions/runs/49698312872)).
 - **Open PRs remaining (`staging` only):**
   - API: [api#791](https://github.com/FORHU/fox-passport-republic-api/pull/791) (**merge held** on refund-idempotency blocker; awaiting Ian)
   - Mobile: [mobile#678](https://github.com/FORHU/fox-passport-republic-mobile/pull/678) (mock-gated voice UI — **merge conflicts** after `#669/#673/#675`; awaiting Paul to merge `origin/staging`)
