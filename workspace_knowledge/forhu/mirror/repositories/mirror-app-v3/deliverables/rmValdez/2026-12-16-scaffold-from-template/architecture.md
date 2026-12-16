@@ -3,7 +3,7 @@ title: Scaffold mirror-app-v3 from flutter_template_v1 Feature Architecture
 status: active      # active | completed | deprecated
 updated: 2026-12-16
 created_by: rmValdez
-updated_by: []
+updated_by: [rmValdez]
 ---
 
 # Scaffold mirror-app-v3 from flutter_template_v1 Feature Architecture
@@ -12,7 +12,7 @@ Issue: [mirror-app-v3#1](https://github.com/FORHU/mirror-app-v3/issues/1). Branc
 
 ## 1. Feature Overview & Objectives
 
-Give `mirror-app-v3` a working Flutter base, copied from `rmValdez/flutter_template_v1`, that builds Android, iOS and mobile web from one codebase. It is the base for the cosmetics feature, which is a separate task. This task adds no product features.
+Give `mirror-app-v3` a working Flutter base, copied from `rmValdez/flutter_template_v1`, that builds Android, iOS and mobile web from one codebase. It is the base for v3's features, which v3 planning decides (separate tasks). This task adds no product features.
 
 ## 2. How The New Feature Works
 
@@ -39,7 +39,7 @@ Adaptations in this task:
 
 ## 3. How It Collides & Integrates With The Project
 
-- **mirror-api-v2:** no API changes. Login differs: the template assumes register/login over REST with tokens (cookies on web), while v2 sends tokens over a Socket.IO room after QR pairing (ADR 0002) or uses manual login (ADR 0001). This task leaves the template's `auth` feature as it is; matching it to v2 is part of the cosmetics or auth task.
+- **mirror-api-v2:** no API changes. Login differs: the template assumes register/login over REST with tokens (cookies on web), while v2 sends tokens over a Socket.IO room after QR pairing (ADR 0002) or uses manual login (ADR 0001). This task leaves the template's `auth` feature as it is. How v3 signs users in is decided in v3 planning (v2 is a reference for ideas only).
 - **mirror-app-v2 (Next.js):** no shared code. v3 is a separate client.
 - **Web-specific constraints:** camera access needs HTTPS (or `localhost`); browser uploads straight to S3 need CORS rules on the bucket; on web, `flutter_secure_storage` keeps data in browser storage encrypted with WebCrypto, which is weaker than the phone's keychain/keystore.
 - **History:** the template is copied as files, not merged with its git history, so v3 starts with a clean history.
@@ -83,5 +83,5 @@ None new. Environment keys: the template's existing `BASE_URL` (REST and Socket.
 ## 6. Security, Permissions & Access Control
 
 - No secrets are committed: only `env/*.example.json` and `.env.example`.
-- The camera permission strings are added now; the camera is only used by the cosmetics task.
+- The camera permission strings are added now; no screen uses the camera yet.
 - Tokens stay in `StorageService` secure storage; see the web caveat in section 3.
