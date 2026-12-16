@@ -1,7 +1,7 @@
 ---
 title: FoxPassport Architecture & Stack
 status: active
-updated: 2026-12-14
+updated: 2026-12-16
 updated_by: [rmValdez, eyyannnn, Luwijiiiiiiii, As3l, Justieean]
 ---
 
@@ -65,6 +65,7 @@ Feature-specific designs and plans live in their own `deliverables/<github-usern
 
 | Deliverable | Date | Developer | Scope | Architecture & Roadmap |
 | :--- | :--- | :--- | :--- | :--- |
+| Real voice comments and voice requests | 2026-12-16 | Justieean | api, mobile | [architecture.md](deliverables/Justieean/2026-12-16-voice-requests/architecture.md) |
 | Booking confirmation notices | 2026-12-14 | rmValdez | api | [Architecture](repositories/fox-passport-republic-api/deliverables/rmValdez/2026-12-14-booking-confirmation-notices/architecture.md), [Checks](repositories/fox-passport-republic-api/deliverables/rmValdez/2026-12-14-booking-confirmation-notices/deliverables.md), [Flow](repositories/fox-passport-republic-api/deliverables/rmValdez/2026-12-14-booking-confirmation-notices/diagrams.md) |
 | Payout and follow input validation | 2026-12-14 | rmValdez | api | [Architecture](repositories/fox-passport-republic-api/deliverables/rmValdez/2026-12-14-payout-follow-validation/architecture.md), [Checks](repositories/fox-passport-republic-api/deliverables/rmValdez/2026-12-14-payout-follow-validation/deliverables.md), [Flow](repositories/fox-passport-republic-api/deliverables/rmValdez/2026-12-14-payout-follow-validation/diagrams.md) |
 | Venue upload verification | 2026-12-14 | rmValdez | api | [Architecture](repositories/fox-passport-republic-api/deliverables/rmValdez/2026-12-14-venue-upload-verification/architecture.md), [Checks](repositories/fox-passport-republic-api/deliverables/rmValdez/2026-12-14-venue-upload-verification/deliverables.md), [Flow](repositories/fox-passport-republic-api/deliverables/rmValdez/2026-12-14-venue-upload-verification/diagrams.md) |
