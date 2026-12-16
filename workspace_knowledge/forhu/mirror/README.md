@@ -48,7 +48,8 @@ Not registered (selected out by the developer): `mirror-admin-v2`, `mirror-compa
 
 ## Issue tracking
 
-- **Board:** `FORHU` project `43` ("mirror-app-v3"), https://github.com/orgs/FORHU/projects/43, given by the developer on 2026-12-16. Linked repositories: `mirror-app-v3` and `fox-passport-republic-api`. The board was created on 2026-12-16 and already holds 42 FoxPassport issues (41 `fox-passport-republic-api`, 1 `fox-passport-republic-mobile`), apparently copied from a FoxPassport board. They were left untouched; Pending: whether they belong there.
+- **Board:** `FORHU` project `43` ("mirror-app-v3"), https://github.com/orgs/FORHU/projects/43. Mirror-only (developer, 2026-12-16). Linked repository: `mirror-app-v3`. The 42 FoxPassport issues it was created with were removed from this board, and `fox-passport-republic-api` was unlinked on 2026-12-16; the issues themselves were not changed.
+- **Planned:** a new Mirror v3 backend API repository, created soon, joins this board. Register it with `/add-project` (Repositories table) and link it to board 43 once it exists. Pending: the repository name and URL.
 - **Status mapping** (the board's own option names): planned → `Backlog`; in progress → `In progress`; done → `Done`. `Ready` and `In review` are set by people, not agents.
 - **Default repository for new issues:** the repository the work belongs to (`mirror-app-v3` for the Flutter app)
 
