@@ -1,7 +1,7 @@
 ---
 title: FoxPassport Architecture & Stack
 status: active
-updated: 2026-12-12
+updated: 2026-12-16
 updated_by: [rmValdez, eyyannnn, Luwijiiiiiiii, As3l, Justieean]
 ---
 
@@ -65,6 +65,9 @@ Feature-specific designs and plans live in their own `deliverables/<github-usern
 
 | Deliverable | Date | Developer | Scope | Architecture & Roadmap |
 | :--- | :--- | :--- | :--- | :--- |
+| App icon (mobile#682) | 2026-12-16 | eyyannnn | mobile | [architecture.md](repositories/fox-passport-republic-mobile/deliverables/eyyannnn/2026-12-16-app-icon/architecture.md), [deliverables.md](repositories/fox-passport-republic-mobile/deliverables/eyyannnn/2026-12-16-app-icon/deliverables.md), [diagrams.md](repositories/fox-passport-republic-mobile/deliverables/eyyannnn/2026-12-16-app-icon/diagrams.md) |
+| Launch animation (mobile#684) | 2026-12-16 | eyyannnn | mobile | [architecture.md](repositories/fox-passport-republic-mobile/deliverables/eyyannnn/2026-12-16-launch-animation/architecture.md), [deliverables.md](repositories/fox-passport-republic-mobile/deliverables/eyyannnn/2026-12-16-launch-animation/deliverables.md), [diagrams.md](repositories/fox-passport-republic-mobile/deliverables/eyyannnn/2026-12-16-launch-animation/diagrams.md) |
+| Nightfall on reel and sign-in (mobile#687) | 2026-12-16 | eyyannnn | mobile | [architecture.md](repositories/fox-passport-republic-mobile/deliverables/eyyannnn/2026-12-16-nightfall-auth-reel/architecture.md), [deliverables.md](repositories/fox-passport-republic-mobile/deliverables/eyyannnn/2026-12-16-nightfall-auth-reel/deliverables.md), [diagrams.md](repositories/fox-passport-republic-mobile/deliverables/eyyannnn/2026-12-16-nightfall-auth-reel/diagrams.md) |
 | Private document storage security (api#679) | 2026-12-12 | rmValdez | api | [architecture.md](repositories/fox-passport-republic-api/deliverables/rmValdez/2026-12-12-private-document-storage-security/architecture.md), [deliverables.md](repositories/fox-passport-republic-api/deliverables/rmValdez/2026-12-12-private-document-storage-security/deliverables.md), [diagrams.md](repositories/fox-passport-republic-api/deliverables/rmValdez/2026-12-12-private-document-storage-security/diagrams.md) |
 | FoxPassport local QA and security audit (in progress) | 2026-12-11 | rmValdez | app, api | [architecture.md](deliverables/rmValdez/2026-12-11-foxpassport-qa-audit/architecture.md), [deliverables.md](deliverables/rmValdez/2026-12-11-foxpassport-qa-audit/deliverables.md), [diagrams.md](deliverables/rmValdez/2026-12-11-foxpassport-qa-audit/diagrams.md) |
 | Night out redesign on mobile (mobile#597, 22 milestones) | 2026-12-10 | Justieean | mobile | [architecture.md](repositories/fox-passport-republic-mobile/deliverables/Justieean/2026-12-10-night-out-redesign/architecture.md), [deliverables.md](repositories/fox-passport-republic-mobile/deliverables/Justieean/2026-12-10-night-out-redesign/deliverables.md), [diagrams.md](repositories/fox-passport-republic-mobile/deliverables/Justieean/2026-12-10-night-out-redesign/diagrams.md) |
