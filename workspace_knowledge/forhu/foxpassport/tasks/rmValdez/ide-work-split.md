@@ -11,7 +11,16 @@ owner: rmValdez
 
 ## Status and resume point
 
-- **Owner update (2026-12-16, LATEST — Single Active Agent Handoff: Antigravity Active, Codex Temporarily Unavailable, Claude Code Paused):**
+- **Owner update (2026-12-16, Codex active primary; supersedes prior temporary unavailability):**
+  - **Codex:** Primary active AI agent, taking over unfinished Codex, Antigravity and Claude Code tasks. Work continues sequentially; Claim-Before-Code and all owner/security boundaries remain in force.
+  - **P0 seed credentials:** API #800 merged to staging, no Dev rotation; read-only review at `bdf85ae9` found production guard bypasses in standalone seed entry points when `ALLOW_SEED=1` (reported only per owner direction). Web [app#577](https://github.com/FORHU/fox-passport-republic-app/pull/577) and Mobile [mobile#680](https://github.com/FORHU/fox-passport-republic-mobile/pull/680) open with CI passed. Dev rotation/session revocation remains owner-only.
+  - **API #794 / D3:** [api#808](https://github.com/FORHU/fox-passport-republic-api/pull/808) open; Codex corrected referral eligibility so a later attended booking cannot override a friend's unattended first paid booking. PR head `f8e71651` is pushed; exact-head GitHub CI and Vercel passed. Targeted tests (7 files / 74 tests), architecture/RBAC/scoped lint/build passed.
+  - **API #795 / D6:** [API #811](https://github.com/FORHU/fox-passport-republic-api/pull/811) and [Web #579](https://github.com/FORHU/fox-passport-republic-app/pull/579) open to staging; GitHub CI passed on both heads. Exact-head API local suite 4,614/4,614 and Web local suite 2,026/2,026 passed. Merge API #811 before Web #579. Specialty-suggestion admin queue is absent from Web staging; that UI remains outstanding. Independent review and owner merge approval pending.
+  - **API #707:** [api#804](https://github.com/FORHU/fox-passport-republic-api/pull/804) open, CI passed; live Stripe webhook check still needs authorized owner session.
+  - **API #791:** Owner authorized Codex to implement Ian's refund correction while preserving his commit history. Branch `fix/refund-claims`, worktree `_wt-api-791`; commit `9a332e30` is pushed; focused tests 6/6, architecture/RBAC/build/scoped lint and exact-head GitHub CI/Vercel pass. Full local suite passed (354 files / 4,532 tests). Unknown Stripe outcomes stay pending for reconciliation; zero-decimal currency handling remains a separate gap. No merge.
+  - **Other owner/external blockers:** Paul owns Mobile code; Clyde owns AWS infrastructure and A6. Dev account/session checks and release approvals remain pending.
+  - **No merge, deployment, credential rotation, shared database repair, production release, or infrastructure changes are authorized by this status update.**
+- **Owner update (2026-12-16, SUPERSEDED historical handoff — Single Active Agent Handoff: Antigravity Active, Codex Temporarily Unavailable, Claude Code Paused):**
   - **Antigravity:** Sole active AI development agent until further notice. Executes sequentially: `Claim → Implement → Test → Self-Review → Checkpoint → Owner approval → Next task`. Self-review is explicitly distinguished from independent review (security-sensitive and financial changes require human / another developer independent review before merge).
   - **Codex:** Temporarily unavailable (historical work, authorship, commits, and worktrees preserved intact).
   - **Claude Code:** Paused (historical work, authorship, task records, and checkpoints preserved intact).
