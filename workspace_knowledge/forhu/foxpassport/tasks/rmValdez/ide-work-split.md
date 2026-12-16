@@ -11,7 +11,24 @@ owner: rmValdez
 
 ## Status and resume point
 
-- **Owner update (2026-12-15, latest — Weekly Two-Agent Split: Codex Builds, Antigravity Independently Reviews; Claude Code Paused):**
+- **Owner update (2026-12-16, LATEST — Single Active Agent Handoff: Antigravity Active, Codex Temporarily Unavailable, Claude Code Paused):**
+  - **Antigravity:** Sole active AI development agent until further notice. Executes sequentially: `Claim → Implement → Test → Self-Review → Checkpoint → Owner approval → Next task`. Self-review is explicitly distinguished from independent review (security-sensitive and financial changes require human / another developer independent review before merge).
+  - **Codex:** Temporarily unavailable (historical work, authorship, commits, and worktrees preserved intact).
+  - **Claude Code:** Paused (historical work, authorship, task records, and checkpoints preserved intact).
+  - **Inherited Codex worktrees & execution status (verified 2026-12-16):**
+    1. **P0 Seed Credential Remediation & Redaction:** API `api#800` merged to `staging` (`bdf85ae9`, CI green `49697732956`; Dev rotation awaits owner password & approval); Web **[app#577](https://github.com/FORHU/fox-passport-republic-app/pull/577)** (CI green `4m29s`) & Mobile **[mobile#680](https://github.com/FORHU/fox-passport-republic-mobile/pull/680)** (CI green `6m31s`) PRs opened (`_wt-web-seedcred` & `_wt-mob-seedcred` clean).
+    2. **CloudFront Security Verification (`api#737`):** Public media `200 OK`, probe `403`; existing synthetic private object + signed link awaits Clyde / authorized Dev session.
+    3. **`api#707` Duplicate Booking Email:** PR **[api#804](https://github.com/FORHU/fox-passport-republic-api/pull/804)** opened from `_wt-cdx-707` (preserving Codex `8ac8e9ca`, 61/61 local tests pass, full GitHub CI **PASSED `7m30s`**); `#707` stays open for live Stripe webhook test.
+    4. **`api#791` Refund Idempotency Review:** Held on Ian (`eyyannnn` — still 1 commit); re-review when Ian pushes.
+    5. **`api#484` E2E S3 Upload Verification:** Live CORS preflight verified PASS (2026-12-16); E2E upload needs Dev Venue Foxer login (`_wt-cdx-484` clean).
+    6. **Staging Release-Readiness Assessment:** `staging` ahead of `main` by **22** API, **8** Web, and **18** Mobile commits (zero merged `staging` CI failures). Production remains BLOCKED until independent reviews, Dev seed rotation, `api#737` existing-object check, and `api#791` resolve.
+    7. **Live Dev Verification (`app#531`, `app#559`/F8, `api#707`):** Awaits owner Dev session / Citizen account / Stripe sandbox booking.
+    8. **`api#794` Deleted Accounts Follow-Up (D3):** PR **[api#808](https://github.com/FORHU/fox-passport-republic-api/pull/808)** opened from `_wt-api-794` (clean tree, 68/68 local unit tests pass, GitHub CI running).
+    9. **`api#795` Mandatory Rejection Reasons Follow-Up (D6):** Queued next (issue specifies coordination around Ian's `api#791` refund/dispute changes).
+  - **Other open PRs:** **[api#801](https://github.com/FORHU/fox-passport-republic-api/pull/801)** (`api#574` free booking confirmation — **CI PASSED `8m45s`**) opened before feature freeze restoration; feature freeze remains active for new feature work.
+  - **External owners unchanged:** Ian (`api#791`), Paul (mobile development & `mobile#678`), Clyde (AWS infrastructure: `api#737`, `mobile#518` prod hostname, `A6`).
+
+- **Owner update (2026-12-15, superseded by 2026-12-16 Single Active Agent Handoff above — preserved for history):**
   - **Claude Code:** Paused for this week (historical work, authorship, task records, and checkpoints preserved intact). Unfinished tasks formally transferred below.
   - **Codex (Implementation Owner):**
     - Continues: **API #707** (`_wt-cdx-707`, `test/707-notification-failures`, duplicate booking email regression + live webhook check), **API #484** (Dev S3 CORS pending Clyde), **App #531** & **App #559** & **F8** live Dev verification (pending authorized Citizen session).

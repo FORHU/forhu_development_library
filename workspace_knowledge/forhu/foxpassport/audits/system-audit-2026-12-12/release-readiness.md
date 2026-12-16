@@ -27,10 +27,18 @@ The short list for release review. Scope is release stabilisation: security, mon
   - Mobile UI/perf/voice fixes: `mobile#667` (`a823a823`), `#669` (`448c211f`), `#671` (`0658c78d`), `#673` (`bc00735f`), `#675` (`1fc561da`), `#676` (`350b4cca`).
   - **Post-merge `staging` CI verified green (2026-12-16):** API `bdf85ae9` ([`49697732956`](https://github.com/FORHU/fox-passport-republic-api/actions/runs/49697732956)), Web `0dfe168b` ([`49698194731`](https://github.com/FORHU/fox-passport-republic-app/actions/runs/49698194731)), Mobile `350b4cca` ([`49698312872`](https://github.com/FORHU/fox-passport-republic-mobile/actions/runs/49698312872)).
 - **Open PRs remaining (`staging` only):**
-  - API: [api#791](https://github.com/FORHU/fox-passport-republic-api/pull/791) (**merge held** on refund-idempotency blocker; awaiting Ian)
-  - Mobile: [mobile#678](https://github.com/FORHU/fox-passport-republic-mobile/pull/678) (mock-gated voice UI — **merge conflicts** after `#669/#673/#675`; awaiting Paul to merge `origin/staging`)
-  - Shared governance: [rmValdez/development_library#166](https://github.com/rmValdez/development_library/pull/166) (Claim-Before-Code atomic lock CLI + rules — awaiting owner merge)
-- **Active implementation queue (Codex — Claude Code paused this week):** `api#707` duplicate booking email fix (`_wt-cdx-707`), Web/Mobile seed-password redactions (`_wt-web-seedcred`, `_wt-mob-seedcred`), `api#794` (`_wt-api-794`), `api#795`, and live Dev checks (`app#531`, `app#559`/F8, `api#707`) once owner provides Citizen session / Stripe test booking.
+  - **API (`22` commits `staging` ahead of `main`):**
+    - [api#791](https://github.com/FORHU/fox-passport-republic-api/pull/791) (**merge held** on refund-idempotency blocker; awaiting Ian — unchanged at 1 commit)
+    - [api#801](https://github.com/FORHU/fox-passport-republic-api/pull/801) (`api#574` ₱0 free booking confirmation — **CI PASSED `8m45s`**; self-reviewed, awaits independent review)
+    - [api#804](https://github.com/FORHU/fox-passport-republic-api/pull/804) (`api#707` duplicate confirmation email fix — **CI PASSED `7m30s`**; self-reviewed, awaits independent review)
+    - [api#808](https://github.com/FORHU/fox-passport-republic-api/pull/808) (`api#794` D3 deleted-account follow-ups — CI running; self-reviewed, awaits independent review)
+  - **Web (`8` commits `staging` ahead of `main`):**
+    - [app#577](https://github.com/FORHU/fox-passport-republic-app/pull/577) (seed credential redactions — **CI PASSED `4m29s`**; self-reviewed, awaits independent review)
+  - **Mobile (`18` commits `staging` ahead of `main`):**
+    - [mobile#680](https://github.com/FORHU/fox-passport-republic-mobile/pull/680) (seed credential redactions — **CI PASSED `6m31s`**; self-reviewed, awaits independent review)
+    - [mobile#678](https://github.com/FORHU/fox-passport-republic-mobile/pull/678) (mock-gated voice UI — **merge conflicts** after `#669/#673/#675`; awaiting Paul to merge `origin/staging`)
+  - **Shared governance:** [rmValdez/development_library#166](https://github.com/rmValdez/development_library/pull/166) (Claim-Before-Code atomic lock CLI + rules — awaiting owner merge)
+- **Active queue (Single Active Agent — Antigravity; Codex unavailable, Claude Code paused):** Priority #1–#3 & #6 & #8 PRs completed and open for independent review (`app#577`, `mobile#680`, `api#801`, `api#804`, `api#808`). Remaining queued/blocked items: `api#795` (D6 follow-up — coordinate around Ian's `api#791`), `api#484` E2E upload + Dev live verification (`app#531`, `app#559`/F8, `api#707`) awaiting owner Dev credentials / Citizen session / Stripe sandbox, `api#737` existing-object + signed-link check awaiting Clyde / Dev admin session, and Dev P0 seed rotation awaiting owner password & approval.
 
 **Status 2026-12-15 (historical):**
 - **Released to dev** (`main`, Deploy Dev success), with document storage restored: 12/12 smoke checks ([storage task](../../repositories/fox-passport-republic-api/tasks/rmValdez/private-document-storage-security.md)).
