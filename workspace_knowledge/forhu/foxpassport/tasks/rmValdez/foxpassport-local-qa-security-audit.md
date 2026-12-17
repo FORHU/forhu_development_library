@@ -12,6 +12,8 @@ agent: Claude Code     # Codex: not yours; skip this task on resume
 
 ## Status and resume point
 
+- **Codex refresh (2026-12-17):** API and Web Deploy Dev workflows are successful on the latest release commits; this is deployment evidence only. No live business-flow smoke test was completed because the authorized synthetic account/session and owner-only flows are unavailable here. CloudFront remains partially checked (public media succeeds; unsigned private-prefix probe is denied); Clyde/authorized Dev session is still required for an existing private document and admin signed-link verification. Continue after owner session access; do not use customer data or alter infrastructure.
+
 - **Now (2026-12-15, afternoon; supersedes the morning entry below):** storage restored and verified on dev (12/12; [storage task](../../repositories/fox-passport-republic-api/tasks/rmValdez/private-document-storage-security.md), closed). The audit stays **in progress**: not security-complete.
   - **Open security findings:** (1) CloudFront serves `users/*/private/*` unsigned (api#737, AWS config, Clyde); (2) A6, documents uploaded before 2026-10-01 stored as public media (deferred by owner).
   - **Deployed to dev, not yet verified on dev** (on `main` since 2026-12-15 releases API #776, Web #567; checked as ancestors of `origin/main`, both Deploy Dev runs success): F1 gear approval `273daf3`, F3 audit events `281994da`, F4 refund payout `08d57c71`, F5 payment notices `f4f6978b`, F6 bad input 400 `1ba0f786`, F10 categories `b6c69062`, F12 declined-line message `1d19b8d0`, F13 queue cache `ab2f576b`, F14 favourites race `6997b6f0`, waitlist Phase 1 web `29009409`. All were verified on isolated `staging` before release.
