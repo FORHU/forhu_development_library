@@ -14,6 +14,7 @@ prs: [fox-passport-republic-api#791]
 
 ## Status and resume point
 
+- **Final reconciliation (2026-12-17):** PR #791's final merged head contains follow-up commit `9a332e30` that keeps timeout/408/409/5xx or unknown Stripe outcomes pending and includes the lost-response regression; API #813 released this code to `main`, and API Deploy Dev passed. The recorded `CHANGES_REQUESTED` review predates that corrective commit and is not an independent review of the corrected head. Issues #786–#788 remain OPEN and assigned to Ian. Their acceptance bullets are implemented on the merged PR head, but closure remains an owner/Ian decision; Codex did not modify their code or close them.
 - **GitHub refresh (2026-12-17):** API #791 is merged and released to `main` via #813; API Deploy Dev succeeded on commit `f5c4e8c1`. The three tracking issues #786–#788 remain OPEN. The corrected head still has no independent financial review recorded. No merge or issue closure was performed by Codex; Ian’s historical contribution and ownership are preserved.
 
 - **Current PR state (2026-12-17):** API PR [#791](https://github.com/FORHU/fox-passport-republic-api/pull/791) was merged into `staging`, then delivered to `main` in #813; API Deploy Dev passed. The prior `CHANGES_REQUESTED` review was on earlier head `1d67bb34`; no independent financial review of the corrected head is recorded. Issues #786, #787, and #788 remain open because automated issue closure was rejected for insufficient proof of their PR links; no issue state changed.
