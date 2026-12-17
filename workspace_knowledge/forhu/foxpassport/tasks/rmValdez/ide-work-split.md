@@ -1,7 +1,7 @@
 ---
-title: Work split between the two IDEs (Claude Code in VS Code, and Antigravity)
+title: Work split and historical agent assignments
 status: active     # active while two IDEs work on FoxPassport at once
-updated: 2026-12-16
+updated: 2026-12-17
 created_by: rmValdez
 updated_by: [rmValdez]
 owner: rmValdez
@@ -9,7 +9,19 @@ owner: rmValdez
 
 # Work split between the two IDEs (VS Code / Claude Code & Antigravity)
 
+## Current owner instruction — 2026-12-17
+
+- **Codex is the sole active AI development agent for FoxPassport.** Antigravity and Claude Code are paused until the owner says otherwise. This supersedes earlier handoffs below while preserving their history and attribution.
+- Codex is reconciling all inherited executable work. Human ownership remains with Clyde (AWS/infrastructure and legacy document exposure), Ian (refund/financial work), and Paul (Mobile work assigned to him). Codex self-review is not independent review.
+- Do not merge, deploy, rotate credentials, repair shared databases, modify infrastructure, or close issues without the specific owner authorization. The existing feature freeze remains active.
+- Current recoverable work: seed guard branch `fix/seed-no-prod-override` is published as API PR [#818](https://github.com/FORHU/fox-passport-republic-api/pull/818); targeted tests and build pass, but the full isolated suite had 18 failures in 7 files and PR checks are pending. Mobile D3 PR [#699](https://github.com/FORHU/fox-passport-republic-mobile/pull/699) is open to staging and CI passed. Web D6 #581 is open with CI passed and no independent review; the owner coordinates reviewers.
+- Current blockers/actions: investigate and classify the 18 API full-suite failures before declaring the seed guard verified; obtain an independent human security review and owner provisioning of the database authorization marker before any seed execution. CloudFront object/link verification and Dev business-flow smoke tests require authorized owner access. Generated local password files remain owner-only for password-manager transfer and deletion.
+- Inherited-task reconciliation: D5 api#796 is already merged to staging; follow-up #798 remains open while owner decisions W1/W2 and review are pending. Refund #791 is on main/dev; independent financial review and owner issue-closure decisions remain. Booking migration ADR #703 is documentation only and the migration is not authorized. Local QA gaps F4/F5/F8 require owner-authorized Dev flows; CloudFront/A6 remain with Clyde. #531, Mobile #518 and the remaining audit/security backlog are not ready for Codex implementation without an owner session, human-owner action, explicit approval, or release decision. Existing feature freeze remains in effect.
+
 ## Status and resume point
+
+- **Owner handoff (2026-12-17, Antigravity active; Codex paused):** preserve and resume from the [December 17 report](../../report_summary/rmValdez/2026-12-17.md), [seed remediation task](seed-credential-remediation.md), [D3 task](d3-deleted-account-public-access.md), and [release tracker](../../release-tracker.md). The full API suite passed on the existing isolated local test database (359 files passed, 1 skipped; 4,589 passed, 17 skipped), but the database was not recreated and one migration metadata row remains unresolved. Seed code is not ready to merge: production database targeting can bypass the new guard when `NODE_ENV` is non-production and `ALLOW_SEED=1`; user directs Antigravity to implement a centralized fail-closed target guard, add mismatch regressions, run applicable tests and obtain independent security review. Six Mobile D3 files remain preserved on `fix/deleted-author-links`; formatting passed; Flutter analysis/tests were blocked in Codex. Web #581 and release statuses are stale; no reviewer request was sent. Codex cannot write the root Git index or access GitHub from this sandbox and is stopping edits at this checkpoint. The owner must move the generated credential files into the password manager and delete local copies. D5 and the security audit remain assigned to Claude Code.
+  - **Next:** Antigravity runs `/resume`, inspects the existing worktrees and documentation, verifies its environment, and takes over seed-guard correction and the remaining stabilization tasks. Do not reset databases, merge, deploy, rotate credentials, repair shared data, or close issues without the applicable authorization.
 
 - **Owner update (2026-12-16, Codex active primary; supersedes prior temporary unavailability):**
   - **Codex:** Primary active AI agent, taking over unfinished Codex, Antigravity and Claude Code tasks. Work continues sequentially; Claim-Before-Code and all owner/security boundaries remain in force.
