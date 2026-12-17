@@ -8,3 +8,4 @@
 | [Gate Closes](gate-closes/README.md) | Location-aware social communication platform for air travelers: API, mobile app, and landing/admin |
 | [I Love Lawyer](i-love-lawyer/README.md) | Pending |
 | [All-in-One](all-in-one/README.md) | Pending |
+| [Mirror](mirror/README.md) | Mirror display with QR phone pairing: API, Mirror app (v2), and Flutter app (v3) |
