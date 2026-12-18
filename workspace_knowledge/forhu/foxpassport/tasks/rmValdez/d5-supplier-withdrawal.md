@@ -6,7 +6,7 @@ created_by: rmValdez
 updated_by: [rmValdez]
 owner: rmValdez
 agent: Codex (active execution; Claude Code historical contributor)
-issues: [fox-passport-republic-api#725]
+issues: [fox-passport-republic-api#725, fox-passport-republic-api#828]
 prs: [fox-passport-republic-api#796, fox-passport-republic-api#798]
 ---
 
@@ -17,11 +17,11 @@ The owner approved the four-gap scope on 2026-12-15. The business rules and the 
 ## Status and resume point
 
 - **Execution handoff and acceptance refresh (2026-12-18):** Codex is the active agent, as authorized by the owner; `rmValdez` remains the human owner. Historical Claude Code authorship, findings, and branches are preserved below. Current source review against the approved W1/W2 direction finds two acceptance gaps:
-  - **W1 FAIL:** `WITHDRAWN_MATCH` still classifies every `declined` or `expired` request as a Supplier withdrawal. The booking path consequently blocks a required line after an ordinary declined/expired invitation, contrary to the current direction that those invitations remain retryable or replaceable. A distinct withdrawal signal/state is needed; no code change was made because the linked api#725 is already closed and the GitHub issue/claim workflow is unavailable through the current network proxy.
-  - **W2 PARTIAL:** booking-time price calculation excludes withdrawn optional asset/service lines, but the prior review found the pre-booking displayed price still includes an optional withdrawn line. Cross-client presentation and the price flow for existing unpaid bookings are not yet verified. Paid/confirmed commitments must remain unchanged.
-  - **Other W1/W2 criteria:** source contains required-line blocking, optional-line exclusion at booking, and locking to serialize booking against supplier withdrawal. Existing paid commitments and API/Web/Mobile behavior still need isolated synthetic acceptance tests.
-- **Verified this session:** current staging refs in the local API worktree include the seed follow-up release head; the D5 task worktree is clean but 15 commits behind local `origin/staging`. GitHub and Docker access are currently unavailable, so exact live PR/deployment state and database-backed/API-Web-Mobile acceptance could not be refreshed. No code, database, deployment, or issue state was changed.
-- **Next action:** restore GitHub access and establish a claimed active D5 issue/branch from current staging; implement/test a distinct withdrawal marker for W1 and coordinated price-preview handling for W2; then run synthetic cross-client acceptance. Keep issue closure gated on acceptance.
+  - **W1 implementation in progress:** follow-up API issue #828 is open and assigned to rmValdez. API worktree `active_workspace/_wt-api-d5-supplier-withdrawal-acceptance` branches from current staging. A nullable `supplierWithdrawnAt` marker, audit-backed migration, and marker-based booking lock/filter are implemented locally. Ordinary declined/expired and actual withdrawal cases are covered in the focused suite; 14/14 passed. TypeScript check completed without errors.
+  - **W2 partial:** API package display pricing and Web preview/optional selection now exclude explicitly withdrawn lines; Web type-check passed and formatter was applied. Mobile model now omits withdrawn lines from displayed items/quotes. Mobile analysis did not complete in this session. Existing unpaid booking revalidation, stale checkout/PaymentIntent invalidation, explicit citizen acceptance, and end-to-end client consent remain unimplemented and are blocking acceptance.
+  - **Preserved invariants:** no existing booking rows or paid/confirmed commitments are mutated by the current patch. Independent security review remains outstanding.
+- **Verified this session:** GitHub and Docker access recovered. API migration deployed only to isolated `foxpassport_d5_acceptance_test` (216 migrations current); D5 synthetic integration suite passed 14/14. PR #826/#584/#709 were refreshed separately and remain open; no merge or deployment. API/Web/Mobile D5 worktrees are based on their exact current `origin/staging` heads. No code PR opened because the acceptance scope is incomplete.
+- **Next action:** implement server-side unpaid booking revalidation and consent including checkout/payment attempt invalidation, then wire the Citizen decision through Web and Mobile and run isolated acceptance across all three repos. Keep #828 open and all release PRs unmerged.
 
 - **Latest (checkpoint 2026-12-15, evening):** issue api#725 closed (merged to staging), Dev - Done.
   - **Merged into `staging`:** api#796 at `713ca5aa` (08:32 UTC, owner's account), before the formal review finished. Not on `main` or dev.
