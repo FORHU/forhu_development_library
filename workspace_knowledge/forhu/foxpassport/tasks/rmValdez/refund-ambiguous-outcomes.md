@@ -1,9 +1,9 @@
 ---
 title: Prevent duplicate refunds after ambiguous Stripe responses
 status: in progress
-updated: 2026-12-16
+updated: 2026-12-17
 created_by: rmValdez
-updated_by: []
+updated_by: [rmValdez]
 owner: rmValdez
 agent: Codex (authorized correction; Ian's original implementation preserved)
 issues: [fox-passport-republic-api#786, fox-passport-republic-api#787, fox-passport-republic-api#788]
@@ -14,12 +14,17 @@ prs: [fox-passport-republic-api#791]
 
 ## Status and resume point
 
+- **Final reconciliation (2026-12-17):** PR #791's final merged head contains follow-up commit `9a332e30` that keeps timeout/408/409/5xx or unknown Stripe outcomes pending and includes the lost-response regression; API #813 released this code to `main`, and API Deploy Dev passed. The recorded `CHANGES_REQUESTED` review predates that corrective commit and is not an independent review of the corrected head. Issues #786–#788 remain OPEN and assigned to Ian. Their acceptance bullets are implemented on the merged PR head, but closure remains an owner/Ian decision; Codex did not modify their code or close them.
+- **GitHub refresh (2026-12-17):** API #791 is merged and released to `main` via #813; API Deploy Dev succeeded on commit `f5c4e8c1`. The three tracking issues #786–#788 remain OPEN. The corrected head still has no independent financial review recorded. No merge or issue closure was performed by Codex; Ian’s historical contribution and ownership are preserved.
+
+- **Current PR state (2026-12-17):** API PR [#791](https://github.com/FORHU/fox-passport-republic-api/pull/791) was merged into `staging`, then delivered to `main` in #813; API Deploy Dev passed. The prior `CHANGES_REQUESTED` review was on earlier head `1d67bb34`; no independent financial review of the corrected head is recorded. Issues #786, #787, and #788 remain open because automated issue closure was rejected for insufficient proof of their PR links; no issue state changed.
+- **Next action:** coordinate an independent financial review of the deployed change and ask the owner whether to close tracking issues #786–#788.
 - **State:** in progress; correction is implemented, verified, and pushed for review. The task remains open for independent financial review and owner decision.
 - **Done so far:** Stripe transport/timeout, 408, 409, and 5xx outcomes leave the refund pending for reconciliation, preventing another retry from creating a new idempotency key; definite client rejections return it to failed. Added a regression for Stripe accepting a refund while the response is lost. (rmValdez, 2026-12-16)
 - **Verification:** focused refund tests 6/6; full API suite 354 files / 4,532 tests; architecture, RBAC, build, scoped lint, exact-head GitHub CI and Vercel passed. CI completed in 7m27s.
 - **Next steps:** obtain an independent financial review of [PR #791](https://github.com/FORHU/fox-passport-republic-api/pull/791); resolve any review findings; ask the owner for merge approval. Track zero-decimal currency support as a separate follow-up; it is outside this PR's scope.
 - **Working branches:** library `docs/rmValdez-foxpassport-workspace` (this checkpoint; mid-task, no library PR); API `fix/refund-claims`, worktree `_wt-api-791`, clean at `9a332e30`.
-- **PR mode:** manual; existing PR #791 is open to `staging`; no merge.
+- **PR mode:** manual for the feature PR; PR #791 is merged to `staging` and delivered to `main` in API PR #813 by the owner.
 - **Issues:** API #786, #787, #788; PR #791 remains open.
 - **Blockers and open questions:** independent financial review and owner decision; ambiguous pending refunds require reconciliation before any retry. Zero-decimal refund handling is separate.
 - **Last verified:** 2026-12-16.

@@ -1,13 +1,13 @@
 ---
 title: D3 deleted accounts no longer publicly reachable
 status: in progress
-updated: 2026-12-16
+updated: 2026-12-17
 created_by: rmValdez
 updated_by: [rmValdez]
 owner: rmValdez
 agent: Codex (primary active agent; Claude Code historical contributor)
 issues: [fox-passport-republic-api#781]
-prs: [fox-passport-republic-api#783, fox-passport-republic-app#571, fox-passport-republic-api#808]
+prs: [fox-passport-republic-api#783, fox-passport-republic-app#571, fox-passport-republic-api#808, fox-passport-republic-mobile#699]
 ---
 
 # D3: deleted accounts no longer publicly reachable
@@ -16,6 +16,11 @@ Approved by the owner on 2026-12-15 (targeted implementation of the gaps in the 
 
 ## Status and resume point
 
+- **Final GitHub refresh (2026-12-17):** Mobile PR [#699](https://github.com/FORHU/fox-passport-republic-mobile/pull/699) remains OPEN to `staging`; exact-head Flutter CI passed (`49993722997`), with no review or merge. Local scoped analysis had no findings and Republic tests passed 223/223. API #808 and Web #571 are released to `main` through API #813 and Web #580; D3 follow-up issue #794 remains OPEN pending acceptance/owner closure decision. No issue was closed.
+- **Codex recovery refresh (2026-12-17):** Mobile PR [#699](https://github.com/FORHU/fox-passport-republic-mobile/pull/699) is open to `staging` from `fix/deleted-author-links` (`71daece`); its latest Flutter CI passed (run `49993722997`). Local formatting, diff check, scoped Flutter analysis (no issues), and Republic tests (223/223) pass. API `isDeleted` parsing and navigation suppression were checked across feed, saved posts, videos, and comment voice cards. No independent review, merge, or issue closure is recorded.
+
+- **Latest (2026-12-17):** Web PR [#571](https://github.com/FORHU/fox-passport-republic-app/pull/571) and API follow-up [#808](https://github.com/FORHU/fox-passport-republic-api/pull/808) are on `main` via release PRs #580/#813; API and Web Deploy Dev workflows passed. Mobile author-link work is implemented locally on `fix/deleted-author-links` (six modified files); `dart format` and `git diff --check` pass. API author cards include boolean `isDeleted`, including comment authors. The deletion service sets the display name to `Deleted User`, clears username/avatar fields, and feed mapping removes the deletion timestamp. Flutter analysis/tests cannot launch child processes in this execution sandbox, so no Mobile PR has been opened. API issue #794 remains open; GitHub state could not be refreshed because the injected proxy is unreachable and cached `gh` authentication is invalid.
+- **Next action:** run Mobile analyze and targeted/regression tests in an execution environment that can launch Flutter/Dart child processes; then open a PR to staging if they pass. Keep issue #794 open until all acceptance evidence and GitHub linkage are current.
 - **Current (2026-12-16):** API follow-up [#808](https://github.com/FORHU/fox-passport-republic-api/pull/808) is open to `staging` at `f8e71651`; exact-head GitHub CI and Vercel passed. The correction ensures only the first paid booking for the referred account determines referral eligibility. Targeted integration tests (7 files / 74 tests), architecture/RBAC, scoped lint and build passed. Worktree `_wt-api-794` is clean. Existing D3 behaviors remain as described below. Web [#571](https://github.com/FORHU/fox-passport-republic-app/pull/571) is open with CI passed; Mobile author-link work remains with Paul. Independent review and owner merge approval remain pending. No merge or deployment.
 - **Prior checkpoint (2026-12-15, evening): api#794 in progress**, branch `fix/deleted-account-follow-ups`, worktree `_wt-api-794` (from `staging` `f4dffd6b`), test DB `foxpassport_794_test`. Uncommitted at that checkpoint:
   - deletion voids pending referrals that can no longer be earned, on either side (`void`, `account_deleted`); an earned one (the friend's paid booking checked in or stamped) stays pending; rewarded, void and unrelated referrals are untouched; the count goes into the admin audit;
@@ -49,7 +54,7 @@ Approved by the owner on 2026-12-15 (targeted implementation of the gaps in the 
   - Name "Deleted User"; the passport cache is invalidated on deletion.
   - Test: `tests/account-deletion.public-access.integration.test.ts` (7 tests; 5 fail on the old code, all pass with the fix).
 - **Web** (`fix/deleted-user-label`, worktree `_wt-web-d3`): the "Deleted user" fallback becomes "Deleted User" in two admin and package-history views.
-- **Mobile:** no change needed. A 404 profile shows the same error state as a nonexistent user. To confirm with Paul.
+- **Mobile follow-up (2026-12-17):** branch `fix/deleted-author-links`, worktree `_wt-mob-deleted-author-links` from latest staging. `PostAuthor` now parses `isDeleted`; feed, saved-post and video author links plus comment voice-card links are disabled for deleted authors. A focused model assertion was added. All six modified files were reviewed (the request referred to seven; current diff contains six). `dart format --output=none --set-exit-if-changed` and `git diff --check` pass. Analysis and tests are blocked because Flutter/Dart cannot spawn child executables in the Codex sandbox; direct `dart.exe --version` works, while `dart` batch bootstrap hangs on a cache lock outside the writable workspace. No commit or PR until SDK checks run.
 - **Not covered here:** the deleted account's old avatar file stays in media storage, unreferenced. Retention periods wait for legal and privacy review.
 
-- **Last verified:** 2026-12-16. PR #808 at `f8e71651`; CI and Vercel passed; independent review and owner merge decision pending.
+- **Last verified:** 2026-12-17. API #808 and Web #571 are on main via release PRs #813 and #580; API/Web Deploy Dev passed. Mobile author-link follow-up is implemented on `fix/deleted-author-links`, pending SDK verification. Independent review and owner merge decisions remain with the team.

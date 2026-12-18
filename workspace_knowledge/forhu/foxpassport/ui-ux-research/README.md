@@ -1,7 +1,7 @@
 ---
 title: FoxPassport UI/UX Research and Design Improvement Initiative
 status: active
-updated: 2026-12-07
+updated: 2026-12-17
 created_by: rmValdez
 updated_by: [rmValdez]
 ---
@@ -27,6 +27,10 @@ Design starts from understanding user needs and the problems being solved, not c
 | **Day 3 — Phase 3** | [`03-design-principles-and-strategy/`](03-design-principles-and-strategy/README.md) | Compare reference insights with FoxPassport; establish transferable principles | FoxPassport UI/UX Design Principles | Planned |
 | **Day 4 — Phase 4** | [`04-design-exploration-and-prototypes/`](04-design-exploration-and-prototypes/README.md) | Explore Discovery, Collections & Organization, and Booking flows | Wireframes & Interactive Prototypes | Planned |
 | **Day 5 — Phase 5** | [`05-evaluation-and-implementation/`](05-evaluation-and-implementation/README.md) | Evaluate impact, technical feasibility, cross-platform parity, and roadmap | UI/UX Improvement Proposal & Roadmap | Planned |
+
+## Current stabilization plan
+
+- [Citizen Journey Stabilization and Unified UI/UX Plan](05-evaluation-and-implementation/citizen-journey-stabilization-plan.md) consolidates the owner's reported observations, evidence status, approved W1/W2 booking rules, and the audit and delivery sequence. Reported UX observations remain unverified until reproduced against source/runtime behavior.
 
 ## Tracking & References
 

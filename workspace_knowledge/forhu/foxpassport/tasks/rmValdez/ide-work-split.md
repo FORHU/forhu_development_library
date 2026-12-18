@@ -1,7 +1,7 @@
 ---
-title: Work split between the two IDEs (Claude Code in VS Code, and Antigravity)
+title: Work split and historical agent assignments
 status: active     # active while two IDEs work on FoxPassport at once
-updated: 2026-12-16
+updated: 2026-12-17
 created_by: rmValdez
 updated_by: [rmValdez]
 owner: rmValdez
@@ -9,7 +9,22 @@ owner: rmValdez
 
 # Work split between the two IDEs (VS Code / Claude Code & Antigravity)
 
+## Current owner instruction — 2026-12-17
+
+- **Execution refresh (2026-12-17):** Codex remains the sole active AI agent. Seed guard PR #818 is published at `03e0a2b8`; local build/focused tests (18/18), Vercel and full exact-head CI run `50007672913` pass. The prior CI test failure was a Windows path construction in the new static regression test and is fixed. Clean isolated full-suite comparisons on the preceding PR head and staging also passed; the older aggregate-only 7/18 local failure remains unconfirmed and unreproduced. Mobile D3 #699 is OPEN with exact-head CI passed; Web D6 #581 is OPEN with CI passed and no review. API #808/#811 and Web #571 have reached `main` through releases #813/#580. API issues #794/#795 stay open. Do not request reviewers: the owner coordinates them and designated no one for seed security review.
+- **Deployment evidence:** API Deploy Dev `49970098273` and Web Deploy Dev `49970110833` succeeded on main. Mobile Release Android run `49970132568` remains `waiting`; latest Mobile CI is green for #699. Deploy/release workflows are not Dev business-flow smoke tests. Authorized synthetic test sessions and owner credentials are not available, so no new business-flow smoke tests were run.
+- **Execution roots and limits:** default sandbox calls were blocked by process-injected `HTTP(S)_PROXY`/`ALL_PROXY` to `127.0.0.1:9` plus invalid cached GitHub CLI credentials, Git index write permissions, Docker Desktop named-pipe permissions, pnpm's global store lock, and process-launch restrictions for SDK/Prisma child tools. Supported elevated execution restored GitHub push/API, Docker, pnpm build, Flutter commands and Prisma migration status without changing proxy, auth, SDK, Docker or global configuration. Flutter is at `C:\src\flutter`; direct `dart.exe --version` works, while the `dart` batch launcher hangs waiting on an SDK cache lock outside the writable workspace. There is no native PostgreSQL service; local PostgreSQL and Redis containers were reachable at ports 5433 and 6378/6379. Clean isolated PR/staging databases were used. The user's normal terminal was not available for a direct side-by-side comparison. Preserve the user's dirty `codex-issue-fixes.md` when checkpointing.
+- **Codex is the sole active AI development agent for FoxPassport.** Antigravity and Claude Code are paused until the owner says otherwise. This supersedes earlier handoffs below while preserving their history and attribution.
+- Codex is reconciling all inherited executable work. Human ownership remains with Clyde (AWS/infrastructure and legacy document exposure), Ian (refund/financial work), and Paul (Mobile work assigned to him). Codex self-review is not independent review.
+- Do not merge, deploy, rotate credentials, repair shared databases, modify infrastructure, or close issues without the specific owner authorization. The existing feature freeze remains active.
+- Current recoverable work: seed guard PR #818 has green exact-head CI but still needs independent security review; user designated no reviewer. Mobile #699 and Web #581 remain open to staging with passing CI and owner-coordinated reviews. Keep issues #794/#795 and Ian-owned #786–#788 open pending owner/assignee decision even where code has merged/released.
+- Current blockers/actions: the initial API full-suite failure has not reproduced on clean isolated PR and staging baselines, but its exact old failing tests are unrecoverable. Owner must transfer generated Dev password files to the password manager and delete local copies; provide authorized synthetic Dev test access; coordinate review; decide eligible issue closures. Clyde owns CloudFront private-object/signed-link checks and A6 legacy exposure; Ian owns refund acceptance; Paul retains assigned Mobile work. No shared DB, infrastructure, merge, deploy, or issue closure was authorized by this status note.
+- Inherited-task reconciliation: D5 api#796 is already merged to staging; follow-up #798 remains open while owner decisions W1/W2 and review are pending. Refund #791 is on main/dev; independent financial review and owner issue-closure decisions remain. Booking migration ADR #703 is documentation only and the migration is not authorized. Local QA gaps F4/F5/F8 require owner-authorized Dev flows; CloudFront/A6 remain with Clyde. #531, Mobile #518 and the remaining audit/security backlog are not ready for Codex implementation without an owner session, human-owner action, explicit approval, or release decision. Existing feature freeze remains in effect.
+
 ## Status and resume point
+
+- **Owner handoff (2026-12-17, Antigravity active; Codex paused):** preserve and resume from the [December 17 report](../../report_summary/rmValdez/2026-12-17.md), [seed remediation task](seed-credential-remediation.md), [D3 task](d3-deleted-account-public-access.md), and [release tracker](../../release-tracker.md). The full API suite passed on the existing isolated local test database (359 files passed, 1 skipped; 4,589 passed, 17 skipped), but the database was not recreated and one migration metadata row remains unresolved. Seed code is not ready to merge: production database targeting can bypass the new guard when `NODE_ENV` is non-production and `ALLOW_SEED=1`; user directs Antigravity to implement a centralized fail-closed target guard, add mismatch regressions, run applicable tests and obtain independent security review. Six Mobile D3 files remain preserved on `fix/deleted-author-links`; formatting passed; Flutter analysis/tests were blocked in Codex. Web #581 and release statuses are stale; no reviewer request was sent. Codex cannot write the root Git index or access GitHub from this sandbox and is stopping edits at this checkpoint. The owner must move the generated credential files into the password manager and delete local copies. D5 and the security audit remain assigned to Claude Code.
+  - **Next:** Antigravity runs `/resume`, inspects the existing worktrees and documentation, verifies its environment, and takes over seed-guard correction and the remaining stabilization tasks. Do not reset databases, merge, deploy, rotate credentials, repair shared data, or close issues without the applicable authorization.
 
 - **Owner update (2026-12-16, Codex active primary; supersedes prior temporary unavailability):**
   - **Codex:** Primary active AI agent, taking over unfinished Codex, Antigravity and Claude Code tasks. Work continues sequentially; Claim-Before-Code and all owner/security boundaries remain in force.
@@ -118,3 +133,9 @@ owner: rmValdez
 ## Objective
 
 Two IDEs work on FoxPassport at the same time without touching the same work.
+
+## Current agent status (2026-12-17)
+
+The owner has paused Antigravity and Claude Code and designated Codex as the sole active AI development agent until further notice. This operational update does not transfer or erase human ownership: Clyde retains infrastructure/private-document checks, Ian retains refund tasks, Paul retains assigned Mobile work, and the owner coordinates review and closure decisions. Historical handover assignments above are retained for attribution; they are not permission to reactivate those agents or alter teammate-owned work.
+
+Codex recorded the initial read-only bandwidth/media/network audit at [the project audit](../../audits/bandwidth-media-network-efficiency-2026-12-17.md). It remains in progress until owner/Clyde telemetry and repeatable client traces are available. No optimization, shared guideline change, or proposed issue was implemented/created.
