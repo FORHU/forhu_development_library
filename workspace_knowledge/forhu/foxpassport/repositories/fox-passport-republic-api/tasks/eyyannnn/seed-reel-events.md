@@ -1,9 +1,9 @@
 ---
 title: Seed reels linked to events, with the events on the map
-status: active
-updated: 2026-12-17
+status: archived
+updated: 2026-12-18
 created_by: eyyannnn
-updated_by: []
+updated_by: [eyyannnn]
 owner: eyyannnn
 ---
 
@@ -11,14 +11,14 @@ owner: eyyannnn
 
 ## Status and resume point
 
-- **State:** in progress (PR #823 open, CI pass; waiting for the owner's review)
+- **State:** done (PR #823 merged into `staging` 2026-12-18, CI pass)
 - **Done so far:** `pnpm seed:reel-events` (`prisma/seeder/reel-events.seeder.ts`): six cities, each a published public package with coordinates and a photo, an upcoming event from it, and a linked 9:16 reel. Ran twice on the local database (6 of each after both); map browse per city and the feed checked; video loads through `ian.local`. Installed ffmpeg (Homebrew, no `drawtext`: clips have no title) (eyyannnn, 2026-12-17).
-- **Next steps:** look at the reels and map on the iPhone; once merged into `staging`, close #822 and mark this done.
+- **Next steps:** none for this task. Follow-up: look at the reels and map on the iPhone (`pnpm seed:reel-events`). Reels pointing at packages wait on api#816.
 - **Working branches:** library: `docs/eyyannnn-foxpassport-workspace`; `fox-passport-republic-api`: `feat/seed-reel-events` (from `origin/staging` 082ace3), pushed, PR https://github.com/FORHU/fox-passport-republic-api/pull/823 (worktree in the session scratchpad)
 - **PR mode:** `auto` (visibility: `ready`); the API's rule: ask the owner before merging
-- **Issues:** `fox-passport-republic-api#822`; board status not set (token lacks the `project` scope)
+- **Issues:** `fox-passport-republic-api#822`; board status not set (token lacks the `project` scope) Closed (merged to staging): api#822 (eyyannnn, 2026-12-18).
 - **Blockers and open questions:** a reel's I'm in opens the read-only event page; reels pointing at packages wait on api#816.
-- **Last verified:** 2026-12-17
+- **Last verified:** 2026-12-18
 
 ## Objective
 

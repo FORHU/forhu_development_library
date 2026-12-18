@@ -1,9 +1,9 @@
 ---
 title: Forgot password: check the code before the new password
-status: active
-updated: 2026-12-17
+status: archived
+updated: 2026-12-18
 created_by: eyyannnn
-updated_by: []
+updated_by: [eyyannnn]
 owner: eyyannnn
 ---
 
@@ -11,14 +11,14 @@ owner: eyyannnn
 
 ## Status and resume point
 
-- **State:** in progress (PR #705 open, CI pass; waiting for a manual merge)
+- **State:** done (PR #705 merged into `staging` 2026-12-18, CI pass)
 - **Done so far:** Three steps: email, code checked with `POST /auth/email-otp/check-verification-otp` (no API change), then the new password; a failed reset for an expired or wrong code goes back to the code step. Canvas Forgot password row updated (new ResetCode screen). Full CI on Flutter 3.47.7: 2550 tests pass; PR CI pass (eyyannnn, 2026-12-17).
-- **Next steps:** test on the iPhone; owner merges #690 then #705; close #704 once merged into `staging`.
+- **Next steps:** none for this task. Follow-up: test on the iPhone.
 - **Working branches:** library: `docs/eyyannnn-foxpassport-workspace`; `fox-passport-republic-mobile`: `feat/forgot-password-steps` (stacked on `feat/auth-flow-polish` #690), pushed, PR https://github.com/FORHU/fox-passport-republic-mobile/pull/705
 - **PR mode:** `auto` (visibility: `ready`)
-- **Issues:** `fox-passport-republic-mobile#704` (https://github.com/FORHU/fox-passport-republic-mobile/issues/704); board status not set (token lacks the `project` scope)
+- **Issues:** `fox-passport-republic-mobile#704` (https://github.com/FORHU/fox-passport-republic-mobile/issues/704); board status not set (token lacks the `project` scope) Closed (merged to staging): mobile#704 (eyyannnn, 2026-12-18).
 - **Blockers and open questions:** none.
-- **Last verified:** 2026-12-17
+- **Last verified:** 2026-12-18
 
 ## Objective
 
