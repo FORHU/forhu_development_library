@@ -1,9 +1,9 @@
 ---
 title: Real voice comments and voice requests (api, mobile)
-status: active
-updated: 2026-12-16
+status: done
+updated: 2026-12-18
 created_by: Justieean
-updated_by: []
+updated_by: [Justieean]
 owner: Justieean
 ---
 
@@ -11,7 +11,7 @@ owner: Justieean
 
 ## Status and resume point
 
-- **State:** in progress.
+- **State:** done. api#812 and mobile#686 merged into `staging` (2026-12-17); issues api#810 and mobile#681 closed and moved to `Merged at staging` on board 29 (2026-12-18). Real S3 upload and the 18+ server check are still not covered.
 - **Done so far:** (Justieean, 2026-12-16)
   - Voice demo seed removed from the local DB and its worktree (branch `chore/voice-demo-seed` kept).
   - API built and mobile switched off the mock; the reply-window chat removed. `/ecc:code-review` run and its findings fixed.
@@ -29,7 +29,7 @@ owner: Justieean
   - eyyannnn to hear that requests reuse api#658 billing.
   - Voice notification taps do not open a screen in the app.
 - **Local setup:** dev DB migrated to `staging` plus this migration; new DB `foxpassportrepublic_test`. On Windows run API tests from `E:\` (capital), or `vi.mock` fails.
-- **Last verified:** 2026-12-16
+- **Last verified:** 2026-12-18
 
 ## Objective
 

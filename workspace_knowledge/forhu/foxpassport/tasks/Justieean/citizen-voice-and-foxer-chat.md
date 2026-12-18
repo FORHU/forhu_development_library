@@ -1,9 +1,9 @@
 ---
 title: Citizen voice requests and Citizen to Foxer chat
-status: in progress
-updated: 2026-12-17
+status: done
+updated: 2026-12-18
 created_by: Justieean
-updated_by: []
+updated_by: [Justieean]
 owner: Justieean
 ---
 
@@ -11,7 +11,7 @@ owner: Justieean
 
 ## Status and resume point
 
-- **State:** in progress. Both PRs open, CI green, waiting for Paul's hand testing and review.
+- **State:** done. api#820 and mobile#700 merged into `staging` (2026-12-18); issues api#814 and mobile#694 closed and moved to `Merged at staging` on board 29. The redesigned chat was run on the Pixel; the Block and Report, tap and hold recording walk-through was not confirmed in the record. Follow-up: the chat voice bubble restyle is in [voice-request-sheet-and-chat-bubble](voice-request-sheet-and-chat-bubble.md).
 - **Done so far:** (Justieean, 2026-12-17)
   - Free voice requests (api#814, mobile#694) built and tested; the Voice card was redesigned (Follow and Open chat 50/50, ⋯ menu opens upward); email login now reads `/profile` so verified citizens see the request button; `openChatWithUser` moved to `lib/shared/voice/` to pass the feature-isolation CI check.
   - Private voice chat redesign: profile header, "Private voice" subtitle, ⋯ menu with Mute, Pin, Block and Report, safety banner, timeline with date pill, "accepted your request" line and waveform bubbles with time and "Heard". Flat header buttons; the composer fills the bottom inset.
@@ -24,7 +24,7 @@ owner: Justieean
 - **PR mode:** `auto`, but PRs only on Paul's explicit request.
 - **Issues:** `fox-passport-republic-api#814`, `fox-passport-republic-mobile#694`, board 29 `In progress`. PRs: api#820, mobile#700.
 - **Blockers and open questions:** the web app will hit the new 403; the stray `V` line in mobile `.env.dev` needs deleting; the mic's screen-reader label is the shared "Record a voice comment" (in #689's code).
-- **Last verified:** 2026-12-17
+- **Last verified:** 2026-12-18
 
 ## Objective
 

@@ -1,7 +1,7 @@
 ---
 title: Comments sheet, tap or hold to record, review before sending (mobile)
-status: in progress
-updated: 2026-12-17
+status: done
+updated: 2026-12-18
 created_by: Justieean
 updated_by: [Justieean]
 owner: Justieean
@@ -11,7 +11,7 @@ owner: Justieean
 
 ## Status and resume point
 
-- **State:** in progress.
+- **State:** done. mobile#692 merged into `staging` (2026-12-18) together with #700; issue mobile#689 closed and moved to `Merged at staging`. TalkBack, 320 dp and drag-to-dismiss with a draft were never checked.
 - **Done so far:** (Justieean, 2026-12-16)
   - `HoldToRecord` replaced by `VoiceRecorderBar` (`lib/shared/voice/widgets/voice_recorder_bar.dart`). Tap or hold to record. Release, Stop or 60 s go to review (play, Delete, Send). A failed send keeps the draft.
   - Comments sheet redesign: composer with @ inside the field, banner chip, rows on the 4 grid, empty state, voice comment menu without Copy text or Edit, and a "Discard voice comment?" dialog on close.
@@ -23,7 +23,7 @@ owner: Justieean
 - **Working branches:** mobile `feat/voice-comment-review` (from `feat/voice-requests`) in `fox-passport-republic-mobile.worktrees/voice-comment-review`, committed locally, 5 commits `45a4d0b`..`795643ca` (not pushed), merged into the mobile preview.
 - **PR mode:** `auto`, but PRs only on Paul's explicit request.
 - **Issues:** `fox-passport-republic-mobile#689`, board 29 `In progress`.
-- **Last verified:** 2026-12-17
+- **Last verified:** 2026-12-18
 
 ## Objective
 
