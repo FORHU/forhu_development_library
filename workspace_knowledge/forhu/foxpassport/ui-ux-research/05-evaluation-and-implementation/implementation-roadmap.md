@@ -16,6 +16,23 @@ Sequenced delivery plan mapping prioritized UI/UX improvements into trackable Gi
 
 These are issue-ready scopes, not filed GitHub issues. Create/claim each issue tomorrow before implementation per Claim-Before-Code. All preserve existing Web routes, page structure, navigation destinations, authorization, and business behavior. No Mobile visual redesign is included.
 
+### WUIX-07 — Provider-first discovery and complete offering visibility (P1)
+
+**Evidence:** Owner-confirmed business direction (2026-12-18): Providers are a primary discovery category; Services/Talents and Gear are offerings organized under Providers. Current `/search` renders Providers, Gear, and Talent as peer tabs. `src/features/match/components/FoxerProfile.tsx` shows Gear instead of Services whenever a Provider has at least one Gear listing. See [current Web experience audit](../02-foxpassport-ux-audit/current-web-experience.md) and booking architecture §2.1.1.
+
+**Scope:** Present Provider as the primary Web discovery category and organize its Services/Talents and Gear under it within the existing `/search` and `/foxer/[id]` routes. Show both offering types when a Provider has both. Keep current page structure, route paths, navigation destinations, API listing IDs, item booking routes, and role permissions. This is Web UX implementation only; standalone item booking-history and Mobile cancellation gaps are separate Codex/API-Mobile work.
+
+**Acceptance criteria:**
+
+- Citizens can discover a Provider and distinguish the Provider from the Services/Talents and Gear they offer.
+- Providers with only Services, only Gear, or both show all published bookable offerings; no offering is hidden because another category is present.
+- Selecting a Service or Gear offering still reaches its existing standalone route (`/booking/service/[id]` or `/booking/asset/[id]`) without requiring an Event, Venue, or Package.
+- Search filters continue to apply only where supported; unsupported filters are not silently treated as applying to a different offering type.
+- Existing routes, navigation destinations, authorization, availability checks, server pricing, payment, and booking behavior remain intact.
+- Component tests cover all three Provider inventory combinations and direct offering links; before/after screenshots cover desktop and narrow Web layouts with synthetic data.
+
+**Dependencies:** API browse contract and item booking paths are verified at source level. A separate claimed technical task must address direct item booking history and Mobile item cancellation before cross-platform journey acceptance.
+
 ### WUIX-01 — Align shared Web shell and menu presentation (P1)
 
 **Evidence:** source has `LandingHeader`, role-aware `DashboardHeader`/`CreatorNavMoreSheet`, a Passport section Sheet, and a compact `/scanner` shell. These serve different roles and tasks; the inconsistency is component/style duplication, while user impact awaits screenshots.

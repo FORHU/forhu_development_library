@@ -11,6 +11,15 @@ owner: rmValdez
 
 ## Status and resume point
 
+### Standalone Provider booking direction and verification (2026-12-18)
+
+- **Owner direction:** Providers are a primary discovery category. Services/Talents and Gear are Provider offerings. A Citizen can book these offerings directly without an Event, Venue, or Package. Keep the existing Web routes, page structure, and navigation destinations; Mobile visual redesign remains out of scope.
+- **Source classification:** partially implemented end to end. API direct Service/Gear creation, availability, server price preview, payment settlement, and item-specific cancellation exist. Web direct checkout and an individual fulfillment pass exist. Mobile can create/pay for standalone items.
+- **Confirmed gaps:** Web `/search` presents Providers, Gear, and Talent as sibling categories; Web Provider profiles hide Services when the same Provider has Gear; the Web Citizen booking list and Mobile Tickets list use event-only booking reads; Mobile's generic ticket cancellation does not use the item-specific cancellation endpoints. Web item management is reachable from the checkout's fulfillment pass but is not integrated into the Citizen booking list.
+- **Quotation meaning:** current direct item checkout provides a server-calculated price preview, not a negotiated standalone Provider quotation. Match-request quotes are a separate Event/Match workflow.
+- **Evidence and handoff:** detailed route/source matrix and acceptance criteria are in booking architecture §2.1.1 and the [current Web experience audit](../../ui-ux-research/02-foxpassport-ux-audit/current-web-experience.md). The Web-first information-architecture and mixed-profile issue is added to the [Claude Code roadmap](../../ui-ux-research/05-evaluation-and-implementation/implementation-roadmap.md). API/Web/Mobile booking-history and Mobile cancellation gaps are technical follow-up, not a redesign task.
+- **Verification limit:** source-level review only; no authorized synthetic browser/device sessions or real/test-mode Stripe checkout was run for this audit. No application code or booking architecture was changed.
+
 ### Latest continuation (2026-12-18)
 
 - **Design scope:** The current visual/navigation proposal is Web-only. Preserve existing Web routes, page structure, and navigation. Mobile UI redesign is out of scope; shared business-rule fixes may still span API, Web, and Mobile.

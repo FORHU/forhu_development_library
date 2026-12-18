@@ -28,4 +28,4 @@ Issue: [mobile#722](https://github.com/FORHU/fox-passport-republic-mobile/issues
 
 ## Current verification status
 
-The regression is fixed and verified. Clean staging reproduced 60 deactivated-widget errors. LaunchOverlay tests pass 7/7, all eight affected files pass 70/70, and the combined clean staging + D5 + fix full suite passes 2,620/2,620. D5-focused coverage passes 75/75. PR #726 is open to staging and its build_and_test CI passed. API #832 and Web #585 checks remain pending. Owner approval is required for any merge/deployment.
+The regression is fixed and verified. Clean staging reproduced 60 deactivated-widget errors. LaunchOverlay tests pass 7/7, all eight affected files pass 70/70, and the combined clean staging + D5 + fix full suite passes 2,620/2,620. D5-focused coverage passes 75/75. PR #726 is open to staging and its build_and_test CI passed. Web #585 CI passed. API #832 test job remains in progress after lint/build checks passed. Owner approval is required for any merge/deployment.
