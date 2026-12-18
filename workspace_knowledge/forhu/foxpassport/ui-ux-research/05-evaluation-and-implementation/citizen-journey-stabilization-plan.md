@@ -9,6 +9,12 @@ owner: rmValdez
 
 # FoxPassport Citizen Journey Stabilization and Unified UI/UX Plan
 
+## Latest continuation update (2026-12-18)
+
+This update supersedes the earlier environment notes below. Browser/device reproduction is still pending, but isolated local checks provide additional source-level evidence: five API availability/calendar suites for UX-01/02/09 passed **88/88**; the API full suite passed 4,697/4,697; D3 profile/history Web tests passed 24/24; D3 Republic Mobile feed/comment/video/saved tests passed 54/54. Mobile profile navigation still hits a separately reproduced `LaunchOverlay` dispose failure. Local Docker test services are accessible; authenticated synthetic browser/device sessions are not. Read-only GitHub status is available through the supported elevated path.
+
+**Design scope clarification:** this initiative's design proposal applies to the Web app only. Preserve Web routes, structure, and navigation while preparing a Web-specific visual/usability proposal. Do not redesign or restyle Mobile as part of this initiative. Shared business rules and their technical fixes remain cross-platform where required.
+
 ## Verification status — 2026-12-18
 
 No UX-01–UX-16 owner observation was newly reproduced in a browser or device during this session. Prior API/Web source and focused-test findings remain preliminary; this session adds no runtime acceptance evidence. UX-01 and D5 additionally require the clarified retryable/replaceable invitation rule and consistent optional-supplier pricing. Docker access is denied and no authorized synthetic browser/device session was available. Keep each observation pending until route, role, viewport/device, steps, expected/actual result, and evidence are recorded. Preserve this research workspace; the requested shell, centralized hamburger, navigation, discovery, venue-map, and design-system work remains proposal/research scope, not authorization for a rewrite.
@@ -62,6 +68,7 @@ The reported observations are retained as reported findings until reproduced. No
 - Keep the existing feature freeze while auditing and preparing proposals.
 - Preserve authorization, role-specific access, privacy, payment state, and existing business workflows.
 - A shared application shell, unified hamburger structure, design system, or large navigation change requires a concrete proposal and applicable approval before implementation.
+- This proposal is Web-only: keep current Web routes, structure, and navigation; establish Web-specific visual and interaction consistency. Mobile visual and navigation redesign are outside scope. Business behavior parity remains required where the same workflow exists.
 - “Foxers = find something to book; Bookings = manage what was booked” is a proposed information-architecture improvement, not an owner-approved requirement. Validate it with current routes and user tasks before adopting it.
 - Review the supplied Mobile design reference before using it as a visual target. Until then, record it as pending and avoid speculative visual matching.
 - Prefer small, evidence-backed fixes over a rewrite. Maintain Web/Mobile behavior parity where the same workflow is supported.
@@ -86,7 +93,7 @@ These W1/W2 rules were explicitly approved by the owner and apply to the D5 supp
 - Never silently reprice, cancel, or modify a paid or confirmed booking.
 - Paid bookings follow the applicable replacement, cancellation, refund, or resolution process.
 
-API PR #798 must be reviewed against these rules, then reconciled with Web/Mobile contracts before changing payment behavior. Do not merge or deploy without the required review and authorization.
+The original withdrawal implementation is on the deployed baseline; corrective API follow-up #828 is open and the approved W1/W2 work is local across API/Web/Mobile. Reconcile client contracts and complete required gates before opening code PRs. Do not merge or deploy without required review and authorization.
 
 ## Verification and delivery plan
 

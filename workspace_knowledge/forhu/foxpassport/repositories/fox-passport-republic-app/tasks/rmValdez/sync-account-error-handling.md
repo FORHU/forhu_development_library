@@ -11,6 +11,8 @@ owner: rmValdez
 
 ## Status and resume point
 
+- **Verification refresh (2026-12-18):** the current Web worktree's focused `syncAccount.test.tsx` suite passed **13/13**. The required browser check still needs an authorized refreshed synthetic Citizen session on Dev to exercise both the failure toast and successful safe user refresh. No live account/session was available and no live login was attempted. Keep active pending owner-provided session and current deployment confirmation.
+
 - **2026-12-14, local only.** The 13 Sync Account tests passed. Live verification remains pending. Wait for the owner to confirm a refreshed Citizen test session before checking the failure toast and successful user refresh on dev. Keep this task active until both checks pass.
 
 - **Handover (2026-12-14, owner):** Antigravity isn't used any more; the remaining live check on dev moves to **Codex (ChatGPT)**, item 11 in [codex-issue-fixes](../../../../tasks/rmValdez/codex-issue-fixes.md).
