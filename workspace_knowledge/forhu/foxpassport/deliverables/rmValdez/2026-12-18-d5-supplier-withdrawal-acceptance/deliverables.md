@@ -35,8 +35,8 @@ Linked issue: [API #828](https://github.com/FORHU/fox-passport-republic-api/issu
 
 ### Phase 3 — Web and Mobile
 
-- [ ] Web: show unavailable optional items, current/revised amount, and explicit confirmation before payment.
-- [ ] Mobile: parse the same API state and provide equivalent item and price-change messaging using Mobile's current design.
+- [ ] Web: current local change omits withdrawn optional items and shows an unavailable-supplier notice with the updated package price; explicit confirmation before payment remains.
+- [ ] Mobile: current local change omits withdrawn items, preserves the API price, and shows a localized unavailable-item notice; explicit confirmation before payment remains.
 - [ ] Preserve API authority; do not introduce independent price calculation rules.
 
 ### Phase 4 — Verification
@@ -57,5 +57,5 @@ Linked issue: [API #828](https://github.com/FORHU/fox-passport-republic-api/issu
 - [x] Actual withdrawal is distinguishable and blocks affected required bookings (API synthetic coverage).
 - [ ] Optional withdrawn items do not block unrelated package booking and are excluded from all new quote/payment amounts (API booking and display paths changed; client and payment path acceptance pending).
 - [ ] Existing unpaid quote/checkout is invalidated or revalidated and requires Citizen confirmation before payment.
-- [ ] Web/Mobile explain unavailability and the resulting server price.
+- [x] Web/Mobile explain unavailability and display the resulting server price in local changes; consent for an existing unpaid booking remains unimplemented.
 - [ ] Paid/confirmed bookings retain their agreed content, amount and commitments.
