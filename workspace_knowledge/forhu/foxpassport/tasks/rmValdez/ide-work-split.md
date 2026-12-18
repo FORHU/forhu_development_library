@@ -1,13 +1,23 @@
 ---
 title: Work split and historical agent assignments
 status: active     # active while two IDEs work on FoxPassport at once
-updated: 2026-12-17
+updated: 2026-12-18
 created_by: rmValdez
 updated_by: [rmValdez]
 owner: rmValdez
 ---
 
 # Work split between the two IDEs (VS Code / Claude Code & Antigravity)
+
+## Current owner instruction — 2026-12-18
+
+- The owner authorized Codex as the sole active AI development agent. Active execution of D5 Supplier Withdrawal and Local QA/Business Flow/Security Audit is transferred to Codex. `rmValdez` remains the human owner; Claude Code's prior authorship, findings, and branches remain historical and are not attributed to Codex.
+- Seed PRs #818/#825 are merged to staging per the prior checkpoint; the 18/18 focused seed tests passed in this session. Independent security review is still mandatory, and no reviewer is available. Password-manager transfer and local plaintext-file cleanup remain explicit owner actions. No credential rotation was repeated.
+- D5 source review confirmed W1 is not accepted: ordinary declined/expired requests still count as withdrawals. W2 remains partial because pre-booking optional withdrawn-item price display and cross-client behavior are unverified. The original issue is closed; create/claim workflow is currently blocked by GitHub proxy access.
+- Local QA resume: Docker named-pipe access and GitHub API access are blocked in this session; synthetic account journeys, CloudFront private-object checks, Stripe sandbox acceptance, and independent refund review remain outstanding. Partners stays paused.
+- The three staging-to-main PRs remain open by owner instruction. Local origin refs show release deltas of API 44 files, Web 23 files, and Mobile 91 files. All three local `git diff --check origin/main...origin/staging` checks passed; local refs and previously reported green exact-head CI are not a live GitHub refresh. The changes span auth/signup, booking/payment, messaging/voice, D6 admin, seed protection, and migrations, so passing CI alone is not a release recommendation.
+
+Historical assignment notes below are retained for audit and are superseded where they conflict with this current instruction.
 
 ## Current owner instruction — 2026-12-17
 

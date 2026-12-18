@@ -1,13 +1,17 @@
 ---
 title: FoxPassport Citizen Journey Stabilization and Unified UI/UX Plan
 status: active
-updated: 2026-12-17
+updated: 2026-12-18
 created_by: rmValdez
 updated_by: [rmValdez]
 owner: rmValdez
 ---
 
 # FoxPassport Citizen Journey Stabilization and Unified UI/UX Plan
+
+## Verification status — 2026-12-18
+
+No UX-01–UX-16 owner observation was newly reproduced in a browser or device during this session. Prior API/Web source and focused-test findings remain preliminary; this session adds no runtime acceptance evidence. UX-01 and D5 additionally require the clarified retryable/replaceable invitation rule and consistent optional-supplier pricing. Docker access is denied and no authorized synthetic browser/device session was available. Keep each observation pending until route, role, viewport/device, steps, expected/actual result, and evidence are recorded. Preserve this research workspace; the requested shell, centralized hamburger, navigation, discovery, venue-map, and design-system work remains proposal/research scope, not authorization for a rewrite.
 
 ## Purpose
 

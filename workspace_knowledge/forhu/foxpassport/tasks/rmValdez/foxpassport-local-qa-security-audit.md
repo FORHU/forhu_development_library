@@ -1,16 +1,21 @@
 ---
 title: FoxPassport local QA, business-flow and security audit
 status: in progress
-updated: 2026-12-15
+updated: 2026-12-18
 created_by: rmValdez
 updated_by: [rmValdez]
 owner: rmValdez
-agent: Claude Code     # Codex: not yours; skip this task on resume
+agent: Codex (active execution; Claude Code historical contributor)
 ---
 
 # FoxPassport local QA, business-flow and security audit
 
 ## Status and resume point
+
+- **Execution handoff and environment refresh (2026-12-18):** Codex is the active agent under the owner's authorization; `rmValdez` remains the human owner. Historical Claude Code findings and audit history remain intact. The audit remains **in progress** and is not security-complete. This session confirmed local API/Web/Mobile worktrees are clean and ran no business-flow or account-backed journeys. Docker Engine access is denied (`dockerDesktopLinuxEngine` named pipe); GitHub CLI requests fail through the injected proxy at `127.0.0.1:9`. No authorized synthetic Dev browser session is available in the task record.
+  - **Executable local check:** seed-guard focused regression passed, 18/18, on the isolated seed task worktree. This is a Codex self-review and not the mandatory independent security review.
+  - **Still blocked:** isolated database setup and comprehensive cross-role journeys; authorized CloudFront existing-private-object and admin signed-link checks; D3/D6/Sync Account live acceptance; Stripe sandbox acceptance and independent financial review. Do not use customer data or shared databases.
+  - **Next action:** restore Docker/GitHub access, establish isolated API/Web test services and synthetic accounts, then continue in priority order: credential/role boundaries, event-to-booking-to-payment journeys, cancellation/refunds, admin/privacy, and mobile scanner/stamps. Keep infrastructure, shared database and financial actions out of scope without the relevant owner approval.
 
 - **Codex refresh (2026-12-17):** API and Web Deploy Dev workflows are successful on the latest release commits; this is deployment evidence only. No live business-flow smoke test was completed because the authorized synthetic account/session and owner-only flows are unavailable here. CloudFront remains partially checked (public media succeeds; unsigned private-prefix probe is denied); Clyde/authorized Dev session is still required for an existing private document and admin signed-link verification. Continue after owner session access; do not use customer data or alter infrastructure.
 

@@ -3,12 +3,23 @@ title: FoxPassport business flow change and release tracker
 status: active
 created_by: rmValdez
 updated_by: [rmValdez]
-updated: 2026-12-17
+updated: 2026-12-18
 ---
 
 # Business flow change and release tracker
 
-One shared list of every business flow that is changing. It tracks status only: detail lives in the linked issue, PR, task record or decision. Decisions and actions that need the owner are in the [decision and action register](owner-decisions-and-actions.md). As of 2026-12-17, Codex is the sole active AI agent; Antigravity and Claude Code are paused.
+## Current refresh — 2026-12-18
+
+- **Live GitHub refresh blocked:** `gh` requests fail because the injected proxy at `127.0.0.1:9` refuses connections. No current review, CI, issue, or deployment state was fetched in this session. Local refs retain the previously recorded release heads: API staging `49fb7c64272e8597f2f1e114b5994f9294698947`, Web `dc7976fbec0b3f0a695cf06bd24817e2e342b82d`, Mobile `bb2d159a3be42f12218def6767d3e666c0c82c14`.
+- **Release PRs:** API #826, Web #584, Mobile #709 remain open per the prior live refresh and owner instruction. Their exact live state was not rechecked. Local `origin/main...origin/staging` diff hygiene passed in all three clones. Local release deltas cover 44 API files, 23 Web files, and 91 Mobile files. API scope includes seed protection, sign-up/auth and voice changes plus two migrations; Web includes sign-up/profile and the D6 specialty-review queue; Mobile includes auth/reset, booking/payment, event/package, voice/chat, Republic and replacement flows. Runtime/business acceptance is incomplete, and this session does not recommend release pending full live-state refresh and targeted acceptance.
+- **Seed credentials:** #818/#825 are recorded as merged into staging. Local focused seed guard suite: **18/18 passed**. Code review confirms explicit development/test runtime, owner-provisioned target ID, database identity fingerprint and marker checks before writes. This is Codex self-review only; independent security review remains mandatory. No seeder or credential rotation was run. Password-manager transfer and plaintext-file deletion remain owner actions.
+- **D5 supplier withdrawal:** issue #725 is closed under the earlier scope. Current source review found W1 not accepted (all declines/expiries are still treated as withdrawals); W2 remains partial (withdrawn optional item excluded at booking calculation, but displayed pre-booking price and cross-client behavior are not accepted). No code changes or issue changes; active issue/claim workflow is blocked until GitHub access returns. See [D5 task](tasks/rmValdez/d5-supplier-withdrawal.md).
+- **D3/D6:** implementation and CI/deployment evidence remain distinct from acceptance. D3 #794 and D6 #795 remain open in the last live refresh. Mobile #699 is in the staging release delta; no cross-platform synthetic journey was run. Web #581 is in the Web staging history; current issue/PR state was not re-fetched.
+- **Refunds:** API refund change #791 is recorded as released, but #786–#788 remain open; sandbox/concurrency acceptance and independent financial review remain required. No financial action was run.
+- **Local QA, UI/UX, performance:** Docker access is blocked by denied Docker Desktop named pipe. No synthetic full journey or device/browser reproduction was run. UX-01–UX-16 remain pending evidence-backed disposition; existing source notes remain preliminary. Bandwidth samples remain one-off, with repeatable baselines dependent on client traces and infrastructure telemetry.
+- **Owner decisions/dependencies:** provide or restore isolated Docker/test services and authorized synthetic session; appoint independent security and financial reviewers; complete password-manager handoff/file cleanup; provide GitHub access; coordinate Clyde's CloudFront/A6 checks. No shared database, infrastructure, money movement, issue closure, merge, or deployment occurred.
+
+One shared list of every business flow that is changing. It tracks status only: detail lives in the linked issue, PR, task record or decision. Decisions and actions that need the owner are in the [decision and action register](owner-decisions-and-actions.md). As of 2026-12-18, Codex is the sole active AI agent; Antigravity and Claude Code are paused.
 
 **Who updates it:** whoever moves a row (opens a PR, merges, deploys, verifies) updates that row and `updated` in the same library commit. Codex is updating inherited rows from the current GitHub and deployment evidence while preserving previous authorship.
 

@@ -1,11 +1,11 @@
 ---
 title: D5 supplier leaving a package — obligations, notices, audit, no new commitments
 status: in progress
-updated: 2026-12-15
+updated: 2026-12-18
 created_by: rmValdez
 updated_by: [rmValdez]
 owner: rmValdez
-agent: Claude Code     # Antigravity: not yours; skip this task on resume
+agent: Codex (active execution; Claude Code historical contributor)
 issues: [fox-passport-republic-api#725]
 prs: [fox-passport-republic-api#796, fox-passport-republic-api#798]
 ---
@@ -15,6 +15,13 @@ prs: [fox-passport-republic-api#796, fox-passport-republic-api#798]
 The owner approved the four-gap scope on 2026-12-15. The business rules and the check against the code are in the [D5 design record](../../deliverables/rmValdez/2026-12-15-decision-brief/d5-supplier-withdrawal-design.md). Issue: [api#725](https://github.com/FORHU/fox-passport-republic-api/issues/725). This builds on ADR 0010 and DEC-006 and rebuilds none of them.
 
 ## Status and resume point
+
+- **Execution handoff and acceptance refresh (2026-12-18):** Codex is the active agent, as authorized by the owner; `rmValdez` remains the human owner. Historical Claude Code authorship, findings, and branches are preserved below. Current source review against the approved W1/W2 direction finds two acceptance gaps:
+  - **W1 FAIL:** `WITHDRAWN_MATCH` still classifies every `declined` or `expired` request as a Supplier withdrawal. The booking path consequently blocks a required line after an ordinary declined/expired invitation, contrary to the current direction that those invitations remain retryable or replaceable. A distinct withdrawal signal/state is needed; no code change was made because the linked api#725 is already closed and the GitHub issue/claim workflow is unavailable through the current network proxy.
+  - **W2 PARTIAL:** booking-time price calculation excludes withdrawn optional asset/service lines, but the prior review found the pre-booking displayed price still includes an optional withdrawn line. Cross-client presentation and the price flow for existing unpaid bookings are not yet verified. Paid/confirmed commitments must remain unchanged.
+  - **Other W1/W2 criteria:** source contains required-line blocking, optional-line exclusion at booking, and locking to serialize booking against supplier withdrawal. Existing paid commitments and API/Web/Mobile behavior still need isolated synthetic acceptance tests.
+- **Verified this session:** current staging refs in the local API worktree include the seed follow-up release head; the D5 task worktree is clean but 15 commits behind local `origin/staging`. GitHub and Docker access are currently unavailable, so exact live PR/deployment state and database-backed/API-Web-Mobile acceptance could not be refreshed. No code, database, deployment, or issue state was changed.
+- **Next action:** restore GitHub access and establish a claimed active D5 issue/branch from current staging; implement/test a distinct withdrawal marker for W1 and coordinated price-preview handling for W2; then run synthetic cross-client acceptance. Keep issue closure gated on acceptance.
 
 - **Latest (checkpoint 2026-12-15, evening):** issue api#725 closed (merged to staging), Dev - Done.
   - **Merged into `staging`:** api#796 at `713ca5aa` (08:32 UTC, owner's account), before the formal review finished. Not on `main` or dev.

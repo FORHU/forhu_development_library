@@ -1,7 +1,7 @@
 ---
 title: D3 deleted accounts no longer publicly reachable
 status: in progress
-updated: 2026-12-17
+updated: 2026-12-18
 created_by: rmValdez
 updated_by: [rmValdez]
 owner: rmValdez
@@ -15,6 +15,8 @@ prs: [fox-passport-republic-api#783, fox-passport-republic-app#571, fox-passport
 Approved by the owner on 2026-12-15 (targeted implementation of the gaps in the [D3 specification](../../deliverables/rmValdez/2026-12-15-decision-brief/d3-deleted-accounts-spec.md)). Issue: [api#781](https://github.com/FORHU/fox-passport-republic-api/issues/781).
 
 ## Status and resume point
+
+- **Acceptance refresh (2026-12-18):** prior live evidence records API #808 and Web #571 released/deployed on 2026-12-17; Mobile #699 is included in the staging release contents. D3 issue #794 remains open. No new synthetic journey was possible because Docker access is denied and GitHub access is unavailable through the current proxy. Deletion/anonymization and author-navigation behavior remain source/CI evidence only; profile navigation, historical content, referral behavior, and cross-platform privacy were not newly acceptance-tested. **Next:** restore isolated services and run synthetic deleted-account journeys on API/Web/Mobile; keep #794 open until evidence and owner closure are recorded.
 
 - **Final GitHub refresh (2026-12-17):** Mobile PR [#699](https://github.com/FORHU/fox-passport-republic-mobile/pull/699) remains OPEN to `staging`; exact-head Flutter CI passed (`49993722997`), with no review or merge. Local scoped analysis had no findings and Republic tests passed 223/223. API #808 and Web #571 are released to `main` through API #813 and Web #580; D3 follow-up issue #794 remains OPEN pending acceptance/owner closure decision. No issue was closed.
 - **Codex recovery refresh (2026-12-17):** Mobile PR [#699](https://github.com/FORHU/fox-passport-republic-mobile/pull/699) is open to `staging` from `fix/deleted-author-links` (`71daece`); its latest Flutter CI passed (run `49993722997`). Local formatting, diff check, scoped Flutter analysis (no issues), and Republic tests (223/223) pass. API `isDeleted` parsing and navigation suppression were checked across feed, saved posts, videos, and comment voice cards. No independent review, merge, or issue closure is recorded.
