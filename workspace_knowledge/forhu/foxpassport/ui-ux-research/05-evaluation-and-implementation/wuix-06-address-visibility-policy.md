@@ -1,6 +1,6 @@
 ---
 title: Private place address visibility: policy proposal
-status: decided, contract awaiting approval   # owner decisions recorded 2026-12-19; implementation blocked until the API authorization contract is approved
+status: approved   # owner approved the API authorization contract 2026-12-19 with 60-minute admin grants; implementation open (api#840 first)
 created_by: rmValdez
 updated_by: [rmValdez]
 created: 2026-12-19
@@ -76,7 +76,7 @@ Raised by WUIX-06 (Task 3: "Who can see the garden's address?"). This proposal s
 
 ## Status
 
-Owner decisions recorded below (2026-12-19). The API authorization contract awaits owner approval; no implementation starts before it.
+Owner decisions recorded below (2026-12-19). The API authorization contract was approved the same day with 60-minute admin grants. api#840 goes first; app#605 and mobile#733 follow once its PR defines the response fields.
 
 ## Owner decisions (2026-12-19)
 
@@ -90,9 +90,9 @@ Owner decisions recorded below (2026-12-19). The API authorization contract awai
 
 The My places privacy line was corrected to describe authorized sharing (app#603, merged as app#604, `d91a7600`). It now reads: "A place's exact address is shared only with people taking part in an event there (its hosts, confirmed guests and assigned suppliers) and with FoxPassport reviewers when needed. Everyone else sees only its name and city." That is true today and under the approved policy.
 
-## Proposed API authorization contract (awaiting owner approval)
+## API authorization contract (approved 2026-12-19)
 
-**Implementation does not start until the owner approves this contract.** It is tracked in api#840.
+**Contract approved (2026-12-19)** by the owner, with admin grants fixed at 60 minutes, as written below (including organizers keeping access while they hold their role). It is tracked in api#840.
 
 | Viewer | Full address (street, coordinates, notes) | Window |
 |---|---|---|
@@ -102,7 +102,7 @@ The My places privacy line was corrected to describe authorized sharing (app#603
 | Attendee: booker of a `confirmed` or `active` booking (paid, free or ₱0) | Yes | From confirmation until 24 h after the scheduled end |
 | Attendee: invited guest | Only if the invitation was accepted while signed in and is bound to that account, on a qualifying booking | Same as the booker |
 | Attendee: joined public-event guest | Yes while joined | Same; leaving removes it |
-| Admin reviewer | Only through an explicit grant with a stated purpose and reference, time-limited (proposed: 60 minutes), with an audit record of who, when, why and which Place | Grant lifetime. `queue:read` alone no longer grants it |
+| Admin reviewer | Only through an explicit grant with a stated purpose and reference, time-limited to 60 minutes, with an audit record of who, when, why and which Place | Grant lifetime. `queue:read` alone no longer grants it |
 | Anyone else, including an invitation link opened without a bound account | No: name, city, province, country only | n/a |
 
 Rules:
@@ -121,7 +121,7 @@ Rules:
 | Signed links | S3 presigned GET/PUT exists for files; Places have no files; the PDF letter is served directly | Any directions or map link built from coordinates is generated only for entitled viewers and never cached or shared publicly |
 | Public Place names | Free text, public in listings, cards, stamps and profiles | Hint on Web and Mobile forms; API rejects a name containing the street address line |
 
-## Implementation tasks (Backlog, blocked on contract approval)
+## Implementation tasks (To-Do; contract approved)
 
 | Repo | Issue | Owner |
 |---|---|---|
