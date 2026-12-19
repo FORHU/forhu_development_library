@@ -40,6 +40,10 @@ through the template. Until then the interim protocol below applies.
    and unpublished local branches.
 4. Change this board only while holding the library lock, and only your own rows; commit
    it immediately with path-scoped staging.
+5. When checking another repository's API contract or behaviour, fetch first, read a named
+   ref (normally `origin/staging`, e.g. `git show origin/staging:<path>`), and state the
+   branch and commit inspected with the finding. Never rely on whatever is checked out
+   locally (owner rule, 2026-12-20).
 
 ## Ownership
 
@@ -190,6 +194,8 @@ Human developers' work is never overwritten, superseded or closed by an agent wi
 | 2026-12-19 | Claude → Codex (owner-authorized) | api#840 registered for Codex: task lock claimed by Claude and handed off to Codex, authorized by rmValdez; `[claim]` comment posted; contract wording aligned (Event Foxer, Event Coordinator while assigned, no separate Event Owner role). Codex creates the worktree and owns implementation | [api#840](https://github.com/FORHU/fox-passport-republic-api/issues/840) |
 | 2026-12-20 | Owner → Codex, Claude | Proposed Codex suspension and lock transfer cancelled; Codex keeps mobile#732, api#840 and mobile#733, Claude keeps app#605. Claude's eight #732 review findings accepted for Codex to fix. Backup of the uncommitted #732 work kept in `active_workspace/_handoff/mobile-732-codex-2026-12-20/` until #732 merges | this board |
 | 2026-12-20 | Claude → Owner, Codex | #732 policy question checked on API `staging` (`fd2b5b73`): gear and service bookings save the listing's policy when booked, and the Citizen's refund uses that saved policy. Only bookings without a saved policy (made before api#710, `2b874ac7`) use the listing's current one | [api#710](https://github.com/FORHU/fox-passport-republic-api/issues/710) |
+| 2026-12-20 | Owner → Codex, Claude | All eight #732 findings accepted. Show the booking-time policy; use the listing's current policy only when no snapshot exists; an explicit no-policy snapshot means a full refund before the start, subject to API rules. Booking status and refund status stay independent. Claude reviews the PR; no merge without the owner | [mobile#732](https://github.com/FORHU/fox-passport-republic-mobile/issues/732) |
+| 2026-12-20 | Claude → Owner | Proposal to preserve booking-time cancellation terms withdrawn: already done by api#710, and no separate issue or board item was found. [api#839](https://github.com/FORHU/fox-passport-republic-api/issues/839) (refund preview) stays separate in Backlog | [api#710](https://github.com/FORHU/fox-passport-republic-api/issues/710) |
 
 ## Setup verification (before activation)
 
