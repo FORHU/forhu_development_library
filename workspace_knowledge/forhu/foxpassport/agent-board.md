@@ -117,7 +117,7 @@ Human developers' work is never overwritten, superseded or closed by an agent wi
 
 ## Dependencies and merge order
 
-- development_library: #166 → #167 → #168 → template (`staging` → `main`) → FORHU team library → this library.
+- development_library: #166 → #167 → #168 → template (`staging` → `main`) → FORHU team library → this library. Verified 2026-12-19 (Claude): #167 already contains #166 (merge commit `d8d8b4f`) and #168 is based on #167's branch, so merge #166, then #167, then retarget #168 to `staging` and merge. `staging` has moved only in `workspace_knowledge/forhu/` syncs, which none of the three touch; #166 and #168 report CLEAN.
 - API #837 lands before the two agents run API servers at the same time.
 - Claude's first queue item (WUIX-07) must be filed as an issue with `agent:claude` and claimed before code.
 - Within Web: a logic PR merges before a UI PR in the same area; rebase on `staging` first.
@@ -153,9 +153,9 @@ Human developers' work is never overwritten, superseded or closed by an agent wi
 | Interrupted holder and lock ownership | Pass (killed holder: lock kept, reported stale, owner handoff only) |
 | Simultaneous isolated Web and API processes | Passed 2026-12-19 (Codex): Codex API on 6002 from the #838 branch (`pnpm dev`, its own DB and Redis `/0`) and Claude API on 6012 (DB `foxpassportrepublic_claude`, Redis `/1`) both answered the public provider listing at once; after Codex stopped 6002, Claude's 6012 (PID 10188) kept running (Claude re-checked: 200). Merge of [api#838](https://github.com/FORHU/fox-passport-republic-api/pull/838) still needs owner review |
 | Dev and test database isolation | Pass (2026-12-19): three databases created from `staging` migrations; marker table in Claude's DB invisible in Codex's; seeding spec `tests/auth.email-case.spec.ts` 9/9 on `foxpassportrepublic_claude_test`, no rows in Codex's databases |
-| Redis isolation | Pass (logical): keys in `/1` invisible in `/0` and back; the spec's pattern cleanup ran in `/1` and left a `/0` sentinel intact. Cleanup guard still in #837 |
-| No unintended remote Dev DB connections | Setup used only `localhost:5433` (worktree without `.env`). Guard still pending in #837 |
+| Redis isolation | Pass (logical): keys in `/1` invisible in `/0` and back; the spec's pattern cleanup ran in `/1` and left a `/0` sentinel intact. Cleanup guard implemented in api#838 (CI passing, awaiting owner merge) |
+| No unintended remote Dev DB connections | Setup used only `localhost:5433` (worktree without `.env`). Guard implemented in api#838 (CI passing, Claude second opinion, awaiting owner merge) |
 | Task claims and file ownership | This board; labels `agent:codex` / `agent:claude` created in api, app, mobile |
-| Shared instruction consistency | Pending propagation of #166–#168 |
+| Shared instruction consistency | Reviewed 2026-12-19 (Claude) on #168's head, which contains all three: `/resume` keeps `model: sonnet`, inline sync (no sync-workspace load), no fixed banner, resume-index-first task list, plus library-lock steps and board rows filtered to this agent. AGENTS.md, `/start-task` and `/checkpoint` carry the task lock, library lock, own-path staging and human-PR checks. Suites re-run: task-lock pass, library-lock pass. Awaiting owner merges, then propagation |
 | Human and agent PR conflicts | Checked 2026-12-19 (see Active claims) |
 | Agent resume and checkpoint workflows | Pending propagation, then a dry run by each agent |
