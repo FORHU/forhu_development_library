@@ -2,7 +2,7 @@
 status: active
 updated: 2026-12-19
 created_by: rmValdez
-updated_by: []
+updated_by: [rmValdez]
 ---
 
 # Execution plan
@@ -13,4 +13,5 @@ updated_by: []
 - [x] Verify dotenv fallback and override paths, opt-in, seed compatibility and Redis index checks.
 - [x] Run architecture, RBAC, lint, full tests and build; review diff.
 - [x] Open API PR #838 to staging after local verification; no merge.
-- [ ] CI, owner review, and coordinated live dual-API verification.
+- [x] CI passed on API PR #838 (run 50428304833), including automatic preview checks.
+- [ ] Owner review and coordinated live dual-API verification.
