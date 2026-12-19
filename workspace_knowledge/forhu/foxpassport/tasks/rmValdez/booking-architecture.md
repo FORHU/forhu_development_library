@@ -11,6 +11,8 @@ owner: rmValdez
 
 ## Status and resume point
 
+- **Non-destructive dependency refresh (2026-12-18):** read-only search across the current staging-based API/Web/Mobile worktrees found `VenuePackage` only in API Prisma schema (`VenuePackage` model and `Venue.packages` relation) and the migration that creates `venue_packages` plus its cascading FK to `venues`. No direct `VenuePackage`/`venue_packages` references were found in API runtime/tests or Web `src` and Mobile `lib`/`test`. This establishes only the current source footprint; it does not establish that the table has no production rows, that no dynamic/legacy client uses it, or that it is safe to remove. No table, data or migration was changed. GitHub/PR #703 live state is unavailable through the current proxy. **Next:** obtain an authorized admin-only aggregate count and historical-use review; keep the model and table intact until then. Migration remains unauthorized.
+
 - **State:** in progress (all 7 open questions answered 2026-12-12 and recorded in ADR 0015; the migration itself is **not** authorized)
 - **Done so far:**
   - Revision 1: proposed booking methods and settings compared with API, web and mobile `staging` (API `7b540a87`, web `5c01d95b`, mobile `f19eb3d`); three wrong entries in the first draft corrected after checking the code (rmValdez, 2026-12-08).

@@ -1,7 +1,7 @@
 ---
 title: Prevent duplicate refunds after ambiguous Stripe responses
 status: in progress
-updated: 2026-12-17
+updated: 2026-12-18
 created_by: rmValdez
 updated_by: [rmValdez]
 owner: rmValdez
@@ -13,6 +13,10 @@ prs: [fox-passport-republic-api#791]
 # Prevent duplicate refunds after ambiguous Stripe responses
 
 ## Status and resume point
+
+- **Synthetic regression refresh (2026-12-18):** on the isolated `foxpassport_d5_acceptance_test` DB, `refund.claims.spec.ts`, `booking.cancel-refund-once.spec.ts`, `payout.currency.spec.ts`, and `event-checkout.concurrency.test.ts` passed **21/21**. These suites mock Stripe; no sandbox request, real refund, or financial transaction occurred. This adds regression evidence for ambiguous responses, duplicate/concurrent prevention, retry behavior and currency handling, but does not replace a real Stripe sandbox check or the required independent financial review. Issues #786–#788 remain open. **Next:** coordinate the approved sandbox and independent review with Ian/owner; refresh GitHub status when access returns.
+
+- **Acceptance refresh (2026-12-18):** API #791 is recorded as released; issues #786–#788 remain open. No Stripe sandbox was available or used in this session, and no refund request or financial transaction was made. Idempotency/ambiguous-response code has prior regression evidence, but concurrency and currency behavior were not newly verified. Independent financial review remains mandatory; Codex source review cannot replace it. **Next:** with Ian/owner approval and sandbox credentials, run synthetic idempotency, lost-response, duplicate, concurrency, and currency cases; retain issues open until independent review and acceptance.
 
 - **Final reconciliation (2026-12-17):** PR #791's final merged head contains follow-up commit `9a332e30` that keeps timeout/408/409/5xx or unknown Stripe outcomes pending and includes the lost-response regression; API #813 released this code to `main`, and API Deploy Dev passed. The recorded `CHANGES_REQUESTED` review predates that corrective commit and is not an independent review of the corrected head. Issues #786–#788 remain OPEN and assigned to Ian. Their acceptance bullets are implemented on the merged PR head, but closure remains an owner/Ian decision; Codex did not modify their code or close them.
 - **GitHub refresh (2026-12-17):** API #791 is merged and released to `main` via #813; API Deploy Dev succeeded on commit `f5c4e8c1`. The three tracking issues #786–#788 remain OPEN. The corrected head still has no independent financial review recorded. No merge or issue closure was performed by Codex; Ian’s historical contribution and ownership are preserved.
