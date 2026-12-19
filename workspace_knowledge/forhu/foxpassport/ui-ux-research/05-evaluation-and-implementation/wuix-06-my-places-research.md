@@ -93,3 +93,11 @@ The roadmap rule says: if participants confuse the two (Task 1 or 5), propose a 
 4. **Confirm with real people before any rename.** If the owner wants certainty, a real five-person check (same tasks) is the next step. This simulated pass can't replace it.
 
 **WUIX-06 status:** simulated check complete. No code change to "My places". Proposals 3a–3c await an owner decision.
+
+## Owner decisions on the follow-ups (2026-12-19)
+
+1. **Heart feedback approved:** non-intrusive "Saved to wishlist" / "Removed from wishlist" on the venue card and phone venue page hearts. Issue app#603, PR app#604 (not merged).
+2. **No prominent Wishlists link inside My places yet.** Instead, both pages describe what they hold, and their navigation stays independent. Done in app#603 / app#604; the My places privacy sentence is unchanged pending item 3.
+3. **Address visibility:** the owner proposed a policy; Claude reviewed current API, Web and Mobile behaviour against it. See [the policy proposal](wuix-06-address-visibility-policy.md). Privacy-sensitive changes wait for owner approval.
+
+Earlier: the venue heart wording ("favorites" to "wishlist") merged to `staging` as app#602 (`124ac655`); app#601 closed, Dev – Done. Not deployed.
