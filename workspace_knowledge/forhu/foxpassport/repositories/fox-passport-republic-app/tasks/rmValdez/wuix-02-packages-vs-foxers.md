@@ -1,9 +1,9 @@
 ---
 title: WUIX-02 clarify Packages vs Foxers on /packages
-status: active     # active until State is done, then archived
+status: done
 created_by: rmValdez
 owner: rmValdez
-updated_by: []
+updated_by: [rmValdez]
 created: 2026-12-19
 issue: https://github.com/FORHU/fox-passport-republic-app/issues/590
 ---
@@ -17,8 +17,10 @@ On `/packages`: state what a package is and point to Foxers for a single Provide
 
 ## Status and resume point
 
-- **State:** in review (PR open, not merged)
+- **State:** done (PR #591 merged into `staging` with owner approval, 2026-12-19; `staging` CI passed on `f98bb0ba`)
 - **Done so far:** issue [app#590](https://github.com/FORHU/fox-passport-republic-app/issues/590) (board `In progress`); PR [app#591](https://github.com/FORHU/fox-passport-republic-app/pull/591) (commit `60c0949d`), only `PackageResults.tsx` plus a new test. `/search` left untouched because #587 is open there. Checks: validate, type-check, lint (0 errors), test 2,047/2,047, build (rmValdez, 2026-12-19).
-- **Next steps:** 1) owner review of app#591; 2) then WUIX-04 (Scanner).
+- **Next steps:** none for this task; delivery to `main` is the owner's decision.
+- **Last verified:** 2026-12-19
+- **Issues:** `fox-passport-republic-app#590` (https://github.com/FORHU/fox-passport-republic-app/issues/590), closed (merged to staging), board `Dev - Done`
 - **Working branches:** `fox-passport-republic-app`: `feat/wuix-02-packages-vs-foxers` in `active_workspace/_wt-cl-wuix02-packages` (PR [#591](https://github.com/FORHU/fox-passport-republic-app/pull/591))
 - **PR mode:** `auto` (visibility: `ready`). Owner: open PRs, never merge.
