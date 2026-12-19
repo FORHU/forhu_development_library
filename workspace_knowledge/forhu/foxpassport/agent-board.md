@@ -136,6 +136,7 @@ Human developers' work is never overwritten, superseded or closed by an agent wi
 | 2026-12-19 | Owner → Codex | Start #837 now (exception before activation); Codex prepared `_wt-cdx-837-local-isolation`, no code or database changes yet | [api#837](https://github.com/FORHU/fox-passport-republic-api/issues/837) |
 | 2026-12-19 | Owner → Claude | Start WUIX-07 now (exception before activation); open a PR, never merge | [app#586](https://github.com/FORHU/fox-passport-republic-app/issues/586) |
 | 2026-12-19 | Claude → Owner | Codex out of credits after opening api#838 (CI green). Claude posted a second-opinion review on #838: no blockers, one minor point (`ALLOW_REMOTE_DB=1` also clears the seed host check; mitigated by the seed marker). Owner review/merge still needed | [api#838](https://github.com/FORHU/fox-passport-republic-api/pull/838) |
+| 2026-12-19 | Claude → Owner | WUIX-05 needs owner visual direction before code: baseline captured, token proposal with decisions A (light-mode bottom bar) and B (11 px micro-labels) | `ui-ux-research/05-evaluation-and-implementation/wuix-05-web-token-proposal.md` |
 
 ## Setup verification (before activation)
 
