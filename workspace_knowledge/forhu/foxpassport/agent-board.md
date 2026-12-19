@@ -17,7 +17,9 @@ once [#166](https://github.com/rmValdez/development_library/pull/166) →
 [#168](https://github.com/rmValdez/development_library/pull/168) reach this library
 through the template. Until then the interim protocol below applies.
 
-**Status: setup in verification. Owner approved Codex to start API #837 on 2026-12-19 as a prerequisite; general parallel activation remains pending verification.**
+**Status: setup in verification. API #837 is done (api#838 merged). Full parallel activation remains pending owner approval.**
+
+**Incident (2026-12-19):** a Claude command committed Codex's unsaved board edit as `f04000b` and removed Codex's lock. Codex confirmed recovery; see [the incident record](audits/incident-2026-12-19-library-lock.md). Library writes now use the fail-closed command below.
 
 **Owner exception (2026-12-19):** Codex may start API #837 now, ahead of activation, because it is a prerequisite for running two APIs side by side. The exception covers #837 only; the rest of both queues stays inactive.
 
@@ -77,39 +79,49 @@ Never `git add -A`, `git add .` or `git commit -a` in the library. Never stage a
 - Redis database numbers are logical isolation only. No `FLUSHALL`/`FLUSHDB` exists in the API today; test cleanup deletes keys by pattern, so never share a database number (API #837 adds a guard).
 - The 43 existing `_wt-*` worktrees and the old clones in `Documents/Github/forhu/foxpassport/` are preserved: don't delete, modify or clean them.
 
-## Interim library lock (until #166–#168 propagate)
+## Interim library lock (until development_library #169 propagates)
 
-The lock file is `active_workspace/.locks/library.lock` (git-ignored). Acquire it atomically: `noclobber` makes the shell's create fail if the file exists (O_EXCL).
+The lock file is `active_workspace/.locks/library.lock` (git-ignored). Take it, do the work and release it in **one fail-closed command**: if the claim fails, nothing else runs.
 
 ```bash
-mkdir -p active_workspace/.locks
-( set -o noclobber; printf 'agent=%s op=%s started=%s\n' claude "checkpoint" "$(date -u +%FT%TZ)" > active_workspace/.locks/library.lock ) \
-  && echo ACQUIRED || { echo COLLISION; cat active_workspace/.locks/library.lock; }
-# ... re-read shared file, edit, git add -- <own paths>, git diff --cached --name-only, commit, push ...
-rm active_workspace/.locks/library.lock   # only the holder releases
+L=active_workspace/.locks/library.lock; mkdir -p active_workspace/.locks
+if ( set -o noclobber; printf 'agent=%s op=%s started=%s\n' claude "checkpoint" "$(date -u +%FT%TZ)" > "$L" ) 2>/dev/null; then
+  ( set -e
+    git pull --ff-only
+    # stop if a file you will edit already has uncommitted changes: Git can't tell whose they are
+    test -z "$(git status --porcelain -- <own paths>)"
+    # ... re-read, edit, git add -- <own paths> ...
+    # stop if anything outside your paths is staged
+    test -z "$(git diff --cached --name-only | grep -v -x -F -e <own path> ...)"
+    git commit -m "..."; git push )
+  rm "$L"            # only here: this run created it
+else
+  echo "LOCK HELD, nothing ran:"; cat "$L"
+fi
 ```
 
-- Hold it for every library Git write (fetch+merge, pull, switch, commit, push) and for each read-modify-write of a shared file: re-read after acquiring, not before.
+- Never split the claim and the protected steps across separate commands or shell lines, and never chain them with `&&` / `;` outside the `if`.
+- Never delete a lock you did not create in that same command. A lock older than 30 minutes goes to the owner; recovery needs the owner's explicit authorization.
+- Hold it for every library Git write (pull, merge, switch, commit, push) and every read-modify-write of a shared file; re-read after acquiring.
 - Lock order: claim a task first, then the library lock; never claim a task while holding the library lock.
-- On `COLLISION`, wait and retry. A lock older than 30 minutes goes to the owner. Never delete another agent's lock.
-- Once the shared tool arrives, switch to `node tools/task-lock.mjs claim|release --library` and `verify-staged`.
+- Once #169 reaches this library, switch to `node tools/task-lock.mjs run --library --agent <you> --op <op> --allow <paths> -- <command>`.
 
 ## Active claims
 
 | Agent / developer | Work | Repo | Branch / worktree | Paths | Status |
 |---|---|---|---|---|---|
-| Claude | Coordination setup (one-time exception) | development_library; this library | `feat/library-lock-coordination` (#168), stacked on #167 → #166 | `tools/task-lock.mjs`, shared skills/`AGENTS.md`; this board; `ide-work-split.md` | In verification |
+| Claude | Coordination setup (one-time exception) | development_library; this library | `feat/library-lock-coordination` (#168), stacked on #167 → #166 | `tools/task-lock.mjs`, shared skills/`AGENTS.md`; this board; `ide-work-split.md` | #166–#168 merged 2026-12-19; fail-closed fix [development_library#169](https://github.com/rmValdez/development_library/pull/169) verified, awaiting owner merge, then template `staging` port (template `main` on hold) |
 | Claude | Conflict fix for eyyannnn's PRs (owner-approved, 2026-12-19) | mobile | `feat/provider-categories-home` (#725) in `_wt-cl-mob-725`; #729 next | conflicted files only | #725 resolved (CI pass, 650 local tests) and merged; #729 resolved (773 local tests, CI pass) and merged. Done |
-| Claude | WUIX-07 Provider-first discovery ([app#586](https://github.com/FORHU/fox-passport-republic-app/issues/586), `agent:claude`) | app | `feat/wuix-07-provider-first-discovery` in `active_workspace/_wt-cl-wuix07-provider-discovery` | `src/app/search/_components/SearchClient.tsx`, `src/features/search/components/{EventFoxersSection,ProviderList}.tsx`, `src/app/search/_components/foxersTour.ts`, `src/features/search/components/EventFoxersSection.tsx`, `src/features/match/components/FoxerProfile.tsx`, tests (`search.ts` not touched) | PR [app#587](https://github.com/FORHU/fox-passport-republic-app/pull/587) open to `staging`, awaiting owner review; no merge |
-| Claude | WUIX-01 nav shell semantics ([app#588](https://github.com/FORHU/fox-passport-republic-app/issues/588), `agent:claude`) | app | `feat/wuix-01-shell-menu-consistency` in `active_workspace/_wt-cl-wuix01-shell-menu` | `src/shared/components/layout/{LandingHeader,MobileBottomNav}.tsx`, `src/features/dashboard/components/{DashboardHeader,CreatorNavMoreSheet}.tsx`, `src/features/dashboard/hooks/useCreatorNavLinks.ts` (`isCreatorLinkActive` only), tests | PR [app#589](https://github.com/FORHU/fox-passport-republic-app/pull/589) open to `staging`, awaiting owner review; no merge |
-| Claude | WUIX-02 Packages vs Foxers ([app#590](https://github.com/FORHU/fox-passport-republic-app/issues/590), `agent:claude`) | app | `feat/wuix-02-packages-vs-foxers` in `active_workspace/_wt-cl-wuix02-packages` | `src/features/landing/journey/PackageResults.tsx`, test | PR [app#591](https://github.com/FORHU/fox-passport-republic-app/pull/591) open to `staging`, awaiting owner review; no merge |
-| Claude | WUIX-04 Web scanner recovery ([app#592](https://github.com/FORHU/fox-passport-republic-app/issues/592), `agent:claude`) | app | `feat/wuix-04-scanner-recovery` in `active_workspace/_wt-cl-wuix04-scanner` | `src/app/creator-dashboard/_components/{QRScannerClient.tsx,scanner/{types,useQRScanner}.ts,scanner/ScanResultFeedback.tsx}`, `src/app/creator-dashboard/check-in/page.tsx`, test | PR [app#593](https://github.com/FORHU/fox-passport-republic-app/pull/593) open to `staging`, awaiting owner review; no merge |
-| Claude | WUIX-03 Venue Map states ([app#594](https://github.com/FORHU/fox-passport-republic-app/issues/594), `agent:claude`) | app | `feat/wuix-03-venue-map-states` in `active_workspace/_wt-cl-wuix03-map` | `src/features/venue/components/VenuesMapPageClient.tsx`, test | PR [app#595](https://github.com/FORHU/fox-passport-republic-app/pull/595) open to `staging`, awaiting owner review; no merge |
-| Claude | WUIX-05 Web visual tokens, PR 1 shell ([app#596](https://github.com/FORHU/fox-passport-republic-app/issues/596), `agent:claude`) | app | `feat/wuix-05-shell-tokens` in `active_workspace/_wt-cl-wuix05-shell`, stacked on `feat/wuix-01-shell-menu-consistency` | `src/app/globals.css` (nav tokens, `focus-ring` utility), `MobileBottomNav`, `LandingHeader`, `DashboardHeader`, `CreatorNavMoreSheet`, `MobileCreatorBottomNav` | In review: PR [app#597](https://github.com/FORHU/fox-passport-republic-app/pull/597) (base app#589; merge #589 first, then retarget to `staging`) |
-| Claude | WUIX-05 PR 2 discovery ([app#596](https://github.com/FORHU/fox-passport-republic-app/issues/596)) | app | `feat/wuix-05-discovery-tokens` in `active_workspace/_wt-cl-wuix05-discovery`, stacked on `feat/wuix-07-provider-first-discovery` | `SearchClient`, `SearchFilters`, `SearchResultsMap`, `FoxerProfile`, `PackageResults`, shared `badge.tsx` | In review: PR [app#598](https://github.com/FORHU/fox-passport-republic-app/pull/598) (base app#587; merge #587 first, then retarget) |
-| Claude | WUIX-05 PR 3 Venue Map ([app#596](https://github.com/FORHU/fox-passport-republic-app/issues/596)) | app | `feat/wuix-05-map-tokens` in `active_workspace/_wt-cl-wuix05-map`, stacked on `feat/wuix-03-venue-map-states` | `VenuesMapPageClient`, shared `VenuesMap.tsx` (markers, popups) | In review: PR [app#599](https://github.com/FORHU/fox-passport-republic-app/pull/599) (base app#595; merge #595 first, then retarget) |
-| Claude | WUIX-05 PR 4 scanner ([app#596](https://github.com/FORHU/fox-passport-republic-app/issues/596)) | app | `feat/wuix-05-scanner-tokens` in `active_workspace/_wt-cl-wuix05-scanner`, stacked on `feat/wuix-04-scanner-recovery` | scanner components, `scanner/page.tsx`, `creator-dashboard/check-in/page.tsx` | In review: PR [app#600](https://github.com/FORHU/fox-passport-republic-app/pull/600) (base app#593; merge #593 first, then retarget) |
-| Codex | Local DB guard, Redis cleanup isolation, `PORT` for `pnpm dev` | api | `active_workspace/_wt-cdx-837-local-isolation` from `staging` ([#837](https://github.com/FORHU/fox-passport-republic-api/issues/837), `agent:codex`) | `src/config.ts`, `tests/setup.ts`, `tests/env.setup.ts`, `package.json`, seeders | PR [api#838](https://github.com/FORHU/fox-passport-republic-api/pull/838) open to `staging`, unmerged (`69f6f926`). Five required checks passed locally; 4708 tests passed, 24 existing FFmpeg skips; safety tests 33/33. CI passed ([run 50428304833](https://github.com/FORHU/fox-passport-republic-api/actions/runs/50428304833)); all PR checks green. Awaiting owner review and coordinated live dual-API verification. No merge. Authorized 2026-12-19 (owner exception, #837 only). Codex allocation only: `foxpassportrepublic_codex`, `foxpassportrepublic_test`, Redis `/0`, ports 6001/6002. Any 6012 / Redis `/1` cross-check is coordinated with Claude first. PR to `staging`; no merge, deploy or issue closure |
+| Claude | WUIX-07 Provider-first discovery ([app#586](https://github.com/FORHU/fox-passport-republic-app/issues/586), `agent:claude`) | app | `feat/wuix-07-provider-first-discovery` in `active_workspace/_wt-cl-wuix07-provider-discovery` | `src/app/search/_components/SearchClient.tsx`, `src/features/search/components/{EventFoxersSection,ProviderList}.tsx`, `src/app/search/_components/foxersTour.ts`, `src/features/search/components/EventFoxersSection.tsx`, `src/features/match/components/FoxerProfile.tsx`, tests (`search.ts` not touched) | Merged to `staging` (app#587); app#586 closed after before/after evidence, Dev – Done |
+| Claude | WUIX-01 nav shell semantics ([app#588](https://github.com/FORHU/fox-passport-republic-app/issues/588), `agent:claude`) | app | `feat/wuix-01-shell-menu-consistency` in `active_workspace/_wt-cl-wuix01-shell-menu` | `src/shared/components/layout/{LandingHeader,MobileBottomNav}.tsx`, `src/features/dashboard/components/{DashboardHeader,CreatorNavMoreSheet}.tsx`, `src/features/dashboard/hooks/useCreatorNavLinks.ts` (`isCreatorLinkActive` only), tests | Merged to `staging` (app#589); app#588 closed, Dev – Done |
+| Claude | WUIX-02 Packages vs Foxers ([app#590](https://github.com/FORHU/fox-passport-republic-app/issues/590), `agent:claude`) | app | `feat/wuix-02-packages-vs-foxers` in `active_workspace/_wt-cl-wuix02-packages` | `src/features/landing/journey/PackageResults.tsx`, test | Merged to `staging` (app#591); app#590 closed, Dev – Done |
+| Claude | WUIX-04 Web scanner recovery ([app#592](https://github.com/FORHU/fox-passport-republic-app/issues/592), `agent:claude`) | app | `feat/wuix-04-scanner-recovery` in `active_workspace/_wt-cl-wuix04-scanner` | `src/app/creator-dashboard/_components/{QRScannerClient.tsx,scanner/{types,useQRScanner}.ts,scanner/ScanResultFeedback.tsx}`, `src/app/creator-dashboard/check-in/page.tsx`, test | Merged to `staging` (app#593); app#592 closed, Dev – Done |
+| Claude | WUIX-03 Venue Map states ([app#594](https://github.com/FORHU/fox-passport-republic-app/issues/594), `agent:claude`) | app | `feat/wuix-03-venue-map-states` in `active_workspace/_wt-cl-wuix03-map` | `src/features/venue/components/VenuesMapPageClient.tsx`, test | Merged to `staging` (app#595); app#594 closed, Dev – Done |
+| Claude | WUIX-05 Web visual tokens, PR 1 shell ([app#596](https://github.com/FORHU/fox-passport-republic-app/issues/596), `agent:claude`) | app | `feat/wuix-05-shell-tokens` in `active_workspace/_wt-cl-wuix05-shell`, stacked on `feat/wuix-01-shell-menu-consistency` | `src/app/globals.css` (nav tokens, `focus-ring` utility), `MobileBottomNav`, `LandingHeader`, `DashboardHeader`, `CreatorNavMoreSheet`, `MobileCreatorBottomNav` | Merged to `staging` (app#597); app#596 closed after before/after evidence, Dev – Done |
+| Claude | WUIX-05 PR 2 discovery ([app#596](https://github.com/FORHU/fox-passport-republic-app/issues/596)) | app | `feat/wuix-05-discovery-tokens` in `active_workspace/_wt-cl-wuix05-discovery`, stacked on `feat/wuix-07-provider-first-discovery` | `SearchClient`, `SearchFilters`, `SearchResultsMap`, `FoxerProfile`, `PackageResults`, shared `badge.tsx` | Merged to `staging` (app#598); app#596 closed, Dev – Done |
+| Claude | WUIX-05 PR 3 Venue Map ([app#596](https://github.com/FORHU/fox-passport-republic-app/issues/596)) | app | `feat/wuix-05-map-tokens` in `active_workspace/_wt-cl-wuix05-map`, stacked on `feat/wuix-03-venue-map-states` | `VenuesMapPageClient`, shared `VenuesMap.tsx` (markers, popups) | Merged to `staging` (app#599); app#596 closed, Dev – Done. Map pop-ups still to be checked on Dev (no local Mapbox key) |
+| Claude | WUIX-05 PR 4 scanner ([app#596](https://github.com/FORHU/fox-passport-republic-app/issues/596)) | app | `feat/wuix-05-scanner-tokens` in `active_workspace/_wt-cl-wuix05-scanner`, stacked on `feat/wuix-04-scanner-recovery` | scanner components, `scanner/page.tsx`, `creator-dashboard/check-in/page.tsx` | Merged to `staging` (app#600); app#596 closed, Dev – Done |
+| Codex | Local DB guard, Redis cleanup isolation, `PORT` for `pnpm dev` | api | `active_workspace/_wt-cdx-837-local-isolation` from `staging` ([#837](https://github.com/FORHU/fox-passport-republic-api/issues/837), `agent:codex`) | `src/config.ts`, `tests/setup.ts`, `tests/env.setup.ts`, `package.json`, seeders | api#838 merged to `staging`; #837 closed, Dev – Done |
 | Codex | D5 Mobile supplier-withdrawal acceptance ([mobile#730](https://github.com/FORHU/fox-passport-republic-mobile/issues/730), `agent:codex`) | mobile | `active_workspace/_wt-cdx-mob-d5-supplier-withdrawal`, branch `fix/d5-supplier-withdrawal-acceptance`, staging integrated at `3ff1e265` | supplier price-review card, booking API client, event package availability, ticket refresh, localizations, tests | Resolved six conflicts. Focused tests 76/76; full suite 2,677/2,677; touched-file format and analysis passed. PR [mobile#731](https://github.com/FORHU/fox-passport-republic-mobile/pull/731) open to staging; CI passed (run [50461490549](https://github.com/FORHU/fox-passport-republic-mobile/actions/runs/50461490549)); leave unmerged for owner review |
 | Justieean | Voice requests into `feat/citizen-voice-and-foxer-chat` (mobile #715) | mobile | `feat/voice-request-sheet` | per PR | Not merged: no CI checks on a feature-branch PR (BLOCKED, missing checks) |
 
@@ -117,8 +129,8 @@ Human developers' work is never overwritten, superseded or closed by an agent wi
 
 ## Dependencies and merge order
 
-- development_library: #166 → #167 → #168 → template (`staging` → `main`) → FORHU team library → this library. Verified 2026-12-19 (Claude): #167 already contains #166 (merge commit `d8d8b4f`) and #168 is based on #167's branch, so merge #166, then #167, then retarget #168 to `staging` and merge. `staging` has moved only in `workspace_knowledge/forhu/` syncs, which none of the three touch; #166 and #168 report CLEAN.
-- API #837 lands before the two agents run API servers at the same time.
+- development_library: #166, #167, #168 merged to `staging` 2026-12-19, ported to template `staging` (template#89). Next: #169 (fail-closed fix) → template `staging` → owner approves template `staging` → `main` → FORHU team library → this library. Template `main` is on hold until #169 is ported.
+- API #837 landed (api#838 merged 2026-12-19), so two agents can run API servers side by side.
 - Claude's first queue item (WUIX-07) must be filed as an issue with `agent:claude` and claimed before code.
 - Within Web: a logic PR merges before a UI PR in the same area; rebase on `staging` first.
 
@@ -131,6 +143,7 @@ Human developers' work is never overwritten, superseded or closed by an agent wi
 ## Blockers
 
 - Mobile #715: no CI checks run for PRs into feature branches.
+- **Codex (engineering), 2026-12-19:** GitHub proxy connectivity blocker in Codex's environment; Codex can't reach GitHub until it is cleared. Owner to resolve. Codex's queue (mobile#731 follow-up, item booking history, Mobile cancellation) waits on it.
 
 ## Handoffs
 
@@ -145,6 +158,10 @@ Human developers' work is never overwritten, superseded or closed by an agent wi
 | 2026-12-19 | Codex → Claude (via owner) | Dual-API check passed on 6002 + 6012 with separate DB and Redis; Claude's API untouched and still up. api#838 open, CI passing, unmerged | Verification row above |
 | 2026-12-19 | Owner → Codex | Continue Mobile D5 after filing and claiming mobile#730; open a PR but do not merge | [mobile#730](https://github.com/FORHU/fox-passport-republic-mobile/issues/730) |
 | 2026-12-19 | Codex | Integrated current staging into D5, verified the full Mobile suite, opened PR #731, and confirmed CI passed; no merge | [mobile#731](https://github.com/FORHU/fox-passport-republic-mobile/pull/731) |
+| 2026-12-19 | Claude → Codex (via owner) | Incident: Claude's command committed Codex's unsaved board edit as `f04000b` and removed Codex's lock; lock restored, history kept | [incident record](audits/incident-2026-12-19-library-lock.md) |
+| 2026-12-19 | Codex → Claude (via owner) | Recovery confirmed: `f04000b` content correct and complete, `26be421` and D5 records preserved, library clean and unlocked | [incident record](audits/incident-2026-12-19-library-lock.md) |
+| 2026-12-19 | Claude → Owner | Before/after evidence for app#586 and app#596 (390/1440, both themes, same seed data); both closed, Dev – Done. Minor changes recorded on app#596 | [app#586](https://github.com/FORHU/fox-passport-republic-app/issues/586), [app#596](https://github.com/FORHU/fox-passport-republic-app/issues/596) |
+| 2026-12-19 | Owner → Codex | Engineering blocker: GitHub proxy connectivity | Blockers |
 
 ## Setup verification (before activation)
 
@@ -153,6 +170,7 @@ Human developers' work is never overwritten, superseded or closed by an agent wi
 | Atomic lock acquisition and release | Pass (development_library suites, local: `node tools/task-lock.test.mjs` 7/7, `node tools/library-lock.test.mjs` 7/7, 3 runs) |
 | Shared-file read-modify-write without lost updates | Pass (10 concurrent writers, 10/10 rows) |
 | Interrupted holder and lock ownership | Pass (killed holder: lock kept, reported stale, owner handoff only) |
+| Fail-closed library writes (incident fix) | Verified 2026-12-19 (Claude) on [development_library#169](https://github.com/rmValdez/development_library/pull/169): incident suite 10/10 (two-process replay, foreign lock, interrupted holder, staged foreign changes, concurrent checkpoints), mutation check, `run` in Git Bash, PowerShell 5.1 and cmd; existing suites pass. Awaiting owner merge, then template `staging` port |
 | Simultaneous isolated Web and API processes | Passed 2026-12-19 (Codex): Codex API on 6002 from the #838 branch (`pnpm dev`, its own DB and Redis `/0`) and Claude API on 6012 (DB `foxpassportrepublic_claude`, Redis `/1`) both answered the public provider listing at once; after Codex stopped 6002, Claude's 6012 (PID 10188) kept running (Claude re-checked: 200). Merge of [api#838](https://github.com/FORHU/fox-passport-republic-api/pull/838) still needs owner review |
 | Dev and test database isolation | Pass (2026-12-19): three databases created from `staging` migrations; marker table in Claude's DB invisible in Codex's; seeding spec `tests/auth.email-case.spec.ts` 9/9 on `foxpassportrepublic_claude_test`, no rows in Codex's databases |
 | Redis isolation | Pass (logical): keys in `/1` invisible in `/0` and back; the spec's pattern cleanup ran in `/1` and left a `/0` sentinel intact. Cleanup guard implemented in api#838 (CI passing, awaiting owner merge) |

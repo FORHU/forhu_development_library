@@ -8,6 +8,16 @@ updated: 2026-12-18
 
 # Business flow change and release tracker
 
+## Current refresh — 2026-12-19
+
+Owner-approved merges into `staging` (none deployed: dev deploys only from `main`; the three release PRs to `main` stay open):
+
+- **API:** #832 (D5 supplier withdrawal), #836 (same-day availability test), #835, #830, #827, #838 (local DB/Redis/port isolation, closes #837). #831 merged into `feat/citizen-voice-and-foxer-chat`, not `staging`.
+- **Web:** #585 (D5), plus nine UI PRs: #589 (WUIX-01), #587 (WUIX-07), #591 (WUIX-02), #593 (WUIX-04), #595 (WUIX-03), #597, #598, #599, #600 (WUIX-05). An earlier report said ten; it is nine. `staging` CI passed on `f98bb0ba`. Issues #586, #588, #590, #592, #594, #596 closed, Dev – Done; #586 and #596 after before/after screenshot evidence.
+- **Mobile:** #726 (LaunchOverlay), #710, #712, #714, #719, #720, #721, #723, #728, #725, #729. D5 Mobile PR #731 opened by Codex (CI passed), not merged. #715 is blocked: no CI checks on feature-branch PRs.
+- **Shared rules:** development_library #166, #167, #168 merged and ported to template `staging` (template#89). Fail-closed lock fix development_library#169 verified, awaiting owner merge. Template `main` on hold until it is ported.
+- **Incident:** a library-lock incident on 2026-12-19 is recorded in [audits/incident-2026-12-19-library-lock.md](audits/incident-2026-12-19-library-lock.md); Codex confirmed recovery.
+
 ## Current refresh — 2026-12-18
 
 - **Live GitHub refresh (read-only, 2026-12-18):** default calls still hit the injected proxy, but the supported elevated path authenticated and fetched PR/issue state without changing credentials or proxy settings. Release PR API #826 (head `49fb7c64272e8597f2f1e114b5994f9294698947`), Web #584 (`dc7976fbec0b3f0a695cf06bd24817e2e342b82d`) and Mobile #709 (`bb2d159a3be42f12218def6767d3e666c0c82c14`) are OPEN to `main`; required exact-head CI checks are SUCCESS. D5 issue #828 is OPEN/assigned to rmValdez; D3 #794 and D6 #795 are OPEN. Mobile #699 and Web #581 merged to staging; ancestry confirms both are in their current release candidates, not in main. API #796/#798 (D5 predecessor) are ancestors of #813 merged to main, so the supplier-withdrawal gap exists in the deployed baseline; #828 corrections are absent from the release PRs. No merge to main or deployment was performed.
