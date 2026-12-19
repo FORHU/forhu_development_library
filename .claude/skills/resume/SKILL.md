@@ -1,6 +1,7 @@
 ---
 name: resume
-description: Resumes work in this development library from the last checkpoint - syncs the library, switches to the project's docs/<developer>-<project>-workspace branch and merges the latest staging into it, reads only the current developer's open tasks' resume points, checks each code clone's branch, and continues from the next step. Use when the user says "continue" or "resume", or runs /resume, at the start of a session.
+description: Resumes work from the last checkpoint - syncs the library branch with staging, gates on unacknowledged library updates, reads only the current developer's open tasks' resume points, checks their code clones, and continues. Use when the user says "continue" or "resume", or runs /resume.
+model: sonnet
 ---
 
 # Resume
@@ -23,53 +24,31 @@ Follow **Progressive Context Loading** throughout: load only the minimal recover
      row is written on the project branch, never on `staging`.
 2. **Working tree.** Run `git status` and note the current branch; report uncommitted changes
    before pulling anything.
-3. **Sync the library** with the [sync-workspace](../sync-workspace/SKILL.md) procedure, steps 1–4:
-   fetch, get on `docs/<developer>-<project>-workspace` (or this work's branch in a full copy),
-   and merge `origin/staging` into it. On conflicts, stop and report.
-4. **Mandatory Developer Awareness & Library Update Gate.**
-   - Inspect all active updates in `library_updates/` (excluding `applied/`) against the developer's acknowledged records in `library_updates/applied_by/<developer>.md` and the update file's `applied_by` front matter (`<developer>` is `gh api user --jq .login`).
-   - If there are unacknowledged updates affecting the developer's project or role, **HALT** before reading open tasks or inspecting code repositories.
-   - Display the standardized notification banner:
-     ```
-     ================================================================================
-     📢 NEW PROJECT UPDATE — <PROJECT NAME> <UPDATE TITLE>
-     ================================================================================
-     A new approved development initiative has been published.
-
-     - Project: <Affected project>
-     - What changed: <Key architectural/functional changes>
-     - Canonical specification: <file-path-link>
-     - Relevant development tasks:
-       - API: <Issue numbers / links>
-       - Web: <Issue numbers / links>
-       - Mobile: <Issue numbers / links>
-     - Affected Repositories: <List of repos>
-     - Dependencies: <Immediate vs waiting on backend/contracts>
-     - Required action:
-       1. Review the updated specification.
-       2. Review the relevant GitHub issues.
-       3. Understand dependencies and implementation requirements.
-       4. Confirm your assigned work or coordinate with the project owner.
-       5. Begin implementation when dependencies permit.
-     ================================================================================
-     ```
-   - **Explicit Developer Acknowledgment:** Prompt the developer to confirm they have reviewed the update. Once confirmed, append the acknowledgment record to `library_updates/applied_by/<developer>.md` and add their login to `applied_by` in the update file. Never proceed silently or treat file synchronization as acknowledgment.
-5. **Find open tasks (Metadata-first inspection)** in the developer's own folders, `workspace_knowledge/<group>/<project>/tasks/<github-username>/`
-   and each repository folder's `<project>/repositories/<repo-name>/tasks/<github-username>/`
-   (the developer is `gh api user --jq .login`):
-   - **Inspect metadata first:** Check each task file's YAML front matter first (read lines 1–10 only or inspect `status:`). Filter for states `in progress` or `blocked`.
-   - **Skip completed tasks:** Completely skip reading the body or resume points of tasks marked `status: done`. Never load completed task histories unless explicitly requested.
-   - **Read active resume point only:** For each open task (`in progress` or `blocked`), read only its top **Status and resume point** section (status, latest progress, blockers, and next concrete action). Load the full task history only when strictly necessary.
-   - Also check task files directly in each `tasks/` (shared tasks, and ones written
-     before per-developer folders): resume those whose `owner` is the developer, or that list the
-     developer in `updated_by` and have no single owner.
-   - List teammates' open tasks (other `tasks/<login>/` folders, and the rest directly in `tasks/`) by title and owner without loading them; take
-     one over only if the developer asks: move it into the developer's folder only with its
-     creator's agreement (`AGENTS.md` step 10), otherwise set its `owner` and leave it in place.
-   - For the developer's tasks, close any linked issue whose pull request has been merged into
-     `staging` since the last checkpoint, as in the checkpoint skill's step 1.
-6. **Check the code clones** listed in each resume point against what it recorded: branch and
-     working-tree status (`git -C active_workspace/<repo> status -sb`). Report any difference.
+3. **Sync the library** (don't load another skill): `git fetch origin`; switch to
+   `docs/<developer>-<project>-workspace` (or this work's branch in a full copy), creating it with
+   `git switch --no-track -c <branch> origin/staging` only if it exists nowhere; ask before pulling
+   if tracked files are modified; `git pull --ff-only`; `git merge --no-edit origin/staging`.
+   Conflict only in an `updated_by:` list: keep every name. Any other conflict: stop and report.
+   In a checkout shared with another agent, hold the library lock for these steps
+   (`node tools/task-lock.mjs claim --library --agent <agent> --op "resume sync"` ... `release --library`);
+   on `COLLISION`, wait and retry; never break it.
+4. **Library update gate.** Find `library_updates/*.md` (not `applied/`) whose `applied_by` lacks
+   `<developer>`. None: go on silently. Otherwise HALT before step 5: for each, show its title,
+   project, what changed, linked issues, affected repos and file link; ask the developer to confirm
+   they reviewed it; then add their login to `applied_by` and a row to
+   `library_updates/applied_by/<developer>.md`. Never treat syncing as acknowledgment.
+5. **Open tasks.** If the newest `report_summary/<developer>/*.md` has a resume index, use it as the
+   task list. Otherwise list matches only, never whole front matter dumps:
+   `grep -l -E '^status: *(in progress|blocked)' tasks/<developer>/*.md repositories/*/tasks/<developer>/*.md`
+   (from the project folder), plus `tasks/*.md` whose `owner:` is `<developer>`. Read only each
+   match's **Status and resume point**. Don't open `done`/`archived` tasks or teammates' tasks;
+   list teammates' open tasks only if asked. Close linked issues only for PRs named in those
+   resume points that merged to `staging` (checkpoint step 1).
+6. **Check active locks and code clones** listed in each resume point against what it recorded:
+   - Run `node tools/task-lock.mjs list` and verify active ownership against `active_workspace/_wt-*` and the project work-split record. Never edit, release, or overwrite another agent's lock or worktree; report any mismatch or stale lock for explicit owner handoff.
+   - If the project has `agent-board.md`, report only its rows that name this agent or touch the repositories in your
+     resume points: claims, dependencies, contract requests, blockers and handoffs. Skip unrelated rows.
+   - Check each clone's branch and working-tree status (`git -C active_workspace/<repo> status -sb`). Report any difference.
    - Repository not cloned on this machine: offer to clone it (URL from the project
      README's **Repositories** table) and check out the recorded branch, only with the
      user's authorization.
