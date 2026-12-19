@@ -1,13 +1,36 @@
 ---
 title: Work split and historical agent assignments
 status: active     # active while two IDEs work on FoxPassport at once
-updated: 2026-12-18
+updated: 2026-12-19
 created_by: rmValdez
 updated_by: [rmValdez]
 owner: rmValdez
 ---
 
 # Work split between the two IDEs (VS Code / Claude Code & Antigravity)
+
+## Current owner instruction — 2026-12-19: parallel agents (setup in verification)
+
+- **Agents:** Codex in Antigravity and Claude in VS Code work in parallel on the same Windows PC, coordinated through this library. `rmValdez` keeps technical direction, architectural decisions and every approval. This supersedes the 2026-12-18 "Codex sole active agent" instruction below; Claude is no longer paused.
+- **Codex owns:** API, Mobile, Web business logic, architecture proposals, security and functional/business-flow testing.
+- **Claude owns:** Web UI/UX, presentation-related logic, design system, responsive behavior, accessibility and UI testing. It may change presentation logic but never business rules or API contracts on its own. Existing Web routes, navigation and page structure are preserved; Mobile UI redesign stays excluded.
+- **One-time exception:** Claude established the coordination layer (board, library lock, shared instructions, environment allocation). API code it found necessary went to Codex ([api#837](https://github.com/FORHU/fox-passport-republic-api/issues/837)).
+- **Approvals:** neither agent merges, deploys, closes issues or approves architecture without the owner.
+- **Coordination record:** [agent-board.md](../../agent-board.md) holds ownership by path, environment allocation (ports 6001/6002 Codex, 6011/6012 Claude; separate Postgres databases; Redis `/0` and `/1`), the interim library lock, active claims (human PRs included), dependencies, contract requests, blockers, handoffs and the verification checklist.
+- **Shared rules:** library-lock tooling and instructions are in development_library [#166](https://github.com/rmValdez/development_library/pull/166) → [#167](https://github.com/rmValdez/development_library/pull/167) → [#168](https://github.com/rmValdez/development_library/pull/168), then the template, then this library. None merged yet.
+- **Activation:** parallel implementation starts only after the board's verification checklist passes and the owner approves activation. Codex then reads the agreement, verifies the setup independently (no repeat audit) and acknowledges its responsibilities.
+- **Merges on 2026-12-19 (owner-approved):** 17 open PRs into `staging` (API #832, #836, #835, #830, #827, #831→`feat/citizen-voice-and-foxer-chat`; Web #585; Mobile #726, #710, #712, #714, #719, #720, #721, #723, #728). Release PRs to `main` (API #826, Web #584, Mobile #709) left open. Mobile #725 and #729 conflicted after earlier merges; Claude resolved them with owner approval (merged `staging` into each branch, local tests 650/650 and 773/773, CI pass) and merged both. Mobile #715 is not merged (no CI checks on a feature-branch PR).
+
+### Latest D5 checkpoint (kept)
+
+- D5 Supplier Withdrawal: API #832, Web #585 and Mobile LaunchOverlay #726 merged to `staging` on 2026-12-19. The earlier combined Mobile suite passed 2,620/2,620 with D5 focused 75/75; API 4,697/4,697; Web 2,039/2,039 plus build.
+- Mobile D5 (`fix/d5-supplier-withdrawal-acceptance`, commit `6bd78c1d`) is pushed but has no PR. It now conflicts with `staging` in `api_endpoints.dart`, `event_detail_page.dart`, `ticket_card.dart` and `app_en.arb`. Merge `staging`, rerun tests, then open its PR.
+- Issue #828 stays open until the owner closes it. API #834 same-day test (#836) merged; #834 stays open for the owner's decision.
+
+### Starting queues (kept, activate after approval)
+
+- **Codex:** api#837 (local DB guard, Redis cleanup isolation, `PORT`) → Mobile D5 PR → standalone item booking-history and Mobile item cancellation gap → refund, seed and local QA/security acceptance (owner sessions and Stripe sandbox still needed).
+- **Claude:** WUIX-07 (Provider-first discovery) → WUIX-01 → WUIX-02 → WUIX-04, then WUIX-03, WUIX-05, WUIX-06 ([roadmap](../../ui-ux-research/05-evaluation-and-implementation/implementation-roadmap.md)). File each as an issue with `agent:claude` and claim it before code.
 
 ## Current owner instruction — 2026-12-18
 
