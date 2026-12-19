@@ -29,9 +29,9 @@ Follow **Progressive Context Loading** throughout: load only the minimal recover
    `git switch --no-track -c <branch> origin/staging` only if it exists nowhere; ask before pulling
    if tracked files are modified; `git pull --ff-only`; `git merge --no-edit origin/staging`.
    Conflict only in an `updated_by:` list: keep every name. Any other conflict: stop and report.
-   In a checkout shared with another agent, hold the library lock for these steps
-   (`node tools/task-lock.mjs claim --library --agent <agent> --op "resume sync"` ... `release --library`);
-   on `COLLISION`, wait and retry; never break it.
+   In a checkout shared with another agent, run these steps as one fail-closed command:
+   `node tools/task-lock.mjs run --library --agent <agent> --op "resume sync" -- <sync script>`.
+   On `LOCK_NOT_ACQUIRED`, wait and retry; never break the lock or delete its file.
 4. **Library update gate.** Find `library_updates/*.md` (not `applied/`) whose `applied_by` lacks
    `<developer>`. None: go on silently. Otherwise HALT before step 5: for each, show its title,
    project, what changed, linked issues, affected repos and file link; ask the developer to confirm

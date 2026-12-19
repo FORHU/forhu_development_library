@@ -23,7 +23,7 @@
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 
 /**
  * Resolve the canonical `<library-root>/active_workspace/.locks` directory even
@@ -444,8 +444,80 @@ function parseArgs(argv) {
   return args;
 }
 
+/**
+ * Fails when any allowed path has uncommitted changes (staged, unstaged or
+ * untracked). Someone else's unsaved edit in a shared file (a board, a daily
+ * report) must stop a library write, not be swept into it.
+ */
+export function guardClean({ allow = [], cwd = process.cwd() }) {
+  const allowed = [].concat(allow).filter(Boolean).map(normalizeRepoPath);
+  if (allowed.length === 0) throw new Error("guard-clean requires at least one --allow <path>");
+  const out = execFileSync("git", ["status", "--porcelain", "-z", "--untracked-files=all", "--", ...allowed], {
+    cwd,
+    encoding: "utf8",
+  });
+  const dirty = out.split("\0").filter(Boolean).map((e) => normalizeRepoPath(e.slice(3)));
+  if (dirty.length) {
+    return {
+      ok: false,
+      status: "FOREIGN_CHANGES",
+      dirty,
+      message:
+        "These paths already have uncommitted changes, possibly another agent's work in progress. " +
+        "Nothing was run. Ask their owner to commit or discard them; never sweep them into your commit.",
+    };
+  }
+  return { ok: true, status: "CLEAN" };
+}
+
+/**
+ * Fail-closed library write: the only supported way to run a library Git
+ * write or shared-file edit. It claims the library lock and runs `command`
+ * only if the claim succeeded. With --allow it first refuses paths that already
+ * have uncommitted changes. It always releases through the owner check
+ * (never by deleting the file), and only a lock this run acquired.
+ *
+ * Never compose `claim && edit && commit; release` in a shell: a failed claim
+ * stops only the first line, and later lines run unprotected (2026-12-19
+ * incident: another agent's unsaved board edit was committed and its lock
+ * deleted).
+ */
+export function runProtected({ agent, op, allow = [], command = [], cwd = process.cwd(), lockDir, ttlMinutes }) {
+  if (!Array.isArray(command) || command.length === 0) {
+    throw new Error("run requires a command after --, e.g. run --library --agent a --op x -- git commit -m msg");
+  }
+  const claim = claimLibraryLock({ agent, op, ttlMinutes, lockDir });
+  if (!claim.ok) {
+    return { ok: false, status: "LOCK_NOT_ACQUIRED", exitCode: 2, claim, message: "Nothing was run." };
+  }
+  const ours = claim.record.acquiredAt;
+  try {
+    if ([].concat(allow).filter(Boolean).length) {
+      const clean = guardClean({ allow, cwd });
+      if (!clean.ok) return { ...clean, exitCode: 6 };
+    }
+    const res = spawnSync(command[0], command.slice(1), {
+      cwd,
+      stdio: "inherit",
+      env: { ...process.env, TASK_LOCK_AGENT: agent, TASK_LOCK_RUN: "1" },
+      shell: false,
+    });
+    if (res.error) return { ok: false, status: "COMMAND_ERROR", exitCode: 7, message: String(res.error.message) };
+    const code = res.status ?? 1;
+    return { ok: code === 0, status: code === 0 ? "DONE" : "COMMAND_FAILED", exitCode: code };
+  } finally {
+    // Release only the lock this run acquired, and only through the owner check.
+    const now = safeRead(libraryLockPath(lockDir));
+    if (now && now.agent === agent && now.acquiredAt === ours) releaseLibraryLock({ agent, lockDir });
+  }
+}
+
 function main() {
-  const [cmd, ...rest] = process.argv.slice(2);
+  const [cmd, ...argv] = process.argv.slice(2);
+  // Everything after a standalone `--` is the protected command for `run`.
+  const sep = argv.indexOf("--");
+  const rest = sep >= 0 ? argv.slice(0, sep) : argv;
+  const command = sep >= 0 ? argv.slice(sep + 1) : [];
   const args = parseArgs(rest);
   const lockDir = resolveLockDir(process.cwd(), args["lock-dir"] || process.env.DEVLIB_LOCK_DIR);
 
@@ -478,6 +550,25 @@ function main() {
       process.exit(lock ? 0 : 1);
     }
     if (cmd === "assert") print(assertLibraryHolder({ agent: args.agent, lockDir }), 4);
+  }
+
+  if (cmd === "run") {
+    if (!args.library) throw new Error("run requires --library");
+    const res = runProtected({
+      agent: args.agent,
+      op: args.op,
+      allow: args.allow,
+      command,
+      cwd: args.cwd || process.cwd(),
+      lockDir,
+      ttlMinutes: args["ttl-minutes"],
+    });
+    if (!res.ok) console.error(JSON.stringify(res, null, 2));
+    process.exit(res.exitCode);
+  }
+
+  if (cmd === "guard-clean") {
+    print(guardClean({ allow: args.allow, cwd: args.cwd || process.cwd() }), 6);
   }
 
   if (cmd === "verify-staged") {
@@ -547,6 +638,8 @@ function main() {
   console.error(
     "Usage: node tools/task-lock.mjs <claim|release|handoff|inspect|list> [--library] [options]\n" +
       "       node tools/task-lock.mjs assert --library --agent <agent>\n" +
+      "       node tools/task-lock.mjs run --library --agent <agent> --op <what> [--allow <path>...] -- <command> [args...]\n" +
+      "       node tools/task-lock.mjs guard-clean --allow <path> [--allow <path>...]\n" +
       "       node tools/task-lock.mjs verify-staged --agent <agent> --allow <path> [--allow <path>...]\n" +
       "       node tools/task-lock.mjs append-line --agent <agent> --file <path> --line <text>",
   );

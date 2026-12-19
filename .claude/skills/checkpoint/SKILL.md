@@ -120,9 +120,10 @@ no AI attribution: no `Co-Authored-By`, no "Generated with" lines.
      `updated_by` list (added once, at the end, never removing anyone) and `updated` set to
      today.
    - **Step 1: Commit changes:** `git add -A`, then commit with a message summarizing the session.
-     In a checkout shared with another agent, instead: claim the library lock (`node tools/task-lock.mjs claim --library --agent <agent> --op checkpoint`),
-     stage only your own paths (`git add -- <paths>`), run `node tools/task-lock.mjs verify-staged --agent <agent> --allow <path>...`,
-     commit, push (Step 2), and release the library lock (`release --library`) before any long-running step.
+     In a checkout shared with another agent, instead run one fail-closed command:
+     `node tools/task-lock.mjs run --library --agent <agent> --op checkpoint --allow <path>... -- <script>`, where the script
+     stages only your own paths (`git add -- <paths>`), runs `node tools/task-lock.mjs verify-staged --agent <agent> --allow <path>...`,
+     commits and pushes (Step 2). `run` releases the lock itself; never delete a lock file or chain `claim && ...` across lines.
    - **Step 2: Push developer branch:** `git push -u origin <branch>`. Since each developer has their own branch, push collisions with teammates are eliminated. Never force-push.
    - **Step 3: Create or update pull request targeting `staging`:**
      Check `gh pr list --head <branch> --state open --json number,url`. If none is open:
