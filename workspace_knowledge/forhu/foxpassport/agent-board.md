@@ -62,11 +62,12 @@ Never `git add -A`, `git add .` or `git commit -a` in the library. Never stage a
 | Web dev port | 6001 (repo default) | 6011 (`pnpm exec next dev -p 6011`) |
 | API port | 6002 (repo default) | 6012. Don't use `pnpm dev`: it runs `kill-port 6002` until API #837 lands |
 | API `CORS_ORIGIN` / Web `NEXT_PUBLIC_API_URL` | 6001 / `http://localhost:6002/api/v1` | 6011 / `http://localhost:6012/api/v1` |
-| Local dev database (Docker `local_postgres`, :5433) | `foxpassportrepublic_codex` | `foxpassportrepublic_claude` |
-| Test database (name must end `_test`) | `foxpassportrepublic_test` (existing) | `foxpassportrepublic_claude_test` |
-| Redis (Docker `local_redis`, :6378) | `redis://localhost:6378/0` | `redis://localhost:6378/1` |
+| Local dev database (Docker `local_postgres`, :5433) | `foxpassportrepublic_codex` (created, 217/217 migrations) | `foxpassportrepublic_claude` (created, 217/217 migrations) |
+| Test database (name must end `_test`) | `foxpassportrepublic_test` (existing) | `foxpassportrepublic_claude_test` (created, 217/217 migrations) |
+| Redis (Docker container `redis`, :6378; compose's `local_redis` stays stopped, both bind 6378) | `redis://localhost:6378/0` | `redis://localhost:6378/1` |
 | Code worktrees | `active_workspace/_wt-cdx-<issue>-<slug>` | `active_workspace/_wt-cl-<issue>-<slug>` |
 
+- **API tests load `.env.test.local` with `override: true`** (`tests/env.setup.ts`): in a worktree that has the file, its `DATABASE_URL`/`REDIS_URL` win over anything passed on the command line. Each agent's API worktree therefore needs its own `.env.test.local` with its own test database and Redis number (template: CI placeholders from `.github/workflows/ci.yml` plus the two allocated URLs). Never copy another agent's.
 - Each worktree gets its own env files built from `.env.example`. Never copy the main clone's API `.env`: its `DATABASE_URL` is the **remote shared Dev database**.
 - No local run points at the shared Dev database without owner approval.
 - Docker is shared. Neither agent resets, reseeds, stops or removes shared services or volumes (`docker compose down -v` is forbidden) without owner approval.
@@ -118,7 +119,6 @@ Human developers' work is never overwritten, superseded or closed by an agent wi
 
 ## Blockers
 
-- Docker Desktop isn't running: the dev and test databases and Redis isolation can't be created or verified yet.
 - Mobile #715: no CI checks run for PRs into feature branches.
 
 ## Handoffs
@@ -134,10 +134,10 @@ Human developers' work is never overwritten, superseded or closed by an agent wi
 | Atomic lock acquisition and release | Pass (development_library suites, local: `node tools/task-lock.test.mjs` 7/7, `node tools/library-lock.test.mjs` 7/7, 3 runs) |
 | Shared-file read-modify-write without lost updates | Pass (10 concurrent writers, 10/10 rows) |
 | Interrupted holder and lock ownership | Pass (killed holder: lock kept, reported stale, owner handoff only) |
-| Simultaneous isolated Web and API processes | Pending: Docker and API #837 (`kill-port 6002`) |
-| Dev and test database isolation | Pending: Docker |
-| Redis isolation | Pending: Docker; cleanup audit in #837 |
-| No unintended remote Dev DB connections | Pending: #837 guard |
+| Simultaneous isolated Web and API processes | Pending: API #837 (`pnpm dev` runs `kill-port 6002`) |
+| Dev and test database isolation | Pass (2026-12-19): three databases created from `staging` migrations; marker table in Claude's DB invisible in Codex's; seeding spec `tests/auth.email-case.spec.ts` 9/9 on `foxpassportrepublic_claude_test`, no rows in Codex's databases |
+| Redis isolation | Pass (logical): keys in `/1` invisible in `/0` and back; the spec's pattern cleanup ran in `/1` and left a `/0` sentinel intact. Cleanup guard still in #837 |
+| No unintended remote Dev DB connections | Setup used only `localhost:5433` (worktree without `.env`). Guard still pending in #837 |
 | Task claims and file ownership | This board; labels `agent:codex` / `agent:claude` created in api, app, mobile |
 | Shared instruction consistency | Pending propagation of #166–#168 |
 | Human and agent PR conflicts | Checked 2026-12-19 (see Active claims) |
