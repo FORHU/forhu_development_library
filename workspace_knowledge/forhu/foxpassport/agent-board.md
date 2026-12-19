@@ -17,7 +17,7 @@ once [#166](https://github.com/rmValdez/development_library/pull/166) →
 [#168](https://github.com/rmValdez/development_library/pull/168) reach this library
 through the template. Until then the interim protocol below applies.
 
-**Status: setup in verification. Parallel implementation is NOT active until the owner approves activation.**
+**Status: setup in verification. Owner approved Codex to start API #837 on 2026-12-19 as a prerequisite; general parallel activation remains pending verification.**
 
 **Owner exception (2026-12-19):** Codex may start API #837 now, ahead of activation, because it is a prerequisite for running two APIs side by side. The exception covers #837 only; the rest of both queues stays inactive.
 
