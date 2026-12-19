@@ -119,6 +119,8 @@ These are issue-ready scopes, not filed GitHub issues. Create/claim each issue t
 
 **Dependencies:** owner-approved synthetic usability participants; no real personal addresses.
 
+**Status (2026-12-19):** simulated five-task check run with owner-approved synthetic participants ([results](wuix-06-my-places-research.md#simulated-comprehension-check-2026-12-19)); not real-user research. "My places" kept. Venue heart wording fix: app#601 / PR app#602. Follow-up proposals await owner approval.
+
 ### Cross-cutting business-rule constraints
 
 - D5 W1/W2: unresolved required suppliers block; optional withdrawal reprices only affected unpaid bookings; paid/confirmed commitments remain protected. API is authoritative. Use the actual D5 accepted API contract and do not invent client-side totals.
