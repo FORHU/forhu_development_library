@@ -92,13 +92,14 @@ The My places privacy line was corrected to describe authorized sharing (app#603
 
 ## API authorization contract (approved 2026-12-19)
 
-**Contract approved (2026-12-19)** by the owner, with admin grants fixed at 60 minutes, as written below. **Correction (2026-12-19):** event owners and coordinators keep access only while actively responsible for the event and its operational follow-up; role membership alone does not grant indefinite access. The attendee 24-hour grace period is unchanged. It is tracked in api#840.
+**Contract approved (2026-12-19)** by the owner, with admin grants fixed at 60 minutes, as written below. **Correction (2026-12-19):** the Event Foxer keeps access only while responsible for the event and its operational follow-up, and an Event Coordinator only while assigned; role membership alone does not grant indefinite access. There is no separate Event Owner role ("Event Owner" in earlier drafts meant the Event Foxer). The attendee 24-hour grace period is unchanged. It is tracked in api#840.
 
 | Viewer | Full address (street, coordinates, notes) | Window |
 |---|---|---|
 | Place creator | Yes | Always |
-| Event Owner; appointed Event Coordinators (not Check-in Helpers) | Yes, only while actively responsible for the event and its operational follow-up | Ends when that responsibility ends; role membership alone never grants indefinite access |
-| Supplier | Only with an `approved` line on that event | From approval until 24 h after the scheduled end; none once the line is cancelled, rejected or replaced |
+| Event Foxer (the event's organizer, `organizerId`) | Yes, only while responsible for the event and its operational follow-up | Ends when that responsibility ends; role membership alone never grants indefinite access |
+| Event Coordinator (appointed; not Check-in Helpers) | Yes, while assigned to the event | Ends when the assignment ends |
+| Assigned Supplier | Only with an `approved` line on that event, and only while operationally necessary | From approval until 24 h after the scheduled end; none once the line is cancelled, rejected or replaced |
 | Attendee: booker of a `confirmed` or `active` booking (paid, free or ₱0) | Yes | From confirmation until 24 h after the scheduled end |
 | Attendee: invited guest | Only if the invitation was accepted while signed in and is bound to that account, on a qualifying booking | Same as the booker |
 | Attendee: joined public-event guest | Yes while joined | Same; leaving removes it |
@@ -128,3 +129,5 @@ Rules:
 | API | [api#840](https://github.com/FORHU/fox-passport-republic-api/issues/840): one authorization rule, admin grants and audit, cache headers, email payloads, name validation, tests | Codex |
 | Web | [app#605](https://github.com/FORHU/fox-passport-republic-app/issues/605): ticket address and directions when returned, sign-in prompt for invitations, Place name hint, no caching | Claude |
 | Mobile | [mobile#733](https://github.com/FORHU/fox-passport-republic-mobile/issues/733): ticket address and directions when returned, sign-in prompt, Place name hint, no long-lived address cache | Codex |
+
+Registered for implementation: api#840 lock handed off claude → codex, authorized by rmValdez (2026-12-19).
