@@ -52,7 +52,7 @@ Raised by WUIX-06 (Task 3: "Who can see the garden's address?"). This proposal s
 |---|---|---|
 | 1. Creator and authorized organizers | Creator, Event Owner and Event Coordinators: yes. **Also** admins with `queue:read` and approved Suppliers | **Decide:** may approved Suppliers see it (gear or service delivery needs a location)? May reviewing admins see it, and should that access be logged? |
 | 2. Confirmed and paid attendees | Booker of a `confirmed`/`active`/`completed` booking; invited guests after accepting; public-event joiners | **Decide:** (a) do invited guests of a paid booking count as attendees? (b) do free public-event joiners count, given anyone can join and leave? (c) ₱0 bookings are confirmed without payment (api#574, open). Do they count as "paid"? |
-| 2. "When necessary for attendance" | No time limit: visible from confirmation and still after the event (`completed`) | **Decide** a window, for example from confirmation (or N days before the start) until the event ends plus a grace period |
+| 2. "When necessary for attendance" | No time limit: visible from confirmation and still after the event (`completed`) | **Decide** a window, for example from confirmation (or N days before the start) until the event ends plus a grace period. **Decided:** 24 hours after the scheduled end time |
 | 3. Unbooked Citizens and visitors cannot see it | Listings: enforced. But a forwarded invitation link reveals it after accepting, without sign-in, and any Citizen can join a free public event to get it | **Decide:** require sign-in (an account bound to the invite) before showing an invitation's address? Host approval or limits for public-event joins? |
 | 4. Public listings approximate only | Name, city, province, country; no coordinates or map pin | Met. Risk: the Place **name** is free text and public, so an owner could type the address into it. Proposed: a hint and a validation warning on the place form |
 | 5. Entitlement and authorization respected | Three separate rules (central, public events, invitations). Ticket reads ignore Places | Consolidate into one server-side entitlement check. Give entitled attendees the Place address through it |
@@ -84,7 +84,7 @@ Owner decisions recorded below (2026-12-19). The API authorization contract was 
 2. Admin reviewers receive temporary, purpose-bound and audited access.
 3. Confirmed paid, free and ₱0 bookings all qualify for attendee address access.
 4. Accepted invitations must be associated with authenticated accounts.
-5. Attendee access expires 24 hours after the scheduled event ends.
+5. Attendee access expires 24 hours after the scheduled event ends (the event's **scheduled end time**, not actual completion; confirmed by the owner).
 6. Cancelled or revoked attendance entitlement immediately removes access.
 7. Public listings must never expose exact addresses or coordinates.
 
@@ -99,12 +99,22 @@ The My places privacy line was corrected to describe authorized sharing (app#603
 | Place creator | Yes | Always |
 | Event Foxer (the event's organizer, `organizerId`) | Yes, only while responsible for the event and its operational follow-up | Ends when that responsibility ends; role membership alone never grants indefinite access |
 | Event Coordinator (appointed; not Check-in Helpers) | Yes, while assigned to the event | Ends when the assignment ends |
-| Assigned Supplier | Only with an `approved` line on that event, and only while operationally necessary | From approval until 24 h after the scheduled end; none once the line is cancelled, rejected or replaced |
-| Attendee: booker of a `confirmed` or `active` booking (paid, free or ₱0) | Yes | From confirmation until 24 h after the scheduled end |
+| Assigned Supplier | Only with an `approved` line on that event, and only while operationally necessary | From approval until 24 hours after the event's **scheduled end time**; none once the line is cancelled, rejected or replaced |
+| Attendee: booker of a `confirmed` or `active` booking (paid, free or ₱0) | Yes | From a valid confirmed booking until 24 hours after the event's **scheduled end time** |
 | Attendee: invited guest | Only if the invitation was accepted while signed in and is bound to that account, on a qualifying booking | Same as the booker |
 | Attendee: joined public-event guest | Yes while joined | Same; leaving removes it |
 | Admin reviewer | Only through an explicit grant with a stated purpose and reference, time-limited to 60 minutes and expiring automatically, with an audit record of who, when, why and which Place | 60 minutes, then expires automatically; every grant and use is audit-logged. `queue:read` alone no longer grants it |
 | Anyone else, including an invitation link opened without a bound account | No: name, city, province, country only | n/a |
+
+## Final attendee access rule (confirmed by the owner, 2026-12-19)
+
+- Access begins when the attendee has a valid confirmed booking or accepted invitation.
+- Access expires 24 hours after the event's **scheduled end time**. It never depends on actual completion, because an event can run late or never be marked completed, and access must not depend on an organizer updating its status.
+- Cancellation or revocation removes access immediately.
+- A reschedule updates the scheduled end time the window uses.
+- Event Foxer and assigned Event Coordinator access stays responsibility-bound, separate from attendee access.
+
+The contract is confirmed; Claude's handoff of api#840 and Codex's ownership are accepted. No other contract changes are authorized.
 
 Rules:
 - The decision is made on every request from current booking, invitation, line and role state. A cancelled, declined, refunded, left or revoked entitlement loses access at once.
