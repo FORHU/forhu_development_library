@@ -100,6 +100,7 @@ rm active_workspace/.locks/library.lock   # only the holder releases
 |---|---|---|---|---|---|
 | Claude | Coordination setup (one-time exception) | development_library; this library | `feat/library-lock-coordination` (#168), stacked on #167 → #166 | `tools/task-lock.mjs`, shared skills/`AGENTS.md`; this board; `ide-work-split.md` | In verification |
 | Claude | Conflict fix for eyyannnn's PRs (owner-approved, 2026-12-19) | mobile | `feat/provider-categories-home` (#725) in `_wt-cl-mob-725`; #729 next | conflicted files only | #725 resolved (CI pass, 650 local tests) and merged; #729 resolved (773 local tests, CI pass) and merged. Done |
+| Claude | WUIX-07 Provider-first discovery ([app#586](https://github.com/FORHU/fox-passport-republic-app/issues/586), `agent:claude`) | app | `feat/wuix-07-provider-first-discovery` in `active_workspace/_wt-cl-wuix07-provider-discovery` | `src/app/search/_components/SearchClient.tsx`, `src/features/search/components/{EventFoxersSection,ProviderList}.tsx`, `src/features/match/components/FoxerProfile.tsx`, tests; plus a two-field row mapping in `src/features/search/api/search.ts` (Codex path, flagged as D2) | Authorized 2026-12-19 (owner exception, WUIX-07 only). PR to `staging`, no merge |
 | Codex | Local DB guard, Redis cleanup isolation, `PORT` for `pnpm dev` | api | `active_workspace/_wt-cdx-837-local-isolation` from `staging` ([#837](https://github.com/FORHU/fox-passport-republic-api/issues/837), `agent:codex`) | `src/config.ts`, `tests/setup.ts`, `tests/env.setup.ts`, `package.json`, seeders | Authorized 2026-12-19 (owner exception, #837 only). Codex allocation only: `foxpassportrepublic_codex`, `foxpassportrepublic_test`, Redis `/0`, ports 6001/6002. Any 6012 / Redis `/1` cross-check is coordinated with Claude first. PR to `staging`; no merge, deploy or issue closure |
 | Codex | D5 Mobile PR (branch `fix/d5-supplier-withdrawal-acceptance`) | mobile | branch pushed; conflicts with staging in 4 files | `api_endpoints.dart`, `event_detail_page.dart`, `ticket_card.dart`, `app_en.arb` | Needs staging merge before PR |
 | Justieean | Voice requests into `feat/citizen-voice-and-foxer-chat` (mobile #715) | mobile | `feat/voice-request-sheet` | per PR | Not merged: no CI checks on a feature-branch PR (BLOCKED, missing checks) |
@@ -129,6 +130,7 @@ Human developers' work is never overwritten, superseded or closed by an agent wi
 |---|---|---|---|
 | 2026-12-19 | Claude → Codex | Remote-DB guard, Redis cleanup isolation, `PORT` handling | [api#837](https://github.com/FORHU/fox-passport-republic-api/issues/837) |
 | 2026-12-19 | Owner → Codex | Start #837 now (exception before activation); Codex prepared `_wt-cdx-837-local-isolation`, no code or database changes yet | [api#837](https://github.com/FORHU/fox-passport-republic-api/issues/837) |
+| 2026-12-19 | Owner → Claude | Start WUIX-07 now (exception before activation); open a PR, never merge | [app#586](https://github.com/FORHU/fox-passport-republic-app/issues/586) |
 
 ## Setup verification (before activation)
 
