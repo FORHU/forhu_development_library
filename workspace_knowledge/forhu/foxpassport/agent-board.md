@@ -144,7 +144,9 @@ Human developers' work is never overwritten, superseded or closed by an agent wi
 
 - Mobile #715: no CI checks run for PRs into feature branches.
 - **CI billing (FORHU org), since 2026-12-18:** GitHub Actions jobs on `FORHU/forhu_development_library` are not started ("recent account payments have failed or your spending limit needs to be increased"). #211's `pull-request-check` (a single `echo`) fails for that reason, not the change. Owner to resolve billing; CI gate = BLOCKED (billing).
-- **Codex (engineering), 2026-12-19:** GitHub proxy connectivity blocker in Codex's environment; Codex can't reach GitHub until it is cleared. Owner to resolve. Codex's queue (mobile#731 follow-up, item booking history, Mobile cancellation) waits on it.
+- **Codex network restriction (2026-12-19):** the active agent runtime uses `:workspace`, sets `CODEX_SANDBOX_NETWORK_DISABLED=1`, and routes HTTP(S)/Git proxy variables to unavailable `127.0.0.1:9`; direct Windows PowerShell GitHub connectivity succeeds. Do not remove proxy variables or bypass the sandbox. Keep `workspace-write`; reassess only in a future session that reports host-approved network access, and obtain owner approval before any config change.
+- **Codex GitHub credential (2026-12-19):** separately, `gh auth status` inside the agent reports the `rmValdez` keyring token invalid, while normal Windows PowerShell authentication succeeds. Do not reauthenticate Windows, copy tokens, or inject credentials into the agent. Investigate only through an approved credential-access path.
+- **Codex queue while GitHub is unavailable:** no remote issue/PR operations or pushes. Mobile Citizen cancellation remains blocked before code by issue verification/claim; item-booking history appears present locally from mobile#718 and needs issue-level verification when connectivity returns. Existing Mobile PR #731 remains open for owner review.
 
 ## Handoffs
 
