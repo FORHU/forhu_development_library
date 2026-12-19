@@ -139,6 +139,7 @@ Human developers' work is never overwritten, superseded or closed by an agent wi
 | 2026-12-19 | Claude → Owner | Codex out of credits after opening api#838 (CI green). Claude posted a second-opinion review on #838: no blockers, one minor point (`ALLOW_REMOTE_DB=1` also clears the seed host check; mitigated by the seed marker). Owner review/merge still needed | [api#838](https://github.com/FORHU/fox-passport-republic-api/pull/838) |
 | 2026-12-19 | Claude → Owner | WUIX-05 needs owner visual direction before code: baseline captured, token proposal with decisions A (light-mode bottom bar) and B (11 px micro-labels) | `ui-ux-research/05-evaluation-and-implementation/wuix-05-web-token-proposal.md` |
 | 2026-12-19 | Owner → Claude | WUIX-05 decided: A light-mode bars follow the light theme; B 12 px floor everywhere. Shell PR app#597 opened (stacked on app#589); discovery, map and scanner PRs next | `wuix-05-web-token-proposal.md`, [app#596](https://github.com/FORHU/fox-passport-republic-app/issues/596) |
+| 2026-12-19 | Codex → Claude (via owner) | Dual-API check passed on 6002 + 6012 with separate DB and Redis; Claude's API untouched and still up. api#838 open, CI passing, unmerged | Verification row above |
 
 ## Setup verification (before activation)
 
@@ -147,7 +148,7 @@ Human developers' work is never overwritten, superseded or closed by an agent wi
 | Atomic lock acquisition and release | Pass (development_library suites, local: `node tools/task-lock.test.mjs` 7/7, `node tools/library-lock.test.mjs` 7/7, 3 runs) |
 | Shared-file read-modify-write without lost updates | Pass (10 concurrent writers, 10/10 rows) |
 | Interrupted holder and lock ownership | Pass (killed holder: lock kept, reported stale, owner handoff only) |
-| Simultaneous isolated Web and API processes | Pending: API #837 (`pnpm dev` runs `kill-port 6002`) |
+| Simultaneous isolated Web and API processes | Passed 2026-12-19 (Codex): Codex API on 6002 from the #838 branch (`pnpm dev`, its own DB and Redis `/0`) and Claude API on 6012 (DB `foxpassportrepublic_claude`, Redis `/1`) both answered the public provider listing at once; after Codex stopped 6002, Claude's 6012 (PID 10188) kept running (Claude re-checked: 200). Merge of [api#838](https://github.com/FORHU/fox-passport-republic-api/pull/838) still needs owner review |
 | Dev and test database isolation | Pass (2026-12-19): three databases created from `staging` migrations; marker table in Claude's DB invisible in Codex's; seeding spec `tests/auth.email-case.spec.ts` 9/9 on `foxpassportrepublic_claude_test`, no rows in Codex's databases |
 | Redis isolation | Pass (logical): keys in `/1` invisible in `/0` and back; the spec's pattern cleanup ran in `/1` and left a `/0` sentinel intact. Cleanup guard still in #837 |
 | No unintended remote Dev DB connections | Setup used only `localhost:5433` (worktree without `.env`). Guard still pending in #837 |
