@@ -1,8 +1,8 @@
 ---
 title: Private place address visibility: policy proposal
-status: proposed   # owner's proposed policy, reviewed against current code; nothing implemented; privacy-sensitive changes need owner approval
+status: decided, contract awaiting approval   # owner decisions recorded 2026-12-19; implementation blocked until the API authorization contract is approved
 created_by: rmValdez
-updated_by: []
+updated_by: [rmValdez]
 created: 2026-12-19
 ---
 
@@ -76,4 +76,55 @@ Raised by WUIX-06 (Task 3: "Who can see the garden's address?"). This proposal s
 
 ## Status
 
-Proposed. Awaiting owner decisions on the questions in the table. No privacy-sensitive change will be implemented before approval.
+Owner decisions recorded below (2026-12-19). The API authorization contract awaits owner approval; no implementation starts before it.
+
+## Owner decisions (2026-12-19)
+
+1. Suppliers receive address access only when assigned and operationally required.
+2. Admin reviewers receive temporary, purpose-bound and audited access.
+3. Confirmed paid, free and ₱0 bookings all qualify for attendee address access.
+4. Accepted invitations must be associated with authenticated accounts.
+5. Attendee access expires 24 hours after the scheduled event ends.
+6. Cancelled or revoked attendance entitlement immediately removes access.
+7. Public listings must never expose exact addresses or coordinates.
+
+The My places privacy line was corrected to describe authorized sharing (app#603, merged as app#604, `d91a7600`). It now reads: "A place's exact address is shared only with people taking part in an event there (its hosts, confirmed guests and assigned suppliers) and with FoxPassport reviewers when needed. Everyone else sees only its name and city." That is true today and under the approved policy.
+
+## Proposed API authorization contract (awaiting owner approval)
+
+**Implementation does not start until the owner approves this contract.** It is tracked in api#840.
+
+| Viewer | Full address (street, coordinates, notes) | Window |
+|---|---|---|
+| Place creator | Yes | Always |
+| Event Owner; appointed Event Coordinators (not Check-in Helpers) | Yes | While they hold that role on the event |
+| Supplier | Only with an `approved` line on that event | From approval until 24 h after the scheduled end; none once the line is cancelled, rejected or replaced |
+| Attendee: booker of a `confirmed` or `active` booking (paid, free or ₱0) | Yes | From confirmation until 24 h after the scheduled end |
+| Attendee: invited guest | Only if the invitation was accepted while signed in and is bound to that account, on a qualifying booking | Same as the booker |
+| Attendee: joined public-event guest | Yes while joined | Same; leaving removes it |
+| Admin reviewer | Only through an explicit grant with a stated purpose and reference, time-limited (proposed: 60 minutes), with an audit record of who, when, why and which Place | Grant lifetime. `queue:read` alone no longer grants it |
+| Anyone else, including an invitation link opened without a bound account | No: name, city, province, country only | n/a |
+
+Rules:
+- The decision is made on every request from current booking, invitation, line and role state. A cancelled, declined, refunded, left or revoked entitlement loses access at once.
+- One server function makes the decision. The central `place-view.ts` rule, public-event `where`/`toDetail`, invitation `whereOf` and the ticket reads all use it.
+- Every response that can carry the full address sends `Cache-Control: private, no-store`.
+- API responses return the decision only as data present or absent. Clients never decide.
+
+## Security review scope (required before merge of any implementation)
+
+| Area | Current state (verified 2026-12-19) | Required |
+|---|---|---|
+| Invitation links | Bearer token, 32 random bytes; page and PDF letter show the address after acceptance without sign-in | Address only to the bound, signed-in account; the token alone shows public fields |
+| Email payloads | The "guest going" email includes the address; it goes through the email outbox, so the address is likely stored there (to confirm) | No exact address in email bodies (link to the app instead); review retention of existing outbox rows |
+| Caching | Invitation PDF is `private, no-store`; place, public-event and ticket responses set no cache header; Web My places page is dynamic | `private, no-store` on every address-bearing response; no Web or CDN caching of them; no long-lived client cache in Mobile |
+| Signed links | S3 presigned GET/PUT exists for files; Places have no files; the PDF letter is served directly | Any directions or map link built from coordinates is generated only for entitled viewers and never cached or shared publicly |
+| Public Place names | Free text, public in listings, cards, stamps and profiles | Hint on Web and Mobile forms; API rejects a name containing the street address line |
+
+## Implementation tasks (Backlog, blocked on contract approval)
+
+| Repo | Issue | Owner |
+|---|---|---|
+| API | [api#840](https://github.com/FORHU/fox-passport-republic-api/issues/840): one authorization rule, admin grants and audit, cache headers, email payloads, name validation, tests | Codex |
+| Web | [app#605](https://github.com/FORHU/fox-passport-republic-app/issues/605): ticket address and directions when returned, sign-in prompt for invitations, Place name hint, no caching | Claude |
+| Mobile | [mobile#733](https://github.com/FORHU/fox-passport-republic-mobile/issues/733): ticket address and directions when returned, sign-in prompt, Place name hint, no long-lived address cache | Codex |
