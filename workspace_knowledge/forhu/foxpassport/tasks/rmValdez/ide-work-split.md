@@ -1,7 +1,7 @@
 ---
 title: Work split and historical agent assignments
 status: active     # active while two IDEs work on FoxPassport at once
-updated: 2026-12-19
+updated: 2026-12-20
 created_by: rmValdez
 updated_by: [rmValdez]
 owner: rmValdez
@@ -9,7 +9,13 @@ owner: rmValdez
 
 # Work split between the two IDEs (VS Code / Claude Code & Antigravity)
 
-## Current owner instruction — 2026-12-19: parallel agents (setup in verification)
+## Current owner instruction — 2026-12-20: both agents continue
+
+- The owner considered suspending Codex because of its sandbox limits, then cancelled that. Codex stays the engineering agent and asks for approval of each command its sandbox blocks.
+- Claude stays on Web UI/UX and also reviews Codex's work independently. It reports findings; Codex makes the fixes.
+- Both agents run in VS Code. The 2026-12-19 ownership, locking and approval rules below still apply: no merge or deployment without the owner.
+
+## Owner instruction — 2026-12-19: parallel agents (setup in verification)
 
 - **Agents:** Codex in Antigravity and Claude in VS Code work in parallel on the same Windows PC, coordinated through this library. `rmValdez` keeps technical direction, architectural decisions and every approval. This supersedes the 2026-12-18 "Codex sole active agent" instruction below; Claude is no longer paused.
 - **Codex owns:** API, Mobile, Web business logic, architecture proposals, security and functional/business-flow testing.

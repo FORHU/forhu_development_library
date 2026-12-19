@@ -1,7 +1,7 @@
 ---
 title: FoxPassport agent coordination board
 status: active
-updated: 2026-12-19
+updated: 2026-12-20
 created_by: rmValdez
 updated_by: [rmValdez]
 ---
@@ -17,12 +17,12 @@ once [#166](https://github.com/rmValdez/development_library/pull/166) →
 [#168](https://github.com/rmValdez/development_library/pull/168) reach this library
 through the template. Until then the interim protocol below applies.
 
-**Status: partial activation (owner-approved 2026-12-19).**
+**Status: both agents active (owner-confirmed 2026-12-20).** A suspension of Codex was considered that day and cancelled; no lock, label or worktree changed.
 
 | Part | Status |
 |---|---|
-| Claude | **Active**: Web UI/UX queue (WUIX-06 and remaining approved Web UI/UX tasks) under the ownership, claim, worktree and fail-closed lock rules |
-| Codex | **Restricted: environment blockers** (sandbox blocks Node subprocesses, no network, no GitHub authentication). Claude may do Codex's authorized admin work (issue checks, task registration, board updates), never its engineering |
+| Claude | **Active**: Web UI/UX, design consistency, usability, and independent review of Codex's work (findings only; Codex makes the fixes) |
+| Codex | **Active**: API, Mobile, business logic, security and functional testing. Its sandbox still blocks Node subprocesses, Flutter, Git fetch and Docker, so it asks the owner to approve those commands one by one. Lock changes from its sandbox are unverified |
 | Shared coordination infrastructure | **Verified** |
 | Full autonomous parallel activation | **Pending** (needs Codex's `/resume` and `/checkpoint` run) |
 
@@ -161,7 +161,8 @@ Human developers' work is never overwritten, superseded or closed by an agent wi
 - **CI billing (FORHU org), since 2026-12-18:** GitHub Actions jobs on `FORHU/forhu_development_library` are not started ("recent account payments have failed or your spending limit needs to be increased"). #211's `pull-request-check` (a single `echo`) fails for that reason, not the change. Owner to resolve billing; CI gate = BLOCKED (billing).
 - **Codex network restriction (2026-12-19):** the active agent runtime uses `:workspace`, sets `CODEX_SANDBOX_NETWORK_DISABLED=1`, and routes HTTP(S)/Git proxy variables to unavailable `127.0.0.1:9`; direct Windows PowerShell GitHub connectivity succeeds. Do not remove proxy variables or bypass the sandbox. Keep `workspace-write`; reassess only in a future session that reports host-approved network access, and obtain owner approval before any config change.
 - **Codex GitHub credential (2026-12-19):** separately, `gh auth status` inside the agent reports the `rmValdez` keyring token invalid, while normal Windows PowerShell authentication succeeds. Do not reauthenticate Windows, copy tokens, or inject credentials into the agent. Investigate only through an approved credential-access path.
-- **Codex queue (updated 2026-12-19):** Mobile PR #731 awaits owner review (CI pass, mergeable). Next: [mobile#732](https://github.com/FORHU/fox-passport-republic-mobile/issues/732), Citizen item cancellation. Item-booking history is already on `staging` from mobile#718 (`962edb85`); #732 adds its missing Tickets Upcoming/History and `mine()` tests, so no separate history issue. Engineering stays blocked until Codex's sandbox can run Flutter and reach GitHub.
+- **Codex queue (updated 2026-12-20):** [mobile#732](https://github.com/FORHU/fox-passport-republic-mobile/issues/732) (in progress) → [api#840](https://github.com/FORHU/fox-passport-republic-api/issues/840) → [mobile#733](https://github.com/FORHU/fox-passport-republic-mobile/issues/733). Claude's [app#605](https://github.com/FORHU/fox-passport-republic-app/issues/605) and mobile#733 wait until api#840's response contract is implemented and approved.
+- **Stale API checkout (2026-12-20):** `active_workspace/fox-passport-republic-api` is on an old branch (`fix/place-delete-removes-unused`) without `2b874ac7`, so its cancellation code still uses the listing's current policy. Read API behaviour from `origin/staging`, not from that folder.
 
 ## Handoffs
 
@@ -187,6 +188,8 @@ Human developers' work is never overwritten, superseded or closed by an agent wi
 | 2026-12-19 | Owner → Claude, Codex | Address policy decided (7 points); app#604 privacy line corrected and merged (`d91a7600`, no deploy); implementation tasks filed: api#840 and mobile#733 to Codex, app#605 to Claude, all blocked until the API authorization contract is approved; worktrees and locks kept | `ui-ux-research/05-evaluation-and-implementation/wuix-06-address-visibility-policy.md` |
 | 2026-12-19 | Owner → Codex, Claude | api#840 authorization contract approved with 60-minute admin grants; api#840, app#605, mobile#733 moved to To-Do | [api#840](https://github.com/FORHU/fox-passport-republic-api/issues/840) |
 | 2026-12-19 | Claude → Codex (owner-authorized) | api#840 registered for Codex: task lock claimed by Claude and handed off to Codex, authorized by rmValdez; `[claim]` comment posted; contract wording aligned (Event Foxer, Event Coordinator while assigned, no separate Event Owner role). Codex creates the worktree and owns implementation | [api#840](https://github.com/FORHU/fox-passport-republic-api/issues/840) |
+| 2026-12-20 | Owner → Codex, Claude | Proposed Codex suspension and lock transfer cancelled; Codex keeps mobile#732, api#840 and mobile#733, Claude keeps app#605. Claude's eight #732 review findings accepted for Codex to fix. Backup of the uncommitted #732 work kept in `active_workspace/_handoff/mobile-732-codex-2026-12-20/` until #732 merges | this board |
+| 2026-12-20 | Claude → Owner, Codex | #732 policy question checked on API `staging` (`fd2b5b73`): gear and service bookings save the listing's policy when booked, and the Citizen's refund uses that saved policy. Only bookings without a saved policy (made before api#710, `2b874ac7`) use the listing's current one | [api#710](https://github.com/FORHU/fox-passport-republic-api/issues/710) |
 
 ## Setup verification (before activation)
 
