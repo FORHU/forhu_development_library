@@ -103,6 +103,7 @@ development_library/
 │   └── README.md           # index of cross-project reusable knowledge; documents added as needed
 ├── guidelines/
 │   ├── README.md           # index of cross-project engineering & design standards
+│   ├── contract-verification.md    # checking another repository's contract from a named ref and commit
 │   └── ui-ux-design-guidelines.md  # UI/UX research, workflow, and review standard
 ├── library_updates/
 │   ├── README.md           # how updates work (section 6.6)
