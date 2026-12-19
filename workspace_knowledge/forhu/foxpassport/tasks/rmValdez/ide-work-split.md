@@ -63,7 +63,20 @@ Historical assignment notes below are retained for audit and are superseded wher
 ## Status and resume point
 
 - **Checkpoint (2026-12-20, both agents active; supersedes the entries below):** the owner stopped the session here. No new engineering starts before `/resume`.
-  - **Claude, next action:** independently review Codex's mobile#732 PR. Find it with `gh pr list -R FORHU/fox-passport-republic-mobile --head feat/item-booking-citizen-cancel --state all`. Check its head commit, CI and diff against the eight accepted findings and the owner's twelve requirements (recorded on the [agent board](../../agent-board.md) and in the issue). Report findings only; Codex makes the fixes.
+  - **Claude, next action:** independently review Codex's mobile#732 PR. Find it with `gh pr list -R FORHU/fox-passport-republic-mobile --head feat/item-booking-citizen-cancel --state all`. Check its head commit, CI and diff against the issue's acceptance criteria and the owner's twelve requirements below, which cover the eight accepted findings. Report findings only; Codex makes the fixes.
+  - **The twelve requirements for mobile#732 (owner, 2026-12-20):**
+    1. Synchronize with `staging`, preserving the implementation.
+    2. Run `flutter pub get` and regenerate localizations.
+    3. Dialog text and test expectations match.
+    4. Show the booking-time policy snapshot; use the listing's policy only when the snapshot is absent.
+    5. Tell an absent snapshot from an explicit no-policy one (full refund before the start, subject to API rules).
+    6. Neutral wording when the refund response is null.
+    7. Booking and Tickets refresh even when the page closes during cancellation.
+    8. No duplicate cancellation submissions.
+    9. Cancellation status independent from refund status: a failed refund leaves the booking cancelled, is shown separately, and never offers Cancel again.
+    10. Tests for success, failed refund, duplicate submission, policy snapshot and legacy fallback.
+    11. No unrelated formatting changes.
+    12. Targeted tests, full Flutter tests, analysis and formatting checks pass.
   - **Review focus:** the saved booking-time policy is shown, with the listing's policy only when no snapshot exists; an explicit no-policy snapshot is handled; booking and refund status are independent; no second cancel; refresh after the page closes; generated localizations committed; no unrelated formatting.
   - **mobile#732 state:** owner approved publishing the PR, not merging. At 02:30 (+08:00) it had no PR and its changes were uncommitted in `active_workspace/_wt-cdx-mob-item-cancel`, level with `staging` `71ec3d92`. The 2,692 passing tests and 24 unrelated informational lints are Codex's report, not verified by Claude.
   - **Backup:** an earlier copy of the #732 work is in `active_workspace/_handoff/mobile-732-codex-2026-12-20/` (this PC only). Keep it until #732 merges.
