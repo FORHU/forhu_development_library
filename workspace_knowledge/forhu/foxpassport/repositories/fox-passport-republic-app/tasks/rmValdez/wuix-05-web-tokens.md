@@ -17,9 +17,10 @@ One set of visual tokens across the Web shell and screens, in dark and light mod
 
 ## Status and resume point
 
-- **State:** in progress (PRs 1 and 2 of 4 in review)
+- **State:** in progress (PRs 1 to 3 of 4 in review)
 - **Done so far:** issue [app#596](https://github.com/FORHU/fox-passport-republic-app/issues/596) (board `In progress`). PR 1 shell: [app#597](https://github.com/FORHU/fox-passport-republic-app/pull/597), commits `6bd5237b`, `eaa18e9a`, stacked on app#589. It covers nav tokens (`--nav-glass`, `--nav-shadow`, `--nav-ink-muted`), the `focus-ring` utility, 12 px labels and a named creator phone bar. Checks: validate, type-check, lint (0 errors), test 2,064/2,064, build (rmValdez, 2026-12-19). Before/after screenshots (390/1440, both themes) are in the local scratchpad only.
 - **PR 2 discovery:** [app#598](https://github.com/FORHU/fox-passport-republic-app/pull/598), commit `24b0eca4`, stacked on app#587. It moves 10/11 px to 12 px (profile, packages, shared Badge), raises muted copy and placeholders to 60%, and uses the `error` token for the max-price error and destructive Badge. Existing status tokens (`success`, `warning`, `error`) are reused, with no new ones. Checks: all five passed, 2,065/2,065.
-- **Next steps:** 1) owner review of app#589 then app#597, and app#587 then app#598 (retarget each to `staging` after its base merges); 2) PR 3: venue map; 3) PR 4: scanner.
+- **PR 3 Venue Map:** [app#599](https://github.com/FORHU/fox-passport-republic-app/pull/599), commit `0830257d`, stacked on app#595. It covers the 12 px and 60% floors on the map page, markers and popups, and warning/success tokens. It also fixes the building popup's white text on Mapbox's white card. Checks: all five passed, 2,047/2,047. There is no local Mapbox token, so popups need a look on Dev.
+- **Next steps:** 1) owner review: app#589 then #597, app#587 then #598, app#595 then #599 (retarget each to `staging` after its base merges); 2) PR 4: scanner.
 - **Working branches:** `fox-passport-republic-app`: `feat/wuix-05-shell-tokens` in `active_workspace/_wt-cl-wuix05-shell`
 - **PR mode:** `auto` (visibility: `ready`). Owner: open PRs, never merge.
