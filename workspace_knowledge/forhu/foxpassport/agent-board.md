@@ -19,6 +19,8 @@ through the template. Until then the interim protocol below applies.
 
 **Status: setup in verification. Parallel implementation is NOT active until the owner approves activation.**
 
+**Owner exception (2026-12-19):** Codex may start API #837 now, ahead of activation, because it is a prerequisite for running two APIs side by side. The exception covers #837 only; the rest of both queues stays inactive.
+
 ## How to use this board
 
 1. Sync the library under the lock before starting or resuming work.
@@ -98,7 +100,7 @@ rm active_workspace/.locks/library.lock   # only the holder releases
 |---|---|---|---|---|---|
 | Claude | Coordination setup (one-time exception) | development_library; this library | `feat/library-lock-coordination` (#168), stacked on #167 → #166 | `tools/task-lock.mjs`, shared skills/`AGENTS.md`; this board; `ide-work-split.md` | In verification |
 | Claude | Conflict fix for eyyannnn's PRs (owner-approved, 2026-12-19) | mobile | `feat/provider-categories-home` (#725) in `_wt-cl-mob-725`; #729 next | conflicted files only | #725 resolved (CI pass, 650 local tests) and merged; #729 resolved (773 local tests, CI pass) and merged. Done |
-| Codex | Local DB guard, Redis cleanup isolation, `PORT` for `pnpm dev` | api | not started ([#837](https://github.com/FORHU/fox-passport-republic-api/issues/837), `agent:codex`) | `src/config.ts`, `tests/setup.ts`, `package.json`, seeders | Queued; starts after activation |
+| Codex | Local DB guard, Redis cleanup isolation, `PORT` for `pnpm dev` | api | `active_workspace/_wt-cdx-837-local-isolation` from `staging` ([#837](https://github.com/FORHU/fox-passport-republic-api/issues/837), `agent:codex`) | `src/config.ts`, `tests/setup.ts`, `tests/env.setup.ts`, `package.json`, seeders | Authorized 2026-12-19 (owner exception, #837 only). Codex allocation only: `foxpassportrepublic_codex`, `foxpassportrepublic_test`, Redis `/0`, ports 6001/6002. Any 6012 / Redis `/1` cross-check is coordinated with Claude first. PR to `staging`; no merge, deploy or issue closure |
 | Codex | D5 Mobile PR (branch `fix/d5-supplier-withdrawal-acceptance`) | mobile | branch pushed; conflicts with staging in 4 files | `api_endpoints.dart`, `event_detail_page.dart`, `ticket_card.dart`, `app_en.arb` | Needs staging merge before PR |
 | Justieean | Voice requests into `feat/citizen-voice-and-foxer-chat` (mobile #715) | mobile | `feat/voice-request-sheet` | per PR | Not merged: no CI checks on a feature-branch PR (BLOCKED, missing checks) |
 
@@ -126,6 +128,7 @@ Human developers' work is never overwritten, superseded or closed by an agent wi
 | Date | From → To | What | Link |
 |---|---|---|---|
 | 2026-12-19 | Claude → Codex | Remote-DB guard, Redis cleanup isolation, `PORT` handling | [api#837](https://github.com/FORHU/fox-passport-republic-api/issues/837) |
+| 2026-12-19 | Owner → Codex | Start #837 now (exception before activation); Codex prepared `_wt-cdx-837-local-isolation`, no code or database changes yet | [api#837](https://github.com/FORHU/fox-passport-republic-api/issues/837) |
 
 ## Setup verification (before activation)
 
