@@ -92,17 +92,17 @@ The My places privacy line was corrected to describe authorized sharing (app#603
 
 ## API authorization contract (approved 2026-12-19)
 
-**Contract approved (2026-12-19)** by the owner, with admin grants fixed at 60 minutes, as written below (including organizers keeping access while they hold their role). It is tracked in api#840.
+**Contract approved (2026-12-19)** by the owner, with admin grants fixed at 60 minutes, as written below. **Correction (2026-12-19):** event owners and coordinators keep access only while actively responsible for the event and its operational follow-up; role membership alone does not grant indefinite access. The attendee 24-hour grace period is unchanged. It is tracked in api#840.
 
 | Viewer | Full address (street, coordinates, notes) | Window |
 |---|---|---|
 | Place creator | Yes | Always |
-| Event Owner; appointed Event Coordinators (not Check-in Helpers) | Yes | While they hold that role on the event |
+| Event Owner; appointed Event Coordinators (not Check-in Helpers) | Yes, only while actively responsible for the event and its operational follow-up | Ends when that responsibility ends; role membership alone never grants indefinite access |
 | Supplier | Only with an `approved` line on that event | From approval until 24 h after the scheduled end; none once the line is cancelled, rejected or replaced |
 | Attendee: booker of a `confirmed` or `active` booking (paid, free or ₱0) | Yes | From confirmation until 24 h after the scheduled end |
 | Attendee: invited guest | Only if the invitation was accepted while signed in and is bound to that account, on a qualifying booking | Same as the booker |
 | Attendee: joined public-event guest | Yes while joined | Same; leaving removes it |
-| Admin reviewer | Only through an explicit grant with a stated purpose and reference, time-limited to 60 minutes, with an audit record of who, when, why and which Place | Grant lifetime. `queue:read` alone no longer grants it |
+| Admin reviewer | Only through an explicit grant with a stated purpose and reference, time-limited to 60 minutes and expiring automatically, with an audit record of who, when, why and which Place | 60 minutes, then expires automatically; every grant and use is audit-logged. `queue:read` alone no longer grants it |
 | Anyone else, including an invitation link opened without a bound account | No: name, city, province, country only | n/a |
 
 Rules:
