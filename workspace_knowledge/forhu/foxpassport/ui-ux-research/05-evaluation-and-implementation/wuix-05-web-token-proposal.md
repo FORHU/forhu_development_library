@@ -1,12 +1,14 @@
 ---
 title: WUIX-05 Web responsive token proposal
-status: proposed   # awaiting owner direction before any code change
+status: decided    # owner decided A and B on 2026-12-19; applied in PRs under app#596
 created_by: rmValdez
-updated_by: []
+updated_by: [rmValdez]
 created: 2026-12-19
 ---
 
 # WUIX-05: Web token proposal (for owner decision)
+
+> **Owner decisions (2026-12-19):** **A:** in light mode the floating bottom bars follow the light theme. **B:** 12 px is the minimum text size everywhere, uppercase micro-labels included (no 11 px exception). Tracked in [app#596](https://github.com/FORHU/fox-passport-republic-app/issues/596); PR 1 (shell) is [app#597](https://github.com/FORHU/fox-passport-republic-app/pull/597), stacked on app#589.
 
 Agent: Claude (Web UI/UX). The roadmap makes owner agreement on visual direction a precondition, so **no code has changed for WUIX-05**. This document records the baseline and proposes the token rules. After a decision, they are applied surface by surface in small PRs.
 
