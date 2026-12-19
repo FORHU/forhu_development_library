@@ -17,7 +17,14 @@ once [#166](https://github.com/rmValdez/development_library/pull/166) →
 [#168](https://github.com/rmValdez/development_library/pull/168) reach this library
 through the template. Until then the interim protocol below applies.
 
-**Status: setup in verification. API #837 is done (api#838 merged). Full parallel activation remains pending owner approval.**
+**Status: partial activation (owner-approved 2026-12-19).**
+
+| Part | Status |
+|---|---|
+| Claude | **Active**: Web UI/UX queue (WUIX-06 and remaining approved Web UI/UX tasks) under the ownership, claim, worktree and fail-closed lock rules |
+| Codex | **Restricted: environment blockers** (sandbox blocks Node subprocesses, no network, no GitHub authentication). Claude may do Codex's authorized admin work (issue checks, task registration, board updates), never its engineering |
+| Shared coordination infrastructure | **Verified** |
+| Full autonomous parallel activation | **Pending** (needs Codex's `/resume` and `/checkpoint` run) |
 
 **Incident (2026-12-19):** a Claude command committed Codex's unsaved board edit as `f04000b` and removed Codex's lock. Codex confirmed recovery; see [the incident record](audits/incident-2026-12-19-library-lock.md). Library writes now use the fail-closed command below.
 
@@ -156,6 +163,7 @@ Human developers' work is never overwritten, superseded or closed by an agent wi
 | 2026-12-19 | Claude → Codex | Remote-DB guard, Redis cleanup isolation, `PORT` handling | [api#837](https://github.com/FORHU/fox-passport-republic-api/issues/837) |
 | 2026-12-19 | Owner → Codex | Start #837 now (exception before activation); Codex prepared `_wt-cdx-837-local-isolation`, no code or database changes yet | [api#837](https://github.com/FORHU/fox-passport-republic-api/issues/837) |
 | 2026-12-19 | Owner → Claude | Start WUIX-07 now (exception before activation); open a PR, never merge | [app#586](https://github.com/FORHU/fox-passport-republic-app/issues/586) |
+| 2026-12-19 | Owner → both | Partial activation approved: Claude active; Codex restricted (environment); Claude may do Codex's admin work only; no lock-mechanism changes | this board |
 | 2026-12-19 | Claude → Owner | Codex out of credits after opening api#838 (CI green). Claude posted a second-opinion review on #838: no blockers, one minor point (`ALLOW_REMOTE_DB=1` also clears the seed host check; mitigated by the seed marker). Owner review/merge still needed | [api#838](https://github.com/FORHU/fox-passport-republic-api/pull/838) |
 | 2026-12-19 | Claude → Owner | WUIX-05 needs owner visual direction before code: baseline captured, token proposal with decisions A (light-mode bottom bar) and B (11 px micro-labels) | `ui-ux-research/05-evaluation-and-implementation/wuix-05-web-token-proposal.md` |
 | 2026-12-19 | Owner → Claude | WUIX-05 decided: A light-mode bars follow the light theme; B 12 px floor everywhere. Shell PR app#597 opened (stacked on app#589); discovery, map and scanner PRs next | `wuix-05-web-token-proposal.md`, [app#596](https://github.com/FORHU/fox-passport-republic-app/issues/596) |
