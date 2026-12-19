@@ -120,6 +120,9 @@ no AI attribution: no `Co-Authored-By`, no "Generated with" lines.
      `updated_by` list (added once, at the end, never removing anyone) and `updated` set to
      today.
    - **Step 1: Commit changes:** `git add -A`, then commit with a message summarizing the session.
+     In a checkout shared with another agent, instead: claim the library lock (`node tools/task-lock.mjs claim --library --agent <agent> --op checkpoint`),
+     stage only your own paths (`git add -- <paths>`), run `node tools/task-lock.mjs verify-staged --agent <agent> --allow <path>...`,
+     commit, push (Step 2), and release the library lock (`release --library`) before any long-running step.
    - **Step 2: Push developer branch:** `git push -u origin <branch>`. Since each developer has their own branch, push collisions with teammates are eliminated. Never force-push.
    - **Step 3: Create or update pull request targeting `staging`:**
      Check `gh pr list --head <branch> --state open --json number,url`. If none is open:
@@ -152,8 +155,10 @@ no AI attribution: no `Co-Authored-By`, no "Generated with" lines.
    - **Step 9: Fast-forward local staging:**
      In project copies that auto-merged: `git fetch origin staging && git merge origin/staging --ff-only`.
      In core library copies: local staging is fast-forwarded after the maintainer merges the PR on GitHub.
-   - **Step 10: Update task records & report:**
+   - **Step 10: Update task records, lock lifecycle & report:**
      Record the library pull request link, merge status, and resume point in each task.
+     - **Mid-task checkpoint:** Keep the task's active lock in `active_workspace/.locks/` so ownership is never prematurely released while work continues.
+     - **Completed / verified handoff:** Release only your own lock (`node tools/task-lock.mjs release --task <repo>#<issue> --agent <agent>`) once the task is verified done (or PR opened/merged per workflow). Never release another agent's lock.
 9. **Report:** what was saved (including the report summary), board status changes, each
    code pull request opened for a completed task, the library pull request link (or that none
    was opened because no task completed), merge status into `staging`, CI check status on the PR to `staging` (passed, failed, or none configured),
