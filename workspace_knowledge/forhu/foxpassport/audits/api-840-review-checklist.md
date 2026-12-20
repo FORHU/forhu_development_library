@@ -75,6 +75,7 @@ Also required:
 - [ ] An invited guest needs all of: accepted, bound to the signed-in account, and a qualifying booking.
 - [ ] A signed-in account that holds the link but is not the bound guest sees public fields.
 - [ ] A matching email alone is not enough until the invitation is bound.
+- [ ] An account with another verified email is bound only after the booker approves it (decided 2026-12-20).
 - [ ] A declined or removed guest sees public fields, even with an old link.
 
 ## 3. Public events and invitation links (approved)
