@@ -223,3 +223,25 @@ Authenticated Citizen UI opened Acrylic Welcome Sign (seed-asset-gf-46-decoratio
 
 #### Daily gear control case
 Authenticated Citizen UI selected Dec 27-29 and quantity 2 for the PHP 8,500/day 120-Inch Foldable Projection Screen. Web displayed two days times two units = PHP 34,000, with no fee. Authenticated API preview for the same interval and quantity returned HTTP 200 with PHP 34,000 total and no fee. No booking/payment was submitted. Ordinary daily gear quantity and duration arithmetic matched the API; the one-time gear mismatch is billing-unit-specific. Screenshot: [daily gear two-day quantity configuration](evidence/full-platform-live-qa-2026-12-21/qa-daily-gear-multiday-quantity-current.png).
+
+
+## Independent quote PR QA (2026-12-21)
+
+Reviewed local open PR commits: API #852 59497ff213bd00599962991e37f1b74c2457d148; Web #616 15c1bef5a8bb3c52aaf3c7120a7fcefae4c051d5. Both branches were already available locally. Test execution used temporary git archive source snapshots and existing QA dependencies; Claude implementation worktrees remained unchanged (tracked status clean).
+
+### Automated verification
+- Web exact-commit itest run src/app/booking/_components/__tests__/bookingPrices.test.tsx: 10 passed. This includes one-time service, stale quote/retry, changed price, optional package lines, and hourly gear behavior.
+- API exact-commit itest run tests/price-quotes.integration.test.ts: 17 passed against dedicated oxpassportrepublic_codex_test on local PostgreSQL. API module initialization used a dummy sk_test_codex_qa_dummy constructor string; no payment action or provider transaction was performed.
+- Both PR CI checks are recorded as passed in the current Library pricing deliverable; remote CI was not independently queried in this local QA pass.
+
+### Live Web plus API quote verification
+The temporary exact-PR runtime used Web http://localhost:6022, API http://localhost:6003, Redis DB 1, and the separate synthetic Codex QA runtime DB oxpassportrepublic_codex_qa. The services were stopped after testing. Authenticated account was synthetic Citizen user@example.com. No booking create, checkout, payment, or provider action was submitted.
+
+- **QA-001 / T2 package, two dates:** selected Jan 10-11, 2027. UI showed two periods and total PHP 97,200. Authenticated package price-preview returned HTTP 200 with periods 2, package subtotal PHP 92,700, fee PHP 4,500, total PHP 97,200. Pre-confirmation display matches quote. Screenshot: [two-day package quote](evidence/full-platform-live-qa-2026-12-21/qa-pr616-package-two-day-quote.png).
+- **QA-002 / T4 one-time service:** Dessert Buffet, PHP 8,000 one-time, three-hour schedule. UI displayed PHP 8,000 per booking, one billed period, PHP 400 fee, total PHP 8,400. Authenticated API preview returned HTTP 200 with the same amount. Screenshot: [one-time service quote](evidence/full-platform-live-qa-2026-12-21/qa-pr616-one-time-service-quote.png).
+- **Daily service control:** Backdrop Frame Set displayed PHP 5,000 per day for one scheduled date, plus PHP 250 fee, total PHP 5,250; API preview returned the same. Screenshot: [daily service quote](evidence/full-platform-live-qa-2026-12-21/qa-pr616-daily-service-quote.png).
+- **T9 one-time gear, quantity 2:** Acrylic Welcome Sign displayed PHP 4,000 per booking x 2, one billed period, PHP 400 fee, total PHP 8,400 for the multi-date reservation. API preview returned the same. Screenshot: [one-time gear quantity quote](evidence/full-platform-live-qa-2026-12-21/qa-pr616-one-time-gear-quantity-two-quote.png).
+- **T9 daily gear, quantity 2:** 120-Inch Foldable Projection Screen, Dec 27-29. UI and API both counted three inclusive daily periods and quoted PHP 51,000 with no fee. Screenshot: [daily gear quantity quote](evidence/full-platform-live-qa-2026-12-21/qa-pr616-daily-gear-quantity-two-quote.png). The isolated runtime had no hourly gear listing; hourly gear has a passing component test only.
+
+### Finding disposition
+QA-001 package display, QA-002 service unit, and the one-time gear multiplier are independently verified as corrected on the open API #852 / Web #616 commits for the exercised quote flows. They are not fixed on staging yet because the PRs remain unmerged. Payment, booking persistence, checkout amount, and refund behavior remain untested because Stripe sandbox credentials are unusable. Owner pricing decisions B1-B9 remain pending; this verification approves no business-rule change. The full-platform audit remains in progress and the other journeys/blockers in this report remain open.
