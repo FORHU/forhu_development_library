@@ -245,3 +245,14 @@ The temporary exact-PR runtime used Web http://localhost:6022, API http://localh
 
 ### Finding disposition
 QA-001 package display, QA-002 service unit, and the one-time gear multiplier are independently verified as corrected on the open API #852 / Web #616 commits for the exercised quote flows. They are not fixed on staging yet because the PRs remain unmerged. Payment, booking persistence, checkout amount, and refund behavior remain untested because Stripe sandbox credentials are unusable. Owner pricing decisions B1-B9 remain pending; this verification approves no business-rule change. The full-platform audit remains in progress and the other journeys/blockers in this report remain open.
+
+
+## Match request live QA (2026-12-21)
+
+Authenticated synthetic Citizen user@example.com opened Ana Reyes Provider profile and chose Match. The UI correctly stated that Providers cannot receive match requests because requests go to Event Foxers; it directed the Citizen to book her service instead.
+
+The Citizen then opened the actual Event Foxer Hugo Host match flow and chose the custom idea path. For a future Dec 27-29, 2026 range, the UI showed three days and allowed the availability step to advance to the description/review page. On review, Send Match Request was disabled because a Place was not selected. The Add a Place action opened a new Place form; existing saved Places were not offered in that control. With the isolated Web missing its Mapbox token, no geocoding result was available. No Place was saved, no match request was submitted, and no quotation, booking, or payment occurred. Screenshot: [match request review](evidence/full-platform-live-qa-2026-12-21/qa-match-request-review.png).
+
+The Weekend preset displayed a start date of Dec 20, 2026, one day before this QA date (Dec 21), and end date Dec 22. The request did not pass the required Place step, so API acceptance and expected preset behavior remain unverified. Track this as a potential date-selection risk, not a confirmed defect, until the approved date rule is checked.
+
+Match request and quotation journey remains **BLOCKED / NOT COMPLETED** by the Place selection and Mapbox configuration.
