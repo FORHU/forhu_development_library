@@ -122,6 +122,8 @@ Rules:
 - Every response that can carry the full address sends `Cache-Control: private, no-store`.
 - API responses return the decision only as data present or absent. Clients never decide.
 
+**Added 2026-12-20:** the owner's decisions D1 to D8 settle the open points and win where they differ from the table above: [decisions](../../audits/api-840-review-checklist.md#owner-decisions-d1-to-d8-2026-12-20).
+
 ## Security review scope (required before merge of any implementation)
 
 | Area | Current state (verified 2026-12-19) | Required |
