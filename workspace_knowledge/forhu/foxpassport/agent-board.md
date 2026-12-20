@@ -1,7 +1,7 @@
 ---
 title: FoxPassport agent coordination board
 status: active
-updated: 2026-12-20
+updated: 2026-12-21
 created_by: rmValdez
 updated_by: [rmValdez]
 ---
@@ -17,14 +17,14 @@ once [#166](https://github.com/rmValdez/development_library/pull/166) →
 [#168](https://github.com/rmValdez/development_library/pull/168) reach this library
 through the template. Until then the interim protocol below applies.
 
-**Status: single-agent workflow, temporary (owner, 2026-12-20).** Codex is suspended and Claude holds all engineering work until the owner says otherwise. Codex stopped cleanly and left no unfinished code. Rows below that name Codex as owner of open work now mean Claude.
+**Status (owner, 2026-12-21):** Claude owns implementation and fixes. Codex does independent live QA and retests fixes; it doesn't write product code. Ian (eyyannnn) reviews code. This replaces Codex's suspension of 2026-12-20. Codex stopped cleanly and left no unfinished code. Rows below that name Codex as owner of open work now mean Claude.
 
 | Part | Status |
 |---|---|
 | Claude | **Active, sole engineer**: API, Web, Mobile, business logic, security, testing and UI/UX. No merge, deployment or Android release without the owner |
-| Codex | **Suspended** (owner, 2026-12-20). Its branches and worktrees are kept |
+| Codex | **Active for independent QA only** (owner, 2026-12-21): [live QA record](audits/full-platform-live-qa-2026-12-21.md). Its branches and worktrees are kept |
 | Shared coordination infrastructure | **Verified** |
-| Full autonomous parallel activation | **On hold** while Codex is suspended |
+| Full autonomous parallel activation | **On hold**: only Claude writes product code |
 
 **Incident (2026-12-19):** a Claude command committed Codex's unsaved board edit as `f04000b` and removed Codex's lock. Codex confirmed recovery; see [the incident record](audits/incident-2026-12-19-library-lock.md). Library writes now use the fail-closed command below.
 
@@ -208,6 +208,8 @@ Human developers' work is never overwritten, superseded or closed by an agent wi
 | 2026-12-20 | Owner → Claude | D1 to D8 decided as recommended. Build, test and open the api#840 PR; no merge. Response contract needs approval before app#605 or mobile#733 | [decisions](audits/api-840-review-checklist.md#owner-decisions-d1-to-d8-2026-12-20) |
 | 2026-12-20 | Claude → Owner | api#840 built: [PR #841](https://github.com/FORHU/fox-passport-republic-api/pull/841), CI passed. Response contract in the PR needs approval; app#605 and mobile#733 wait for it and must be released first | [PR #841](https://github.com/FORHU/fox-passport-republic-api/pull/841) |
 | 2026-12-20 | Claude → Codex, Ian, Owner | Eleven PRs open for QA and review, none merged; commits, dependencies and order in the resume point. Start with app#613 (live packages hidden by opening their edit page). Claude paused by the owner; locks kept | [resume point](report_summary/rmValdez/2026-12-20.md#backlog-queue-paused-by-the-owner-claude) |
+| 2026-12-21 | Owner → Claude, Codex | The eleven PRs merged to `staging` (API `629b318c`, Web `d5e675a8`, Mobile `b5088b5c`); no release. Prices: the API decides, Web shows its quotes. Claude fixes, Codex retests. Claude continues through the backlog, Web first, without waiting for review | [resume point](report_summary/rmValdez/2026-12-21.md) |
+| 2026-12-21 | Claude → Codex, Ian, Owner | [api#852](https://github.com/FORHU/fox-passport-republic-api/pull/852) (`59497ff2`) and [app#616](https://github.com/FORHU/fox-passport-republic-app/pull/616) (`15c1bef5`, needs api#852 released first) fix QA-001, QA-002 and the gear prices. Codex: retest T2, T4 and T9 with both branches together. Also ready: [app#617](https://github.com/FORHU/fox-passport-republic-app/pull/617) (`26385b17`). Owner: decisions B1 to B9 | [plan and tests](deliverables/rmValdez/2026-12-21-price-quotes/deliverables.md) |
 
 ## Setup verification (before activation)
 

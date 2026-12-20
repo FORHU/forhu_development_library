@@ -1,0 +1,116 @@
+---
+title: One price from quote to payment
+status: active
+created_by: rmValdez
+updated_by: [rmValdez]
+updated: 2026-12-21
+---
+
+# One price from quote to payment
+
+Owner instruction of 2026-12-21, after Codex's QA findings QA-001 and QA-002. Read from the code on `staging`: API `629b318c`, Web `d5e675a8`, Mobile `b5088b5c`. Work and tests are in [deliverables.md](deliverables.md); a plain explanation is in [diagrams.md](diagrams.md).
+
+**In short**
+
+- The API charged the right amounts. Web showed wrong ones, because its pages did their own sums.
+- Web gear and service bookings didn't work at all. This is also true on `main`.
+- The fix needs no migration and changes no charge: the API gives every booking type a quote, and Web shows only that.
+- One real repricing problem remains in the API: [changing a booking](#4-what-happens-to-an-accepted-price) charges it again at today's price. It needs your decision.
+
+## 1. Causes
+
+| Finding | Cause | Effect |
+|---|---|---|
+| **New: gear and services can't be booked on Web** | The page sent `totalAmount`; the API refuses it with `400`. Gear hid the error and opened a checkout with no booking | No booking, no charge |
+| **QA-001** package | The page used the package's one-day price. The API charges each day | ₱48,600 shown, ₱97,200 booked |
+| **QA-002** service | The page looked for rates named `per_session` or `per_event`. The API has neither, so every other rate was read as hourly, for 3 hours | One-time ₱8,000 shown as ₱24,000 |
+| **Gear** | Every rate was shown as "/ day". The page also counted one day fewer than the API | Wrong unit and total |
+| **Services on separate days** | The page added up hours per day. The API charges from the first start to the last end | Two days of 3 hours: 6 hours shown, up to 51 charged |
+| **Editing gear** | The editor turned an hourly, weekly, monthly or yearly rate into a daily one when saving | The owner's price changed without notice |
+
+No incorrect charge was found. Each charge followed the API's rules, but people could have agreed to a lower price than they were charged.
+
+## 2. Where prices are worked out
+
+All of it is in the API. These parts already existed and are reused:
+
+| Part | Does |
+|---|---|
+| `utils/pricing.ts` | Periods for each rate; price × quantity × periods |
+| `utils/booking-days.ts` | Days of a package or venue booking, at most 60 |
+| `pricing/venue-price.ts` | Venue price, with guests over capacity |
+| `pricing/event-breakdown.ts` | Package and quotation lines: Foxer price, commission, FoxPassport fee, processing fee |
+| `PricingSvc` | Fee rules, vouchers and automatic discounts |
+| Price previews | Existed for venues, gear and services, not packages |
+
+**Added:** `pricing/price-quote.ts`, the shared shape of a quote and the check that it's still right.
+
+## 3. The quote contract
+
+| Booking | Quote | Booked by |
+|---|---|---|
+| Package | `GET /bookings/package-price-preview` (new) | `POST /bookings/from-template` |
+| Venue | `GET /bookings/venue-price-preview` | `POST /bookings/draft` |
+| Service | `GET /service/bookings/price-preview` | `POST /service/bookings` |
+| Gear | `GET /asset/bookings/price-preview` | `POST /asset/bookings` |
+| Match quotation | The quotation itself, stored line by line | Accepting it |
+
+Every quote returns:
+
+| You asked for | Field |
+|---|---|
+| Billing unit, unit price, periods, quantity | `billingRate`, `unitPrice`, `periods`, `quantity` |
+| Dates and interval | `startAt`, `endAt` |
+| Subtotal, discounts, fees, final amount | `subtotalAmount`, `discountAmount`, `voucherCode`, `platformFeeAmount`, `totalAmount` |
+| Currency | `currency` |
+| Included and optional items (package) | `optionalItems` with what each adds, `fullTotalAmount` |
+| Package commission and processing fee | `hostMarkupAmount`, `processingFeeAmount` |
+| Extra guests (venue) | `extraGuests`, `extraGuestsAmount`, `needsApproval` |
+| Booking type | The endpoint itself |
+| Taxes | None. FoxPassport has no tax rule today |
+
+Always true: `subtotalAmount - discountAmount + platformFeeAmount = totalAmount`.
+
+**How long a quote lasts.** It isn't stored and holds nothing. The app sends back the total it showed as `quotedTotal`. The API prices the booking again, and if the total differs by a cent it answers `409 PRICE_CHANGED` with the new quote. Nothing is booked. This avoids a new table, expiry jobs and prices held open.
+
+## 4. What happens to an accepted price
+
+| Step | Uses | Safe from later price changes? |
+|---|---|---|
+| Package and public event booking | Totals on the Event, and each line's price, commission and fees | Yes |
+| Match quotation | Every line stored with the quotation, then copied to the booking | Yes |
+| Venue, gear and service booking | Stored total, fee and discount | Yes |
+| Checkout and PaymentIntent | The stored amounts, less what's paid | Yes |
+| Invoice | A copy of the amounts | Yes |
+| Cancellation and refund | Share of what was paid, with the policy saved at booking | Yes |
+| Provider payout | Stored line price, or stored total less the fee | Yes |
+| Investor share | A percentage of that payout, for shares the owner accepted | Price yes. The percentage is read when paying out, not saved with the booking |
+| **Changing a venue, gear or service booking** | **Today's listing price, for the whole booking** | **No: [api#851](https://github.com/FORHU/fox-passport-republic-api/issues/851)** |
+
+api#851 was found by reading the code and hasn't been reproduced live. A new guest count on a service could already cost the Citizen more if the Foxer had raised the price. The discount is dropped too.
+
+## 5. Compatibility and migration
+
+- **Database:** none needed now. api#851 will need one that only adds columns, for unit price, rate and fee on item and venue bookings.
+- **Older apps:** all changes add fields. An app that doesn't send `quotedTotal` books as before. Android on the stores shouldn't be affected; test T17 confirms it.
+- **Release order:** API first, then Web. Today's API refuses `quotedTotal` and has no package preview, so the new Web can't book against it.
+- **Mobile** already uses the API's quotes for venues, gear and services. Its packages multiply the one-day price by the number of days. The total normally matches, but each line is rounded separately, so it can be off by cents. Moving it to the new preview can wait until after the Web work, in line with your priority.
+- **Still different on Mobile:** a one-day hourly service has no end time, so it's charged for 1 hour. Web asks for the hours and starts at 3.
+
+## 6. Decisions for you
+
+Nothing below is built. Each has a recommendation, so you can answer "approve all" or name the exceptions.
+
+| # | Question | Today | Recommendation |
+|---|---|---|---|
+| B1 | Should a package choose how it's billed? | Every package costs its price for each day, one-time items included | Yes, later: the Event Foxer picks **per day** or **per event**. Existing packages stay per day |
+| B2 | What does a one-time service cover? | One price, however long the booking | One price for one booking on one day. More days need more bookings |
+| B3 | Services on separate days | One stretch, with nights and days between charged. Web now says so | One booking with several sessions, each charged and held separately. Until then, allow only days in a row |
+| B4 | The "Other" billing option | Offered in the Studio, refused by the API when saving | Remove it |
+| B5 | Changing a booking (api#851) | Everything is charged again at today's price | What was bought keeps its price and discount. Added time or units cost today's price, shown first |
+| B6 | Gear by the hour | Full days, so 24 hours for each day | Ask for a start and end time |
+| B7 | "Flat Rate" gear | Saved as one-time, then multiplied by quantity | Charge it once, whatever the quantity |
+| B8 | Extra items added to an event of several days, and event requests | Charged for one day, while the package is charged for each day | Charge each day, like the package |
+| B9 | Leaving out a required item | The API lets an app leave out any item; the apps only offer optional ones | The API refuses it |
+
+**The ones that matter most:** B3, B5 and B8 change what people pay. B4 and B9 are small and safe to approve now.
