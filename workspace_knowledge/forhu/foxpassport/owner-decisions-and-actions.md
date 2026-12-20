@@ -24,6 +24,8 @@ Everything that waits on the owner (rmValdez) or on someone outside the agents. 
 
 ## Decisions
 
+**Awaiting Owner Approval (2026-12-20):** [rules for moving an event, editing a Place, admin address access, waitlist offers and Supplier quotes](requirements/decision-proposals-2026-12-20.md).
+
 | # | Decision needed | Context | Status |
 |---|---|---|---|
 | D1 | Approve or reject the booking migration | [ADR 0015](https://github.com/FORHU/fox-passport-republic-api/blob/staging/docs/adr/0015-booking-methods-and-lifecycle-decisions.md), [booking-architecture](tasks/rmValdez/booking-architecture.md) | **Deferred (owner, 2026-12-15):** defer until after v1; keep the existing architecture; do not begin |

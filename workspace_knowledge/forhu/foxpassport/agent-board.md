@@ -207,6 +207,7 @@ Human developers' work is never overwritten, superseded or closed by an agent wi
 | 2026-12-20 | Owner → Claude | Merge only approved: [PR #736](https://github.com/FORHU/fox-passport-republic-mobile/pull/736) merged (`51ccb90e`), `staging` CI passed, mobile#732 closed and its task lock released. D1 to D8 to be approved before any api#840 code | [checklist](audits/api-840-review-checklist.md) |
 | 2026-12-20 | Owner → Claude | D1 to D8 decided as recommended. Build, test and open the api#840 PR; no merge. Response contract needs approval before app#605 or mobile#733 | [decisions](audits/api-840-review-checklist.md#owner-decisions-d1-to-d8-2026-12-20) |
 | 2026-12-20 | Claude → Owner | api#840 built: [PR #841](https://github.com/FORHU/fox-passport-republic-api/pull/841), CI passed. Response contract in the PR needs approval; app#605 and mobile#733 wait for it and must be released first | [PR #841](https://github.com/FORHU/fox-passport-republic-api/pull/841) |
+| 2026-12-20 | Claude → Codex, Ian, Owner | Eleven PRs open for QA and review, none merged; commits, dependencies and order in the resume point. Start with app#613 (live packages hidden by opening their edit page). Claude paused by the owner; locks kept | [resume point](report_summary/rmValdez/2026-12-20.md#backlog-queue-paused-by-the-owner-claude) |
 
 ## Setup verification (before activation)
 
