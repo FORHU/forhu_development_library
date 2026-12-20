@@ -144,7 +144,7 @@ No message contains the address, and each says the guest doesn't have to accept 
 
 ## 5. Independent review
 
-Ian (`eyyannnn`) was asked to review api#841 on 2026-12-20. No review yet. The decision matrix, contract, test results and risks are in the PR. The forwarded-link question was settled by the owner and Ian was told the same day; he is asked to review `34f46514`, starting with `invitation-claim.service.ts`. Other questions for him:
+Ian (`eyyannnn`) was asked to review api#841 on 2026-12-20. No review yet. The decision matrix, contract, test results and risks are in the PR. The forwarded-link question was settled by the owner and Ian was told the same day; he is asked to review `34f46514`, starting with `invitation-claim.service.ts`. Two smaller API points came out of the [design review](private-place-design-review-2026-12-20.md). Other questions for him:
 1. Is hiding the pin in the database client enough, knowing that raw SQL bypasses it?
 2. Are 24 hours, 7 days and 60 minutes applied correctly at their edges?
 
@@ -167,9 +167,36 @@ Each step needs the owner's approval. Both apps work with today's API, so they g
 
 - **Don't merge api#841 early.** From then on, any `staging` to `main` API release includes it.
 - **Web CI** passes against the API's `staging` before and after step 7, through a named allowance for `places:reveal-address`.
-- **Older Android versions after step 8:** they say "Exact address once you say yes" even after a yes, and tickets at a private Place fall back to a map search. They can't link an account or approve a request; those people can use the Web link. A pin they send for a package that left a Place is ignored. The app has no forced update.
+- **Older Android versions after step 8:** see section 6.1. Tickets at a private Place fall back to a map search, and a pin they send for a package that left a Place is ignored.
 
 **Rollback:** redeploy the previous API version. The new tables and column can stay; all are additive. Doing so shows addresses to link holders again, so fix forward if possible. The apps need no rollback.
+
+### 6.1 Misleading account messages on older Android versions
+
+Checked in the source of the last build sent to Google Play (`e560954c`, 2026-12-15) and of `main` and `staging`. They behave the same here.
+
+| Who, on the older app | What happens on the server | What the app says |
+|---|---|---|
+| Signed in with the invited email, says yes | The invitation is linked and the address is sent | Correct |
+| Signed in with another email, says yes | The answer is saved and the booker is asked to approve | "You're going", then "Exact address once you say yes". **Misleading:** nothing says that the host has to approve |
+| Signed out, says yes | The answer is saved | The same address line. It suggests signing up only if no account holds the invitation |
+| The booker, when asked to approve | The request waits | The notification arrives and its text is right, but tapping it opens nothing |
+
+**Correction:** the "can't be linked to this account" message reported earlier exists only in earlier commits of mobile#737. No released version has it.
+
+**No one is exposed.** The address stays hidden, the request isn't lost, and the new app and the Web show its real state.
+
+**Resolution: release Android before the API (steps 5 to 8).** The new version works with today's API, so nobody needs to see the old text. Before step 8:
+
+1. Confirm in Play Console which track the build is on and how many people still have an older version. The workflow uploads to the internal test track by default, so this may be testers only. **Not checked:** it needs Play Console access.
+2. If older versions remain, ask those people to update, or to open the invitation link in a browser, where every state is explained. Bookers can approve on the booking page on Web.
+3. If many remain, use the optional mitigation below.
+
+**Optional mitigation, needs the owner's approval:** the API also sends the person asking a notification: "We asked the host to approve your account." Older apps show notifications, so they would read the truth there. It changes no existing response, but people on the new app would get the message twice: on screen and as a notification. Not recommended unless older versions are common.
+
+**Not recommended:** changing existing response fields to alter the old text. An old app would show it as an address.
+
+The `Release Android` run for `0015254b` (2026-12-17) is still waiting for approval. It doesn't contain this work; approving it would send out one more older version.
 
 ## 7. Physical phone test (mobile#737)
 
@@ -189,6 +216,9 @@ Each step needs the owner's approval. Both apps work with today's API, so they g
 | 10 | Open the ticket offline | The pass works; the location says it needs a connection |
 | 11 | Lock the phone, come back after a few minutes; use large text | Nothing stale, nothing cut off |
 | 12 | Choose a new pin for a package that left a private Place | The save goes through only with a new pin |
+| 13 | As the booker, open the guest list of a started, then of a cancelled booking | Started: no remove button. Cancelled: nothing to change |
+
+**Use mobile `0c9b7144` or later.** No phone was connected on 2026-12-20.
 
 Record the phone model, Android version, mobile commit and result of each row here.
 
