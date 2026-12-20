@@ -14,8 +14,8 @@ updated_by: [rmValdez]
 
 - The owner merged #734 into `staging` by accident at `cf2d815b` (merge `8a929f9f`), before the fixes. `staging` CI then failed on F5.
 - **F5 is fixed:** [PR #735](https://github.com/FORHU/fox-passport-republic-mobile/pull/735) (`6bd3d887`, Codex's commit) passed every CI step, including feature isolation and the full tests, and was merged with owner approval (`ac02e1b6`).
-- **F1 to F4, F6 and F7 are still open and are on `staging`.** They need a new branch from `staging` and a separate PR. #732 stays open.
-- Do not merge [PR #709](https://github.com/FORHU/fox-passport-republic-mobile/pull/709) (`staging` to `main`) before they are fixed: a merge to `main` starts the Android release.
+- **F1 to F4, F6 and F7 are fixed in [PR #736](https://github.com/FORHU/fox-passport-republic-mobile/pull/736)** (`685d12e3`), written by Claude after taking over from Codex. Not merged; #732 stays open.
+- Do not merge [PR #709](https://github.com/FORHU/fox-passport-republic-mobile/pull/709) (`staging` to `main`) before that is merged: a merge to `main` starts the Android release.
 
 The rest of this page describes `cf2d815b` as reviewed.
 

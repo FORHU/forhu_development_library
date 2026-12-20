@@ -9,7 +9,14 @@ owner: rmValdez
 
 # Work split between the two IDEs (VS Code / Claude Code & Antigravity)
 
-## Current owner instruction — 2026-12-20: both agents continue
+## Current owner instruction — 2026-12-20: Claude only, temporary
+
+- Codex is suspended. Claude handles all engineering: API, Web, Mobile, business logic, security, testing and UI/UX. This replaces the split below until the owner changes it.
+- Order: mobile#732, then api#840 (after #732 is merged and closed), then the owner approves the API contract, then app#605 and mobile#733.
+- Claude now writes and reviews the same code, so a second review pass is not an independent one. The owner's approval is the gate.
+- No merge, deployment or Android release without the owner. mobile#709 stays on hold.
+
+## Earlier owner instruction — 2026-12-20: both agents continue (superseded)
 
 - The owner considered suspending Codex because of its sandbox limits, then cancelled that. Codex stays the engineering agent and asks for approval of each command its sandbox blocks.
 - Claude stays on Web UI/UX and also reviews Codex's work independently. It reports findings; Codex makes the fixes.
@@ -62,7 +69,7 @@ Historical assignment notes below are retained for audit and are superseded wher
 
 ## Status and resume point
 
-- **Update (2026-12-20, #734 and #735 merged):** #734 reached `staging` by accident before its fixes; #735 fixed the lint (F5) and merged (`ac02e1b6`) after full CI. F1 to F4, F6 and F7 are open on `staging` ([findings](../../audits/mobile-pr-734-review-2026-12-20.md)). Codex fixes them on a new branch and PR. **Claude, next action:** review that PR against those findings, the twelve requirements and full CI. Owner approves the merge. Hold mobile#709 and api#840 until then.
+- **Update (2026-12-20, Claude only):** F1 to F4, F6 and F7 are fixed in [PR #736](https://github.com/FORHU/fox-passport-republic-mobile/pull/736) (`685d12e3`, branch `fix/mobile-732-review-followups`, worktree `_wt-cdx-mob-item-cancel`); F5 was fixed in #735. **Next action:** confirm full CI on #736, report the review pass, and wait for the owner's merge approval. After #732 is merged and closed, start api#840 from `staging`. Locks held by Claude: mobile#732, api#840. An approved api#840 review checklist has not been written yet; write it before that code. Keep the untracked `.pre-review-backup` file out of commits.
 - **Checkpoint (2026-12-20, both agents active; supersedes the entries below):** the owner stopped the session here. No new engineering starts before `/resume`.
   - **Claude, next action:** independently review Codex's mobile#732 PR. Find it with `gh pr list -R FORHU/fox-passport-republic-mobile --head feat/item-booking-citizen-cancel --state all`. Check its head commit, CI and diff against the issue's acceptance criteria and the owner's twelve requirements below, which cover the eight accepted findings. Report findings only; Codex makes the fixes.
   - **The twelve requirements for mobile#732 (owner, 2026-12-20):**
