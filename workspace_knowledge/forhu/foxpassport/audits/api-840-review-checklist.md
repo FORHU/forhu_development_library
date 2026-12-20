@@ -17,13 +17,13 @@ Used to build and review [api#840](https://github.com/FORHU/fox-passport-republi
 
 ## Decisions needed from the owner
 
-The contract is silent or conflicts with the code on these. Nothing is assumed; each has a recommendation.
+**Status (2026-12-20): presented to the owner one by one; none approved yet.** The contract is silent or conflicts with the code on these. No api#840 code starts before they are decided.
 
 | # | Question | Why it matters | Recommendation |
 |---|---|---|---|
 | D1 | Does a **`completed`** booking keep attendee access until 24 hours after the scheduled end? | The contract lists only `confirmed` and `active`. Check-in sets the booking to `completed` (`booking.repository.ts:1050`), so as written a guest loses the address **at the door** | Yes. It also fits the rule that access never depends on completion. `pending`, `cancelled` and `disputed` get nothing |
 | D2 | When does the **Event Foxer's** "operational follow-up" end? | No end is defined, so it can't be built or tested | 7 days after the scheduled end, as Event Coordinators already have (`EVENT_ORGANIZER_GRACE_MS`); at once if the event is cancelled |
-| D3 | **Who may create an admin grant**, and does a second person approve it? | The contract fixes purpose, 60 minutes and audit, but not who grants | An admin with `queue:read` grants it to themselves for one Place, with a purpose and reference. No second approver. A new grant is needed after 60 minutes |
+| D3 | **Who may create an admin grant**, and does a second person approve it? | The contract fixes purpose, 60 minutes and audit, but not who grants. `queue:read` is also held by `admin_secretary`, a role meant to work the queues without seeing who anyone is (`permissions.ts`) | Only the `admin` role, through a new permission that secretaries don't get. An admin grants it to themselves for one Place, with a purpose and reference. No second approver. A new grant is needed after 60 minutes |
 | D4 | If the **audit record can't be saved**, is the address refused? | Today `recordAudit` logs the failure and carries on | Yes, refuse. Otherwise "every grant and use is logged" is not true |
 | D5 | May the **PDF invitation letter** contain the address? | A saved file can't be revoked or expire | No: public fields and a link to the app, as for emails |
 | D6 | Who sees **old addresses in the location-change history**? | Everyone entitled to the current Place also gets the full address of earlier Places, which may be someone else's home | Each viewer sees an old Place's address only if entitled to that Place; otherwise public fields |
@@ -39,6 +39,7 @@ The contract is silent or conflicts with the code on these. Nothing is assumed; 
 - [ ] Supplier: an `approved` line on that event, until 24 hours after the scheduled end.
 - [ ] Attendee: booker, bound invited guest, or joined public-event guest (sections 2 and 3).
 - [ ] Admin: only with an active grant (section 5). `queue:read` alone gives public fields.
+- [ ] An admin secretary can't create or use a grant **[D3]**.
 - [ ] Everyone else, signed out included: public fields only.
 
 ## 2. Bookings, payment and invitations (approved)
