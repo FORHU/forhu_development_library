@@ -299,3 +299,8 @@ In isolated runtime DB oxpassportrepublic_codex_qa, available listings were: se
 - At exact Web #606 `33eb0d5dcb54d19821c00a51666b780fb82815d0`, authenticated synthetic Citizen `user@example.com` opened Match Status from Passport. UI rendered the collaboration request explanation and the empty state `No client requests yet`. Browser response monitoring recorded no HTTP responses >=400.
 - Screenshot: [Match Status](evidence/full-platform-live-qa-2026-12-21/qa-live-match-status.png).
 - Verdict: PASS for read-only route and empty-state display. The previously recorded Match request creation remains blocked at the required Place selection in this QA setup; no request/quotation behavior is inferred from the empty state.
+
+### Notification-center follow-up attempt (2026-12-21)
+
+- Using headless Chrome against Web #606 `33eb0d5dcb54d19821c00a51666b780fb82815d0`, synthetic Citizen `user@example.com` authentication returned HTTP 200. Passport loaded, but the subsequent browser action to open the global menu stalled before the notification center could be reached; no notification-center page, API response or screenshot was obtained.
+- Verdict: BLOCKED by this browser interaction attempt; no application defect inferred. This does not change the earlier PASS for delivery of an invitation notification. Notification-center navigation, list contents, read/unread changes and dismissal remain untested.
