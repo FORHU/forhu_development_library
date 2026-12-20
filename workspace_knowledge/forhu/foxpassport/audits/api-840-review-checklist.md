@@ -17,6 +17,8 @@ Used to build and review [api#840](https://github.com/FORHU/fox-passport-republi
 
 ## Owner decisions D1 to D8 (2026-12-20)
 
+**Response contract approved by the owner on 2026-12-20** for app#605 and mobile#733, including `event.place` and the five `addressStatus` values. This is not approval to merge or deploy. Audits, recovery and release order: [release readiness](api-840-release-readiness.md).
+
 These add to the contract approved on 2026-12-19. Where they differ, these win.
 
 | # | Decision |
