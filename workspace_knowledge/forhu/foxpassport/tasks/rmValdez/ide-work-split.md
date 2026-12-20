@@ -62,6 +62,7 @@ Historical assignment notes below are retained for audit and are superseded wher
 
 ## Status and resume point
 
+- **Update (2026-12-20, after PR #734 was published):** Claude reviewed it at `cf2d815b`: changes requested ([findings F1 to F7](../../audits/mobile-pr-734-review-2026-12-20.md)). Codex is fixing on the PR branch. **Claude, next action:** review Codex's new commit against F1 to F7 and confirm the full CI run passes. Owner approves the merge; api#840 stays queued.
 - **Checkpoint (2026-12-20, both agents active; supersedes the entries below):** the owner stopped the session here. No new engineering starts before `/resume`.
   - **Claude, next action:** independently review Codex's mobile#732 PR. Find it with `gh pr list -R FORHU/fox-passport-republic-mobile --head feat/item-booking-citizen-cancel --state all`. Check its head commit, CI and diff against the issue's acceptance criteria and the owner's twelve requirements below, which cover the eight accepted findings. Report findings only; Codex makes the fixes.
   - **The twelve requirements for mobile#732 (owner, 2026-12-20):**
