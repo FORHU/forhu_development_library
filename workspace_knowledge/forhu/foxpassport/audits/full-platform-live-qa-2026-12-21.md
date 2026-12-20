@@ -293,3 +293,9 @@ In isolated runtime DB oxpassportrepublic_codex_qa, available listings were: se
 - At exact Web #606 `33eb0d5dcb54d19821c00a51666b780fb82815d0`, authenticated synthetic Citizen `user@example.com` clicked Leaderboard from Passport. The page rendered Top Foxers filters for city, ranking type, role and specialty; current selection had no matching Foxers. Browser response monitoring recorded no HTTP responses >=400.
 - Screenshot: [Republic leaderboard](evidence/full-platform-live-qa-2026-12-21/qa-live-leaderboard.png).
 - Verdict: PASS for read-only leaderboard navigation and filter controls. No filter-change, ranking correctness, pagination or role-specific result verification was completed.
+
+### Citizen Match Status read-only view (2026-12-21)
+
+- At exact Web #606 `33eb0d5dcb54d19821c00a51666b780fb82815d0`, authenticated synthetic Citizen `user@example.com` opened Match Status from Passport. UI rendered the collaboration request explanation and the empty state `No client requests yet`. Browser response monitoring recorded no HTTP responses >=400.
+- Screenshot: [Match Status](evidence/full-platform-live-qa-2026-12-21/qa-live-match-status.png).
+- Verdict: PASS for read-only route and empty-state display. The previously recorded Match request creation remains blocked at the required Place selection in this QA setup; no request/quotation behavior is inferred from the empty state.
