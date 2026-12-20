@@ -1,0 +1,212 @@
+---
+title: FoxPassport full-platform independent live QA audit
+status: in progress
+created_by: rmValdez
+updated_by: [rmValdez]
+updated: 2026-12-21
+reviewed_api: 34f465141482d0cbd0aac30c297778423d03a35d
+reviewed_web: 33eb0d5dcb54d19821c00a51666b780fb82815d0
+reviewed_mobile: 0c9b714418463d75b54c7b4496992abbe4c5ed50
+---
+
+# FoxPassport full-platform independent live QA audit
+
+This is the consolidated live QA record as of 2026-12-21. It includes the initial cross-platform review, Private Place/invitation journeys, Mobile and booking smoke checks, package/service pricing evidence, and continued payment, check-in, refund, Admin and investor checks. The record distinguishes complete UI journeys from API/DB checks, smoke coverage, and blockers. It is not a release sign-off.
+
+## Selected live evidence
+
+- [Package two-date configuration showing ₱48,600](evidence/full-platform-live-qa-2026-12-21/qa-package-date-config.png) and [created booking detail showing ₱97,200](evidence/full-platform-live-qa-2026-12-21/qa-package-booking-detail.png); [post-cancellation state](evidence/full-platform-live-qa-2026-12-21/qa-package-cancelled.png).
+- [Service booking configuration showing the one-time service as hourly](evidence/full-platform-live-qa-2026-12-21/qa-service-selected-price.png).
+- [Gear rental configuration](evidence/full-platform-live-qa-2026-12-21/qa-gear-date-selected.png).
+- [Private Place pending-claim privacy state](evidence/full-platform-live-qa-2026-12-21/qa-live-pending-claim-address.png), [accepted invitation](evidence/full-platform-live-qa-2026-12-21/qa-live-invitation-accepted.png), and [removed invitation](evidence/full-platform-live-qa-2026-12-21/qa-live-invitation-removed.png).
+- [Mobile venue detail privacy state](evidence/full-platform-live-qa-2026-12-21/mobile-venue-detail2.png).
+
+Screenshots show synthetic QA accounts and local isolated runtime data. The original working checkpoint remains in the QA Web worktree.
+
+---
+
+# FoxPassport live QA checkpoint
+
+Updated: 2026-12-21 (local QA session)
+
+## Revisions and isolation
+
+| Component | Required and reviewed commit | Runtime / isolation | State |
+|---|---|---|---|
+| API #841 | `34f465141482d0cbd0aac30c297778423d03a35d` | `localhost:6002`; PostgreSQL `localhost:5433/foxpassportrepublic_codex_qa`; Redis reports `up` | Runtime healthy; exact requested revision |
+| Web #606 | `33eb0d5dcb54d19821c00a51666b780fb82815d0` | `http://localhost:6021` | HTTP 200; exact requested revision |
+| Mobile #737 | `0c9b714418463d75b54c7b4496992abbe4c5ed50` | Pixel emulator `emulator-5554`, Android API 36; API base `10.0.2.2:6002` | Booted and live app installed; exact requested revision |
+
+No Claude API on port 6012 was used. Automated test DB is `foxpassportrepublic_codex_test`; live UI data is in the separate runtime DB above. Synthetic accounts/data only. No implementation source was changed.
+
+## Live journey coverage
+
+| Scenario | Status | Evidence / observed result |
+|---|---|---|
+| Web registration and sign-in | PASS | Created synthetic Citizen via Web UI, completed verification/profile setup; authenticated session used for subsequent journeys. |
+| Create private Place via Web form | BLOCKED | `/user/places` form rendered; save stayed unavailable after address/geolocation attempts because map address resolution returned “We couldn’t find that address on the map.” No code or external geocoding configuration was changed. |
+| Private Place owner visibility | PASS | Created synthetic Place through API with supplied coordinates; owner’s authenticated Web `/user/places` displayed its name and street. |
+| Unrelated Citizen Place access | PASS | Separate authenticated Citizen GET to Place ID returned 404 without address; response carried `Cache-Control: private, no-store`. |
+| Private Place attached to a package event | PASS | Created a separate synthetic Place as Event Foxer, attached it to a newly created package, created a Citizen event request and approved it through the Admin API. A zero-value confirmed Booking fixture was then inserted transactionally into the isolated runtime DB because the zero-price package path itself created no Booking row. Real API guest-add, finalize, invitation, claim, decision, and place-read actions then verified: creator sees full address; requester before booking and unrelated Citizen see public-only; matching-email accepted guest sees full address; different-email claim holder sees no address before approval and full address after booker approval. Responses used `private, no-store`. The fixture insertion is documented and is not evidence that checkout was completed. |
+| Unauthenticated private Place/booking reads | PASS | API GETs to `/places/mine`, `/places/event/<zero UUID>`, `/bookings/<zero>/invitation-claims`, and `/places/<zero>` returned 401 and `private, no-store`. |
+| Unauthorized address-grant escalation | PASS | Direct authenticated API POST attempts as Citizen, Investor/Provider, and Admin Secretary against a synthetic Place grant endpoint each returned 403; no grant was created. |
+| Web role restrictions and role dashboards | PASS (smoke) | Citizen opening `/foxer/create-event` saw the role restriction; Event Foxer booking list, Venue Foxer and Provider Creator Studio routes loaded; provider service/listing drafts loaded. |
+| Investor and administration role pages | PASS (smoke) | Investor UI opened `/republic/investments`. Admin and Admin Secretary authenticated through Web UI. Admin loaded `/admin/refunds` read-only page; Secretary was redirected to `/admin`. No refund action was submitted. |
+| Seed booking detail | PASS (smoke) | Citizen opened `seed-booking-birthday-01`; booking, invoice, guest list, ₱75,000 total, and venue/door-team information rendered. |
+| Matching-email invite acceptance | PASS | Booker added invite through Web; verified matching account saw in-app invitation notification; authenticated acceptance returned 200; refreshed booker booking showed accepted and linked guest. |
+| Different-email invite acceptance | PASS | Web invitation page opened under a separate verified account. Browser clicked the intentional passport-cover “Open invitation” control, then “I’m going”; response PATCH returned 200 and confirmation rendered. Booker's claim lookup found pending claim; approval returned 200; refreshed booking showed accepted, linked user, invited email preserved. |
+| Different-email claim rejection | PASS | Separate synthetic guest invited via Web; another verified account’s token response created one pending claim; booker decline returned 200; refreshed booking retained accepted invitation but no linked user and preserved invited email. |
+| Notification synchronization | PASS | Invitee notification appeared in the authenticated notifications page after Web guest invitation. |
+| Mobile sign-in/profile/search | PASS (smoke) | Android app launched at exact SHA; synthetic login and profile wizard completed; Search screen reached. Real taps switched Events/Venues/Foxers and Map/List; venue/event recommendation cards rendered from seeded data. |
+| Mobile venue details and address privacy | PASS (smoke) | Opened seeded `Partner Tagaytay Villa` from the live venue list. Detail page showed city/municipality and the explicit “Exact location provided after booking” privacy state; no exact street address was rendered. The booking CTA was not submitted. Screenshot: `mobile-venue-detail2.png` in the Mobile QA worktree. |
+| Mobile direct venue booking review | PASS (pre-payment only) | Started the 4-step booking UI, chose a two-day range, viewed capacity, Private/Public access options, cancellation text and ₱84,000 total. Stopped at the review/continue-to-payment boundary. No payment request was submitted; DB query found 0 bookings for the synthetic Citizen on the selected date. |
+| Invitation UI obstruction initially suspected | NOT A DEFECT | Browser hit testing initially found the revealed-card button covering the underlying CTA. Clicking the visible passport-cover control completed its intended reveal animation and exposed usable acceptance controls; full live journey then succeeded. |
+| Invitation removal, old-link revocation, and letter export | PASS | Reopened the guest list and removed a synthetic guest using the visible Web confirmation. DB showed the attendee as `cancelled`, unlinked; the original link for that exact invitation returned `404 INVITATION_NOT_FOUND`, and its invitation-letter endpoint returned 404 JSON (no PDF bytes). |
+| Private Place access removal | PASS | Removed the approved different-email guest from the synthetic private event through the Web booking page. The guest’s subsequent Place read no longer contained the address (`private, no-store`); the old response token and letter endpoint both returned 404. |
+| Invitation exports | NOT TESTED | Need inspect any export/download path for restricted address leakage. |
+| Authorized Private Place access through booking relationship | PASS (synthetic booking fixture) | Matching-email guest accepted invitation and received exact address; different-email guest received it only after booker approval, then lost it after removal. Booking fixture was inserted into isolated QA DB, so this is authorization verification, not proof of booking checkout. |
+| Registration terms checkbox timeout | PASS / INVESTIGATION CLOSED | Live Web registration succeeded after reading/scrolling required terms and privacy content; no overlay or accessibility failure reproduced. |
+
+## API automated evidence carried forward
+
+The prior local targeted private-place HTTP suite was reported as **103/103 passing** at the exact API revision above. The full API suite has not been completed in this QA session and is not claimed as passing. No automated Web/Mobile suite is claimed here.
+
+## Confirmed findings
+
+At the original checkpoint, no application defect was confirmed. Subsequent live package booking and service price-preview testing confirmed Web price-display inconsistencies (recorded below); no wrong payment was observed because no payments were submitted. The earlier suspected invitation-button obstruction was disproved by the intended cover-reveal action. The Web Place form geocoding issue remains an environment blocker in this local setup, not an established application defect.
+
+## Coverage still open
+
+Continue with Private Place access/revocation/export and mobile invitation/ticket flows first, then events/venue/package and standalone gear/service bookings, match/quotation, payment/cancellation/refund, ticket/QR/check-in/stamps, investor/rewards/community, administration, realtime, and concurrency/idempotency. Cross-platform parity and full-suite verification remain pending.
+
+Current combined live QA verdict: **PENDING — PARTIALLY VERIFIED**. This checkpoint records executed scenarios only; it is not a release-readiness sign-off.
+
+## Follow-up live Mobile invitation verification (2026-12-20)
+
+| Scenario | Status | Evidence / observed result |
+|---|---|---|
+| Mobile invitation deep-link with latest resend | PASS (fresh invite resolution; prior failure was stale QA email parsing) | At exact Mobile SHA `0c9b714418463d75b54c7b4496992abbe4c5ed50`, Android logged `GET http://10.0.2.2:6002/api/v1/invitations/:token`. A controlled helper parsed the newest SMTP transcript block for the exact recipient, computed the application SHA-256 token hash, and compared it with the isolated DB row. Recipient matched, invitation was pending, and the exact hash matched the persisted token; repeating the API GET returned 200. The earlier parser selected an older matching message. No application defect confirmed. |
+
+### Resend link investigation closed — QA harness stale-message selection
+
+A follow-up read-only verification used the application's SHA-256 hash mechanism and exact recipient, compared the newest email token with the persisted `bookingAttendees.invitationTokenHash`, then repeated `GET /invitations/:token`: exact hash matched and API returned 200. The earlier helper had selected a stale same-recipient message. Remove this from application-defect counts; no owner remediation indicated. The same fresh token was opened on the Android emulator, returned 200 in the app, and the guest tapped “I’m going”; the UI showed “You’re going,” while the persisted attendee status changed to `accepted`. Because the app was signed out and the invitation was not linked to a user, it withheld the private address as expected. No screenshot artifact was retained for this accepted invitation; Android API and persisted attendee-state evidence were captured during the live run.
+
+### Zero-price booking investigation
+
+The earlier test created an event request and approved it; it did not execute the package booking endpoint. Therefore the absent Booking row does not establish that the zero-price package workflow failed. Reviewed API `booking.service.ts` shows a booking is created in the package booking path and, when `totalAmount <= 0` and provider approval is not required, `confirmFreeBooking` is called. The approved workflow still needs a fresh live Web run to verify its UI transition and persisted state. Current finding: **not reproduced / not yet verified**, no application defect claimed. Manually seeded booking fixture remains excluded as booking journey evidence.
+
+## Live public package booking and cancellation journey (2026-12-21)
+
+| Stage | Status | Evidence |
+|---|---|---|
+| Citizen discovers package | UI interaction verified | Signed into Web as synthetic Citizen `user@example.com`; `/packages` rendered 24 packages and prices. Opened “Fiesta Birthday Cebu 2” at `/event/seed-template-bulk-birthday-cebu-4`; detail showed venue, location privacy, cancellation policy, package estimate and Reserve. |
+| Configure dates and create booking | API + DB persistence verified; UI price discrepancy confirmed | Actual Reserve flow opened `/booking/config?templateId=seed-template-bulk-birthday-cebu-4`. Selected Jan 10–11, 2027 and one guest, then clicked “Proceed to Payment.” Browser proxy returned `POST /bookings/from-template` 201. DB row `87fa296c-a93a-4bfd-9c7b-cabc53f1535f` was pending, unpaid, for synthetic Citizen `bd863c75-5cc8-49ec-b282-d30aae9405c4`, with total `97200.00`. No payment request was submitted. The configuration UI showed total ₱48,600 after the two dates were selected, while the created booking and its detail/invoice showed ₱97,200. Screenshots: `qa-package-date-config.png`, `qa-package-payment-stage.png`, `qa-package-booking-detail.png`. |
+| Booking detail / invoice | UI + API verified | Authenticated GET `/bookings/:id` returned 200. Web detail showed pending payment, Jan 10–12 dates, ₱97,200, guest capacity, invoice breakdown and Pay now. Stripe/payment fields were null; no checkout/payment was attempted. |
+| Citizen cancels unpaid booking | Complete for unpaid cancellation only | In Web, opened Cancel Booking, reviewed 100%/₱0 estimate (₱0 paid), and confirmed. `POST` cancellation response was 200; UI showed “Your booking ... has been cancelled.” DB status became `cancelled`, paid=false, total unchanged; notification table recorded `BOOKING_CANCELLED`. Reopening package configuration queried availability 200 with `bookedDates: []`, showing the cancelled dates were released. Screenshot: `qa-package-cancel-confirm.png`, `qa-package-cancelled.png`. Refund processing for a paid booking remains untested. |
+
+### Confirmed package price disclosure finding
+
+**P1 — package configuration total differs from the amount created.** The Citizen selected Jan 10–11 for “Fiesta Birthday Cebu 2”; the final configuration showed ₱48,600. Clicking Proceed created a booking for ₱97,200 (`POST /bookings/from-template` 201; authenticated detail GET 200; DB corroborated). No payment was submitted. The booking UI did disclose ₱97,200 after creation, before payment, but the prior confirmation step understated the amount by 50% and the booking CTA remained in “Creating booking…” during the one-second observation. Web code at `src/features/booking/components/BookingConfigurationClient.tsx:162` derives displayed total from package amount and fee; API persisted the server-computed two-day amount. Screenshots: `qa-package-date-config.png`, `qa-package-payment-stage.png`, `qa-package-booking-detail.png`. Report as a confirmed price transparency defect; investigate frontend date-pricing calculation/refresh against server-computed totals before charging. Implementation untouched.
+
+The rendered Booking detail showed end date Jan 12 even though configuration selected checkout Jan 11 (API `endAt` resolves to Jan 12 00:00 Asia/Manila). This is recorded as a date-label discrepancy for owner review; intended event-duration semantics need confirmation from approved requirements before classifying it as a business-rule defect.
+
+## Full-platform journey matrix (current QA state)
+
+| Journey | Current coverage level | State |
+|---|---|---|
+| A — Public event | Package discovery, detail, booking creation, API/DB verified; no payment, host completion, ticket, stamp, review or settlement | PARTIAL |
+| B — Direct venue booking | Venue discovery/detail and pre-payment configuration smoke only; no submitted direct venue booking | PARTIAL |
+| C — Standalone provider service | Live discover/detail/config verified; stopped before submission on 3× pricing unit discrepancy | PARTIAL |
+| D — Standalone gear | Live discover/detail/config and availability API verified; date selection surfaced overlapping Citizen venue booking warning; no gear booking/payment submitted | PARTIAL |
+| E — Multi-role match and quotation | None | NOT TESTED |
+| F — Cancellation/refund | Real unpaid booking cancelled; status, notification and availability restoration verified; paid refund not tested | PARTIAL |
+| G — Provider withdrawal and price review | Read-only route smoke only | NOT TESTED |
+| H — Investor revenue share | Investor page smoke only; arrangement/payout/withdrawal not tested | NOT TESTED |
+| I — Foxer application/admin | Admin and Secretary authentication and role-page restrictions smoke only; no application/documents/decision | PARTIAL |
+| J — Republic/passport/rewards | Seed booking passport/door team smoke only; stamp, review, token, challenge and leaderboard actions not tested | NOT TESTED |
+
+Coverage levels are not interchangeable: this checkpoint distinguishes UI smoke, UI interaction, API response, DB persistence, complete end-to-end journey and automated regression. No Journey A–J is yet fully complete.
+
+## Standalone Provider service journey (2026-12-21)
+
+| Stage | Status | Evidence |
+|---|---|---|
+| Discover and inspect service | UI + API verified | Authenticated Citizen opened `/search?type=service`; live API returned 200 and page showed 274 services. Opened Provider Ana Reyes and “Dessert Buffet” at ₱8,000 one-time. Service browse API returned `id=seed-service-sf-60-b`, `price=8000`, `billingRate=one_time`. |
+| Enter standalone service booking | UI + availability and price-preview API verified; stopped before create/payment | Opened `/booking/service/seed-service-sf-60-b`; availability API returned 200. Selected Dec 28, 2026; Web displayed ₱8,000/hr × 3 hours + ₱400 fee = ₱24,400. For the same service and a three-hour interval, the live API price-preview returned 200 with items ₱8,000, fee ₱400, total ₱8,400. No booking-create/payment request was submitted. Screenshot: `qa-service-selected-price.png`. |
+
+### Confirmed service pricing consistency finding
+
+**P1 — standalone service billing unit changes between discovery and booking.** The live service browse response and search card say Dessert Buffet is ₱8,000 `one_time`; after a live date selection, Web displayed ₱8,000/hr × 3 hours + ₱400 fee = ₱24,400. A same-interval live API preview returned ₱8,000 items + ₱400 fee = ₱8,400. This is a ₱16,000 (about 2.9×) quote discrepancy before booking submission. Web listing renders the API unit at `src/features/match/components/FoxerProfile.tsx:568`; booking logic treats only `per_session` / `per_event` as flat-session units and multiplies all other rates by duration at `src/app/booking/_components/ServiceBookingClient.tsx:115-124`, then shows the stored rate label at line 312. API browse and preview returned 200. No payment or booking was created. Do not interpret this as an approved pricing-rule change; owner should verify the service billing contract and make the listing and checkout use the same authoritative unit.
+
+Journey C remains incomplete: no provider acceptance, payment, fulfillment, completion or review was executed. The pricing mismatch is recorded for Claude; unrelated QA continues.
+
+## Standalone gear journey (2026-12-21)
+
+| Stage | Status | Evidence |
+|---|---|---|
+| Discover listing | UI + API verified | `/search?type=gear` showed 126 gear listings. API `GET /asset/browse` returned 200; first listing was `seed-partner-asset-generator`, “Partner Backup Generator 3kVA,” ₱18,000/day. |
+| Open rental configuration | UI + availability API verified | Authenticated Citizen opened `/booking/asset/seed-partner-asset-generator`; asset detail and availability API returned 200. UI showed rental period, delivery/pickup choice, quantity, days, fees and proceed CTA. Selecting Dec 27, 2026 twice set a one-day range and showed a warning that the Citizen already had a venue booking at Grand Palace Hall. UI said this overlap “won’t stop the booking.” No gear booking or payment was submitted. Screenshot: `qa-gear-config.png`, `qa-gear-date-selected.png`. |
+
+Journey D remains incomplete: no provider acceptance, inventory contention between separate users, fulfillment, cancellation/refund or payment was tested. The single-account venue-overlap warning is observed behavior, not classified as a defect without an approved rule that the booking should be blocked.
+
+## Current live QA state
+
+The QA runtime remains isolated (`localhost:6002`, PostgreSQL `foxpassportrepublic_codex_qa` on `localhost:5433`, Redis up, Web `localhost:6021`, Android emulator `emulator-5554`). Exact API/Web/Mobile SHAs above remain the reviewed revisions. The screenshot and scripts are QA artifacts only; no production implementation was modified. Broader live feature coverage remains incomplete; do not interpret this checkpoint as release approval.
+
+## Pricing contract investigation (read-only, 2026-12-21)
+
+Reviewed exact local heads: API `34f465141482d0cbd0aac30c297778423d03a35d`, Web `33eb0d5dcb54d19821c00a51666b780fb82815d0`, Mobile `0c9b714418463d75b54c7b4496992abbe4c5ed50`.
+
+| Product | Current contract/source | Client representation and QA status |
+|---|---|---|
+| Package/event | API merge `f3c0f1c47d95e86dd5764c35210f4d08907a832b` includes api#426. `bookingDays` prices each started 24-hour period (1–60 days); `bookFromTemplate` passes that period count into `PricingSvc.calculateEventBreakdown` (`booking.service.ts` around 1816–1832). The per-day breakdown includes selected template lines, commission/fees and processing fees; optional excluded assets/services/venues are removed before totals. Guest count does not multiply the daily package price in this contract. | Web `BookingConfigurationClient.tsx:162` computes package amount + fee without multiplying by selected days; observed ₱48,600 for the two selected event days, then API persisted ₱97,200. Mobile source in the reviewed head multiplies package quote and each fee line by `selection.days` (`booking_repository.dart:92–101`, `booking_flow_page.dart:1389–1401, 1557–1582`); that is consistent by source inspection, but the same two-day package was not live-tested on Mobile. |
+| Standalone service | API enum persists `hourly`, `daily`, `weekly`, `monthly`, `yearly`, `one_time`. `calculateBillingPeriods` defines the period rules; `one_time` always returns 1 (`utils/pricing.ts:9–42`). `priceServiceBooking` uses `price × periods × quantity` and computes discount/fees server-side (`service-booking.service.ts:143–218`). Service create accepts only the API enum. | Live DB/API confirmed Dessert Buffet price 8,000, `one_time`. A same-date, three-hour live preview returned items 8,000 + fee 400 = ₱8,400. Web UI after selecting a date showed ₱8,000/hr × 3 hours + ₱400 = ₱24,400. Root cause: `ServiceBookingClient.tsx:115–129` only recognizes `per_session`/`per_event`; every API `BillingRate` other than those dead/legacy labels falls through to hourly. Other available `daily` service records are also affected; Web service studio exposes Hour/Day/Week/Month/Year/One Time (`listingBuilderData.ts:62–95`). No booking/payment was created. |
+| Standalone gear | API `calculateItemsTotal` uses `price × quantity × periods` with the same `BillingRate` rules (`utils/pricing.ts:39–42`); availability/inventory is checked separately. | Web inventory Studio maps Per Item/Day to `daily`, and Per Item/Event or Flat Rate to `one_time` (`useInventoryBuilder.ts:220–224`), but `AssetBookingClient.tsx:105–113` always calculates price × quantity × calendar days and labels it `/day`. The live daily listing matched for one day; a multi-day one-time listing would diverge from API. This is source-confirmed, not yet reproduced live. Mobile `ItemBookingRepository.price` calls the API asset/service preview in online mode and submits quantity/dates without an amount; source appears aligned, not yet parity-tested live. |
+| Direct venue | API calculates periods by venue `billingRate`, applies its capacity/extra-guest rule, discount, platform fee and persists the server total. Web and Mobile each have venue preview calls; Mobile uses API preview for real venues. | Only pre-payment venue configuration was live-tested. Duration, extra guests, discounts and final invoice/payment parity remain unverified. |
+| Match quotation | API validates listed service/gear lines, applies quantity only to gear, adds venue pricing on the server, calculates category/platform/processing fees and snapshots the quote. The approved API architecture says Foxer-entered service/gear line prices are for the whole event; a venue line uses venue listing rate and event dates. Accepted snapshot is what the Citizen pays (`match-request.service.ts:421–429` and quote acceptance path; API quotation architecture §3.4). | No live quote journey was executed; Web/Mobile display, accepted amount, invoice and settlement parity remain unverified. |
+| Invoice, checkout and payment | The amount-due path uses `PayableRepo` total minus amounts paid; `createPaymentIntent` uses that server result. Booking APIs do not accept a client total for service/asset creation; payment intent ignores client-supplied amounts. | Package booking detail rendered the ₱97,200 dynamic invoice; no persisted invoice/payment row or checkout request was created in this QA run. No live payment amount is claimed. Paid refunds were not tested. |
+
+### Confirmed root cause and shared pattern
+
+The two findings do **not** show the API charging the wrong amount. Package and item pricing are authoritative on the API and are reflected in booking/payment calculations. The common architectural weakness is that Web independently calculates pre-confirmation summaries from partial unit knowledge instead of rendering a quote from the same authoritative pricing calculation. For packages it omits the per-day multiplier; for services it treats all supported units except hourly as hourly; for gear it treats all listings as daily. That creates a materially inaccurate amount before the server re-prices the booking. Server-authoritative payment prevents the observed UI mismatch from itself changing the amount charged, but does not meet the requirement to show the final payable amount before confirmation.
+
+Additional source-level contract risk: Web Service Studio maps its visible `Other` unit to billing rate `other` (`listingBuilderData.ts:88–97`), while the API enum and create validator accept only `hourly`, `daily`, `weekly`, `monthly`, `yearly`, and `one_time`. No `Other` listing was submitted in QA; confirm whether this option should be removed or supported by an owner-defined rate model before treating it as a user-facing defect.
+
+### Pricing rule and documentation status
+
+- Current API behavior and merged API history implement packages as priced for each started day. The 48,600 observed is the one-day estimate including the displayed fee; 97,200 is the two-day API booking total. The selected dates Jan 10–11 produce a booking interval Jan 10 18:00 to Jan 12 00:00 Asia/Manila, counted as two billable periods by the current API rule.
+- Mobile’s reviewed package preview multiplies the one-day quote by billable days; no live two-day Mobile quote was captured.
+- One-time service/gear pricing is explicitly one billable period in the API; duration still controls the scheduled reservation interval. Whether a one-time service’s selected hours should affect schedule length is a product semantics question, but they must not multiply its one-time price under the current API contract.
+- The Library task `tasks/eyyannnn/event-booking-supplier-decline.md` still describes api#426 as draft pending Web per-day display/team agreement (dated 2026-11-27), while the exact reviewed API history contains merge commit `f3c0f1c4`. This is a Library status/documentation drift. I did not update the shared Library because no verified Library write lock was held.
+
+## Remediation proposal (no implementation performed)
+
+1. **Web quote source:** expose/reuse API price-preview endpoints for package date range and all item types. Use the same pure pricing service in preview and create, returning a typed quote with currency, unit, periods, quantity, included/optional lines, discount, platform/processing fees and final total. The booking create transaction must revalidate the same inputs and either return an unchanged quote or an explicit changed-price response before payment.
+2. **Client presentation:** remove Web-local package/service/gear subtotal formulas for real listings. Render API quote lines and final total in the configuration, booking confirmation, invoice and checkout. Keep explicitly labelled estimates only for offline/sample items. Map the persisted API billing enum to customer wording in one shared typed mapping.
+3. **Mobile consistency:** preserve API preview as the authority for standalone services/gear and test it against package day multiplication. Avoid a second formula drifting from API line breakdown; if local math remains as an estimate, label it and reconcile before confirmation.
+4. **Invoice/payment/refund integrity:** keep invoice snapshots tied to the accepted booking quote; verify invoice gross equals booking total, payable balance equals invoice less paid, Stripe amount equals API due, and refund caps use actual captured payment/policy. No payment/refund change is proposed without regression evidence.
+5. **Tests:** add API tests for every billing enum, one-time duration invariance, hourly/daily/week/month/year period rounding, quantity, package days 1/2/max 60, optional lines, discounts and all fees; integration assertions that preview == created booking == invoice == payable amount. Add Web tests for two-day package total and every service/gear unit, including legacy records; Mobile tests for two-day package and one-time/daily item preview parity; browser/API regression for the final amount shown before confirmation and changed-price races.
+
+### Owner decisions to record before remediation
+
+1. Confirm/record whether per-day package pricing from merged api#426 is the approved customer rule (the dated Library task note and merged code are out of sync).
+2. Confirm that one-time service duration is scheduling-only and not a pricing multiplier, whether Web's visible `Other` billing unit has a supported price meaning, and how multiple non-contiguous service dates are represented (the current Web selector allows individual days, while API price/create receive a start/end range).
+3. Confirm expected fallback UX when the API quote is unavailable: block confirmation or show a clearly labelled estimate and require re-quote; no client estimate should be treated as the payment amount.
+
+This record was synchronized into the Development Library on 2026-12-21 under the verified Library lock. No production implementation code was changed.
+
+## Continued live QA — payments, check-in, refunds, administration and investors (2026-12-21)
+
+All live checks below used the exact API/Web revisions in the table at the top and synthetic Codex QA accounts/data. No implementation source was changed.
+
+| Scenario | Status | Live evidence / limit |
+|---|---|---|
+| Event Foxer check-in scanner | PASS (page smoke) | Signed in as synthetic Event Foxer `multi.host@example.com`, opened `/creator-dashboard/check-in`; UI exposed guest QR scan, upload/snap, and live camera modes. Camera was not started and no attendee was checked in. |
+| Check-in authorization denial | PASS (negative API) | As synthetic Citizen `user@example.com`, fetched that account’s personal-code endpoint (HTTP 200) and attempted `PATCH /bookings/check-in/person` for its booking’s event. API returned HTTP 403 `FORBIDDEN`, “Unauthorized — you are not the host of this event.” No successful check-in was recorded. |
+| Payment data/runtime boundary | BLOCKED for payment execution | Verified live DB was `foxpassportrepublic_codex_qa`. Its 3 rows include two seeded `paid` records with placeholder provider refs `pi_seed_birthday_01` and `pi_seed_corporate_01`, plus the canceled unpaid package QA row; none is a fresh successful Stripe test payment. I did not create an intent or call the provider. No new checkout/payment result is claimed. |
+| Admin refund screen | PASS (read-only screen) | Signed in as synthetic Admin `admin@example.com`, opened `/admin/refunds`; the UI rendered the itemized asset/service refund form and whole-booking dispute section and stated “No open disputes.” No refund action was submitted. Isolated `refunds` table count was 0. |
+| Admin confidential-document request | BLOCKED (local configuration) | During authenticated Admin navigation, `GET /api/proxy/role-requests/list` returned HTTP 500 with `No storage bucket configured for confidential documents.` This is a QA environment configuration blocker; no evidence here establishes a production defect. |
+| Investor hub | PASS (page smoke) | Signed in as synthetic Investor `investor@example.com`, opened `/republic/investments`; API `/investments/map` returned 200 and UI rendered equipment hubs/map. Financial Capital was labelled “Coming Soon.” No investment was registered. Revenue-sharing, payout and withdrawal journeys remain untested. |
+| Rewards and investor earnings | NOT TESTED | No verified user-facing route/action for these flows was established in this pass; guessed URLs returned a generic 404 and are not counted as defects. |
+
+The seeded paid rows have placeholder provider references, so they are unsuitable for a genuine refund test. Payment, paid cancellation/refund, payout settlement, successful check-in, QR scan confirmation, and investor financial journeys remain **PENDING/BLOCKED**, not passed. No live payment, refund, check-in mutation, or investment action was made.
