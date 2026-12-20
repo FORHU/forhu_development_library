@@ -3,7 +3,7 @@ title: Business rules waiting for the owner, 20 December 2026
 status: proposed
 created_by: rmValdez
 updated_by: [rmValdez]
-updated: 2026-12-20
+updated: 2026-12-21
 ---
 
 # Business rules waiting for the owner
@@ -17,6 +17,7 @@ updated: 2026-12-20
 | [A. Admin access to a private address](#a-admin-access-to-a-private-address) | [api#847](https://github.com/FORHU/fox-passport-republic-api/issues/847) | Who, why, how long, and who checks |
 | [W. Waitlist offers](#w-waitlist-offers) | [api#753](https://github.com/FORHU/fox-passport-republic-api/issues/753), [#754](https://github.com/FORHU/fox-passport-republic-api/issues/754), [#755](https://github.com/FORHU/fox-passport-republic-api/issues/755) | What happens when a spot opens |
 | [Q. Quotes with other Suppliers](#q-quotes-with-other-suppliers) | [api#701](https://github.com/FORHU/fox-passport-republic-api/issues/701) | How a Supplier agrees to be in a quote |
+| [N. Reminders to guests and push](#n-reminders-to-guests-and-push) | [api#572](https://github.com/FORHU/fox-passport-republic-api/issues/572) | Who is reminded, when and how |
 
 **The choices that matter most:** R6 (refund after a move), P3 (blocking a Place edit), A3 (one or two admins), W3 (holding the spot) and Q2 (when the Citizen sees the quote).
 
@@ -115,3 +116,23 @@ The alternative to W3 is "first come, first served": tell the next three people 
 | Q8 | Each Supplier is paid for their own line, as packages do now |
 
 **Work if approved:** a draft state and a Supplier answer on each quotation line, reusing the package rules. Q8 needs a check against the payout design before building.
+
+## N. Reminders to guests and push
+
+**Added 2026-12-21.** **Today.** Only the person who booked is reminded, in the app, once, when the event is under 24 hours away. Invited guests get one email and, if they have an account, one in-app notice. Nothing follows up. There are no push notifications: the API stores no phone tokens and the Android app has no push library.
+
+| # | Proposed rule |
+|---|---|
+| N1 | **No answer yet:** one reminder, 3 days before the event starts. Skipped if the invitation is less than 24 hours old, so nobody gets two messages at once |
+| N2 | **Going:** one reminder, when the event is under 24 hours away, the same as the booker gets now |
+| N3 | Never to a guest who declined, was removed or is still a draft, and never for a cancelled booking |
+| N4 | Sent in the app to a guest with an account, and by email to a guest without one. A guest with an account gets N1 by email too, because it needs an answer |
+| N5 | An email reminder has the event's name, date and city, never the address. An N1 email carries a working link to answer. **The first invitation's link must keep working too** |
+| N6 | Each reminder is sent at most once, even if the event's date changes later. A moved date already has its own notice |
+| N7 | **Push**, later: only invitations and these reminders, only on phones that allowed it. The text shows the event's name, no address and no other guest. A failed push never stops the in-app notice or the email |
+
+**N5 needs a technical choice.** The API keeps only a fingerprint of each link, so it can't send the same link again, and a new link replaces the old one today. Proposed: allow a second link for the reminder, so both work until the event starts.
+
+**Work if approved:** N1 to N6 are one migration that only adds columns, and a new pass in the reminder job that already runs. N7 also needs a Firebase project and its key, which the owner or Clyde has to set up, a token table, and a Mobile release. N1 to N6 don't wait for it.
+
+**Already built, no decision needed:** a guest is told in the app when they earn a stamp.

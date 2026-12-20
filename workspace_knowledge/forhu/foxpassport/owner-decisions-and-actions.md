@@ -24,7 +24,7 @@ Everything that waits on the owner (rmValdez) or on someone outside the agents. 
 
 ## Decisions
 
-**Awaiting Owner Approval (2026-12-20):** [rules for moving an event, editing a Place, admin address access, waitlist offers and Supplier quotes](requirements/decision-proposals-2026-12-20.md).
+**Awaiting Owner Approval (2026-12-20):** [rules for moving an event, editing a Place, admin address access, waitlist offers and Supplier quotes](requirements/decision-proposals-2026-12-20.md). Added 2026-12-21: [reminders to guests and push (N1 to N7)](requirements/decision-proposals-2026-12-20.md#n-reminders-to-guests-and-push).
 
 **Awaiting Owner Approval (2026-12-21):** [pricing decisions B1 to B9](deliverables/rmValdez/2026-12-21-price-quotes/architecture.md#6-decisions-for-you): package billing, one-time services, separate days, "Other", and changing a booking.
 
