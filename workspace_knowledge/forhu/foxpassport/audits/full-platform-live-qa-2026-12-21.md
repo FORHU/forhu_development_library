@@ -274,3 +274,10 @@ In isolated runtime DB oxpassportrepublic_codex_qa, available listings were: se
 - Screenshot: [Citizen Passport](evidence/full-platform-live-qa-2026-12-21/qa-live-citizen-passport.png).
 - Verdict: PASS for Passport landing-page navigation and visible section inventory only. Rewards, badges, achievements, leaderboard, and Match Status actions/data remain untested.
 - A separate attempt to click the visible Rewards & Wallet item did not produce a result within the browser automation timeout. It is recorded as NOT TESTED; no application defect is inferred from the harness timeout.
+
+### Citizen Rewards & Wallet read-only view (2026-12-21)
+
+- At Web #606 `33eb0d5dcb54d19821c00a51666b780fb82815d0`, authenticated synthetic Citizen `user@example.com` opened Passport and clicked the visible Rewards & Wallet button. The live page rendered 0 spendable tokens, 0 pending escrow, 0 lifetime earned and an empty coin ledger, plus redemption cap and token value guidance. Browser response monitoring recorded no HTTP responses >=400.
+- Screenshot: [Rewards & Wallet](evidence/full-platform-live-qa-2026-12-21/qa-live-rewards-page.png).
+- Verdict: PASS for read-only rewards wallet display. No token earn/release/reversal or voucher redemption action was performed. Cross-check against persisted wallet/ledger data and a full booking-earned-token flow remain untested.
+- The earlier untested entry for this view is superseded by this read-only page result; reward mutations remain untested.
