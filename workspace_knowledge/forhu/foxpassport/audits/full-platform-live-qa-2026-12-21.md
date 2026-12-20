@@ -281,3 +281,9 @@ In isolated runtime DB oxpassportrepublic_codex_qa, available listings were: se
 - Screenshot: [Rewards & Wallet](evidence/full-platform-live-qa-2026-12-21/qa-live-rewards-page.png).
 - Verdict: PASS for read-only rewards wallet display. No token earn/release/reversal or voucher redemption action was performed. Cross-check against persisted wallet/ledger data and a full booking-earned-token flow remain untested.
 - The earlier untested entry for this view is superseded by this read-only page result; reward mutations remain untested.
+
+### Citizen Achievements and Badges read-only views (2026-12-21)
+
+- At exact Web #606 `33eb0d5dcb54d19821c00a51666b780fb82815d0`, authenticated synthetic Citizen `user@example.com` used the live Passport buttons to open Achievements and Badges. Achievements rendered review, storyteller, conversation and community milestone/tier progress; Badges rendered the earned and locked collection. Browser response monitoring recorded no HTTP responses >=400.
+- Screenshots: [Achievements](evidence/full-platform-live-qa-2026-12-21/qa-live-achievements.png) and [Badges](evidence/full-platform-live-qa-2026-12-21/qa-live-badges.png).
+- Verdict: PASS for read-only UI navigation and display. No reviews, social posts, comments, badge awards or other progress mutations were submitted in this check. Backend progression consistency and leaderboard ranking remain unverified.
