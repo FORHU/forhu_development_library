@@ -287,3 +287,9 @@ In isolated runtime DB oxpassportrepublic_codex_qa, available listings were: se
 - At exact Web #606 `33eb0d5dcb54d19821c00a51666b780fb82815d0`, authenticated synthetic Citizen `user@example.com` used the live Passport buttons to open Achievements and Badges. Achievements rendered review, storyteller, conversation and community milestone/tier progress; Badges rendered the earned and locked collection. Browser response monitoring recorded no HTTP responses >=400.
 - Screenshots: [Achievements](evidence/full-platform-live-qa-2026-12-21/qa-live-achievements.png) and [Badges](evidence/full-platform-live-qa-2026-12-21/qa-live-badges.png).
 - Verdict: PASS for read-only UI navigation and display. No reviews, social posts, comments, badge awards or other progress mutations were submitted in this check. Backend progression consistency and leaderboard ranking remain unverified.
+
+### Citizen Republic Leaderboard read-only view (2026-12-21)
+
+- At exact Web #606 `33eb0d5dcb54d19821c00a51666b780fb82815d0`, authenticated synthetic Citizen `user@example.com` clicked Leaderboard from Passport. The page rendered Top Foxers filters for city, ranking type, role and specialty; current selection had no matching Foxers. Browser response monitoring recorded no HTTP responses >=400.
+- Screenshot: [Republic leaderboard](evidence/full-platform-live-qa-2026-12-21/qa-live-leaderboard.png).
+- Verdict: PASS for read-only leaderboard navigation and filter controls. No filter-change, ranking correctness, pagination or role-specific result verification was completed.
