@@ -260,3 +260,10 @@ Match request and quotation journey remains **BLOCKED / NOT COMPLETED** by the P
 
 ### Live listing coverage limits (2026-12-21)
 In isolated runtime DB oxpassportrepublic_codex_qa, available listings were: services 76 daily and 230 one-time; assets 110 daily and 16 one-time; venues 139 daily. No available hourly, weekly, monthly, or yearly service/asset listing exists for live UI quote verification. The Web package search displayed 24 packages and no zero-price package; zero-price package behavior remains unverified, not classified as unsupported.
+
+### Republic comment lifecycle (2026-12-21)
+
+- On exact Web #606 commit `33eb0d5dcb54d19821c00a51666b780fb82815d0`, authenticated synthetic Event Foxer `multi.host@example.com` used the live UI to publish a Republic post (HTTP 201), open its detail, and submit a comment (HTTP 201); the comment rendered in the page.
+- The same account deleted the parent post through the UI (HTTP 200). A read-only query against the isolated `foxpassportrepublic_codex_qa` DB then found zero matching post and comment rows.
+- Screenshot: [Republic post and comment lifecycle](evidence/full-platform-live-qa-2026-12-21/qa-republic-comment-lifecycle.png).
+- Verdict: PASS for create/comment/delete lifecycle and cascade cleanup in this synthetic local scenario. Other feed permissions, concurrent comments, notification behavior, and moderation remain untested.
