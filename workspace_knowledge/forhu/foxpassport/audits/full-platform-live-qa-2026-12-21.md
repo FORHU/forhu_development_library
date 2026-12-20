@@ -256,3 +256,7 @@ The Citizen then opened the actual Event Foxer Hugo Host match flow and chose th
 The Weekend preset displayed a start date of Dec 20, 2026, one day before this QA date (Dec 21), and end date Dec 22. The request did not pass the required Place step, so API acceptance and expected preset behavior remain unverified. Track this as a potential date-selection risk, not a confirmed defect, until the approved date rule is checked.
 
 Match request and quotation journey remains **BLOCKED / NOT COMPLETED** by the Place selection and Mapbox configuration.
+
+
+### Live listing coverage limits (2026-12-21)
+In isolated runtime DB oxpassportrepublic_codex_qa, available listings were: services 76 daily and 230 one-time; assets 110 daily and 16 one-time; venues 139 daily. No available hourly, weekly, monthly, or yearly service/asset listing exists for live UI quote verification. The Web package search displayed 24 packages and no zero-price package; zero-price package behavior remains unverified, not classified as unsupported.
