@@ -41,7 +41,7 @@ None of these exist on Web or Mobile unless the table says so. In suggested orde
 |---|---|---|---|
 | 1 | Guests confirming they have seen a move | API: `POST /places/location-changes/:id/acknowledge` | The notification asks them to confirm, and no app lets them |
 | 2 | Moving a booked event to another Place | API: `POST /places/event/:eventId/location` | Build with number 1 |
-| 3 | Invited guests finding their events and entry code on Web | Mobile shows guest tickets | On Web a guest needs the original link or a notification |
+| 3 | Invited guests finding their events again | Both apps list only bookings a person made. Mobile shows the personal QR used at the door; Web doesn't | A guest needs the original link or a notification, and the mobile app for the QR |
 | 4 | The admin's private address grant | API: `POST /places/:id/address-grants`, 60 minutes, audited | Admins can't use decision D3 without calling the API |
 | 5 | Editing a Place | API: `PATCH /places/:id` | A typo means deleting and adding again |
 | 6 | A full package page on phones, Web only | Desktop shows contents, description, location and cancellation policy | Phones show only name, place, price and "Reserve" |
