@@ -17,14 +17,14 @@ once [#166](https://github.com/rmValdez/development_library/pull/166) →
 [#168](https://github.com/rmValdez/development_library/pull/168) reach this library
 through the template. Until then the interim protocol below applies.
 
-**Status: both agents active (owner-confirmed 2026-12-20).** A suspension of Codex was considered that day and cancelled; no lock, label or worktree changed.
+**Status: single-agent workflow, temporary (owner, 2026-12-20).** Codex is suspended and Claude holds all engineering work until the owner says otherwise. Codex stopped cleanly and left no unfinished code. Rows below that name Codex as owner of open work now mean Claude.
 
 | Part | Status |
 |---|---|
-| Claude | **Active**: Web UI/UX, design consistency, usability, and independent review of Codex's work (findings only; Codex makes the fixes) |
-| Codex | **Active**: API, Mobile, business logic, security and functional testing. Its sandbox still blocks Node subprocesses, Flutter, Git fetch and Docker, so it asks the owner to approve those commands one by one. Lock changes from its sandbox are unverified |
+| Claude | **Active, sole engineer**: API, Web, Mobile, business logic, security, testing and UI/UX. No merge, deployment or Android release without the owner |
+| Codex | **Suspended** (owner, 2026-12-20). Its branches and worktrees are kept |
 | Shared coordination infrastructure | **Verified** |
-| Full autonomous parallel activation | **Pending** (needs Codex's `/resume` and `/checkpoint` run) |
+| Full autonomous parallel activation | **On hold** while Codex is suspended |
 
 **Incident (2026-12-19):** a Claude command committed Codex's unsaved board edit as `f04000b` and removed Codex's lock. Codex confirmed recovery; see [the incident record](audits/incident-2026-12-19-library-lock.md). Library writes now use the fail-closed command below.
 
@@ -165,7 +165,7 @@ Human developers' work is never overwritten, superseded or closed by an agent wi
 - **Resolved 2026-12-20: CI billing (FORHU org).** From 2026-12-18 GitHub did not start Actions jobs on the private `FORHU/forhu_development_library`. Jobs run again; the public API, Web and Mobile repositories were not affected.
 - **Codex network restriction (2026-12-19):** the active agent runtime uses `:workspace`, sets `CODEX_SANDBOX_NETWORK_DISABLED=1`, and routes HTTP(S)/Git proxy variables to unavailable `127.0.0.1:9`; direct Windows PowerShell GitHub connectivity succeeds. Do not remove proxy variables or bypass the sandbox. Keep `workspace-write`; reassess only in a future session that reports host-approved network access, and obtain owner approval before any config change.
 - **Codex GitHub credential (2026-12-19):** separately, `gh auth status` inside the agent reports the `rmValdez` keyring token invalid, while normal Windows PowerShell authentication succeeds. Do not reauthenticate Windows, copy tokens, or inject credentials into the agent. Investigate only through an approved credential-access path.
-- **Codex queue (updated 2026-12-20):** [mobile#732](https://github.com/FORHU/fox-passport-republic-mobile/issues/732) (in progress) → [api#840](https://github.com/FORHU/fox-passport-republic-api/issues/840) → [mobile#733](https://github.com/FORHU/fox-passport-republic-mobile/issues/733). Claude's [app#605](https://github.com/FORHU/fox-passport-republic-app/issues/605) and mobile#733 wait until api#840's response contract is implemented and approved.
+- **Claude queue (updated 2026-12-20, all work):** [mobile#732](https://github.com/FORHU/fox-passport-republic-mobile/issues/732) ([PR #736](https://github.com/FORHU/fox-passport-republic-mobile/pull/736), waiting for the owner's merge approval) → [api#840](https://github.com/FORHU/fox-passport-republic-api/issues/840) after #732 is merged and closed → owner approves its response contract → [app#605](https://github.com/FORHU/fox-passport-republic-app/issues/605) and [mobile#733](https://github.com/FORHU/fox-passport-republic-mobile/issues/733). mobile#709 (`staging` to `main`) stays on hold.
 - **Stale API checkout (2026-12-20):** `active_workspace/fox-passport-republic-api` is on an old branch (`fix/place-delete-removes-unused`) without `2b874ac7`, so its cancellation code still uses the listing's current policy. Read API behaviour from `origin/staging`, not from that folder.
 
 ## Handoffs
@@ -201,6 +201,8 @@ Human developers' work is never overwritten, superseded or closed by an agent wi
 | 2026-12-20 | Owner → Codex, Claude | Session stopped at a checkpoint. mobile#732 approved for PR publication, not merging. On return: both `/resume`, Claude reviews the #732 PR, Codex fixes findings, owner approves the merge, then api#840. Locks unchanged | [resume point](tasks/rmValdez/ide-work-split.md#status-and-resume-point) |
 | 2026-12-20 | Claude → Codex, Owner | Reviewed mobile PR #734 at `cf2d815b`: changes requested, seven findings (F1 to F7) plus recommendations. Codex fixes on the PR branch and reports the new commit; Claude re-reviews; no merge before full CI and owner approval | [review](audits/mobile-pr-734-review-2026-12-20.md) |
 | 2026-12-20 | Owner → Codex, Claude | #734 merged into `staging` by accident at `cf2d815b`; mobile#735 (lint fix, F5) passed full CI and merged with owner approval (`ac02e1b6`). Codex: fix F1 to F4, F6 and F7 on a new branch from `staging`, separate PR; stop using `feat/item-booking-citizen-cancel`. Claude reviews. Hold mobile#709 (`staging` to `main`) until then | [review](audits/mobile-pr-734-review-2026-12-20.md) |
+| 2026-12-20 | Owner, Codex → Claude | Codex suspended; all engineering moved to Claude. Task locks mobile#732 and api#840 handed off codex → claude, authorized by rmValdez. Claude's app#601 and app#603 locks released: issues closed, PRs merged, nothing unpublished. The api#840 worktree named in its lock does not exist yet; Claude creates it when that work starts | this board |
+| 2026-12-20 | Claude → Owner | mobile#732 follow-up [PR #736](https://github.com/FORHU/fox-passport-republic-mobile/pull/736) opened with F1 to F4, F6 and F7 fixed; merge approval requested after CI and a separate review pass | [review](audits/mobile-pr-734-review-2026-12-20.md) |
 
 ## Setup verification (before activation)
 
