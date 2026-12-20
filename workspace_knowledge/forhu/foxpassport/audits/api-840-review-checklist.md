@@ -8,16 +8,40 @@ updated_by: [rmValdez]
 
 # api#840 review checklist: private place addresses
 
-Used to build and review [api#840](https://github.com/FORHU/fox-passport-republic-api/issues/840). Preparation only: no api#840 code exists yet.
+Used to build and review [api#840](https://github.com/FORHU/fox-passport-republic-api/issues/840). Preparation only: written before any api#840 code.
 
-- **Source of truth:** the owner's decisions and contract of 2026-12-19, in api#840 and the [address visibility policy](../ui-ux-research/05-evaluation-and-implementation/wuix-06-address-visibility-policy.md). This page does not change them.
+- **Source of truth:** the owner's decisions and contract of 2026-12-19, in api#840 and the [address visibility policy](../ui-ux-research/05-evaluation-and-implementation/wuix-06-address-visibility-policy.md). D1 to D8 below add to them.
 - **Current behaviour read from:** `FORHU/fox-passport-republic-api` `origin/staging` @ `fd2b5b73ba6802eb27713ff9c07e5830e63ebc0e`, fetched 2026-12-20.
 - "Address" means street, coordinates and notes. "Public fields" means name, city, province and country.
 - **[D1] to [D8]** mark items that depend on a decision below.
 
-## Decisions needed from the owner
+## Owner decisions D1 to D8 (2026-12-20)
 
-**Status (2026-12-20): presented to the owner one by one; none approved yet.** The contract is silent or conflicts with the code on these. No api#840 code starts before they are decided.
+These add to the contract approved on 2026-12-19. Where they differ, these win.
+
+| # | Decision |
+|---|---|
+| D1 | `completed` bookings qualify, with the same window: 24 hours after the scheduled end |
+| D2 | Event Foxers and assigned Event Coordinators keep access until 7 days after the scheduled end, while still responsible or assigned. Removal, reassignment or cancellation ends it at once. Owning the Place is separate and stays valid. Suppliers do not get the 7 days |
+| D3 | Full admins only. A grant is for one admin and one Place, needs a purpose and a reference, expires after 60 minutes, and is audited when granted and when used. No renewal, transfer or sharing. Losing the admin role ends it |
+| D4 | If a required admin address audit can't be saved, the address is refused. Other logging is unchanged |
+| D5 | No private address, coordinates or notes in PDF invitations, email bodies or permanent invitation exports. Eligible guests open it signed in |
+| D6 | Earlier Places are authorized on their own: access to the current address gives nothing on previous ones. Internal history is kept. Admin grants apply to history too |
+| D7 | Private Places only. Venue addresses behave as before |
+| D8 | Accepted invitations stay accepted, and guests never accept twice. The address needs a signed-in, linked account. Count affected guests of upcoming events before release and recommend how to tell them |
+
+Also required:
+- Access comes from a relationship to the event or Place, never from a role alone.
+- Cancellation, revocation and removal override any time window.
+- Rescheduling recalculates the windows.
+- No leak through nested objects, history, invitation responses, exports or public Place names.
+- `Cache-Control: private, no-store` stays required.
+- API, Web and Mobile releases are coordinated so current guest journeys keep working.
+- The owner approves the final response contract before app#605 or mobile#733 starts. No merge, deployment or release without the owner.
+
+## The questions behind D1 to D8 (decided above)
+
+**Status (2026-12-20): all eight decided by the owner, as recommended.** The contract is silent or conflicts with the code on these.
 
 | # | Question | Why it matters | Recommendation |
 |---|---|---|---|
@@ -45,7 +69,7 @@ Used to build and review [api#840](https://github.com/FORHU/fox-passport-republi
 ## 2. Bookings, payment and invitations (approved)
 
 - [ ] Paid, free and ₱0 bookings are treated alike; payment status is not checked separately.
-- [ ] `confirmed` and `active` qualify; `pending`, `cancelled` and `disputed` don't. `completed`: **[D1]**.
+- [ ] `confirmed`, `active` and `completed` **[D1]** qualify; `pending`, `cancelled` and `disputed` don't.
 - [ ] An invited guest needs all of: accepted, bound to the signed-in account, and a qualifying booking.
 - [ ] A signed-in account that holds the link but is not the bound guest sees public fields.
 - [ ] A matching email alone is not enough until the invitation is bound.
