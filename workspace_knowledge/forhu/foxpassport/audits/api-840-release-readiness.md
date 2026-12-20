@@ -10,23 +10,37 @@ updated_by: [rmValdez]
 
 For the owner and Ian. Covers [api#841](https://github.com/FORHU/fox-passport-republic-api/pull/841), [app#606](https://github.com/FORHU/fox-passport-republic-app/pull/606) and [mobile#737](https://github.com/FORHU/fox-passport-republic-mobile/pull/737). Decisions D1 to D8 are in the [review checklist](api-840-review-checklist.md).
 
-**Nothing here has run on a shared or release database.** The queries were tried on made-up rows in a local database. Real counts are `Pending` until the owner approves access.
+**Release database counted on 2026-12-20, read-only** (details below). Nothing has been merged, deployed, released, changed or sent.
 
-## Approvals needed
+## Owner decisions (2026-12-20)
 
-| # | Approval | Recommendation |
-|---|---|---|
-| A1 | Run the three read-only queries below on the release database | Approve, through a read-only account |
-| A2 | Delete stored package pins | Don't. It is no longer needed |
-| A3 | Contact creators of Places whose name holds the address | Decide after A1 |
-| A4 | Contact affected guests (D8) | Decide after A1 |
-| A5 | Merge, deploy and release, each on its own | After Ian's review |
+| Subject | Decision |
+|---|---|
+| Response contract | Approved, including `address` and `addressStatus` on a started event's 409 |
+| Claiming | Any active account with a verified email may claim, even if it isn't the invited email. The invitation is then bound to that account |
+| **Forwarded links** | **Still open.** See section 5. Blocks the merge |
+| Package pins | Option A: a package that leaves a private Place has no pin until its owner chooses one. No distance rule |
+| Release database | Read-only counts approved. No change, migration, rename or message |
+| Clients | Separate PRs with the same acceptance criteria, listed in all three |
+
+## Release database counts
+
+`foxpassport_dev` is the only database that a release to `main` deploys to. No production database or workflow exists yet.
+
+| Question | Count |
+|---|---|
+| Packages at a private Place with a stored pin | 0 |
+| Place names that hold their address | 0 |
+| Place names with a number, to check by hand | 1 (1 upcoming event, 0 packages) |
+| Accepted guests at a private Place without an account | 0 |
+
+So nobody needs a message and no pin needs a cleanup today. The Place's ID is not recorded here; the owner has it in a private file on their computer. **Count again just before the release.**
 
 ## 1. Package coordinates
 
 A package (`event_templates`) has its own public `lat`/`lng`. At a private Place they can mark the address.
 
-**What changed:** the API no longer deletes them. Every Prisma read returns null for a package that has a `placeId`, nested or not (`src/utils/prisma.ts`). No raw SQL in the API reads these columns. The migration only adds the `place_address_grants` table.
+**What changed:** every Prisma read returns null for a package that has a `placeId`, nested or not (`src/utils/prisma.ts`). No raw SQL in the API reads these columns. On a local copy, 808 addresses of the API were read as four kinds of viewer; an address or pin went only to people allowed to see it.
 
 **Redundant or set by hand?** The table doesn't record where a pin came from, so this can only compare it with the Place:
 - *same spot* or *near*: likely redundant, and revealing;
@@ -43,9 +57,11 @@ FROM event_templates t JOIN places p ON p.id = t."placeId"
 GROUP BY 1, 2 ORDER BY 1, 2;
 ```
 
-**One deletion remains, by design:** when an owner moves a package away from a Place, a stored pin within about 1 km of that Place is cleared. Otherwise it would become public again. A pin elsewhere is kept.
+**When a package leaves a private Place (option A):** its stored pin is cleared in the same write, wherever it pointed, and `needsNewPin` is set. The owner has to choose a public pin, sent with `confirmPin: true`. Any other pin is ignored without an error, so older app versions can't put the old one back.
 
-**If a cleanup is ever wanted (A2, not approved):**
+**Also closed:** a host whose access has ended no longer gets exact distances from a private Place to replacement suppliers. A few of them would be enough to work out where it is.
+
+**If a cleanup is ever wanted (not approved, and not needed now):**
 1. Copy `id`, `placeId`, `lat`, `lng` of the affected rows to a table in a separate schema that only the database owner can read. The copy holds private coordinates, so the API's database user gets no access.
 2. Check that the copy's row count matches, then clear the pins in one transaction.
 3. To restore, update from the copy by `id`, only where the pin is still null and `placeId` is unchanged.
@@ -55,7 +71,7 @@ GROUP BY 1, 2 ORDER BY 1, 2;
 
 A guest who accepted before the start can link a verified account until 24 hours after the scheduled end. After the start, nobody can accept, decline or change an answer. Pending, declined and revoked invitations stay closed, as do cancelled events.
 
-**Added to the approved contract:** the 409 `INVITATION_CLOSED` for a started event also carries `address` and `addressStatus` for an accepted guest of a private Place. Older clients ignore it.
+**Approved addition to the contract:** the 409 `INVITATION_CLOSED` for a started event also carries `address` and `addressStatus` for an accepted guest of a private Place. Older clients ignore it.
 
 ## 3. Existing Place names
 
@@ -120,8 +136,8 @@ No message contains the address, and each says the guest doesn't have to accept 
 
 ## 5. Independent review
 
-Ian reviews api#841. The decision matrix, contract, test results and risks are in the PR. Questions for him:
-1. Anyone signed in with a verified account who holds an unclaimed invitation link can claim it, even with another email than the invited one. This rule is from 2026-12-04. With private addresses, is holding the link still enough?
+Ian (`eyyannnn`) was asked to review api#841 on 2026-12-20. No review yet. The decision matrix, contract, test results and risks are in the PR. Questions for him:
+1. **Blocking: forwarded links.** Whoever opens an unclaimed link first, with any active verified account, can claim the invitation and see the private address. The booker isn't asked, and the invited guest is locked out until the booker removes the guest and invites them again. The 2026-12-04 design accepted this before invitations protected an address. Alternatives: match the invited email, send a one-time code to it, or have the booker approve another email. The owner confirms the final rule.
 2. Is hiding the pin in the database client enough, knowing that raw SQL bypasses it?
 3. Are 24 hours, 7 days and 60 minutes applied correctly at their edges?
 
@@ -131,26 +147,28 @@ Each step needs the owner's approval. Both apps work with today's API, so they g
 
 | Step | Action | Check before the next step |
 |---|---|---|
-| 1 | Ian reviews api#841 | No open findings |
-| 2 | Run the queries (A1), decide A3 and A4 | Counts recorded here |
+| 1 | Ian reviews api#841; the owner settles forwarded links | No open findings |
+| 2 | Test mobile#737 on a physical phone | Same result as on the emulator |
 | 3 | Merge app#606 and mobile#737 to `staging` | CI passes |
 | 4 | Release Web (app#584) | Invitations and bookings behave as before |
 | 5 | Release Android (mobile#709, **on hold**) | New version available, and enough people updated |
-| 6 | Send the approved messages | Delivery checked |
-| 7 | Merge api#841 to `staging`, then at once add `places:reveal-address` to Web's `src/shared/constants/permissions.ts` | Web CI passes |
-| 8 | Release the API (api#826). This runs the migration | Table exists; a linked guest sees the address; a link holder doesn't |
+| 6 | Run the counts again; send messages only if approved | Counts recorded here |
+| 7 | Merge api#841 to `staging` | API and Web CI pass |
+| 8 | Release the API (api#826). This runs two migrations | Table and column exist; a linked guest sees the address; a link holder doesn't |
 | 9 | Watch 503 `AUDIT_UNAVAILABLE` and 409 `INVITATION_CLOSED` for 48 hours | No rise |
+| 10 | Remove the `AHEAD_OF_API` allowance from Web's permission test | Web CI passes |
 
 - **Don't merge api#841 early.** From then on, any `staging` to `main` API release includes it.
-- **Web CI fails between the two halves of step 7**, because it compares its permissions with the API's `staging`.
-- **Older Android versions after step 8:** they say "Exact address once you say yes" even after a yes, and tickets at a private Place fall back to a map search. Those guests can use the Web link.
+- **Web CI** passes against the API's `staging` before and after step 7, through a named allowance for `places:reveal-address`.
+- **Older Android versions after step 8:** they say "Exact address once you say yes" even after a yes, and tickets at a private Place fall back to a map search. They can't link an account; those guests can use the Web link. A pin they send for a package that left a Place is ignored. The app has no forced update.
 
-**Rollback:** redeploy the previous API version. The new table can stay. Doing so shows addresses to link holders again, so fix forward if possible. The apps need no rollback.
+**Rollback:** redeploy the previous API version. The new table and column can stay; both are additive. Doing so shows addresses to link holders again, so fix forward if possible. The apps need no rollback.
 
 ## Remaining risks
 
 - Until the API is released, today's behaviour continues, including public package pins at private Places.
 - Emails and letters already sent keep the address they had.
 - Someone who was allowed to see an address can still copy it.
-- The Mobile changes were tested with mocked responses, not on a device.
+- **Mobile has not been tested on a physical phone.** None was connected. On an Android emulator against the api#841 branch these passed: all five statuses, sign-in and return, linking before and after the start, removal while open, the 24-hour limit, losing the connection, the ticket and directions. It found a bug the mocked tests missed (a started event stayed on a spinner, and a removed guest's address could linger); fixed in `c31c0ca5`.
+- If the connection drops, both apps hide an address already on screen, within about a minute.
 - One engineer wrote the API and both apps. Ian's review covers the API only.
