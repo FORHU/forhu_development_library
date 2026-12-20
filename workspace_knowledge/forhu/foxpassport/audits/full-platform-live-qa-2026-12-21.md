@@ -219,3 +219,7 @@ At the exact reviewed Web revision, authenticated Citizen UI opened service seed
 
 #### One-time standalone gear
 Authenticated Citizen UI opened Acrylic Welcome Sign (seed-asset-gf-46-decorations), recorded in isolated QA DB at PHP 4,000 one-time. Selecting Dec 27-29 yielded a two-day rental. Web labelled it PHP 4,000 per day and showed PHP 8,000 items plus PHP 200 fee = PHP 8,200. Authenticated API preview for 2026-12-27 18:00-2026-12-29 00:00 UTC returned HTTP 200: PHP 4,000 items plus PHP 200 platform fee = PHP 4,200. Web overstates the quote by PHP 4,000. No booking or payment was submitted. Screenshot: [two-day one-time gear configuration](evidence/full-platform-live-qa-2026-12-21/qa-one-time-gear-multiday-current.png).
+
+
+#### Daily gear control case
+Authenticated Citizen UI selected Dec 27-29 and quantity 2 for the PHP 8,500/day 120-Inch Foldable Projection Screen. Web displayed two days times two units = PHP 34,000, with no fee. Authenticated API preview for the same interval and quantity returned HTTP 200 with PHP 34,000 total and no fee. No booking/payment was submitted. Ordinary daily gear quantity and duration arithmetic matched the API; the one-time gear mismatch is billing-unit-specific. Screenshot: [daily gear two-day quantity configuration](evidence/full-platform-live-qa-2026-12-21/qa-daily-gear-multiday-quantity-current.png).
