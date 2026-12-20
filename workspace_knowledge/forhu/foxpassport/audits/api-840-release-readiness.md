@@ -17,8 +17,9 @@ For the owner and Ian. Covers [api#841](https://github.com/FORHU/fox-passport-re
 | Subject | Decision |
 |---|---|
 | Response contract | Approved, including `address` and `addressStatus` on a started event's 409 |
-| Claiming | Any active account with a verified email may claim, even if it isn't the invited email. The invitation is then bound to that account |
-| **Forwarded links** | **Still open.** See section 5. Blocks the merge |
+| Claiming | Any active account with a verified email, from any provider. If that email is the invited one, no approval is needed |
+| Forwarded links | Another verified email needs the booker's approval before the invitation is bound and the address shows. A link alone never gives access |
+| The flagged Place | Not renamed without separate approval |
 | Package pins | Option A: a package that leaves a private Place has no pin until its owner chooses one. No distance rule |
 | Release database | Read-only counts approved. No change, migration, rename or message |
 | Clients | Separate PRs with the same acceptance criteria, listed in all three |
@@ -72,6 +73,13 @@ GROUP BY 1, 2 ORDER BY 1, 2;
 A guest who accepted before the start can link a verified account until 24 hours after the scheduled end. After the start, nobody can accept, decline or change an answer. Pending, declined and revoked invitations stay closed, as do cancelled events.
 
 **Approved addition to the contract:** the 409 `INVITATION_CLOSED` for a started event also carries `address` and `addressStatus` for an accepted guest of a private Place. Older clients ignore it.
+
+**When another email was invited (decided 2026-12-20):** the account asks, and the booker approves or declines in their guest list.
+- A waiting request never blocks the invited guest, and the earlier yes keeps its date.
+- Cancelled events, revoked invitations and the 24-hour limit apply to asking and to approving.
+- Each decision is written to `audit_logs`; if that fails, it isn't made.
+- A decline is final for that account until the booker sends a new link.
+- The endpoints, the `accountLink` field and the error codes are in api#841.
 
 ## 3. Existing Place names
 
@@ -136,10 +144,9 @@ No message contains the address, and each says the guest doesn't have to accept 
 
 ## 5. Independent review
 
-Ian (`eyyannnn`) was asked to review api#841 on 2026-12-20. No review yet. The decision matrix, contract, test results and risks are in the PR. Questions for him:
-1. **Blocking: forwarded links.** Whoever opens an unclaimed link first, with any active verified account, can claim the invitation and see the private address. The booker isn't asked, and the invited guest is locked out until the booker removes the guest and invites them again. The 2026-12-04 design accepted this before invitations protected an address. Alternatives: match the invited email, send a one-time code to it, or have the booker approve another email. The owner confirms the final rule.
-2. Is hiding the pin in the database client enough, knowing that raw SQL bypasses it?
-3. Are 24 hours, 7 days and 60 minutes applied correctly at their edges?
+Ian (`eyyannnn`) was asked to review api#841 on 2026-12-20. No review yet. The decision matrix, contract, test results and risks are in the PR. The forwarded-link question was settled by the owner and Ian was told the same day; he is asked to review `34f46514`, starting with `invitation-claim.service.ts`. Other questions for him:
+1. Is hiding the pin in the database client enough, knowing that raw SQL bypasses it?
+2. Are 24 hours, 7 days and 60 minutes applied correctly at their edges?
 
 ## 6. Release plan
 
@@ -147,28 +154,49 @@ Each step needs the owner's approval. Both apps work with today's API, so they g
 
 | Step | Action | Check before the next step |
 |---|---|---|
-| 1 | Ian reviews api#841; the owner settles forwarded links | No open findings |
-| 2 | Test mobile#737 on a physical phone | Same result as on the emulator |
+| 1 | Ian reviews api#841 | No open findings |
+| 2 | Test mobile#737 on a physical phone (section 7) | Same result as on the emulator |
 | 3 | Merge app#606 and mobile#737 to `staging` | CI passes |
 | 4 | Release Web (app#584) | Invitations and bookings behave as before |
 | 5 | Release Android (mobile#709, **on hold**) | New version available, and enough people updated |
 | 6 | Run the counts again; send messages only if approved | Counts recorded here |
 | 7 | Merge api#841 to `staging` | API and Web CI pass |
-| 8 | Release the API (api#826). This runs two migrations | Table and column exist; a linked guest sees the address; a link holder doesn't |
+| 8 | Release the API (api#826). This runs three migrations | Both tables and the column exist; a linked guest sees the address; a link holder doesn't |
 | 9 | Watch 503 `AUDIT_UNAVAILABLE` and 409 `INVITATION_CLOSED` for 48 hours | No rise |
 | 10 | Remove the `AHEAD_OF_API` allowance from Web's permission test | Web CI passes |
 
 - **Don't merge api#841 early.** From then on, any `staging` to `main` API release includes it.
 - **Web CI** passes against the API's `staging` before and after step 7, through a named allowance for `places:reveal-address`.
-- **Older Android versions after step 8:** they say "Exact address once you say yes" even after a yes, and tickets at a private Place fall back to a map search. They can't link an account; those guests can use the Web link. A pin they send for a package that left a Place is ignored. The app has no forced update.
+- **Older Android versions after step 8:** they say "Exact address once you say yes" even after a yes, and tickets at a private Place fall back to a map search. They can't link an account or approve a request; those people can use the Web link. A pin they send for a package that left a Place is ignored. The app has no forced update.
 
-**Rollback:** redeploy the previous API version. The new table and column can stay; both are additive. Doing so shows addresses to link holders again, so fix forward if possible. The apps need no rollback.
+**Rollback:** redeploy the previous API version. The new tables and column can stay; all are additive. Doing so shows addresses to link holders again, so fix forward if possible. The apps need no rollback.
+
+## 7. Physical phone test (mobile#737)
+
+**Setup:** an Android phone with USB debugging on, connected to the development computer, and a debug build that uses the api#841 branch on a local test database. No real guests or addresses. `adb reverse tcp:6012 tcp:6012` lets the phone reach the local API.
+
+| # | Do | Expect |
+|---|---|---|
+| 1 | Open an invitation link from another app, signed out, and say yes | The app opens; the address stays hidden, with a sign-in button |
+| 2 | Sign in with the invited email and link | Back on the same invitation; the address shows |
+| 3 | Open another invitation with a different account and ask the host | "We asked the host", no address |
+| 4 | As the booker, tap the notification | That booking's guest list, with Approve and Decline |
+| 5 | Approve while the guest's screen is open | The address appears within a minute |
+| 6 | Decline another request | The guest is told; nothing to press |
+| 7 | Turn on airplane mode with the address showing, then off | It goes away within a minute, then comes back |
+| 8 | Remove the guest while the invitation is open | The address goes away within a minute |
+| 9 | Open the ticket and its directions | The address, and a map at the right place |
+| 10 | Open the ticket offline | The pass works; the location says it needs a connection |
+| 11 | Lock the phone, come back after a few minutes; use large text | Nothing stale, nothing cut off |
+| 12 | Choose a new pin for a package that left a private Place | The save goes through only with a new pin |
+
+Record the phone model, Android version, mobile commit and result of each row here.
 
 ## Remaining risks
 
 - Until the API is released, today's behaviour continues, including public package pins at private Places.
 - Emails and letters already sent keep the address they had.
 - Someone who was allowed to see an address can still copy it.
-- **Mobile has not been tested on a physical phone.** None was connected. On an Android emulator against the api#841 branch these passed: all five statuses, sign-in and return, linking before and after the start, removal while open, the 24-hour limit, losing the connection, the ticket and directions. It found a bug the mocked tests missed (a started event stayed on a spinner, and a removed guest's address could linger); fixed in `c31c0ca5`.
+- **Mobile has not been tested on a physical phone.** None was connected. On an Android emulator against the api#841 branch these passed: all five statuses, sign-in and return, linking before and after the start, removal while open, the 24-hour limit, losing the connection, the ticket and directions. It found a bug the mocked tests missed (a started event stayed on a spinner, and a removed guest's address could linger); fixed in `c31c0ca5`. The approval step was tested the same way on `aca5dbba`.
 - If the connection drops, both apps hide an address already on screen, within about a minute.
 - One engineer wrote the API and both apps. Ian's review covers the API only.
