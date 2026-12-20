@@ -267,3 +267,10 @@ In isolated runtime DB oxpassportrepublic_codex_qa, available listings were: se
 - The same account deleted the parent post through the UI (HTTP 200). A read-only query against the isolated `foxpassportrepublic_codex_qa` DB then found zero matching post and comment rows.
 - Screenshot: [Republic post and comment lifecycle](evidence/full-platform-live-qa-2026-12-21/qa-republic-comment-lifecycle.png).
 - Verdict: PASS for create/comment/delete lifecycle and cascade cleanup in this synthetic local scenario. Other feed permissions, concurrent comments, notification behavior, and moderation remain untested.
+
+### Citizen Passport read-only navigation (2026-12-21)
+
+- At Web #606 `33eb0d5dcb54d19821c00a51666b780fb82815d0`, synthetic Citizen `user@example.com` signed in via the live UI and opened `/user/passport`. The page rendered the Citizen profile, 0/2 Citizen Perks, Leaderboard, Achievements, Rewards & Wallet, Badges and Match Status; its Match Status panel showed no client requests. Browser response monitoring recorded no HTTP responses >=400 during this successful journey.
+- Screenshot: [Citizen Passport](evidence/full-platform-live-qa-2026-12-21/qa-live-citizen-passport.png).
+- Verdict: PASS for Passport landing-page navigation and visible section inventory only. Rewards, badges, achievements, leaderboard, and Match Status actions/data remain untested.
+- A separate attempt to click the visible Rewards & Wallet item did not produce a result within the browser automation timeout. It is recorded as NOT TESTED; no application defect is inferred from the harness timeout.
