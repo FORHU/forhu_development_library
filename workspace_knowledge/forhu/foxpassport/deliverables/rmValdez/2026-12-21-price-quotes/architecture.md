@@ -94,7 +94,7 @@ api#851 was found by reading the code and hasn't been reproduced live. A new gue
 - **Database:** none needed now. api#851 will need one that only adds columns, for unit price, rate and fee on item and venue bookings.
 - **Older apps:** all changes add fields. An app that doesn't send `quotedTotal` books as before. Android on the stores shouldn't be affected; test T17 confirms it.
 - **Release order:** API first, then Web. Today's API refuses `quotedTotal` and has no package preview, so the new Web can't book against it.
-- **Mobile** already uses the API's quotes for venues, gear and services. Its packages multiply the one-day price by the number of days. The total normally matches, but each line is rounded separately, so it can be off by cents. Moving it to the new preview can wait until after the Web work, in line with your priority.
+- **Mobile** already uses the API's quotes for venues, gear and services. Its packages multiply the one-day price by the number of days. The total normally matches, but each line is rounded separately, so it can be off by cents. [mobile#742](https://github.com/FORHU/fox-passport-republic-mobile/pull/742) moves packages to the new preview and sends `quotedTotal` for all four booking types. Against today's API it behaves as before.
 - **Still different on Mobile:** a one-day hourly service has no end time, so it's charged for 1 hour. Web asks for the hours and starts at 3.
 
 ## 6. Decisions for you
