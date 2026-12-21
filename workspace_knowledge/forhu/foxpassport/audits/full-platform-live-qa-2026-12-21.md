@@ -304,3 +304,48 @@ In isolated runtime DB oxpassportrepublic_codex_qa, available listings were: se
 
 - Using headless Chrome against Web #606 `33eb0d5dcb54d19821c00a51666b780fb82815d0`, synthetic Citizen `user@example.com` authentication returned HTTP 200. Passport loaded, but the subsequent browser action to open the global menu stalled before the notification center could be reached; no notification-center page, API response or screenshot was obtained.
 - Verdict: BLOCKED by this browser interaction attempt; no application defect inferred. This does not change the earlier PASS for delivery of an invitation notification. Notification-center navigation, list contents, read/unread changes and dismissal remain untested.
+
+## Machine-transfer checkpoint (2026-12-21)
+
+QA remains **in progress - partially verified**. Earlier live results below remain the evidence of completed work; this transfer check did not rerun authenticated product flows. No implementation, merge, deployment or real financial transaction was performed.
+
+### Completed tests and verified findings
+
+- Private Place/invitation visibility, claim, approval, rejection and revocation checks passed in the isolated QA setup. Invitation notification delivery and a fresh Mobile invitation deep link/acceptance were verified; the stale-link issue was traced to selecting an older QA email message, not an application defect.
+- On API #852 and Web #616 local PR snapshots, tested package/service/one-time gear quote comparisons passed (17 API quote integration tests and 10 Web quote tests as previously recorded). These snapshots were not staging verification; no booking/payment was submitted on them.
+- Live Web package booking exposed a pre-booking display of PHP 48,600 while the created unpaid booking/detail showed PHP 97,200. No payment was attempted. Live standalone service selection displayed PHP 24,400 while same-interval API preview returned PHP 8,400; no booking was submitted. The gear Dec 27-29 amount changing PHP 34,000 to PHP 51,000 was consistent with the API's three-day charge, not a newly identified defect.
+- An unpaid package booking cancellation returned 200, persisted `cancelled`, recorded a cancellation notification and restored availability. Paid refund remains untested.
+- Republic post/comment/delete passed (201/201/200) with isolated DB confirmation that both rows were removed. Read-only Citizen Passport, Rewards & Wallet, Achievements, Badges, Leaderboard and Match Status screens passed.
+- Current confirmed pricing/privacy findings and full scenario matrix remain in this audit; no new application defect was established during this transfer check.
+
+### Exact revisions used for recorded QA
+
+- API PR #841: `34f465141482d0cbd0aac30c297778423d03a35d`.
+- Web PR #606: `33eb0d5dcb54d19821c00a51666b780fb82815d0`.
+- Mobile PR #737: `0c9b714418463d75b54c7b4496992abbe4c5ed50`.
+- Pricing retest snapshots: API #852 `59497ff213bd00599962991e37f1b74c2457d148`; Web #616 `15c1bef5a8bb3c52aaf3c7120a7fcefae4c051d5`.
+- These are exact local PR revisions recorded in the evidence, not claims that they are deployed to staging. Earlier verified staging SHAs are recorded in the Dec 21 report summary.
+
+### Pending independent PR review
+
+Development Library PR #171 was independently re-reviewed remotely in this session. It is already merged to `staging`; its recorded checks passed and no actionable issue was found. No other pending independent review assignment was identified in the current resume index. Do not treat Claude's open code PRs listed in the daily summary as QA-approved or staging-verified.
+
+### Remaining untested flows
+
+Notification-center navigation/list/read/dismiss; invitation exports and restricted-address leakage; complete Mobile ticket and QR scan/check-in; full event/package fulfillment, provider acceptance/withdrawal/price review, standalone gear/service lifecycle, multi-role match/quotation, successful check-in/stamps/reviews, investor share/withdrawal/settlement, Admin document review, community permissions/moderation/realtime and concurrency/idempotency. Checkout, webhooks, paid cancellation/refunds and payout/settlement remain untested. Do not infer these from UI smoke or automated specifications.
+
+### Worktrees and isolated runtime required
+
+The recorded QA worktrees are not present on the transfer machine. On the original development PC, locate and preserve (do not overwrite or clean) these paths and exact heads:
+
+- API `active_workspace/fox-passport-republic-api/active_workspace/_wt-cdx-qa-api-841` at `34f465141482d0cbd0aac30c297778423d03a35d`.
+- Web `active_workspace/fox-passport-republic-app/active_workspace/_wt-cdx-qa-web-606` at `33eb0d5dcb54d19821c00a51666b780fb82815d0`.
+- Mobile `active_workspace/fox-passport-republic-mobile/active_workspace/_wt-cdx-qa-mobile-737` at `0c9b714418463d75b54c7b4496992abbe4c5ed50`.
+
+Prior isolated runtime record: API on localhost:6002; Web QA instance on localhost:6021; PostgreSQL on localhost:5433 using isolated DB `foxpassportrepublic_codex_qa`; Redis up; Android emulator `emulator-5554`. The API clone's default environment can point at shared Dev data: confirm each QA worktree's local environment targets only the isolated QA DB/Redis before starting. Recreate configuration from safe local templates as needed; do not copy another agent's env files, use production/shared credentials, or put any secret in this checkpoint. The screenshot/scripts evidence folder is `audits/evidence/full-platform-live-qa-2026-12-21/` on the original PC and must be preserved.
+
+Transfer-machine check: recorded QA worktrees absent; API/Web/Mobile clones are on unrelated branches (`fix/draft-no-price`, `fix/clear-location-filter`, `fix/place-delete-removes-unused`); local ports 6002/6021 were not listening; no Android device was listed. Public Dev homepage and `/api/health` returned HTTP 200, but deployed revision was not verified. No authenticated QA was attempted against Dev.
+
+### Next actionable task
+
+On the original development PC, verify the three worktree paths/heads and isolated runtime configuration, then bring up the pinned local API and Web QA services and Android emulator without touching Claude's worktrees or shared Docker data. Resume with stable notification-center navigation, then test invitation export authorization with separate synthetic authorized/unauthorized accounts. Continue Mobile ticket/QR and remaining safe cross-role journeys; update each result here. Keep the task in progress until coverage and blockers are resolved.
