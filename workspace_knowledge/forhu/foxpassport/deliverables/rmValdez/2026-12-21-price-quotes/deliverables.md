@@ -14,15 +14,19 @@ Design and decisions: [architecture.md](architecture.md).
 |---|---|---|---|---|
 | [api#852](https://github.com/FORHU/fox-passport-republic-api/pull/852) | api#850 | `59497ff2` | Nothing | PR open. CI: passed |
 | [app#616](https://github.com/FORHU/fox-passport-republic-app/pull/616) | app#615 | `15c1bef5` | api PR above | PR open. CI: passed |
+| [api#861](https://github.com/FORHU/fox-passport-republic-api/pull/861) | api#856 (B9) | `d3b83520` | Built on api#852; merge after it | PR open. CI: running |
+| [app#622](https://github.com/FORHU/fox-passport-republic-app/pull/622) | app#620 (B4) | `99132ffe` | Nothing | PR open. CI: passed |
+| [app#623](https://github.com/FORHU/fox-passport-republic-app/pull/623) | app#621 (B6, B3 until sessions exist) | `3fb78292` | Built on app#616; merge after it | PR open. CI: passed |
+| [mobile#742](https://github.com/FORHU/fox-passport-republic-mobile/pull/742) | mobile#741 | `b5a79d5a` | Works alone; new behaviour needs api#852 released | PR open. CI: passed |
 
 Nothing is merged, deployed or released. Both wait for Ian's review and Codex's QA.
 
 ## Phases
 
 1. **Correct what Web shows (done, in review).** Both PRs above: quotes for every booking type, no sums in the pages, correct units, the new price shown if it changed, a retry if a quote fails, and gear rates kept when editing.
-2. **Mobile on the package quote (later).** Replace the one-day price × days, and send `quotedTotal`. Older versions keep working.
-3. **Changing a booking (needs B5).** [api#851](https://github.com/FORHU/fox-passport-republic-api/issues/851), with a migration that only adds columns.
-4. **New billing rules (need the other decisions).** Package billing, separate days, hourly gear, flat rate.
+2. **Mobile on the package quote (done, in review).** mobile#742.
+3. **Owner decisions of 2026-12-21, P1 (in progress).** Done and in review: B9 required items (api#856), B4 no "Other" (app#620), B6 hourly gear times and the B3 interim rule (app#621). Next: B5, changing a booking ([api#851](https://github.com/FORHU/fox-passport-republic-api/issues/851)), with a migration that only adds columns.
+4. **Later approved work.** B3 sessions (api#857), B1 package per day or per event (api#858), B7 flat-rate gear (api#859), B8 added items by their own rate (api#860), then Web and Mobile for each. Mobile parity for B6 and B3 after Web.
 
 ## Tests run
 

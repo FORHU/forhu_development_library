@@ -99,7 +99,7 @@ api#851 was found by reading the code and hasn't been reproduced live. A new gue
 
 ## 6. Decisions for you
 
-Nothing below is built. Each has a recommendation, so you can answer "approve all" or name the exceptions.
+**Decided by the owner on 2026-12-21.** The answers and their issues are in [6a](#6a-owner-decisions-2026-12-21). The table below is the question as it was asked.
 
 | # | Question | Today | Recommendation |
 |---|---|---|---|
@@ -114,3 +114,26 @@ Nothing below is built. Each has a recommendation, so you can answer "approve al
 | B9 | Leaving out a required item | The API lets an app leave out any item; the apps only offer optional ones | The API refuses it |
 
 **The ones that matter most:** B3, B5 and B8 change what people pay. B4 and B9 are small and safe to approve now.
+
+## 6a. Owner decisions, 2026-12-21
+
+The owner's direction: the API is the only source of prices for Web, Mobile, booking, quotation, payment, invoice, cancellation, refund, payout and revenue sharing. Apps never work out a payable amount themselves.
+
+| # | Decision | Issue | State |
+|---|---|---|---|
+| B1 | **Approved.** Packages can be priced per day or per event. Existing packages keep today's behaviour (per day) | [api#858](https://github.com/FORHU/fox-passport-republic-api/issues/858) | Planned |
+| B2 | **Revised.** A one-time service covers the agreed booking scope, which can span several days (event coordination, for example). Not limited to one calendar day | Part of [api#857](https://github.com/FORHU/fox-passport-republic-api/issues/857) | Web already allows days in a row for one-time services (app#621) |
+| B3 | **Approved with changes.** Several sessions in one service booking; charge the reserved sessions, not the gaps. Until then, prevent ambiguous selections. Days in a row alone don't solve the overnight charge | [api#857](https://github.com/FORHU/fox-passport-republic-api/issues/857); interim [app#621](https://github.com/FORHU/fox-passport-republic-app/issues/621) | Interim in review: an hourly service is one day; other rates need days in a row |
+| B4 | **Approved.** Remove unsupported billing options from the Studio | [app#620](https://github.com/FORHU/fox-passport-republic-app/issues/620) | In review: [app#622](https://github.com/FORHU/fox-passport-republic-app/pull/622) |
+| B5 | **Approved.** Keep the accepted unit prices, quantities, discounts and fee rules. Additional purchases are quoted separately at today's price and accepted explicitly. Never reprice the whole booking. Rules for reductions, replacements, rescheduling, discounts, refunds and payment differences must be defined before those cases are built | [api#851](https://github.com/FORHU/fox-passport-republic-api/issues/851) (rule posted there) | Next. The open sub-rules wait for the owner |
+| B6 | **Approved.** Hourly gear needs a start and an end time | [app#621](https://github.com/FORHU/fox-passport-republic-app/issues/621) | In review on Web. The API already charges the hours between start and end. Mobile after Web |
+| B7 | **Revised.** Tell one-time per-unit prices apart from flat rates. Don't make existing one-time gear independent of quantity; keep suppliers' prices unless an approved conversion is made | [api#859](https://github.com/FORHU/fox-passport-republic-api/issues/859) | Planned |
+| B8 | **Revised.** Added items follow their own billing method, quantity and reserved time. Don't multiply every added item by the package's days | [api#860](https://github.com/FORHU/fox-passport-republic-api/issues/860) | Planned. Today's behaviour to be confirmed in code first |
+| B9 | **Approved.** The API enforces required package items. Venue lines stay a choice between venues; leaving out all of them was already refused | [api#856](https://github.com/FORHU/fox-passport-republic-api/issues/856) | In review: [api#861](https://github.com/FORHU/fox-passport-republic-api/pull/861) |
+
+**Priority set by the owner.** P0: Web gear and service booking, shown vs charged price, gear editing keeping its rate. All three are in api#852 and app#616. P1: B9, B4, B5 and booking changes, hourly gear and service times, then the rest. Web first, with the API it needs; Mobile follows unless compatibility or financial integrity needs it sooner.
+
+**Also asked for, not started:**
+- Check the complete quote (a fingerprint of every line), not only its total, when booking. Follow-up design.
+- Review changes to investor percentages separately. Existing revenue-sharing agreements are never changed silently. Today the percentage is read at payout time ([section 4](#4-what-happens-to-an-accepted-price)).
+- Codex: reproduce QA-001, QA-002, api#851 and the gear and service booking failures; test every billing method for package, venue, gear, service and match quotation, live, through payment, invoice, cancellation, refund, payout and investor share. Payment and refund need a working Stripe sandbox key.
