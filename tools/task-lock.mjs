@@ -93,6 +93,21 @@ export function readLock(lockPath) {
   return JSON.parse(raw);
 }
 
+/**
+ * Atomic exclusive create. On Windows a file another process is deleting reports EPERM, EACCES or
+ * EBUSY for a moment instead of EEXIST; retry briefly, then surface a real permission error.
+ */
+function createExclusive(target, record) {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return fs.writeFileSync(target, JSON.stringify(record, null, 2) + "\n", { flag: "wx", encoding: "utf8" });
+    } catch (err) {
+      if (process.platform !== "win32" || attempt === 20 || !["EPERM", "EACCES", "EBUSY"].includes(err.code)) throw err;
+      Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 10);
+    }
+  }
+}
+
 export function claimLock({
   taskId,
   agent,
@@ -100,6 +115,8 @@ export function claimLock({
   worktree,
   githubSynced = false,
   note = "",
+  scope = null,
+  owner = null,
   lockDir,
 }) {
   if (!agent || !branch || !worktree) {
@@ -127,14 +144,13 @@ export function claimLock({
     acquiredAt: new Date().toISOString(),
     status: "active",
     githubSynced: Boolean(githubSynced),
+    ...(owner ? { owner } : {}),
+    ...(scope ? { scope } : {}),
     ...(note ? { note } : {}),
   };
 
   try {
-    fs.writeFileSync(target, JSON.stringify(record, null, 2) + "\n", {
-      flag: "wx",
-      encoding: "utf8",
-    });
+    createExclusive(target, record);
     return { ok: true, status: "ACQUIRED", lockPath: target, record };
   } catch (err) {
     if (err && err.code === "EEXIST") {
@@ -182,6 +198,7 @@ export function handoffLock({
   branch,
   worktree,
   note = "",
+  scope = null,
   lockDir,
 }) {
   if (!fromAgent || !toAgent || !authorizedBy || !branch || !worktree) {
@@ -203,6 +220,15 @@ export function handoffLock({
       message: `Expected holder "${fromAgent}", found "${existing.agent}".`,
     };
   }
+  if (existing.owner && existing.owner !== authorizedBy) {
+    return {
+      ok: false,
+      status: "NOT_AUTHORIZED",
+      lockPath: target,
+      existing,
+      message: `Only the task owner "${existing.owner}" can authorize this handoff, not "${authorizedBy}".`,
+    };
+  }
   const [repo] = taskId.split("#");
   const updated = {
     taskId,
@@ -218,6 +244,8 @@ export function handoffLock({
       at: new Date().toISOString(),
       previousAcquiredAt: existing.acquiredAt,
     },
+    ...(existing.owner ? { owner: existing.owner } : {}),
+    ...(scope ? { scope } : existing.scope ? { scope: existing.scope } : {}),
     ...(note ? { note } : {}),
   };
   const tmp = `${target}.${process.pid}.tmp`;
@@ -295,11 +323,12 @@ export function claimLibraryLock({ agent, op, ttlMinutes, lockDir }) {
     host: os.hostname(),
   };
   try {
-    fs.writeFileSync(target, JSON.stringify(record, null, 2) + "\n", { flag: "wx", encoding: "utf8" });
+    createExclusive(target, record);
     return { ok: true, status: "ACQUIRED", lockPath: target, record };
   } catch (err) {
     if (err && err.code === "EEXIST") {
-      const existing = safeRead(target);
+      // null: the holder released it between our claim and this read.
+      const existing = safeRead(target) ?? { status: "in-flight-write" };
       const stale = isStale(existing);
       return {
         ok: false,
@@ -596,6 +625,8 @@ function main() {
       worktree: args.worktree,
       githubSynced: args["github-synced"] === "true" || args["github-synced"] === true,
       note: args.note || "",
+      scope: args["scope-repo"] ? { repo: args["scope-repo"], paths: [].concat(args["scope-path"] || []).map(String) } : null,
+      owner: args.owner || null,
       lockDir,
     });
     console.log(JSON.stringify(res, null, 2));
@@ -617,6 +648,7 @@ function main() {
       branch: args.branch,
       worktree: args.worktree,
       note: args.note || "",
+      scope: args["scope-repo"] ? { repo: args["scope-repo"], paths: [].concat(args["scope-path"] || []).map(String) } : null,
       lockDir,
     });
     console.log(JSON.stringify(res, null, 2));
@@ -630,13 +662,27 @@ function main() {
     process.exit(existing ? 0 : 1);
   }
 
+  if (cmd === "init") {
+    // Creating the directory is what makes "no locks" a known fact on a new machine.
+    fs.mkdirSync(lockDir, { recursive: true });
+    print({ ok: true, status: "READY", lockDir }, 1);
+  }
+
   if (cmd === "list") {
-    console.log(JSON.stringify({ lockDir, locks: listLocks(lockDir) }, null, 2));
+    let locks;
+    try {
+      fs.readdirSync(lockDir);
+      locks = listLocks(lockDir);
+    } catch (err) {
+      const hint = err.code === "ENOENT" ? "If no agent has used this library yet, run: node tools/task-lock.mjs init" : "Fix access to the lock directory.";
+      print({ ok: false, status: "INVENTORY_UNKNOWN", known: false, lockDir, locks: null, message: `Lock inventory unavailable (${err.code}); this does not mean there are no locks. ${hint}` }, 8);
+    }
+    console.log(JSON.stringify({ lockDir, known: true, locks }, null, 2));
     process.exit(0);
   }
 
   console.error(
-    "Usage: node tools/task-lock.mjs <claim|release|handoff|inspect|list> [--library] [options]\n" +
+    "Usage: node tools/task-lock.mjs <init|claim|release|handoff|inspect|list> [--library] [options]\n" +
       "       node tools/task-lock.mjs assert --library --agent <agent>\n" +
       "       node tools/task-lock.mjs run --library --agent <agent> --op <what> [--allow <path>...] -- <command> [args...]\n" +
       "       node tools/task-lock.mjs guard-clean --allow <path> [--allow <path>...]\n" +

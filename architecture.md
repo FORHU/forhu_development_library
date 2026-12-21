@@ -794,8 +794,7 @@ rather than assuming this library's instructions apply.
 Most token use comes from conversation length, not from the library: every message re-sends
 the whole session. These habits keep it low:
 
-- **One task per session.** Say "checkpoint" when stopping, start a new session (`/clear` in
-  Claude Code), then say "continue". The resume point carries the context forward.
+- **Continuous agent-aware resume.** Use `/resume` to schedule eligible work by the runtime agent’s project-configured responsibilities, task assignment, dependencies, priority and verified local availability. Checkpoints restore context but do not override locks or task ownership. Continue independent work across PR handoffs and blockers.
 - **Name the project and task up front**, so the agent goes straight to the right documents.
 - **Ask targeted questions** ("check that X matches Y") rather than whole-library audits.
 - **Paste only what should be applied.** Long pasted text is re-sent with every later message.
@@ -1155,21 +1154,32 @@ The architecture enforces a strict division of responsibility across development
 
 ### 15.4 Resuming
 
-The canonical procedure is the [resume skill](.claude/skills/resume/SKILL.md) (`/resume`); in
-summary: fetch the library, switch to the developer's `docs/<developer>-<project>-workspace`
-branch, pull it, and merge `origin/staging` into it (resume points from an unmerged checkpoint
-exist only there); read only the Status and resume point of the developer's own open tasks in
-`tasks/<github-username>/`, plus tasks directly in `tasks/` (shared, or written before per-developer
-folders) that they own (teammates' are listed by title and owner, not loaded); check each
-clone's branch against the resume point, offering to clone or check out only with the user's
-authorization; then continue from the next step. `/sync-workspace` is the sync step on its own.
+The canonical procedure is the [resume skill](.claude/skills/resume/SKILL.md) (`/resume`). It fetches the library, switches to the developer's `docs/<developer>-<project>-workspace` branch, merges `origin/staging` into it, and halts on library updates the developer has not acknowledged. In a project without an `agent-responsibilities.json`, it then reads the resume points of the developer's own open tasks, checks each clone, and continues from the next step.
 
+Projects opt in to agent scheduling by adding that file. There, the skill identifies runtime agent separately from the human developer, restores the agent checkpoint, discovers local repositories/worktrees, classifies mode, ranks eligible tasks by assignment, responsibility, priority and dependencies, then executes and schedules again. A daily report is a context link, not task-selection authority. Offline work uses verified local revisions and local recovery checkpoints; it makes no remote-current claim.
 ### 15.5 Scope
 
 The library and each clone are separate repositories with independent histories. Therefore:
 - A bare checkpoint authorizes strictly the standard library workflow (section 15.1); it does not authorize code repository Git operations, except for a task verified `done` (section 15).
 - Otherwise, code repository commits and pushes require the user request to explicitly name those repositories (e.g. "checkpoint and commit API and mobile", or `commit project`).
 - A narrower request overrides the default library workflow to cover only the operations and repositories named. When the scope is ambiguous, the agent stops and asks before proceeding. Within a code repository, that repository's own workflow rules also apply.
+
+### 15.6 Agent-aware execution
+
+Project-specific agent responsibility and path ownership live in agent-responsibilities.json, based on templates/agent-responsibilities-template.json. Core rules define no project role. Task records may declare assigned_agent, priority and dependencies; the human owner remains accountable. Agent roles and priorities are configured per project.
+
+Modes are NORMAL (verified remote and local state), OFFLINE (verified isolated local work), READ_ONLY (ownership/isolation uncertain; inspect only), and BLOCKED (no safe candidate). Remote probes have bounded retries; blocker fingerprints and no-progress counts prevent loops. Discovery reads actual Git roots and worktrees and never recreates or resets them. Unreadable locks block overlapping or unknown scope; a proven independent scope may continue. Task locks and session leases are distinct. Session leases prevent concurrent sessions with one agent identity.
+
+Each agent has a versioned checkpoint under the project resume directory and a local recovery copy under .agents/resume/local/. Checkpoints include active/last-completed/next tasks, workspace and SHA evidence, PR/review/QA handoffs, blockers, sync state and execution mode. Implementation-to-QA and QA-to-implementation handoffs update assignment and use owner-authorized task-lock handoff. A PR, checkpoint or blocked task does not end continuous scheduling.
+
+| File | Responsibility |
+|---|---|
+| tools/resume-workflow.mjs | Command line |
+| tools/resume-scheduler.mjs | Scheduling passes and the continuous loop |
+| tools/resume-agent-executor.mjs | Hands one task to the Claude Code or Codex CLI |
+| tools/resume-engine.mjs | Modes and capabilities, authorization, selection, discovery, leases |
+| tools/resume-scope.mjs | Repository identity and canonical lock scopes |
+| tools/resume-checkpoint.mjs | Versioned checkpoints and reconciliation |
 
 ## 16. Security and confidentiality
 
