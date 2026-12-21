@@ -41,7 +41,7 @@ owner: eyyannnn
   2. Fix whatever that check finds on `feat/home-category-reels`, then cherry-pick to `local/preview-auth`.
   3. Merge API #872, then mobile #750 (after API #864, #866 and mobile #747).
 - **Working branches:**
-  - library: `docs/eyyannnn-foxpassport-workspace`
+  - library: `docs/eyyannnn-foxpassport-workspace` (checkpoint 2026-12-21: PR https://github.com/FORHU/forhu_development_library/pull/217, merged into staging)
   - `fox-passport-republic-api`: `feat/feed-provider-categories` (worktree `scratchpad/api-feedcats`), PR https://github.com/FORHU/fox-passport-republic-api/pull/872. The superseded `feat/reel-package-categories` (PR #869) is closed; the branch is kept.
   - `fox-passport-republic-mobile`: `feat/home-category-reels` (worktree `scratchpad/mobile-reelcats`), PR https://github.com/FORHU/fox-passport-republic-mobile/pull/750
 - **PR mode:** `auto` (visibility: `ready`)
