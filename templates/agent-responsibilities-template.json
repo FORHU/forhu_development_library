@@ -1,0 +1,30 @@
+{
+  "project": "<group>/<project>",
+  "version": 1,
+  "base_branch": "staging",
+  "validation": {
+    "<repo-name>": [["<command>", "<argument>"]]
+  },
+  "agents": {
+    "<agent-name-1>": {
+      "responsibilities": ["<responsibility-id>"],
+      "executor": { "command": ["<executable>", "<argument>"], "timeout_ms": 3600000 },
+      "allowed_paths": [],
+      "excluded_paths": [],
+      "priority_overrides": {}
+    },
+    "<agent-name-2>": {
+      "responsibilities": ["<responsibility-id>"],
+      "allowed_paths": [],
+      "excluded_paths": [],
+      "priority_overrides": {}
+    }
+  },
+  "responsibilities": {
+    "<responsibility-id>": "<plain-language responsibility and ownership boundary>"
+  },
+  "handoffs": {
+    "implementation_to_qa": { "required_artifacts": ["PR URL", "head SHA", "CI results", "test evidence"] },
+    "qa_to_implementation": { "required_artifacts": ["finding", "severity", "reproduction", "evidence"] }
+  }
+}
