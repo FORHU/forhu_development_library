@@ -3,7 +3,7 @@ title: FoxPassport full-platform independent live QA
 status: in progress
 updated: 2026-12-21
 created_by: rmValdez
-updated_by: []
+updated_by: [rmValdez]
 owner: rmValdez
 agent: Codex (independent QA only; Claude owns implementation)
 ---
@@ -14,13 +14,13 @@ agent: Codex (independent QA only; Claude owns implementation)
 
 - **State:** in progress; combined verdict PENDING â€” PARTIALLY VERIFIED.
 - **Done so far:** Exact revisions and isolated synthetic runtime established; Private Place and invitation privacy/claim/revocation journeys; package, service and gear pricing discrepancies reproduced and quote fixes retested on local open PR snapshots; unpaid cancellation and availability restoration; Republic post/comment/delete; Citizen Passport, wallet, achievements, badges, leaderboard and Match Status read-only views. (rmValdez, 2026-12-21; Codex execution)
-- **Next steps:** 1. Retry notification-center navigation with a stable visible control. 2. Inspect invitation export/download routes for private-address leakage using separate authorized and unauthorized accounts. 3. Continue Mobile invitation, ticket and QR/check-in journeys on the existing emulator. 4. Continue remaining safe booking, provider, investor, administration and community flows. 5. Revisit Stripe, Mapbox and document-storage blockers only with authorized isolated configuration. 6. Consolidate the coverage matrix, findings and final verdict; keep the task open until executable scenarios are covered and blockers recorded.
-- **Working branches:** library docs/rmValdez-foxpassport-workspace, current checkpoint branch, no PR. API QA worktree active_workspace/fox-passport-republic-api/active_workspace/_wt-cdx-qa-api-841 at 34f465141482d0cbd0aac30c297778423d03a35d, detached; untracked QA artifacts and no tracked implementation changes. Web QA worktree active_workspace/fox-passport-republic-app/active_workspace/_wt-cdx-qa-web-606 at 33eb0d5dcb54d19821c00a51666b780fb82815d0, detached; untracked QA artifacts and no tracked implementation changes. Mobile QA worktree active_workspace/fox-passport-republic-mobile/active_workspace/_wt-cdx-qa-mobile-737 at 0c9b714418463d75b54c7b4496992abbe4c5ed50, detached; untracked QA artifacts and no tracked implementation changes. Preserve all QA artifacts.
+- **Next steps:** 1. On the original development PC, restore/check the three pinned QA worktrees and isolated runtime listed in the machine-transfer section of the audit. 2. Retry notification-center navigation with a stable visible browser control. 3. Inspect invitation export/download routes for private-address leakage with separate authorized and unauthorized accounts. 4. Continue Mobile invitation, ticket and QR/check-in journeys. 5. Continue safe cross-role booking/provider/investor/admin/community flows, preserving blockers. 6. Update the coverage matrix; keep QA in progress.
+- **Working branches:** Library `docs/rmValdez-foxpassport-workspace`, HEAD `c472010`, one commit ahead of origin after sync; no QA PR. On this transfer machine, the recorded API/Web/Mobile QA worktrees are absent; repository clones are on unrelated branches `fix/draft-no-price` (`089cff1`), `fix/clear-location-filter` (`dbf4d1f`), and `fix/place-delete-removes-unused` (`859adf7`). Preserve and do not repurpose those clones. Exact QA worktree paths and SHAs are in the audit machine-transfer checkpoint.
 - **PR mode:** manual; independent QA only, no Codex code PR.
 - **Issues:** none linked; owner-directed cross-platform QA assignment.
-- **Blockers and open questions:** unusable Stripe sandbox and missing Web publishable key/Stripe CLI block payment, webhook and paid-refund tests. Missing Mapbox token blocks Place creation and complete match flow. Missing S3 configuration blocks confidential-document workflow. Notification-center navigation stalled in headless browser; no application defect established. Several full booking and financial journeys remain incomplete.
+- **Blockers and open questions:** On this machine, local QA Web/API ports 6021/6002 are not listening and `adb` has no connected device; the Dev homepage and `/api/health` responded 200 but their deployed revision is unverified and they are not a substitute for isolated authenticated QA. Stripe test configuration blocks payment, webhook and paid-refund tests. Mapbox blocks Place creation/full match flow. Isolated object storage blocks confidential-document tests. Notification-center navigation stalled in the recorded headless browser; no application defect established. Several full booking/financial journeys remain incomplete.
 - **Protocol note:** One git pull --ff-only was run outside the Library lock during the previous resume. It reported already up to date and did not change branch content; this was a process error. Later Library writes used the fail-closed lock. Do not repeat an unlocked sync.
-- **Last verified:** 2026-12-21.
+- **Last verified:** 2026-12-21 (existing live QA evidence); machine-transfer environment checks 2026-12-21.
 
 ## Objective
 
