@@ -8,6 +8,8 @@ updated_by: []
 
 # Agent-aware resume workflow migration guide
 
+> **Do not turn on agent scheduling yet.** Do not add an `agent-responsibilities.json` to any project for now. The shared checkpoints it writes (`resume/<agent>.json`) record full local folder paths, which usually include your computer username. Committing one publishes those paths to everyone who can read the library, and to anyone at all if the library is public. Wait until shared checkpoints no longer contain local paths and this warning is removed. `/resume` works normally without that file.
+
 ## Migration order
 
 1. Implement and review the generic scheduler, session lease, lock behavior, checkpoint schema and skills in the maintainer's `development_library`.
