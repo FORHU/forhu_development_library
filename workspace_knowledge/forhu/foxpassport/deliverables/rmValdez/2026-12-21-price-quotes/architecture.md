@@ -85,13 +85,13 @@ Always true: `subtotalAmount - discountAmount + platformFeeAmount = totalAmount`
 | Cancellation and refund | Share of what was paid, with the policy saved at booking | Yes |
 | Provider payout | Stored line price, or stored total less the fee | Yes |
 | Investor share | A percentage of that payout, for shares the owner accepted | Price yes. The percentage is read when paying out, not saved with the booking |
-| **Changing a venue, gear or service booking** | **Today's listing price, for the whole booking** | **No: [api#851](https://github.com/FORHU/fox-passport-republic-api/issues/851)** |
+| **Changing a venue, gear or service booking** | On `staging`: today's listing price, for the whole booking. In review: the accepted price for what stays, today's price for what is added | **In [api#867](https://github.com/FORHU/fox-passport-republic-api/pull/867) (section 7)** |
 
-api#851 was found by reading the code and hasn't been reproduced live. A new guest count on a service could already cost the Citizen more if the Foxer had raised the price. The discount is dropped too.
+The old behaviour was found by reading the code: any change could cost the Citizen more if the Foxer had raised the price, and the discount was dropped.
 
 ## 5. Compatibility and migration
 
-- **Database:** none needed now. api#851 will need one that only adds columns, for unit price, rate and fee on item and venue bookings.
+- **Database:** none for quotes. [api#867](https://github.com/FORHU/fox-passport-republic-api/pull/867) adds one table (`booking_price_lines`), two enums and two nullable columns; it changes no existing row.
 - **Older apps:** all changes add fields. An app that doesn't send `quotedTotal` books as before. Android on the stores shouldn't be affected; test T17 confirms it.
 - **Release order:** API first, then Web. Today's API refuses `quotedTotal` and has no package preview, so the new Web can't book against it.
 - **Mobile** already uses the API's quotes for venues, gear and services. Its packages multiply the one-day price by the number of days. The total normally matches, but each line is rounded separately, so it can be off by cents. [mobile#742](https://github.com/FORHU/fox-passport-republic-mobile/pull/742) moves packages to the new preview and sends `quotedTotal` for all four booking types. Against today's API it behaves as before.
@@ -125,7 +125,7 @@ The owner's direction: the API is the only source of prices for Web, Mobile, boo
 | B2 | **Revised.** A one-time service covers the agreed booking scope, which can span several days (event coordination, for example). Not limited to one calendar day | Part of [api#857](https://github.com/FORHU/fox-passport-republic-api/issues/857) | Web already allows days in a row for one-time services (app#621) |
 | B3 | **Approved with changes.** Several sessions in one service booking; charge the reserved sessions, not the gaps. Until then, prevent ambiguous selections. Days in a row alone don't solve the overnight charge | [api#857](https://github.com/FORHU/fox-passport-republic-api/issues/857); interim [app#621](https://github.com/FORHU/fox-passport-republic-app/issues/621) | Interim in review: an hourly service is one day; other rates need days in a row |
 | B4 | **Approved.** Remove unsupported billing options from the Studio | [app#620](https://github.com/FORHU/fox-passport-republic-app/issues/620) | In review: [app#622](https://github.com/FORHU/fox-passport-republic-app/pull/622) |
-| B5 | **Approved.** Keep the accepted unit prices, quantities, discounts and fee rules. Additional purchases are quoted separately at today's price and accepted explicitly. Never reprice the whole booking. Rules for reductions, replacements, rescheduling, discounts, refunds and payment differences must be defined before those cases are built | [api#851](https://github.com/FORHU/fox-passport-republic-api/issues/851) (rule posted there) | Next. The open sub-rules wait for the owner |
+| B5 | **Approved.** Keep the accepted unit prices, quantities, discounts and fee rules. Additional purchases are quoted separately at today's price and accepted explicitly. Never reprice the whole booking. Rules for reductions, replacements, rescheduling, discounts, refunds and payment differences must be defined before those cases are built | [api#851](https://github.com/FORHU/fox-passport-republic-api/issues/851), [app#624](https://github.com/FORHU/fox-passport-republic-app/issues/624), [mobile#746](https://github.com/FORHU/fox-passport-republic-mobile/issues/746) | In review: [api#867](https://github.com/FORHU/fox-passport-republic-api/pull/867), [app#625](https://github.com/FORHU/fox-passport-republic-app/pull/625), [mobile#749](https://github.com/FORHU/fox-passport-republic-mobile/pull/749). Rules in section 7 |
 | B6 | **Approved.** Hourly gear needs a start and an end time | [app#621](https://github.com/FORHU/fox-passport-republic-app/issues/621) | In review on Web. The API already charges the hours between start and end. Mobile after Web |
 | B7 | **Revised.** Tell one-time per-unit prices apart from flat rates. Don't make existing one-time gear independent of quantity; keep suppliers' prices unless an approved conversion is made | [api#859](https://github.com/FORHU/fox-passport-republic-api/issues/859) | Planned |
 | B8 | **Revised.** Added items follow their own billing method, quantity and reserved time. Don't multiply every added item by the package's days | [api#860](https://github.com/FORHU/fox-passport-republic-api/issues/860) | Planned. Today's behaviour to be confirmed in code first |
@@ -137,3 +137,30 @@ The owner's direction: the API is the only source of prices for Web, Mobile, boo
 - Check the complete quote (a fingerprint of every line), not only its total, when booking. Follow-up design.
 - Review changes to investor percentages separately. Existing revenue-sharing agreements are never changed silently. Today the percentage is read at payout time ([section 4](#4-what-happens-to-an-accepted-price)).
 - Codex: reproduce QA-001, QA-002, api#851 and the gear and service booking failures; test every billing method for package, venue, gear, service and match quotation, live, through payment, invoice, cancellation, refund, payout and investor share. Payment and refund need a working Stripe sandbox key.
+
+## 7. Changing a booking (B5, api#851)
+
+**Owner's rules (2026-12-21).** An accepted purchase is never priced again. Only newly bought days, hours, units or guests are charged, at today's price and percentage fee. The fixed fee isn't charged twice in one booking. The original voucher and automatic discounts stay on the original purchase; additions get none in this phase. A reduction is refunded from the accepted purchase's own terms and the cancellation policy that applies.
+
+**Design.** Each purchase is a row in `booking_price_lines` (`original`, `addition`, `reduction`), only ever added. The booking's amounts are the sum of its rows, so payouts and refunds read recorded fees, not a fixed 5%. The quote is stored with the request, and approval, payment and the change all use it. The code's own record is API ADR 0003.
+
+| Booking | Applies here? |
+|---|---|
+| Venue booked directly | Yes, with extra guests |
+| Gear | Yes: dates and quantity |
+| Service | Yes: dates. Guests never change its price |
+| Package, public event, match | No. They already keep an agreed price per Supplier line (ADR 0010) and change through their own flow |
+
+**Approved by the owner on 2026-12-21, with conditions:**
+1. A reduction comes off the latest purchase first. Each reduction names the purchase it comes off, so every purchase shows what is left, refunded and kept.
+2. The fixed fee isn't refunded when only part of a booking is removed. A full cancellation follows its own policies.
+3. Moving the same length, quantity and scope to other dates is free, even if the listing's price has changed. It needs free dates, the provider's approval and 48 hours' notice before both starts (the rule package events already have). Anything added is charged.
+4. The refund percentage is the one that applies when the change is asked for. It is stored with the request, and a late approval doesn't move it.
+5. An approved change must be paid within 48 hours, or before the booking starts if that is sooner. If it isn't, the change ends and the booking stays as it is.
+6. Making a booking smaller and then cancelling never refunds more than cancelling it outright. Earlier refunds and each purchase's own terms are counted.
+
+**Refunds that recover by themselves.** A change or a cancellation and the refund it owes are saved in one transaction, so the two can't collide. The refund is then sent to Stripe, and sent again every 5 minutes until Stripe answers, without ever paying twice. An admin only sees one that Stripe will never make.
+
+**Older bookings.** Only their totals were recorded. The unit price worked out to price a change is marked as an estimate and never shown as history.
+
+**Not covered here:** price differences on package changes, which the payment webhook doesn't settle ([api#873](https://github.com/FORHU/fox-passport-republic-api/issues/873)); past changes charged or paid out wrongly, which [api#874](https://github.com/FORHU/fox-passport-republic-api/pull/874) lists without changing anything.

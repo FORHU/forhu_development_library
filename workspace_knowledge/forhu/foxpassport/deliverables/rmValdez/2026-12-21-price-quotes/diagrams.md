@@ -40,6 +40,7 @@ flowchart LR
   B --> F[Foxer payout]
   F --> I[Investor share]
   L[Foxer changes the listing price] --> N[New quotes only]
-  L -.->|api#851, needs a decision| C[Changing a booking]
-  C -.-> B
+  B --> C[Changing a booking]
+  C -->|What stays| B
+  N -->|Only what is added| C
 ```

@@ -4,7 +4,23 @@ status: active     # active until State is done, then archived
 updated: YYYY-MM-DD
 created_by: <github-username>   # who created this task record
 updated_by: []                  # everyone who changed it after it was created; add yourself, never remove anyone
-owner: <github-username>        # who is working on it now; change it when someone takes over
+owner: <github-username>        # accountable human developer; not the agent identity
+assigned_agent: <agent-name>  # optional agent assignment; update only on explicit handoff
+priority: 0                    # project-configured scale; higher values rank earlier
+dependencies: []              # task IDs that must be done first
+# Optional, read by the resume scheduler (delete what you do not use):
+# responsibilities: [<id>]      # from the project's agent-responsibilities.json
+# repo: <owner>/<repo>          # must match the clone's origin; "library" when omitted
+# paths: [src/feature]          # files this task may touch; the whole repository when omitted
+# worktree: <path>
+# branch: <branch>
+# verified_sha: <commit>
+# pr_mode: auto                 # auto | manual | none (none: review or QA work without commits)
+# handoff_to: <agent-name>      # next agent once this one's work is validated
+# handoff_responsibility: <id>
+# delegated_agent: <agent-name> # or delegated_developer: <github-username>
+# delegation_authorized_by: <owner>
+# delegation_expires: YYYY-MM-DD
 ---
 
 # <Task title>
@@ -21,6 +37,9 @@ meaningful checkpoint, not after every minor action. Keep compact (target: 300â€
 link to historical details rather than copying them.
 
 - **State:** planned | in progress | blocked | done
+- **Assigned agent:** <agent-name>; responsibility from project configuration
+- **Priority / dependencies:** <project priority>; <task IDs or none>
+- **Handoff:** from/to agent, authorization, PR/head SHA/checks or QA evidence; or none
 - **Done so far:** each item ends with who did it and when: `(<github-username>, YYYY-MM-DD)`
 - **Next steps:** ordered actions, starting with the very next action
 - **Working branches:** library: `<branch>` (pull request: <link or none>); `<repo-name>`:
