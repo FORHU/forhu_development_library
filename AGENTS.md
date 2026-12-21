@@ -56,7 +56,7 @@ Shared files (rules, skills, templates) change first in the maintainer's `develo
     - **Branches:** Project copies use `docs/<dev>-<project>-workspace` (`--no-track`). Full copies use `docs/<desc>`.
     - **Shortcuts** (`developer_note.md`): `commit library`; `commit project [repo]`; `/commit-pr-workspace [repo]` (commit, push, and open PR without merging); `/commit-merge-library` (checkpoint with full integration now, before the task is done); `/configure-pr` (set `auto` or `manual` PR mode per project, repo, or feature/issue); `/deliverables [name]` (scaffold feature architecture, step-by-step deliverables, and plain-language diagrams).
 12. **Checkpoints:** Run [`/checkpoint`](.claude/skills/checkpoint/SKILL.md) to save resume points, commit, and push. When a task completed, it also opens the PRs, resolves safe conflicts, verifies CI, auto-merges project copies (or leaves the PR for core review), and syncs.
-13. **Resuming:** Run [`/resume`](.claude/skills/resume/SKILL.md) to fetch, sync `staging`, inspect resume points, and continue.
+13. **Resuming:** Run [`/resume`](.claude/skills/resume/SKILL.md) to fetch, sync `staging`, and check library updates. In projects with an `agent-responsibilities.json` it then schedules continuously: it discovers actual worktrees, uses NORMAL/OFFLINE/READ_ONLY/BLOCKED modes, saves per-agent checkpoints, and continues past independent blockers. A report pointer is never sole task-selection authority.
 14. **Human author:** Commits/PRs show human user as author. No AI attribution or co-author trailers.
 
 ## Reference
