@@ -24,8 +24,9 @@ owner: rmValdez
   - Supplier who leaves while a booking is made: api#875 (high priority), fixed in api#876 `3d511851`, separate from B5. Two tests force each order; the test CI failed on is unchanged (rmValdez via Claude, 2026-12-21)
   - Audit run on `foxpassport_dev` with the owner's approval, in a read-only session: 53 bookings, no change was ever made by the old rules, no findings. The tool (api#874 `b35e8be8`) now also checks fees and refuses a database that isn't named (rmValdez via Claude, 2026-12-21)
   - B5 checked in the browser (local API, simulated Stripe): Citizen, Venue Foxer and Provider Foxer; gear, service and venue; approval, decline, addition, reduction, reschedule, expiry, late payment, cancellation. Amounts right. Fixed what it found: app#625 `266149fa`, api#854 `b1d467fd`, mobile#749 (rmValdez via Claude, 2026-12-21)
+  - B5 checked on the emulator, same roles and simulated Stripe: amounts match Web. Fixed: the last day of a booking ending at midnight, the refund total of a gear booking paid in two parts, the pay-by time, the wording of an ended change. mobile#749 `ea17c9b`; the refund total and ended wording were fixed after the run and are covered by tests only (rmValdez via Claude, 2026-12-21)
 - **Next steps:**
-  1. B5 on the emulator (in progress), then a physical phone (mobile#749). Then a Stripe sandbox payment and refund, a release gate that needs a working key.
+  1. Release gates for B5, both need the owner: a physical phone (mobile#749), and a Stripe sandbox payment and refund with a working key.
   2. api#873 (package payment gap), after api#867.
   3. Mobile parity for B6 and B3 interim (hourly gear times, one service session), then api#857 (B3 sessions), api#858 (B1), api#859 (B7), api#860 (B8: confirm today's behaviour in code first).
   4. Follow-ups asked by the owner: full quote fingerprint check (design only); investor percentage changes reviewed separately.
@@ -40,6 +41,7 @@ owner: rmValdez
 - **PR mode:** auto (project default). PRs stay open; nothing merges, deploys or releases without the owner.
 - **Issues:** api#850, api#851 and api#856 (In progress), api#857 to api#860 (To-Do); app#615, app#620, app#621 (In progress); app#624, mobile#741, mobile#746 (In progress); api#873 (To-Do)
 - **Task locks (claude):** api#850, api#856, app#615, app#620, app#621, mobile#741, api#851, app#624, mobile#746, api#839, api#851-audit. Locks are local to this PC's `active_workspace/.locks/`; on another PC claim again before editing.
+- **Found in the B5 checks, not fixed, no issue yet (owner decides):** a Supplier isn't told when a citizen cancels gear or a service (already so on `staging`); Mobile has no form to ask for a gear or service change, Web has; the gear and service cancel dialogs don't show the refund first (api#854 can supply it).
 - **Blockers and open questions:** Stripe sandbox key for payment and refund tests. Merge order: api#852 before api#861, api#867, app#616 and app#623; app#619 before app#625; api#867 before api#854; api#867 released before app#625; app#616 needs api#852 released first.
 - **Last verified:** 2026-12-21
 
