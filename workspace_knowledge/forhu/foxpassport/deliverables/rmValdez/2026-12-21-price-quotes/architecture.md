@@ -151,12 +151,16 @@ The owner's direction: the API is the only source of prices for Web, Mobile, boo
 | Service | Yes: dates. Guests never change its price |
 | Package, public event, match | No. They already keep an agreed price per Supplier line (ADR 0010) and change through their own flow |
 
-**Choices made while building, for the owner to confirm:**
-1. A reduction comes off the latest purchase first.
-2. The fixed fee isn't refunded when only part of a booking is removed.
-3. Moving the same length of time to other dates is free, even if the listing's price has changed.
-4. The refund percentage is the one that applies when the change is asked for, not when the provider approves it.
-5. An approved change must be paid within 48 hours. Until then the booking stays as it is.
-6. Making a booking smaller and then cancelling never refunds more than cancelling it outright.
+**Approved by the owner on 2026-12-21, with conditions:**
+1. A reduction comes off the latest purchase first. Each reduction names the purchase it comes off, so every purchase shows what is left, refunded and kept.
+2. The fixed fee isn't refunded when only part of a booking is removed. A full cancellation follows its own policies.
+3. Moving the same length, quantity and scope to other dates is free, even if the listing's price has changed. It needs free dates, the provider's approval and 48 hours' notice before both starts (the rule package events already have). Anything added is charged.
+4. The refund percentage is the one that applies when the change is asked for. It is stored with the request, and a late approval doesn't move it.
+5. An approved change must be paid within 48 hours, or before the booking starts if that is sooner. If it isn't, the change ends and the booking stays as it is.
+6. Making a booking smaller and then cancelling never refunds more than cancelling it outright. Earlier refunds and each purchase's own terms are counted.
 
-**Not covered:** changes charged or paid out wrongly in the past; price differences on package changes, which the payment webhook still doesn't settle; a cancellation at the same moment a reduction is approved (the refund goes out just before the change is saved, so a person would need to check it).
+**Refunds that recover by themselves.** A change or a cancellation and the refund it owes are saved in one transaction, so the two can't collide. The refund is then sent to Stripe, and sent again every 5 minutes until Stripe answers, without ever paying twice. An admin only sees one that Stripe will never make.
+
+**Older bookings.** Only their totals were recorded. The unit price worked out to price a change is marked as an estimate and never shown as history.
+
+**Not covered here:** price differences on package changes, which the payment webhook doesn't settle ([api#873](https://github.com/FORHU/fox-passport-republic-api/issues/873)); past changes charged or paid out wrongly, which [api#874](https://github.com/FORHU/fox-passport-republic-api/pull/874) lists without changing anything.

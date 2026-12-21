@@ -18,9 +18,11 @@ Design and decisions: [architecture.md](architecture.md).
 | [app#622](https://github.com/FORHU/fox-passport-republic-app/pull/622) | app#620 (B4) | `99132ffe` | Nothing | PR open. CI: passed |
 | [app#623](https://github.com/FORHU/fox-passport-republic-app/pull/623) | app#621 (B6, B3 until sessions exist) | `3fb78292` | Built on app#616; merge after it | PR open. CI: passed |
 | [mobile#742](https://github.com/FORHU/fox-passport-republic-mobile/pull/742) | mobile#741 | `b5a79d5a` | Works alone; new behaviour needs api#852 released | PR open. CI: passed |
-| [api#867](https://github.com/FORHU/fox-passport-republic-api/pull/867) | api#851 (B5) | `643ed5a3` | Built on api#852; merge after it. Conflicts with api#854 | PR open. CI: passed |
-| [app#625](https://github.com/FORHU/fox-passport-republic-app/pull/625) | app#624 (B5) | `6eacda1b` | Built on app#619; needs the PR above released first | PR open. CI: running |
-| [mobile#749](https://github.com/FORHU/fox-passport-republic-mobile/pull/749) | mobile#746 (B5) | `672fbcf4` | Works alone; new behaviour needs the API PR released | PR open. CI: running |
+| [api#867](https://github.com/FORHU/fox-passport-republic-api/pull/867) | api#851 (B5) | `3120ccfd` | Built on api#852; merge after it | PR open. CI: running |
+| [app#625](https://github.com/FORHU/fox-passport-republic-app/pull/625) | app#624 (B5) | `1b6b8433` | Built on app#619; needs the PR above released first | PR open. CI: running |
+| [mobile#749](https://github.com/FORHU/fox-passport-republic-mobile/pull/749) | mobile#746 (B5) | `75cb169` | Works alone; new behaviour needs the API PR released | PR open. CI: passed |
+| [api#854](https://github.com/FORHU/fox-passport-republic-api/pull/854) | api#839 | `71e04ff8` | Built on api#867; merge after it | PR open. CI: running |
+| [api#874](https://github.com/FORHU/fox-passport-republic-api/pull/874) | api#851 (audit) | See PR | Nothing | PR open. CI: passed |
 
 Nothing is merged, deployed or released. Both wait for Ian's review and Codex's QA.
 
@@ -33,7 +35,7 @@ Nothing is merged, deployed or released. Both wait for Ian's review and Codex's 
 
 ## Tests run
 
-- **B5 (api#851):** pricing rules and full flows on a real database, with Stripe simulated. Full suites: API 4,923 passed; Web 2,280 passed; Mobile 2,780 passed. Not done: live Stripe, a browser, a phone.
+- **B5 (api#851):** pricing rules and full flows on a real database, with Stripe simulated. Covered: several changes in a row, partial reductions, cancellations, expired quotes, repeated Stripe events, a change and a cancellation at once, refunds that fail or get no answer. Full suites: API 4,950 passed; Web 2,281 passed; Mobile passed in CI. In CI one API test failed on the first run (a Supplier leaving while a package is booked), in code B5 doesn't touch. Not done: live Stripe (release gate), a browser, an emulator, a phone.
 
 - **API:** 17 new tests compare each quote with the stored booking. Full suite: 4,857 passed, 24 skipped.
 - **Web:** 10 new tests on the four booking pages, and 6 for gear rates in the editor. Full suite: 2,283 passed, 1 skipped.
