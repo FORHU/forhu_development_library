@@ -40,6 +40,19 @@ pull request.
 Never commit to or push a protected branch, `staging` or `main` (a hook also blocks it). Commits and pull requests carry
 no AI attribution: no `Co-Authored-By`, no "Generated with" lines.
 
+## Resilient execution modes and continuous scheduling
+
+This section applies only to projects with an `agent-responsibilities.json`.
+
+- Keep a per-agent session lease and task locks while the session is active. Release only the matching session token; release a task lock only after verified completion or authorized handoff. Lock order remains task lock first, then library lock.
+- Retry fetch/GitHub probes at most twice; retain exact status and revision evidence. NORMAL permits existing authorized operations; OFFLINE allows isolated work on verified local revisions and local checkpoint writes only; READ_ONLY permits inspection and local recovery state only; BLOCKED means no safe actionable candidate remains.
+- A network failure, missing worktree, blocked task or pending review does not stop independent candidates. Discover actual repository roots and registered worktrees; never recreate, reset, delete or overwrite worktrees during discovery.
+- Save a versioned per-agent checkpoint and local recovery fallback atomically. Record identity, responsibilities, active/last completed/next tasks, worktree/branch/SHA, PR/review/QA state, blockers, last successful sync, mode and blocker fingerprint.
+- After each completed task, PR creation, checkpoint or handoff, continue the resume scheduler. An open PR transitions the task to review/QA; it does not end the session. After three identical no-progress passes, defer that candidate and try another.
+- Explicit implementation/QA handoff records the receiving assigned_agent, PR/head SHA, checks/evidence and an owner-authorized task-lock handoff. No remote claim is made offline.
+- Existing issue, board, attribution, branch, CI, protected-branch, PR-mode and merge rules remain in force. Offline checkpoints do not mark tasks done or perform remote actions.
+- Never overwrite a checkpoint the runner refused to replace (`checkpointRefused`, `checkpointConflict`). The owner resolves it as described in the [resume skill](../resume/SKILL.md).
+
 ## Steps
 
 1. **Save task state.** For every task worked on, update the **Status and resume point**
