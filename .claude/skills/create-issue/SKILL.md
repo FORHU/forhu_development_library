@@ -37,8 +37,8 @@ confirms the draft. No AI attribution in titles, bodies, or comments.
 2. **Repository.** The issue goes in a repository registered in the project's
    **Repositories** table: the one the work belongs to, or the README's default. Ask if
    unclear. Never create issues in an unregistered repository.
-3. **Check for duplicates.** `gh issue list --repo <owner>/<repo> --state all --search "<keywords>"`.
-   If a matching issue exists, show it and ask whether to use it instead.
+3. **Check for duplicates and active locks.** Run `gh issue list --repo <owner>/<repo> --state all --search "<keywords>"` and `node tools/task-lock.mjs list`.
+   If a matching issue or active task lock exists, show it and ask whether to link/coordinate instead of creating a duplicate.
 4. **Draft and confirm.** Show the user the draft:
    - **Title:** `[<short-repo-name>] <short, specific title>` (for example
      `[api] Validate uploaded file content`), unless the repository's existing issues use

@@ -1,7 +1,7 @@
 ---
 title: FoxPassport UI/UX Research and Design Improvement Initiative
 status: active
-updated: 2026-12-07
+updated: 2026-12-18
 created_by: rmValdez
 updated_by: [rmValdez]
 owner: rmValdez
@@ -10,6 +10,30 @@ owner: rmValdez
 # FoxPassport UI/UX Research and Design Improvement Initiative
 
 ## Status and resume point
+
+### Standalone Provider booking direction and verification (2026-12-18)
+
+- **Owner direction:** Providers are a primary discovery category. Services/Talents and Gear are Provider offerings. A Citizen can book these offerings directly without an Event, Venue, or Package. Keep the existing Web routes, page structure, and navigation destinations; Mobile visual redesign remains out of scope.
+- **Source classification:** partially implemented end to end. API direct Service/Gear creation, availability, server price preview, payment settlement, and item-specific cancellation exist. Web direct checkout and an individual fulfillment pass exist. Mobile can create/pay for standalone items.
+- **Confirmed gaps:** Web `/search` presents Providers, Gear, and Talent as sibling categories; Web Provider profiles hide Services when the same Provider has Gear; the Web Citizen booking list and Mobile Tickets list use event-only booking reads; Mobile's generic ticket cancellation does not use the item-specific cancellation endpoints. Web item management is reachable from the checkout's fulfillment pass but is not integrated into the Citizen booking list.
+- **Quotation meaning:** current direct item checkout provides a server-calculated price preview, not a negotiated standalone Provider quotation. Match-request quotes are a separate Event/Match workflow.
+- **Evidence and handoff:** detailed route/source matrix and acceptance criteria are in booking architecture §2.1.1 and the [current Web experience audit](../../ui-ux-research/02-foxpassport-ux-audit/current-web-experience.md). The Web-first information-architecture and mixed-profile issue is added to the [Claude Code roadmap](../../ui-ux-research/05-evaluation-and-implementation/implementation-roadmap.md). API/Web/Mobile booking-history and Mobile cancellation gaps are technical follow-up, not a redesign task.
+- **Verification limit:** source-level review only; no authorized synthetic browser/device sessions or real/test-mode Stripe checkout was run for this audit. No application code or booking architecture was changed.
+
+### Latest continuation (2026-12-18)
+
+- **Design scope:** The current visual/navigation proposal is Web-only. Preserve existing Web routes, page structure, and navigation. Mobile UI redesign is out of scope; shared business-rule fixes may still span API, Web, and Mobile.
+- **Documentation advanced:** Added Web navigation principles, a concept-level information architecture, and discovery/booking hypotheses to the existing Phase 3–4 documents. These are explicitly proposals, not runtime-verified findings.
+- **Evidence:** Availability/conflict API suites passed 88/88; focused Web availability/status UI suites passed 35/35. D5 price-review behavior is local and unreleased. A complete browser journey still needs an authorized synthetic Citizen session.
+- **Remaining design gates:** Confirm Truffle reference pages/screens; map the existing Web routes and role navigation; reproduce reported UX items in an authorized session. No Web code changes were made.
+- **Execution boundary:** The overarching UX audit still has no issue/claim, so do not edit app code or create another code worktree. Documentation and source-grounded proposals can continue.
+
+### Source audit and Claude handoff (2026-12-18)
+
+- Completed a source-level map of Web routes and shell components in `current-web-experience.md`; filled the UX-01–UX-16 evidence register with status, concrete source/test evidence, and acceptance evidence still needed.
+- Prepared six unfiled Web issue drafts in `implementation-roadmap.md`, prioritized and technically assessed them. These preserve current routes, page structure, navigation, authorization, and business behavior; Mobile visual redesign stays out of scope.
+- A localized D5 Web correction now disables booking and names any withdrawn required item. This is a business-rule presentation fix, not a Web visual redesign.
+- **Still not captured:** synthetic role screenshots and runtime reproductions. No authorized Web session/device was available. No GitHub issues were filed from the drafts and no agent ownership was changed.
 
 - **State:** in progress (cross-platform source audit and focused verification underway; runtime reproduction and implementation issues still pending)
 - **Done so far:**
@@ -30,8 +54,8 @@ owner: rmValdez
 - **Working branches:** library: `docs/rmValdez-foxpassport-workspace` ([PR #197](https://github.com/FORHU/forhu_development_library/pull/197) merged to `staging` at `b25d431`). API root: `fix/draft-no-price` `089cff18`, clean. Web root: `fix/clear-location-filter` `dbf4d1f0`, clean. Mobile root: `fix/place-delete-removes-unused` `859adf7`, clean. Existing API D5 worktree: `fix/d5-unpaid-optional-withdrawal` `082ace3f`, clean. No code files were edited.
 - **PR mode:** `auto` (visibility: `ready`, from project README)
 - **Issues:** none (research & design initiative; implementation issues will be created from Phase 5 roadmap)
-- **Blockers and open questions:** GitHub CLI/API currently fails through the injected proxy (`127.0.0.1:9`); owner action is `gh auth refresh -h github.com` in a normal terminal and complete sign-in. No issue exists yet for the overarching UX audit, so Claim-Before-Code blocks edits/new worktrees. No authorized browser/device session or synthetic accounts were supplied for runtime reproduction. The API full suite needs a synthetic Stripe test key; Mobile's dependency lock is stale for `record`. The supplied Mobile screenshots are available, but they do not authorize applying Mobile styling to Web. Keep Truffle research separate as an existing initiative.
-- **Last verified:** 2026-12-17
+- **Blockers and open questions:** Read-only GitHub access works through the supported elevated path. There is still no issue/claim for the overarching UX audit, so app-code changes/new worktrees remain blocked. No authorized browser/device session or synthetic role accounts were supplied for runtime reproduction/screenshots. Current D5 Mobile lock is consistent for `record`; the full test suite has 60 failures, led by an unrelated LaunchOverlay dispose bug that needs a separate issue/claim. Truffle research still needs confirmed reference URLs/screens. Keep Mobile visual changes out of scope.
+- **Last verified:** 2026-12-18 (see latest continuation above; earlier checkpoint notes below retain historical status).
 
 ## Objective
 

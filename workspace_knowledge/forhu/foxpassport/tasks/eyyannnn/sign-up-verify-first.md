@@ -1,9 +1,9 @@
 ---
 title: Sign-up asks names and email, then the code, then the password
-status: active
-updated: 2026-12-17
+status: archived
+updated: 2026-12-18
 created_by: eyyannnn
-updated_by: []
+updated_by: [eyyannnn]
 owner: eyyannnn
 ---
 
@@ -11,7 +11,7 @@ owner: eyyannnn
 
 ## Status and resume point
 
-- **State:** in progress (all three PRs open, CI pass on each; waiting on review and a phone check once the API is on dev)
+- **State:** done (api#819, web#583, mobile#690 and #701 merged into `staging` 2026-12-18, CI pass)
 - **Done so far:**
   - Issues created: api#817, mobile#698, web#582 (eyyannnn, 2026-12-17)
   - API PR [#819](https://github.com/FORHU/fox-passport-republic-api/pull/819) (`Closes #817`): name columns + migration `20261217090000_user_name_parts`; Better Auth plugin `sign-up-first.plugin.ts` (`/sign-up/start`, `/sign-up/verify-email`, `/sign-up/complete`); rate limits; account setup asks every account without a username, a password only for Google accounts without one (`needsPasswordSetup`); PUT /profile edits the parts. Checks: validate, validate:rbac, lint (0 errors), test (4656 passed; 2 flaky tests passed on rerun), build. CI pass after moving the refusal tests past the HTTP limit (CI has no Redis) (eyyannnn, 2026-12-17)
@@ -19,17 +19,15 @@ owner: eyyannnn
   - Web PR [#583](https://github.com/FORHU/fox-passport-republic-app/pull/583) (`Closes #582`): SignupForm and the /auth phone page in 3 steps (`useSignUpSteps`); account setup by `needsPasswordSetup`; profile settings edit first/middle/last (older accounts keep their full name until a part is typed). validate, lint (0 errors), type-check, test (2032), build pass; CI pass (eyyannnn, 2026-12-17)
   - Design canvas Create account row redrawn as 3 steps: names + email, code (Change email), password + terms (eyyannnn, 2026-12-17)
   - #701: test helpers wait one real tick before settling, so the auth and account setup tests also pass on Homebrew Flutter 3.50.1 (commits 8e6a9cad, 62c1780b); previewed on the iPhone against the local API (eyyannnn, 2026-12-17)
-- **Next steps:**
-  1. Ask the API and web owners whether the PRs are good; merge order: api#819, then web#583 and mobile#701 (after #690).
-  2. Once the API is on dev: try sign-up on the iPhone 13 and on the web.
+- **Next steps:** none for this task. Follow-up: try sign-up on the iPhone and the web once the API is on dev. Still to decide: match the phone to the canvas (names side by side, email hint, step 3 subtitle).
 - **Working branches:** library: `docs/eyyannnn-foxpassport-workspace` (no PR); `fox-passport-republic-api`, `fox-passport-republic-mobile`, `fox-passport-republic-app`: `feat/signup-verify-first`, pushed, clean.
 - **PR mode:** `auto` (visibility: `ready`)
-- **Issues:**
+- **Issues:** Closed (merged to staging): api#817, mobile#698, web#582 (eyyannnn, 2026-12-18).
   - api#817 (https://github.com/FORHU/fox-passport-republic-api/issues/817), board status not set (token lacks project scope)
   - mobile#698 (https://github.com/FORHU/fox-passport-republic-mobile/issues/698), same
   - web#582 (https://github.com/FORHU/fox-passport-republic-app/issues/582), same
 - **Blockers and open questions:** the phone differs slightly from the canvas (names stacked, no email hint, old step 3 subtitle): match the phone to the canvas or the canvas to the phone, still to decide. Existing email and Facebook accounts without a username will see the username screen once (noted in the PRs).
-- **Last verified:** 2026-12-17
+- **Last verified:** 2026-12-18
 
 ## Objective
 

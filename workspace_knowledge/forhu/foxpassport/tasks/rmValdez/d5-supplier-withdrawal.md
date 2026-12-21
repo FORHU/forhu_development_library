@@ -1,13 +1,13 @@
 ---
 title: D5 supplier leaving a package — obligations, notices, audit, no new commitments
 status: in progress
-updated: 2026-12-15
+updated: 2026-12-18
 created_by: rmValdez
 updated_by: [rmValdez]
 owner: rmValdez
-agent: Claude Code     # Antigravity: not yours; skip this task on resume
-issues: [fox-passport-republic-api#725]
-prs: [fox-passport-republic-api#796, fox-passport-republic-api#798]
+agent: Codex (active execution; Claude Code historical contributor)
+issues: [fox-passport-republic-api#725, fox-passport-republic-api#828, fox-passport-republic-mobile#722]
+prs: [fox-passport-republic-api#796, fox-passport-republic-api#798, fox-passport-republic-api#832, fox-passport-republic-app#585, fox-passport-republic-mobile#726]
 ---
 
 # D5: a Supplier leaving a package
@@ -15,6 +15,25 @@ prs: [fox-passport-republic-api#796, fox-passport-republic-api#798]
 The owner approved the four-gap scope on 2026-12-15. The business rules and the check against the code are in the [D5 design record](../../deliverables/rmValdez/2026-12-15-decision-brief/d5-supplier-withdrawal-design.md). Issue: [api#725](https://github.com/FORHU/fox-passport-republic-api/issues/725). This builds on ADR 0010 and DEC-006 and rebuilds none of them.
 
 ## Status and resume point
+
+### Latest execution refresh (2026-12-18)
+
+- **API:** W1/W2 implementation remains on `fix/d5-supplier-withdrawal-acceptance`; full API suite passed 371 files / 4,697 tests and D5 acceptance passed. A later standalone TypeScript check initially saw stale Prisma types; running `pnpm prisma generate` followed by `pnpm exec tsc --noEmit` passed (2026-12-18). Architecture, RBAC, lint, and Prisma client generation were previously recorded as passing. Isolated migration applies only to `foxpassport_d5_acceptance_test`.
+- **Web corrective acceptance fix:** Review found that a withdrawn required supplier was rejected by the API but the Web booking configuration still exposed its normal booking action and could list a withdrawn required service as included. The D5 Web branch now names withdrawn items, separates optional removals from required blockers, hides withdrawn required services from the included list, and disables booking while a required supplier is withdrawn. Added `supplierWithdrawal.test.ts` (3/3); full Web TypeScript and targeted ESLint passed; Prettier was applied. Post-correction full Web suite passed 286 files / 2,039 tests; production build passed with the documented local API URL supplied process-only. The build compiled, type-checked, and generated all 55 static pages.
+- **Mobile regression and D5 acceptance:** the original D5 branch full suite had 2,559 passed / 60 failed. Clean staging after `flutter gen-l10n` reproduced 60 LaunchOverlay lifecycle errors plus 3 VoiceRecorderBar errors (2,552 passed / 63 errored). The separate #722 fix adds guarded ticker disposal and a disabled-overlay teardown assertion. On that branch, LaunchOverlay passed 7/7; all eight formerly affected files passed 70/70; one full run had 2,614/2,615 pass with an intermittent VoiceRecorderBar failure, while that file independently passed 9/9. A disposable worktree combining clean staging, D5 changes, and the #722 fix then passed D5 focused event/ticket/realtime/shell coverage 75/75 and the complete Mobile suite **2,620/2,620**. The standalone VoiceRecorderBar issue did not recur. Existing D5 worktree remains untouched. Mobile D5 functional and full-suite verification is green on the corrected baseline. Booking realtime invalidation refreshes an open price-review card.
+- **Mobile dependency check:** `pubspec.yaml` declares `record: ^7.2.0`; `pubspec.lock` and `.dart_tool/package_config.json` resolve `record 7.2.0`. `dart --suppress-analytics pub get --offline --enforce-lockfile` passed. No dependency or lockfile change was needed.
+- **Gate:** Corrected combined Mobile full suite passed 2,620/2,620. D5 Mobile PR depends on Mobile #722 and should be reviewed after that fix; do not merge either without owner approval. API #828 remains open; API, Web, and Mobile D5 PRs are to remain separate.
+- **Next:** Web #585 and Mobile #726 CI passed; API #832 test job is still running after lint, architecture, RBAC, and build passed. Obtain owner review and approval before any merge/deployment. After #726 is integrated into staging, update the D5 Mobile branch and open its separate PR, rerunning full Mobile verification.
+
+- **Execution handoff and acceptance refresh (2026-12-18):** Codex is the active agent, as authorized by the owner; `rmValdez` remains the human owner. Historical Claude Code authorship, findings, and branches are preserved below. The approved W1/W2 corrective implementation is present locally in API, Web and Mobile.
+  - **W1:** API worktree `active_workspace/_wt-api-d5-supplier-withdrawal-acceptance` adds nullable `supplierWithdrawnAt`, an audit-backed migration, and marker-based booking lock/filtering. Ordinary declines/expiry remain retryable; actual withdrawals are excluded or block new booking according to required/optional status. API full suite passed (371 files / 4,697 tests); focused D5 acceptance passed 17 tests; TypeScript, architecture and RBAC checks passed; lint had 0 errors and 6 pre-existing warnings. Prisma Client generation passed.
+  - **W2:** API snapshots old/revised totals from booking lines, pauses unpaid payment while review is pending, invalidates open attempts, and exposes owner-scoped review/accept endpoints. Web shows an explicit price-review step and enables payment only after acceptance. Mobile displays the unavailable-item notice and price-review action, refreshing booking and ticket state after acceptance. Web suite passed (285 files / 2,036 tests), Web production build passed, and focused package tests passed (15/15). Mobile focused D5 tests passed (24/24) and analysis/formatting passed.
+  - **Full Mobile gate:** Corrected combined D5 + LaunchOverlay suite passed 2,620/2,620. The 60 prior staging teardown errors are resolved; no VoiceRecorderBar failure recurred. D5 Mobile can be prepared for review after the dependent #722 PR is established.
+  - **Manual fallback:** if stored booking line snapshots are missing or mismatched, the revised total remains unset and payment stays blocked for a manual price check. There is no automatic host price-entry workflow yet; retain as a follow-up/acceptance limitation.
+  - **Preserved invariants:** paid/confirmed bookings are not silently repriced; a completed old-price payment preserves its original commitment. No real Stripe call, deployment, merge, or code PR occurred. The isolated D5 migration was applied only to `foxpassport_d5_acceptance_test`.
+- **GitHub status and release baseline (read-only refresh 2026-12-18):** the supported elevated GitHub path succeeded without changing credentials or proxy settings. Issue #828 is OPEN and assigned to `rmValdez`. Release PRs API #826 (head `49fb7c64`), Web #584 (`dc7976fb`), and Mobile #709 (`bb2d159a`) are OPEN to `main`; exact-head CI checks returned success. API #796/#798 are ancestors of API release #813 merged to main, so the W1 behavior is already in the deployed API baseline; this D5 discrepancy is not newly introduced by #826. The #828 correction remains uncommitted and is absent from all three release PRs.
+- **Next action:** resolve or formally disposition the known Mobile full-suite baseline failures, then complete the required review/checkpoint and open staging PRs only when all required checks pass. Keep #828 open and all release PRs unmerged.
+- **Worktree state:** API branch `fix/d5-supplier-withdrawal-acceptance`, Web and Mobile branches `fix/d5-supplier-withdrawal-acceptance`; all code changes remain uncommitted and have no PR. Latest library resume point is pushed on `docs/rmValdez-foxpassport-workspace`.
 
 - **Latest (checkpoint 2026-12-15, evening):** issue api#725 closed (merged to staging), Dev - Done.
   - **Merged into `staging`:** api#796 at `713ca5aa` (08:32 UTC, owner's account), before the formal review finished. Not on `main` or dev.

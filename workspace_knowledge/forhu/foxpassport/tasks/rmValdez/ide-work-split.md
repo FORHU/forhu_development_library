@@ -1,13 +1,59 @@
 ---
 title: Work split and historical agent assignments
 status: active     # active while two IDEs work on FoxPassport at once
-updated: 2026-12-17
+updated: 2026-12-20
 created_by: rmValdez
 updated_by: [rmValdez]
 owner: rmValdez
 ---
 
 # Work split between the two IDEs (VS Code / Claude Code & Antigravity)
+
+## Current owner instruction — 2026-12-20: Claude only, temporary
+
+- Codex is suspended. Claude handles all engineering: API, Web, Mobile, business logic, security, testing and UI/UX. This replaces the split below until the owner changes it.
+- Order: mobile#732, then api#840 (after #732 is merged and closed), then the owner approves the API contract, then app#605 and mobile#733.
+- Claude now writes and reviews the same code, so a second review pass is not an independent one. The owner's approval is the gate.
+- No merge, deployment or Android release without the owner. mobile#709 stays on hold.
+
+## Earlier owner instruction — 2026-12-20: both agents continue (superseded)
+
+- The owner considered suspending Codex because of its sandbox limits, then cancelled that. Codex stays the engineering agent and asks for approval of each command its sandbox blocks.
+- Claude stays on Web UI/UX and also reviews Codex's work independently. It reports findings; Codex makes the fixes.
+- Both agents run in VS Code. The 2026-12-19 ownership, locking and approval rules below still apply: no merge or deployment without the owner.
+
+## Owner instruction — 2026-12-19: parallel agents (setup in verification)
+
+- **Agents:** Codex in Antigravity and Claude in VS Code work in parallel on the same Windows PC, coordinated through this library. `rmValdez` keeps technical direction, architectural decisions and every approval. This supersedes the 2026-12-18 "Codex sole active agent" instruction below; Claude is no longer paused.
+- **Codex owns:** API, Mobile, Web business logic, architecture proposals, security and functional/business-flow testing.
+- **Claude owns:** Web UI/UX, presentation-related logic, design system, responsive behavior, accessibility and UI testing. It may change presentation logic but never business rules or API contracts on its own. Existing Web routes, navigation and page structure are preserved; Mobile UI redesign stays excluded.
+- **One-time exception:** Claude established the coordination layer (board, library lock, shared instructions, environment allocation). API code it found necessary went to Codex ([api#837](https://github.com/FORHU/fox-passport-republic-api/issues/837)).
+- **Approvals:** neither agent merges, deploys, closes issues or approves architecture without the owner.
+- **Coordination record:** [agent-board.md](../../agent-board.md) holds ownership by path, environment allocation (ports 6001/6002 Codex, 6011/6012 Claude; separate Postgres databases; Redis `/0` and `/1`), the interim library lock, active claims (human PRs included), dependencies, contract requests, blockers, handoffs and the verification checklist.
+- **Shared rules:** library-lock tooling and instructions are in development_library [#166](https://github.com/rmValdez/development_library/pull/166) → [#167](https://github.com/rmValdez/development_library/pull/167) → [#168](https://github.com/rmValdez/development_library/pull/168), then the template, then this library. None merged yet.
+- **Activation:** parallel implementation starts only after the board's verification checklist passes and the owner approves activation. Codex then reads the agreement, verifies the setup independently (no repeat audit) and acknowledges its responsibilities.
+- **Merges on 2026-12-19 (owner-approved):** 17 open PRs into `staging` (API #832, #836, #835, #830, #827, #831→`feat/citizen-voice-and-foxer-chat`; Web #585; Mobile #726, #710, #712, #714, #719, #720, #721, #723, #728). Release PRs to `main` (API #826, Web #584, Mobile #709) left open. Mobile #725 and #729 conflicted after earlier merges; Claude resolved them with owner approval (merged `staging` into each branch, local tests 650/650 and 773/773, CI pass) and merged both. Mobile #715 is not merged (no CI checks on a feature-branch PR).
+
+### Latest D5 checkpoint (kept)
+
+- D5 Supplier Withdrawal: API #832, Web #585 and Mobile LaunchOverlay #726 merged to `staging` on 2026-12-19. The earlier combined Mobile suite passed 2,620/2,620 with D5 focused 75/75; API 4,697/4,697; Web 2,039/2,039 plus build.
+- Mobile D5 (`fix/d5-supplier-withdrawal-acceptance`, commit `6bd78c1d`) is pushed but has no PR. It now conflicts with `staging` in `api_endpoints.dart`, `event_detail_page.dart`, `ticket_card.dart` and `app_en.arb`. Merge `staging`, rerun tests, then open its PR.
+- Issue #828 stays open until the owner closes it. API #834 same-day test (#836) merged; #834 stays open for the owner's decision.
+
+### Starting queues (kept, activate after approval)
+
+- **Codex:** api#837 (local DB guard, Redis cleanup isolation, `PORT`) → Mobile D5 PR → standalone item booking-history and Mobile item cancellation gap → refund, seed and local QA/security acceptance (owner sessions and Stripe sandbox still needed).
+- **Claude:** WUIX-07 (Provider-first discovery) → WUIX-01 → WUIX-02 → WUIX-04, then WUIX-03, WUIX-05, WUIX-06 ([roadmap](../../ui-ux-research/05-evaluation-and-implementation/implementation-roadmap.md)). File each as an issue with `agent:claude` and claim it before code.
+
+## Current owner instruction — 2026-12-18
+
+- The owner authorized Codex as the sole active AI development agent. Active execution of D5 Supplier Withdrawal and Local QA/Business Flow/Security Audit is transferred to Codex. `rmValdez` remains the human owner; Claude Code's prior authorship, findings, and branches remain historical and are not attributed to Codex.
+- Seed PRs #818/#825 are recorded merged to staging; the 18/18 focused seed tests passed in the prior check. Independent security review remains mandatory and unassigned. Password-manager transfer and local plaintext-file cleanup remain explicit owner actions. No credential rotation was repeated.
+- D5 W1/W2 corrective implementation is now present locally in API/Web/Mobile, with API full suite 4,697/4,697 and Web full suite/build passing. Focused Mobile D5 tests passed 24/24; the full Mobile suite reported 60 failures including a standalone-reproduced LaunchOverlay teardown failure. D5 changes remain uncommitted; no code PR was opened. Live read-only GitHub refresh confirms issue #828 is OPEN/assigned to rmValdez and release PRs #826/#584/#709 are OPEN to main with exact-head CI green.
+- Local QA resume: isolated Docker Postgres/Redis services are accessible and supported D3 acceptance tests ran against a new synthetic database. Broad cross-role journeys, CloudFront private-object checks, Stripe sandbox acceptance, and independent refund/security review remain outstanding. Partners stays paused.
+- The three staging-to-main PRs remain open by owner instruction. Local origin refs show release deltas of API 44 files, Web 23 files, and Mobile 91 files. All three local `git diff --check origin/main...origin/staging` checks passed; elevated read-only GitHub refresh confirms exact-head CI is green. The changes span auth/signup, booking/payment, messaging/voice, D6 admin, seed protection, and migrations, so passing CI alone is not a release recommendation.
+
+Historical assignment notes below are retained for audit and are superseded where they conflict with this current instruction.
 
 ## Current owner instruction — 2026-12-17
 
@@ -21,7 +67,34 @@ owner: rmValdez
 - Current blockers/actions: the initial API full-suite failure has not reproduced on clean isolated PR and staging baselines, but its exact old failing tests are unrecoverable. Owner must transfer generated Dev password files to the password manager and delete local copies; provide authorized synthetic Dev test access; coordinate review; decide eligible issue closures. Clyde owns CloudFront private-object/signed-link checks and A6 legacy exposure; Ian owns refund acceptance; Paul retains assigned Mobile work. No shared DB, infrastructure, merge, deploy, or issue closure was authorized by this status note.
 - Inherited-task reconciliation: D5 api#796 is already merged to staging; follow-up #798 remains open while owner decisions W1/W2 and review are pending. Refund #791 is on main/dev; independent financial review and owner issue-closure decisions remain. Booking migration ADR #703 is documentation only and the migration is not authorized. Local QA gaps F4/F5/F8 require owner-authorized Dev flows; CloudFront/A6 remain with Clyde. #531, Mobile #518 and the remaining audit/security backlog are not ready for Codex implementation without an owner session, human-owner action, explicit approval, or release decision. Existing feature freeze remains in effect.
 
+## Owner handoff — 2026-12-20
+
+- Codex stopped FoxPassport engineering and transferred mobile#732 and api#840 task locks to Claude under rmValdez authorization. Mobile lock: branch ix/mobile-732-review-followups, worktree ctive_workspace/_wt-cdx-mob-item-cancel, HEAD c02e1b611683aaa207449b58f006e127817d51b, only untracked file 	est/features/tickets/item_booking_pass_test.dart.pre-review-backup; no tracked changes. F5 is merged via Mobile #735; F1–F4, F6, F7 and follow-up PR remain outstanding. API #840 lock records eat/private-place-address-access and ctive_workspace/_wt-cdx-840-place-address, but that worktree is absent; API clone is ix/place-delete-removes-unused at 8c9d99a25a85720af39e7235278416152e79105a. No API #840 implementation started.
+
 ## Status and resume point
+
+- **Update (2026-12-20, Claude only):** mobile#732 is done: [PR #736](https://github.com/FORHU/fox-passport-republic-mobile/pull/736) merged (`51ccb90e`), `staging` CI passed, issue closed, lock released. api#840 is built: [PR #841](https://github.com/FORHU/fox-passport-republic-api/pull/841) (`e6e119ab`), CI passed, not merged. **Next action:** the owner approves the response contract in the PR; then start app#605 and mobile#733, which must be released before the API change. Lock held by Claude: api#840. The worktree `_wt-cdx-mob-item-cancel` and its untracked `.pre-review-backup` file are kept.
+- **Checkpoint (2026-12-20, both agents active; supersedes the entries below):** the owner stopped the session here. No new engineering starts before `/resume`.
+  - **Claude, next action:** independently review Codex's mobile#732 PR. Find it with `gh pr list -R FORHU/fox-passport-republic-mobile --head feat/item-booking-citizen-cancel --state all`. Check its head commit, CI and diff against the issue's acceptance criteria and the owner's twelve requirements below, which cover the eight accepted findings. Report findings only; Codex makes the fixes.
+  - **The twelve requirements for mobile#732 (owner, 2026-12-20):**
+    1. Synchronize with `staging`, preserving the implementation.
+    2. Run `flutter pub get` and regenerate localizations.
+    3. Dialog text and test expectations match.
+    4. Show the booking-time policy snapshot; use the listing's policy only when the snapshot is absent.
+    5. Tell an absent snapshot from an explicit no-policy one (full refund before the start, subject to API rules).
+    6. Neutral wording when the refund response is null.
+    7. Booking and Tickets refresh even when the page closes during cancellation.
+    8. No duplicate cancellation submissions.
+    9. Cancellation status independent from refund status: a failed refund leaves the booking cancelled, is shown separately, and never offers Cancel again.
+    10. Tests for success, failed refund, duplicate submission, policy snapshot and legacy fallback.
+    11. No unrelated formatting changes.
+    12. Targeted tests, full Flutter tests, analysis and formatting checks pass.
+  - **Review focus:** the saved booking-time policy is shown, with the listing's policy only when no snapshot exists; an explicit no-policy snapshot is handled; booking and refund status are independent; no second cancel; refresh after the page closes; generated localizations committed; no unrelated formatting.
+  - **mobile#732 state:** owner approved publishing the PR, not merging. At 02:30 (+08:00) it had no PR and its changes were uncommitted in `active_workspace/_wt-cdx-mob-item-cancel`, level with `staging` `71ec3d92`. The 2,692 passing tests and 24 unrelated informational lints are Codex's report, not verified by Claude.
+  - **Backup:** an earlier copy of the #732 work is in `active_workspace/_handoff/mobile-732-codex-2026-12-20/` (this PC only). Keep it until #732 merges.
+  - **Then:** owner approves the #732 merge → Codex starts api#840 → owner approves its response contract → Claude does app#605 and Codex does mobile#733 in parallel. Don't start app#605 or guess fields before that approval.
+  - **Locks (unchanged):** Codex: mobile#732, api#840. Claude: app#601, app#603 (both merged and closed; locks kept, to be released when the owner agrees). Library lock free. app#605, mobile#733 and api#839 have no lock.
+  - **Library:** contract verification rule fully propagated (references in the [December 20 report](../../report_summary/rmValdez/2026-12-20.md)). The backend, frontend, mobile, monolith and sovereign template-project libraries synchronize on their next `/resume`.
 
 - **Owner handoff (2026-12-17, Antigravity active; Codex paused):** preserve and resume from the [December 17 report](../../report_summary/rmValdez/2026-12-17.md), [seed remediation task](seed-credential-remediation.md), [D3 task](d3-deleted-account-public-access.md), and [release tracker](../../release-tracker.md). The full API suite passed on the existing isolated local test database (359 files passed, 1 skipped; 4,589 passed, 17 skipped), but the database was not recreated and one migration metadata row remains unresolved. Seed code is not ready to merge: production database targeting can bypass the new guard when `NODE_ENV` is non-production and `ALLOW_SEED=1`; user directs Antigravity to implement a centralized fail-closed target guard, add mismatch regressions, run applicable tests and obtain independent security review. Six Mobile D3 files remain preserved on `fix/deleted-author-links`; formatting passed; Flutter analysis/tests were blocked in Codex. Web #581 and release statuses are stale; no reviewer request was sent. Codex cannot write the root Git index or access GitHub from this sandbox and is stopping edits at this checkpoint. The owner must move the generated credential files into the password manager and delete local copies. D5 and the security audit remain assigned to Claude Code.
   - **Next:** Antigravity runs `/resume`, inspects the existing worktrees and documentation, verifies its environment, and takes over seed-guard correction and the remaining stabilization tasks. Do not reset databases, merge, deploy, rotate credentials, repair shared data, or close issues without the applicable authorization.

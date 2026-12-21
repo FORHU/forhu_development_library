@@ -1,16 +1,24 @@
 ---
 title: FoxPassport local QA, business-flow and security audit
 status: in progress
-updated: 2026-12-15
+updated: 2026-12-18
 created_by: rmValdez
 updated_by: [rmValdez]
 owner: rmValdez
-agent: Claude Code     # Codex: not yours; skip this task on resume
+agent: Codex (active execution; Claude Code historical contributor)
 ---
 
 # FoxPassport local QA, business-flow and security audit
 
 ## Status and resume point
+
+- **Regression and handoff refresh (2026-12-18):** Clean staging reproduced 60 LaunchOverlay teardown errors. Mobile #722 now fixes the disabled ticker disposal path; the LaunchOverlay tests passed 7/7, all eight affected files passed 70/70, and combined D5 + fix full suite passed 2,620/2,620. D5-focused set passed 75/75. `record: ^7.2.0` matches lock/config and offline enforced resolution passed. One earlier standalone full run had an intermittent VoiceRecorderBar error; its file passed 9/9 and no such failure occurred in the final combined full run.
+- **Web UX groundwork:** completed a source-level route/shell inventory and UX-01–UX-16 evidence register; drafted six unfiled Web implementation issues with acceptance criteria for the Claude handoff. No runtime screenshots were captured because no authorized synthetic Web session was available. See the UX initiative and its implementation roadmap.
+
+- **Execution handoff and environment refresh (2026-12-18):** Codex is the active agent under the owner's authorization; `rmValdez` remains the human owner. Historical Claude Code findings and audit history remain intact. The audit remains **in progress** and is not security-complete. Local Docker Postgres/Redis services are accessible; D3 API acceptance used a newly created isolated synthetic database. Default GitHub calls still hit the injected proxy at `127.0.0.1:9`, but the supported elevated read-only GitHub path is currently working and authenticated without changing settings. No authorized synthetic Dev browser session is available in the task record.
+  - **Executable local checks:** seed-guard focus 18/18; API D5 suite 4,697/4,697; D3 API privacy/deletion 26/26; D3 Web profile/history 24/24; D3 Mobile feed/comment/video/saved 54/54; corrected combined Mobile suite 2,620/2,620. Former D3 profile-navigation LaunchOverlay failures are covered by the #722 fix and passed among the 70/70 affected-file rerun. Codex source review is not the required independent security review.
+  - **Still blocked:** comprehensive cross-role end-to-end journeys; authorized CloudFront existing-private-object/admin signed-link checks; Dev-side D3/D6/Sync Account acceptance; Stripe sandbox acceptance and independent financial review; independent security review. Do not use customer data or shared databases.
+  - **Next action:** continue synthetic role-boundary and event-to-booking/payment checks on isolated services, then cancellation/refunds, admin/privacy, and scanner/stamps. Keep Dev accounts, infrastructure, shared databases, secrets, and financial actions out of scope without their relevant authorization.
 
 - **Codex refresh (2026-12-17):** API and Web Deploy Dev workflows are successful on the latest release commits; this is deployment evidence only. No live business-flow smoke test was completed because the authorized synthetic account/session and owner-only flows are unavailable here. CloudFront remains partially checked (public media succeeds; unsigned private-prefix probe is denied); Clyde/authorized Dev session is still required for an existing private document and admin signed-link verification. Continue after owner session access; do not use customer data or alter infrastructure.
 
