@@ -1,7 +1,7 @@
 ---
 title: App icon
-status: active
-updated: 2026-12-16
+status: done
+updated: 2026-12-21
 created_by: eyyannnn
 updated_by: []
 owner: eyyannnn
@@ -11,7 +11,7 @@ owner: eyyannnn
 
 ## Status and resume point
 
-- **State:** in progress
+- **State:** done (mobile#683 merged into staging 2026-12-17; mobile#682 closed 2026-12-21; closed 2026-12-21)
 - **Done so far:** deep-coral fox icon generated for every iOS and Android size (eyyannnn, 2026-12-16); PR mobile#683 to `staging` opened, CI `build_and_test` passed (eyyannnn, 2026-12-16); icon moved onto the Nightfall gradient, pushed to #683, CI passed (eyyannnn, 2026-12-16)
 - **Next steps:** check the icon on a real iPhone; add #682 to the board once `gh` has the `project` scope; team lead reviews and merges #683
 - **Working branches:** library: `docs/eyyannnn-foxpassport-workspace` (pull request: none); `fox-passport-republic-mobile`: `feat/app-icon` (pull request: https://github.com/FORHU/fox-passport-republic-mobile/pull/683). Local-only, never committed: the Xcode Team in `project.pbxproj` and the two `swiftpm` folders
