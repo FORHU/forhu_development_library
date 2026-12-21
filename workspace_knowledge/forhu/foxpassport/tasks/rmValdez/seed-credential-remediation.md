@@ -1,7 +1,7 @@
 ---
 title: P0 seed credential remediation (dev)
 status: in progress
-updated: 2026-12-17
+updated: 2026-12-18
 created_by: rmValdez
 updated_by: [rmValdez]
 owner: rmValdez
@@ -15,6 +15,8 @@ prs: [https://github.com/FORHU/fox-passport-republic-api/pull/800, https://githu
 **Restricted: keep details out of GitHub issues, PRs and comments. The code repositories are public; this library is private.** Owner directive of 2026-12-15: treat the committed seed password as compromised; prepare and run a controlled dev remediation; bulk changes need the owner's go-ahead after a dry run. Plan and findings: [seed account correction plan](../../deliverables/rmValdez/2026-12-15-decision-brief/seed-account-correction-plan.md). Plan files: [seed-credential-remediation/](../../deliverables/rmValdez/2026-12-15-decision-brief/seed-credential-remediation/).
 
 ## Status and resume point
+
+- **Security follow-up (2026-12-18):** read-only GitHub refresh confirms API #818 merged to `staging` at `03e0a2b8` (01:47 UTC) and #825 merged at `3c12e339` (02:12 UTC); each exact-head CI and Vercel check is SUCCESS. API #800, Web #577, and Mobile #680 are also merged to `staging` with their recorded CI SUCCESS. PR review decisions are empty; this does not satisfy the independent security review. Focused local seed tests passed 18/18. Source review confirms production `NODE_ENV` is rejected, runtime must be explicitly development/test, and seed writes require a database marker, target ID, matching environment and identity fingerprint. No seeder, database, credential rotation or plaintext file was touched. **Owner actions:** appoint an independent security reviewer; transfer generated Dev password files to the password manager and delete local copies. **Next:** reconcile prior aggregate-only test failures with current staging evidence after appropriate baseline checks; keep security status open until independent review and owner actions are complete.
 
 - **Final verification refresh (2026-12-17):** API PR [#818](https://github.com/FORHU/fox-passport-republic-api/pull/818) is at `03e0a2b8`, extending fail-closed database authorization to all 15 package seed scripts plus Prisma's configured seed (16 targets), including venue, mark-user, login maintenance, and local reels scripts. The remote reels seeder allows only localhost or `dev.foxpassport.com`; `--force` cannot bypass it. Current-head full CI run `50007672913` and Vercel passed, including lint, architecture, RBAC, build and the entire test suite. Local build passed; focused seed safety/reels tests passed 18/18; `git diff --check` passed. Previous run `50006425993` exposed a Windows-specific path construction failure in the new test, fixed in `03e0a2b8`; corrected CI is green. The clean isolated full-suite comparison on the earlier PR head also passed (369 files/4,655 tests); staging baseline passed 369 files/4,651 tests. The prior aggregate-only 7-file/18-test failure remains unreproduced and its exact cause unconfirmed. No seed or database repair ran during this follow-up. Independent security review remains pending; user designated no reviewer.
 - **Credential owner action:** authorized Dev rotations are complete and read-only post-checks passed. The two generated password files remain local and must be moved to the password manager and then deleted; no password content is in this library or Git.

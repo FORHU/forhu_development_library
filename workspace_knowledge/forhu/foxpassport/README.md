@@ -1,7 +1,7 @@
 ---
 title: FoxPassport
 status: active
-updated: 2026-12-17
+updated: 2026-12-20
 updated_by: [As3l, averie-gaspar, eyyannnn, Luwijiiiiiiii, rmValdez, Justieean]
 ---
 
@@ -67,6 +67,7 @@ use; the name and role come from the developer, never guessed from the login.
 ## Current status and references
 
 - **Status:** active (live on dev environment).
+- **Checkpoint (2026-12-20):** Codex (engineering) and Claude (Web UI/UX and independent review) are both active. Next: independent review of mobile#732, then api#840, then app#605 and mobile#733. See the [agent board](agent-board.md) and [today's report](report_summary/rmValdez/2026-12-20.md).
 - **Latest delivery (2026-12-17):** The owner merged API #813, Web #580, and Mobile #691 to `main`. API and Web Dev deployments passed; Mobile Release Android is waiting. See the [release tracker](release-tracker.md) for task-level details.
 - **Recovery checkpoint (2026-12-17):** GitHub, Docker, pnpm, Prisma and Flutter are operational through the supported execution permission path; no global configuration or security controls were changed. The seed-target guard is under final full-suite verification after syncing its branch to current `staging`; the isolated test database was restored to current schema. Mobile D3 analysis is clean and Republic tests are passing; final rerun is in progress. See [today's report](report_summary/rmValdez/2026-12-17.md).
 - **Release stabilization (from 2026-12-14):** what is changing and where each change stands (merged, deployed, verified): [release tracker](release-tracker.md). What waits on the owner: [decision and action register](owner-decisions-and-actions.md).

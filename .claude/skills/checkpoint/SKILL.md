@@ -40,6 +40,19 @@ pull request.
 Never commit to or push a protected branch, `staging` or `main` (a hook also blocks it). Commits and pull requests carry
 no AI attribution: no `Co-Authored-By`, no "Generated with" lines.
 
+## Resilient execution modes and continuous scheduling
+
+This section applies only to projects with an `agent-responsibilities.json`.
+
+- Keep a per-agent session lease and task locks while the session is active. Release only the matching session token; release a task lock only after verified completion or authorized handoff. Lock order remains task lock first, then library lock.
+- Retry fetch/GitHub probes at most twice; retain exact status and revision evidence. NORMAL permits existing authorized operations; OFFLINE allows isolated work on verified local revisions and local checkpoint writes only; READ_ONLY permits inspection and local recovery state only; BLOCKED means no safe actionable candidate remains.
+- A network failure, missing worktree, blocked task or pending review does not stop independent candidates. Discover actual repository roots and registered worktrees; never recreate, reset, delete or overwrite worktrees during discovery.
+- Save a versioned per-agent checkpoint and local recovery fallback atomically. Record identity, responsibilities, active/last completed/next tasks, worktree/branch/SHA, PR/review/QA state, blockers, last successful sync, mode and blocker fingerprint.
+- After each completed task, PR creation, checkpoint or handoff, continue the resume scheduler. An open PR transitions the task to review/QA; it does not end the session. After three identical no-progress passes, defer that candidate and try another.
+- Explicit implementation/QA handoff records the receiving assigned_agent, PR/head SHA, checks/evidence and an owner-authorized task-lock handoff. No remote claim is made offline.
+- Existing issue, board, attribution, branch, CI, protected-branch, PR-mode and merge rules remain in force. Offline checkpoints do not mark tasks done or perform remote actions.
+- Never overwrite a checkpoint the runner refused to replace (`checkpointRefused`, `checkpointConflict`). The owner resolves it as described in the [resume skill](../resume/SKILL.md).
+
 ## Steps
 
 1. **Save task state.** For every task worked on, update the **Status and resume point**
@@ -120,6 +133,10 @@ no AI attribution: no `Co-Authored-By`, no "Generated with" lines.
      `updated_by` list (added once, at the end, never removing anyone) and `updated` set to
      today.
    - **Step 1: Commit changes:** `git add -A`, then commit with a message summarizing the session.
+     In a checkout shared with another agent, instead run one fail-closed command:
+     `node tools/task-lock.mjs run --library --agent <agent> --op checkpoint --allow <path>... -- <script>`, where the script
+     stages only your own paths (`git add -- <paths>`), runs `node tools/task-lock.mjs verify-staged --agent <agent> --allow <path>...`,
+     commits and pushes (Step 2). `run` releases the lock itself; never delete a lock file or chain `claim && ...` across lines.
    - **Step 2: Push developer branch:** `git push -u origin <branch>`. Since each developer has their own branch, push collisions with teammates are eliminated. Never force-push.
    - **Step 3: Create or update pull request targeting `staging`:**
      Check `gh pr list --head <branch> --state open --json number,url`. If none is open:
@@ -152,8 +169,10 @@ no AI attribution: no `Co-Authored-By`, no "Generated with" lines.
    - **Step 9: Fast-forward local staging:**
      In project copies that auto-merged: `git fetch origin staging && git merge origin/staging --ff-only`.
      In core library copies: local staging is fast-forwarded after the maintainer merges the PR on GitHub.
-   - **Step 10: Update task records & report:**
+   - **Step 10: Update task records, lock lifecycle & report:**
      Record the library pull request link, merge status, and resume point in each task.
+     - **Mid-task checkpoint:** Keep the task's active lock in `active_workspace/.locks/` so ownership is never prematurely released while work continues.
+     - **Completed / verified handoff:** Release only your own lock (`node tools/task-lock.mjs release --task <repo>#<issue> --agent <agent>`) once the task is verified done (or PR opened/merged per workflow). Never release another agent's lock.
 9. **Report:** what was saved (including the report summary), board status changes, each
    code pull request opened for a completed task, the library pull request link (or that none
    was opened because no task completed), merge status into `staging`, CI check status on the PR to `staging` (passed, failed, or none configured),

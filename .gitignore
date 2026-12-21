@@ -4,3 +4,4 @@
 /active_workspace/*/
 # Machine-specific Claude Code settings. The shared .claude/settings.json is tracked.
 /.claude/settings.local.json
+/.agents/resume/

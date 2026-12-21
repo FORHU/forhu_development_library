@@ -266,3 +266,8 @@ All on the staging API (6012, `25161fbe`) against the isolated e2e database, unl
 ## 2026-12-13: targeted release-validation pass planned (not started)
 
 Owner chose Option A: one final, release-critical pass (package lifecycle, supplier requests and withdrawal, admin moderation; smoke tests of account settings, Venue/Service/Gear listings, Event Coordinator permissions and production-mode rate limiting). The local test stack is updated to `staging` (API `089cff18`, web `dbf4d1f0`) and its database migrated. No results yet. The ordered task list, routes and seed accounts are in the task record's resume point.
+## 2026-12-18 execution continuation
+
+- D5 source acceptance review: `WITHDRAWN_MATCH` treats all declined/expired invitations as supplier withdrawals; current approved W1 requires retryable/replaceable invitations, so W1 is not accepted. Booking-time price excludes withdrawn optional lines, but earlier review records the pre-booking displayed price still includes them; W2 remains partial. No code/database changes; api#725 is closed and GitHub access currently fails through the injected proxy, preventing a new claim/issue workflow.
+- Seed guard source review: production runtime is rejected and owner-provisioned environment/target/identity markers are checked before seeding. Focused safety suite passed 18/18 locally. This is not an independent security review; that required review remains outstanding.
+- Environment and acceptance: Docker Desktop named-pipe access denied; GitHub requests fail at proxy `127.0.0.1:9`. No synthetic cross-role business-flow run, Stripe sandbox action, Dev write, or CloudFront configuration operation occurred. Existing tasks retain their previously recorded CI/deployment evidence; no issue is newly closed.

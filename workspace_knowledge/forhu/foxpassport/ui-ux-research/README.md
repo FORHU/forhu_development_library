@@ -1,7 +1,7 @@
 ---
 title: FoxPassport UI/UX Research and Design Improvement Initiative
 status: active
-updated: 2026-12-17
+updated: 2026-12-18
 created_by: rmValdez
 updated_by: [rmValdez]
 ---
@@ -31,6 +31,7 @@ Design starts from understanding user needs and the problems being solved, not c
 ## Current stabilization plan
 
 - [Citizen Journey Stabilization and Unified UI/UX Plan](05-evaluation-and-implementation/citizen-journey-stabilization-plan.md) consolidates the owner's reported observations, evidence status, approved W1/W2 booking rules, and the audit and delivery sequence. Reported UX observations remain unverified until reproduced against source/runtime behavior.
+- Current visual and navigation design concepts are scoped to the Web app. The audit may record cross-platform behavior and parity issues, but this proposal does not direct Mobile UI changes. Web concepts preserve existing routes, page structure, and navigation. Runtime and reference-product validation remain pending.
 
 ## Tracking & References
 

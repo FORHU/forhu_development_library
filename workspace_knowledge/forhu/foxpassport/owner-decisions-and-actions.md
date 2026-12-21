@@ -3,7 +3,7 @@ title: FoxPassport decision and action register (owner)
 status: active
 created_by: rmValdez
 updated_by: [rmValdez]
-updated: 2026-12-15
+updated: 2026-12-21
 ---
 
 # Decision and action register
@@ -23,6 +23,10 @@ Everything that waits on the owner (rmValdez) or on someone outside the agents. 
 | A7 | Revised by the owner (2026-12-14, latest): "Restore existing business functionality through storage-layer compatibility alignment rather than suspending Foxer applications, identity verification, or supporting document uploads." Earlier options C1 (admin list marks unlinkable documents unavailable), C2 (503 on uploads) and C3 (web/mobile notice) are superseded and on hold (api#773, api#774 on Backlog; code kept local, no PRs). Today on dev no one can apply to be a Foxer or verify an ID, and the admin Foxer application list returns an error once any application has a stored document | Foxer applications, identity verification, the admin review list, release notes | Owner, Clyde | **Done 2026-12-15:** Foxer applications, identity verification and admin document viewing restored on dev (smoke tests 12/12). Earlier: **In progress:** restored through A2 (revised api#771 plus the bucket policy). Flows stay unavailable on dev until A2 is applied and released. [storage task](repositories/fox-passport-republic-api/tasks/rmValdez/private-document-storage-security.md) |
 
 ## Decisions
+
+**Awaiting Owner Approval (2026-12-20):** [rules for moving an event, editing a Place, admin address access, waitlist offers and Supplier quotes](requirements/decision-proposals-2026-12-20.md). Added 2026-12-21: [reminders to guests and push (N1 to N7)](requirements/decision-proposals-2026-12-20.md#n-reminders-to-guests-and-push).
+
+**Decided (owner, 2026-12-21):** [pricing decisions B1 to B9](deliverables/rmValdez/2026-12-21-price-quotes/architecture.md#6a-owner-decisions-2026-12-21). B1, B4, B5, B6, B9 approved; B3 approved with changes; B2, B7, B8 revised. Still open inside B5: rules for reductions, replacements, rescheduling, discounts, refunds and payment differences. Investor percentage changes are to be reviewed separately.
 
 | # | Decision needed | Context | Status |
 |---|---|---|---|
