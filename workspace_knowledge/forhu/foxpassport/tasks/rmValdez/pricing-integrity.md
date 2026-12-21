@@ -19,24 +19,25 @@ owner: rmValdez
   - B9 required items enforced by the API: api#861, `d3b83520`, tests 4,858 (rmValdez via Claude, 2026-12-21)
   - B4 "Other" removed from the Studio: app#622, `99132ffe`, tests 2,264 (rmValdez via Claude, 2026-12-21)
   - B6 hourly gear times and B3 interim one-session rule on Web: app#623, `3fb78292`, tests 2,288, build passed (rmValdez via Claude, 2026-12-21)
-  - B5 approved and built, in review: api#867 `643ed5a3` (tests 4,923), app#625 `6eacda1b` (tests 2,280), mobile#749 `672fbcf4` (tests 2,780). Rules and the choices to confirm: [architecture section 7](../../deliverables/rmValdez/2026-12-21-price-quotes/architecture.md) (rmValdez via Claude, 2026-12-21)
+  - B5 approved and built, in review. First version: api#867 `643ed5a3`, app#625 `6eacda1b`, mobile#749 `672fbcf4` (rmValdez via Claude, 2026-12-21)
+  - Owner approved the six B5 rules with conditions; all built and pushed: api#867 `3120ccfd` (tests 4,950), api#854 `71e04ff8` (now built on api#867, preview corrected), app#625 `1b6b8433` (tests 2,281), mobile#749 `75cb169` (venue owners answer a change). Package payment gap filed as api#873. Read-only audit in api#874. Rules: [architecture section 7](../../deliverables/rmValdez/2026-12-21-price-quotes/architecture.md) (rmValdez via Claude, 2026-12-21)
 - **Next steps:**
-  1. Owner confirms the six B5 choices in architecture section 7.
-  2. When api#852 and api#867 merge, api#854 needs a fix: keep api#867's cancel code and use `RefundSvc.bookedShare` in its refund preview, or the preview shows too much for a booking that was made smaller.
+  1. B5 live checks, not started: browser (app#625 with api#867), emulator, then a physical phone (mobile#749). Then a Stripe sandbox payment and refund, a release gate that needs a working key.
+  2. Owner decides where to run the audit (api#874, `tools/audit-booking-changes.ts`). It only reads. Then api#873 (package payment gap), after api#867.
   3. Mobile parity for B6 and B3 interim (hourly gear times, one service session), then api#857 (B3 sessions), api#858 (B1), api#859 (B7), api#860 (B8: confirm today's behaviour in code first).
   4. Follow-ups asked by the owner: full quote fingerprint check (design only); investor percentage changes reviewed separately.
   5. Fix anything from Ian's review, CI or Codex's QA on the PRs below.
 - **Working branches** (every worktree committed and pushed on 2026-12-21):
   - library: `docs/rmValdez-foxpassport-workspace` (no PR; mid-task)
-  - B5: api `fix/booking-change-accepted-price` (`_wt-cl-851-booking-change`, PR #867, built on #852); app `fix/booking-change-price` (`_wt-cl-app-624-change-price`, PR #625, built on #619); mobile `fix/booking-change-price` (`_wt-cl-mob-746-change-price`, PR #749)
+  - B5: api `feat/item-cancel-preview` (`_wt-cl-854-cancel-preview`, PR #854, built on #867) and `chore/booking-change-audit` (`_wt-cl-booking-change-audit`, PR #874, no dependency); api `fix/booking-change-accepted-price` (`_wt-cl-851-booking-change`, PR #867, built on #852); app `fix/booking-change-price` (`_wt-cl-app-624-change-price`, PR #625, built on #619); mobile `fix/booking-change-price` (`_wt-cl-mob-746-change-price`, PR #749)
   - api: `feat/price-quotes` (`_wt-cl-850-price-quotes`, PR #852); `feat/required-package-items` (`_wt-cl-856-required-items`, PR #861, built on #852)
   - app: `fix/price-before-booking` (`_wt-cl-615-price-quotes`, PR #616); `fix/no-other-billing-unit` (`_wt-cl-620-billing-units`, PR #622); `fix/booking-sessions` (`_wt-cl-621-booking-sessions`, PR #623, built on #616)
   - mobile: `feat/package-price-quote` (`_wt-cl-mob-741-price-quote`, PR #742)
   - On another PC: `git -C active_workspace/<repo> fetch origin`, then `git -C active_workspace/<repo> worktree add ../<dir> <branch>` (git creates the local branch from `origin/<branch>`). API tests need `.env.test.local` (gitignored; shared test database, one suite at a time). Web tests need `API_REPO_DIR` pointing at an API checkout for the permissions parity test.
 - **PR mode:** auto (project default). PRs stay open; nothing merges, deploys or releases without the owner.
-- **Issues:** api#850, api#851 and api#856 (In progress), api#857 to api#860 (To-Do); app#615, app#620, app#621 (In progress); app#624, mobile#741, mobile#746 (In progress)
-- **Task locks (claude):** api#850, api#856, app#615, app#620, app#621, mobile#741, api#851, app#624, mobile#746. Locks are local to this PC's `active_workspace/.locks/`; on another PC claim again before editing.
-- **Blockers and open questions:** The six B5 choices wait for the owner's confirmation. On mobile, a venue's owner has no screen to answer a change (they can on Web, app#625). Stripe sandbox key for payment and refund tests. Merge order: api#852 before api#861, api#867, app#616 and app#623; app#619 before app#625; api#867 released before app#625; app#616 needs api#852 released first. api#854 and api#852 conflict slightly.
+- **Issues:** api#850, api#851 and api#856 (In progress), api#857 to api#860 (To-Do); app#615, app#620, app#621 (In progress); app#624, mobile#741, mobile#746 (In progress); api#873 (To-Do)
+- **Task locks (claude):** api#850, api#856, app#615, app#620, app#621, mobile#741, api#851, app#624, mobile#746, api#839, api#851-audit. Locks are local to this PC's `active_workspace/.locks/`; on another PC claim again before editing.
+- **Blockers and open questions:** A Supplier who leaves a package at the same moment it is booked can be booked without being told (on `staging`, not from B5; `countWithdrawnLocked` in `template-partners.ts` only locks lines already left; found by a failed CI run): no issue yet, the owner decides. Stripe sandbox key for payment and refund tests. Merge order: api#852 before api#861, api#867, app#616 and app#623; app#619 before app#625; api#867 before api#854; api#867 released before app#625; app#616 needs api#852 released first.
 - **Last verified:** 2026-12-21
 
 ## Objective
