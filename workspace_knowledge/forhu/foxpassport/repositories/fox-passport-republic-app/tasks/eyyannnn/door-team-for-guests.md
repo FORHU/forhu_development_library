@@ -1,7 +1,7 @@
 ---
 title: Guests see who runs the door, and who checked them in (app#511)
-status: in progress
-updated: 2026-12-10
+status: done
+updated: 2026-12-21
 created_by: eyyannnn
 updated_by: []
 owner: eyyannnn
@@ -11,7 +11,7 @@ owner: eyyannnn
 
 ## Status and resume point
 
-- **State:** in progress: PR app#519 merged into `staging` 2026-12-10; browser check left.
+- **State:** done (app#519 merged into staging; the browser check was not done; closed 2026-12-21)
 - **Done so far:**
   - Branch `feat/door-team-for-guests` from latest `origin/staging` in the clone `fox-passport-republic-app-notif`; card moved to In progress (eyyannnn, 2026-12-10)
   - `DoorTeamSection` in `src/shared/components/door-team`, on the booking page and the invitation page; wording matches the mobile app. 91 tests (door team, invitation, booking page, notifications), validate, eslint, tsc pass (eyyannnn, 2026-12-10)

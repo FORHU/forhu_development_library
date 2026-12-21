@@ -1,7 +1,7 @@
 ---
 title: A personal QR for every citizen, and check-in by it (api#605)
-status: in progress
-updated: 2026-12-10
+status: done
+updated: 2026-12-21
 created_by: eyyannnn
 updated_by: []
 owner: eyyannnn
@@ -11,7 +11,7 @@ owner: eyyannnn
 
 ## Status and resume point
 
-- **State:** in progress: delivered to `staging` (api#636 merged 2026-12-10). The old check-in routes still need removing in a later change.
+- **State:** done (api#636 merged into staging; removing the old check-in routes is a separate follow-up; closed 2026-12-21)
 - **Done so far:**
   - Task started: branch `feat/personal-qr-checkin` from latest `origin/staging`; card moved to In progress on board 29; deliverables package scaffolded (eyyannnn, 2026-12-09)
   - Found the existing check-in code: `booking.service.ts`, `booking.repository.ts`, `booking.controller.ts`, `booking.routes.ts`, `booking.view.ts`, and `public-event` repository and service. `ticketCode` is `@unique` on two models in `prisma/schema/booking.prisma` (lines 26 and 88) (eyyannnn, 2026-12-09)

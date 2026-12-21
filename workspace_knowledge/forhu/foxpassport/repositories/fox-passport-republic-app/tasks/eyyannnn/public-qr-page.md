@@ -1,7 +1,7 @@
 ---
 title: A public page for a personal QR link (app#510)
-status: in progress
-updated: 2026-12-10
+status: done
+updated: 2026-12-21
 created_by: eyyannnn
 updated_by: []
 owner: eyyannnn
@@ -11,7 +11,7 @@ owner: eyyannnn
 
 ## Status and resume point
 
-- **State:** in progress: PR app#514 merged into `staging` 2026-12-10; browser check left.
+- **State:** done (app#514 merged into staging; the phone-camera check was not done; closed 2026-12-21)
 - **Done so far:**
   - Task started: branch `feat/public-qr-page` from latest `origin/staging` in the clone `active_workspace/fox-passport-republic-app-notif`; card moved to In progress (eyyannnn, 2026-12-09)
   - Built `src/app/u/[code]/page.tsx` (public, `force-dynamic`, noindex, `referrer: no-referrer`) and `src/features/personal-qr` (`lookupPersonalCode` with `cache: "no-store"`, no logging, session cookie forwarded so the API can apply blocks; code shape check; `PersonalQrCard`). Found / invalid (404: wrong, malformed, replaced or blocked, one page) / unavailable (API down or rate limited, says so without calling the code invalid). Name and photo only. `/u/` added to robots disallow. 17 new tests; `pnpm validate`, eslint, prettier, tsc clean on the touched files; 58 tests across seo + personal-qr passed. Not run: `pnpm build`, the full suite, a browser check (eyyannnn, 2026-12-09)

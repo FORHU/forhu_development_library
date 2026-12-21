@@ -1,7 +1,7 @@
 ---
 title: Nightfall on the Welcome reel and sign-in screens
-status: active
-updated: 2026-12-17
+status: done
+updated: 2026-12-21
 created_by: eyyannnn
 updated_by: []
 owner: eyyannnn
@@ -11,7 +11,7 @@ owner: eyyannnn
 
 ## Status and resume point
 
-- **State:** in progress
+- **State:** done (mobile#688 merged into staging 2026-12-17; mobile#687 closed 2026-12-21; closed 2026-12-21)
 - **Done so far:**
   - Multi-step flows built to the canvas (eyyannnn, 2026-12-17):
     - Create account in 2 steps (social first, then details; then a password with a live rules checklist, ✓ Match, and terms; the button stays off until every rule is met).
