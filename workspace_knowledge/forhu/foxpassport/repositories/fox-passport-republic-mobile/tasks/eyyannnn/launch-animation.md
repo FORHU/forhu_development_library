@@ -1,7 +1,7 @@
 ---
 title: Launch animation
-status: active
-updated: 2026-12-16
+status: done
+updated: 2026-12-21
 created_by: eyyannnn
 updated_by: []
 owner: eyyannnn
@@ -11,7 +11,7 @@ owner: eyyannnn
 
 ## Status and resume point
 
-- **State:** in progress
+- **State:** done (mobile#685 merged into staging 2026-12-17; mobile#684 closed 2026-12-21; closed 2026-12-21)
 - **Done so far:**
   - Keyhole reveal designed and approved by the user in the canvas artifact (eyyannnn, 2026-12-16).
   - Built in the app, PR mobile#685 opened to `staging`; CI `build_and_test` passed (eyyannnn, 2026-12-16).

@@ -1,7 +1,7 @@
 ---
 title: Refund claims, so two requests refund once (api#786, #787, #788)
-status: in progress
-updated: 2026-12-15
+status: done
+updated: 2026-12-21
 created_by: eyyannnn
 updated_by: []
 owner: eyyannnn
@@ -11,7 +11,7 @@ owner: eyyannnn
 
 ## Status and resume point
 
-- **State:** in progress (PR open, waiting for review; not merged)
+- **State:** done (api#791 merged into staging 2026-12-17; api#786, #787, #788 closed 2026-12-21; closed 2026-12-21)
 - **Done so far:**
   - Found in the finance review of api#655 (F3, F4, F5, F6), approved by eyyannnn to fix together (2026-12-15)
   - Built: claim-before-Stripe plus idempotency keys in `cancelEvent`, `BookingEditRequestSvc.approve`, `RefundSvc.retryRefund`; failed gear and service refunds can be retried; `tests/refund.claims.spec.ts` (5 tests, 4 fail on the old code) (eyyannnn, 2026-12-15)

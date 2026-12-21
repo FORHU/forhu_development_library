@@ -1,7 +1,7 @@
 ---
 title: Payouts sent in the currency the customer paid (api#785)
-status: in progress
-updated: 2026-12-15
+status: done
+updated: 2026-12-21
 created_by: eyyannnn
 updated_by: []
 owner: eyyannnn
@@ -11,7 +11,7 @@ owner: eyyannnn
 
 ## Status and resume point
 
-- **State:** in progress (PR open, waiting for review; not merged)
+- **State:** done (api#790 merged into staging 2026-12-15; api#785 closed; closed 2026-12-21)
 - **Done so far:**
   - Found in the finance review of api#655: a payout for a booking paid in another currency was sent to Stripe as `php` with the same number, and event Pay Now billed pesos with no currency check (eyyannnn, 2026-12-15)
   - Built: `Payout.currency` (migration `20261215060000_payout_currency`), `PayableRepo.chargedCurrency`, transfers and reversals in the charged currency with `toStripeAmount`, provider totals count pesos only, sponsorship allocation uses the invoice currency, event checkout and payment summary refuse a booking not priced in pesos (409 `CURRENCY_MISMATCH`), `docs/PAYMENTS.md` gap 10 updated (eyyannnn, 2026-12-15)
