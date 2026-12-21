@@ -3,7 +3,7 @@ title: Pricing integrity, API-authoritative quotes and owner decisions B1 to B9
 status: active
 updated: 2026-12-21
 created_by: rmValdez
-updated_by: []
+updated_by: [rmValdez]
 owner: rmValdez
 ---
 
@@ -25,18 +25,20 @@ owner: rmValdez
   - Audit run on `foxpassport_dev` with the owner's approval, in a read-only session: 53 bookings, no change was ever made by the old rules, no findings. The tool (api#874 `b35e8be8`) now also checks fees and refuses a database that isn't named (rmValdez via Claude, 2026-12-21)
   - B5 checked in the browser (local API, simulated Stripe): Citizen, Venue Foxer and Provider Foxer; gear, service and venue; approval, decline, addition, reduction, reschedule, expiry, late payment, cancellation. Amounts right. Fixed what it found: app#625 `266149fa`, api#854 `b1d467fd`, mobile#749 (rmValdez via Claude, 2026-12-21)
   - B5 checked on the emulator, same roles and simulated Stripe: amounts match Web. Fixed: the last day of a booking ending at midnight, the refund total of a gear booking paid in two parts, the pay-by time, the wording of an ended change. mobile#749 `ea17c9b`; the refund total and ended wording were fixed after the run and are covered by tests only (rmValdez via Claude, 2026-12-21)
+  - Mobile parity for B6 and B3 interim started, **not committed**: hourly gear asks for pickup and return times; an hourly service is one day, with a start time and hours. Code and tests are written in `_wt-cl-mob-booking-sessions` (6 files). Booking tests: 81 pass, 3 new ones fail because their setup doesn't override `sharedPreferencesProvider`, so the page's behaviour is not yet tested. Analyzer: nothing in the changed files (rmValdez via Claude, 2026-12-21)
 - **Next steps:**
-  1. Release gates for B5, both need the owner: a physical phone (mobile#749), and a Stripe sandbox payment and refund with a working key.
-  2. api#873 (package payment gap), after api#867.
-  3. Mobile parity for B6 and B3 interim (hourly gear times, one service session), then api#857 (B3 sessions), api#858 (B1), api#859 (B7), api#860 (B8: confirm today's behaviour in code first).
-  4. Follow-ups asked by the owner: full quote fingerprint check (design only); investor percentage changes reviewed separately.
-  5. Fix anything from Ian's review, CI or Codex's QA on the PRs below.
-- **Working branches** (every worktree committed and pushed on 2026-12-21):
+  1. **Start here:** finish Mobile parity for B6 and B3 interim in `_wt-cl-mob-booking-sessions`. In `open()` of `test/features/booking/item_booking_test.dart`, override `sharedPreferencesProvider` as other widget tests do; get the 3 tests passing; run the full suite and analyzer; review; commit, push and open the PR (built on mobile#742).
+  2. Release gates for B5, both need the owner: a physical phone (mobile#749), and a Stripe sandbox payment and refund with a working key.
+  3. api#873 (package payment gap), after api#867.
+  4. api#857 (B3 sessions), api#858 (B1), api#859 (B7), api#860 (B8: confirm today's behaviour in code first).
+  5. Follow-ups asked by the owner: full quote fingerprint check (design only); investor percentage changes reviewed separately.
+  6. Fix anything from Ian's review, CI or Codex's QA on the PRs below.
+- **Working branches** (on 2026-12-21 all are committed and pushed except mobile `fix/booking-sessions`, which exists only on this PC):
   - library: `docs/rmValdez-foxpassport-workspace` (no PR; mid-task)
   - B5: api `feat/item-cancel-preview` (`_wt-cl-854-cancel-preview`, PR #854, built on #867) and `chore/booking-change-audit` (`_wt-cl-booking-change-audit`, PR #874, no dependency); api `fix/booking-change-accepted-price` (`_wt-cl-851-booking-change`, PR #867, built on #852); app `fix/booking-change-price` (`_wt-cl-app-624-change-price`, PR #625, built on #619); mobile `fix/booking-change-price` (`_wt-cl-mob-746-change-price`, PR #749)
   - api: `fix/supplier-leaves-during-booking` (`_wt-cl-supplier-race`, PR #876, no dependency); `feat/price-quotes` (`_wt-cl-850-price-quotes`, PR #852); `feat/required-package-items` (`_wt-cl-856-required-items`, PR #861, built on #852)
   - app: `fix/price-before-booking` (`_wt-cl-615-price-quotes`, PR #616); `fix/no-other-billing-unit` (`_wt-cl-620-billing-units`, PR #622); `fix/booking-sessions` (`_wt-cl-621-booking-sessions`, PR #623, built on #616)
-  - mobile: `feat/package-price-quote` (`_wt-cl-mob-741-price-quote`, PR #742)
+  - mobile: `feat/package-price-quote` (`_wt-cl-mob-741-price-quote`, PR #742); `fix/booking-sessions` (`_wt-cl-mob-booking-sessions`, 6 uncommitted files, no commits of its own yet, not pushed, no PR; starts from #742)
   - On another PC: `git -C active_workspace/<repo> fetch origin`, then `git -C active_workspace/<repo> worktree add ../<dir> <branch>` (git creates the local branch from `origin/<branch>`). API tests need `.env.test.local` (gitignored; shared test database, one suite at a time). Web tests need `API_REPO_DIR` pointing at an API checkout for the permissions parity test.
 - **PR mode:** auto (project default). PRs stay open; nothing merges, deploys or releases without the owner.
 - **Issues:** api#850, api#851 and api#856 (In progress), api#857 to api#860 (To-Do); app#615, app#620, app#621 (In progress); app#624, mobile#741, mobile#746 (In progress); api#873 (To-Do)
