@@ -1,7 +1,7 @@
 ---
 title: Voice-only private chats and charging for them (api#657, api#658)
 status: active     # active until State is done, then archived
-updated: 2026-12-11
+updated: 2026-12-22
 created_by: eyyannnn
 updated_by: [eyyannnn]
 owner: eyyannnn
@@ -18,7 +18,7 @@ owner: eyyannnn
 - **Next steps:** Monday 2026-12-14 (asked by eyyannnn): set up this machine with charging on and Stripe **test mode**, so the voice shop can be tried by hand in a browser and on a phone. api#689, then app#537, then mobile#639 merge on the owner or lead's approval. Buying inside the app (mobile#611) is parked.
 - **Working branches:** library: `docs/eyyannnn-foxpassport-workspace`; `-api`: `feat/token-top-up` (pushed, worktree `fox-passport-republic-api-659`); `-app`: `feat/voice-shop` (app#537, see [web task](../../repositories/fox-passport-republic-app/tasks/eyyannnn/voice-shop-web.md))
 - **PR mode:** `auto` (visibility: `ready`)
-- **Issues:** `fox-passport-republic-api#657` and `#658` Dev - Done (merged); `#659` Dev - Done (api#689 open)
+- **Issues:** `fox-passport-republic-api#657` and `#658` Dev - Done (merged); `#659` closed (api#689 merged 2026-12-11; app#537 and mobile#639 merged the same day)
 - **Choices made while building, told to the user 2026-12-10:** a post shared on its own still goes between citizens (no typed note); typed text, captions and photos are refused; groups people make themselves stay typed, so a group of citizens can still type.
 - **Library:** [forhu_development_library#201](https://github.com/FORHU/forhu_development_library/pull/201), merged into `staging` 2026-12-10.
 - **Last verified:** 2026-12-11
