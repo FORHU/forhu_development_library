@@ -1,15 +1,17 @@
 ---
 title: Book a Provider's gear or service step by step
 status: in progress
-updated: 2026-12-22
+updated: 2026-12-23
 created_by: eyyannnn
-updated_by: []
+updated_by: [eyyannnn]
 owner: eyyannnn
 ---
 
 # Book a Provider's gear or service step by step
 
 ## Status and resume point
+
+- **2026-12-23, You're booked leads on (6c2761a3, on #769):** after paying for gear or a service, the screen offers See your booking (the item pass, replacing the steps), Message the Provider (reads the booking for its owner, then opens the chat), and Done; a sample has only Done. The Bookings tab refreshes once it's paid. `staging` merged in first (clean). Format, analyze, feature isolation clean; full suite 2,907 passed (6 new tests in `item_booked_next_test.dart`). PR #769 body updated. On the phone build (`local/preview-demo` e035d993).
 
 - **2026-12-22, delivery address (bb669e2f):** separate outlined boxes (House/Unit & Street, Barangay, City/Municipality, ZIP code, Province; street and city required) and "Use my current location" via a new `shared/location/address_locator.dart` (precise fix; phone geocoder first, Mapbox `address` lookup second). Joined into the one `deliveryAddress` string, so the API is unchanged. Services keep one "Where is it?" box (owner's choice). Full suite 2786 passed. On the phone branch (0 analyzer errors).
 

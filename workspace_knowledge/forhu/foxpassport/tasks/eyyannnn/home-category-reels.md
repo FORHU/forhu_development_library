@@ -1,7 +1,7 @@
 ---
 title: Home as the main search (categories, search, map pins)
-status: in progress
-updated: 2026-12-22
+status: done
+updated: 2026-12-23
 created_by: eyyannnn
 updated_by: [eyyannnn]
 owner: eyyannnn
@@ -11,7 +11,7 @@ owner: eyyannnn
 
 ## Status and resume point
 
-- **State:** in progress (API PR #872 and mobile PR #750 open, CI pass on both; waiting for review and merge)
+- **State:** done. API PR #872 and mobile PR #750 merged into `staging` on 2026-12-22; issues api#871 and mobile#748 closed on 2026-12-23. Pin photos were confirmed on the owner's iPhone 13; the rest of the map check (dragging, bubbles) was not reported.
 - **Done so far:**
   - **Design:** https://claude.ai/artifact/6FkYnHQziKhK1CQS4k4BUN. The owner asked to keep All and More, make Home the search, leave the bottom nav as is, and have the map pin a category's Foxers.
   - **API (api#871):** `GET /feed?categories=` keeps posts by Foxers with a live listing in those categories, or posts about such a listing. Service and gear browse now return `city`, `lat` and `lng`. 10 new tests; full suite 4874 passed; tsc, lint, validate and rbac pass.
