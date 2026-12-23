@@ -1,9 +1,9 @@
 ---
 title: Only Foxers can post on Republic (api#644)
 status: active     # active until State is done, then archived
-updated: 2026-12-10
+updated: 2026-12-22
 created_by: eyyannnn
-updated_by: []
+updated_by: [eyyannnn]
 owner: eyyannnn
 ---
 
@@ -18,6 +18,7 @@ owner: eyyannnn
 - **PR mode:** `auto` (visibility: `ready`)
 - **Issues:** `fox-passport-republic-api#644` (https://github.com/FORHU/fox-passport-republic-api/issues/644), closed, board status `Merged at staging`
 - **Decisions (eyyannnn, 2026-12-10):** a Citizen can post nothing; the posting roles include Partner; a new seeder.
+- **Changed by api#882 (eyyannnn, 2026-12-22):** the owner opened posting to citizens again, with up to 4 photos or one video in a post; Foxers, Partners and admins keep 10. The API and the phone app follow the new rule ([citizen-posts](citizen-posts.md), api#882, mobile#774). The website still hides posting from citizens as this task left it, until app#626. Trying this task's citizen side by hand no longer applies.
 - **Last verified:** 2026-12-10
 
 ## Objective
