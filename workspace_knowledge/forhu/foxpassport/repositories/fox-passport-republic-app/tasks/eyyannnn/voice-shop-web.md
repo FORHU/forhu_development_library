@@ -1,9 +1,9 @@
 ---
 title: Voice packages and Token top-up on web (app#529)
 status: active     # active until State is done, then archived
-updated: 2026-12-11
+updated: 2026-12-22
 created_by: eyyannnn
-updated_by: []
+updated_by: [eyyannnn]
 owner: eyyannnn
 ---
 
@@ -18,7 +18,7 @@ owner: eyyannnn
 - **Working branches:** library: `docs/eyyannnn-foxpassport-workspace`; `fox-passport-republic-app`: `feat/voice-shop` (clone `fox-passport-republic-app-notif`)
 - **PR mode:** `auto` (visibility: `ready`)
 - **Issues:** `fox-passport-republic-app#529` (https://github.com/FORHU/fox-passport-republic-app/issues/529), board status `Dev - Done`
-- **Blockers and open questions:** the shop needs api#689 on `staging`.
+- **Blockers and open questions:** none; api#689 merged on 2026-12-11.
 - **Last verified:** 2026-12-11
 
 ## Deliverables & Architecture Reference
