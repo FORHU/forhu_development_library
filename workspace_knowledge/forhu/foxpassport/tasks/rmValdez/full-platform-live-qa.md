@@ -1,7 +1,7 @@
 ﻿---
 title: FoxPassport full-platform independent live QA
 status: in progress
-updated: 2026-12-21
+updated: 2026-12-23
 created_by: rmValdez
 updated_by: [rmValdez]
 owner: rmValdez
@@ -12,15 +12,16 @@ agent: Codex (independent QA only; Claude owns implementation)
 
 ## Status and resume point
 
-- **State:** in progress; combined verdict PENDING â€” PARTIALLY VERIFIED.
-- **Done so far:** Exact revisions and isolated synthetic runtime established; Private Place and invitation privacy/claim/revocation journeys; package, service and gear pricing discrepancies reproduced and quote fixes retested on local open PR snapshots; unpaid cancellation and availability restoration; Republic post/comment/delete; Citizen Passport, wallet, achievements, badges, leaderboard and Match Status read-only views. (rmValdez, 2026-12-21; Codex execution)
-- **Next steps:** 1. On the original development PC, restore/check the three pinned QA worktrees and isolated runtime listed in the machine-transfer section of the audit. 2. Retry notification-center navigation with a stable visible browser control. 3. Inspect invitation export/download routes for private-address leakage with separate authorized and unauthorized accounts. 4. Continue Mobile invitation, ticket and QR/check-in journeys. 5. Continue safe cross-role booking/provider/investor/admin/community flows, preserving blockers. 6. Update the coverage matrix; keep QA in progress.
-- **Working branches:** Library `docs/rmValdez-foxpassport-workspace`, HEAD `b996e4a`, synced to origin; no QA PR. On this transfer machine, the recorded API/Web/Mobile QA worktrees are absent; repository clones are on unrelated branches `fix/draft-no-price` (`089cff1`), `fix/clear-location-filter` (`dbf4d1f`), and `fix/place-delete-removes-unused` (`859adf7`). Preserve and do not repurpose those clones. Exact QA worktree paths and SHAs are in the audit machine-transfer checkpoint.
-- **PR mode:** manual; independent QA only, no Codex code PR.
-- **Issues:** none linked; owner-directed cross-platform QA assignment.
-- **Blockers and open questions:** On this machine, local QA Web/API ports 6021/6002 are not listening and `adb` has no connected device; the Dev homepage and `/api/health` responded 200 but their deployed revision is unverified and they are not a substitute for isolated authenticated QA. Stripe test configuration blocks payment, webhook and paid-refund tests. Mapbox blocks Place creation/full match flow. Isolated object storage blocks confidential-document tests. Notification-center navigation stalled in the recorded headless browser; no application defect established. Several full booking/financial journeys remain incomplete.
+- **State:** in progress; combined verdict PENDING, PARTIALLY VERIFIED.
+- **Done so far:** Earlier: revisions and isolated runtime, Private Place/invitation privacy journeys, pricing discrepancies retested, unpaid cancellation, Republic post/comment/delete, Citizen Passport/wallet read-only views (Codex, 2026-12-21). 2026-12-23 (Claude, owner-directed): Mobile PRs #768, #770, #773, #775, #776, #778, #779, #793 and #795 were merged to `staging` by the team; rmValdez then had Claude merge #788 and resolve staging conflicts in #769, #777, #781, #784, #786, #789 and #791 (imports, the wallet saved-cards section, the booking-detail Rate and Message buttons, and regenerated l10n), each with `flutter analyze` clean, the full `flutter test` suite passing and PR CI passing, then merged in order. Final Mobile `staging` `d7149021`: analyze clean, 3,034 tests passed, staging CI passed. Emulator smoke test (Pixel 7 API 36, 4 GB) of that build against API `staging` `5b1331c5` on the isolated QA DB: sign-in and onboarding, home listings, the Events chip, the 3-step gear booking (dates, price ₱36,000 + ₱1,800 fee, delivery, field errors, location fill, review), wallet top-up/redeem, and the Republic/Bookings/Messages tabs all passed. Bug filed: fox-passport-republic-mobile#796 (location-filled delivery address shows a Plus Code, the region as province, and a repeated address in Review).
+- **Next steps:** 1. Run payment, saved cards (#777) and top-up once real Stripe test keys are configured locally. 2. Test item reviews (#781) on a completed paid booking. 3. Test event chat tools (#788), the Foxer spaces screens (#768/#776/#778) and voice notes (#779) with Foxer/Provider accounts and two devices. 4. Retest #796 once fixed. 5. Continue the earlier list: notification-center navigation, invitation export authorization, Mobile ticket/QR check-in, cross-role flows; update the coverage matrix.
+- **Working branches:** Library `docs/rmValdez-foxpassport-workspace`; no QA PR. Mobile conflict-merge worktrees `active_workspace/_wt-cl-merge-{769,777,781,784,786,789,791}` (local branches `merge/<n>-staging`, already pushed and merged; `_wt-cl-merge-791` is detached at `staging` `d7149021` and holds the emulator build). API QA worktree `active_workspace/_wt-cl-qa-api-staging` (detached at `5b1331c5`, ignored `.env` copied from `_wt-cdx-qa-api-841`, QA DB `foxpassportrepublic_codex_qa` migrated to staging). Codex QA worktrees `_wt-cdx-qa-pr-768/769/770` are kept unchanged. QA account `qa.claude.citizen@example.com` (local QA DB only; password not recorded here).
+- **Locks:** Claude's locks for mobile #769/#777/#781/#784/#786/#789/#791 were released after merging (Codex's #769 lock was handed to Claude, authorized by rmValdez). Codex's locks for mobile #768 and #770 are still active though both PRs are merged; Codex or an owner-authorized handoff should release them.
+- **PR mode:** manual; QA only.
+- **Issues:** fox-passport-republic-mobile#796 (To-Do).
+- **Blockers and open questions:** No real Stripe test keys locally (the API key is a placeholder, the app has no publishable key), so payment, saved cards and paid flows stay untested. Mapbox token absent. Object storage blocks confidential-document tests. The emulator needs `-memory 4096` (the app refuses devices under 3 GB).
 - **Protocol note:** One git pull --ff-only was run outside the Library lock during the previous resume. It reported already up to date and did not change branch content; this was a process error. Later Library writes used the fail-closed lock. Do not repeat an unlocked sync.
-- **Last verified:** 2026-12-21 (existing live QA evidence); machine-transfer environment checks 2026-12-21.
+- **Last verified:** 2026-12-23.
 
 ## Objective
 
