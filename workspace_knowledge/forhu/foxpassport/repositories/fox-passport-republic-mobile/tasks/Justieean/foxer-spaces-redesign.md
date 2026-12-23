@@ -2,7 +2,7 @@
 title: Foxer spaces redesign (Venue, Event, Gear, Services, profiles)
 status: active
 created: 2026-12-21
-updated: 2026-12-22
+updated: 2026-12-23
 created_by: Justieean
 updated_by: [Justieean]
 owner: Justieean
@@ -12,6 +12,7 @@ owner: Justieean
 
 ## Status and resume point
 
+- **On hold (Paul, 2026-12-23):** paused to work on Citizen chat; Paul resumes it another day. Task locks kept; PRs #768, #776 and #778 stay open as they are. Next step 1 is done: `c854e433` moved the media picker to `lib/shared`, and CI passes on #776 and #778 (checked 2026-12-23).
 - **State:** in progress. First build (#759 to #763) merged to `staging` on 2026-12-22. Restyle to the `UI-UX/Foxer Spaces` boards running in 5 sections (plan: `~/.claude/plans/dapper-riding-kettle-of-cdfeac85-dd5c-4981-b95a-fa226eeebcfe.md`); section 1 has a PR, sections 2 to 5 not started.
 - **Done so far:**
   - #759 to #763 merged to `staging` 2026-12-22; issues #752 to #756 closed and moved to `Dev - Done` (Justieean, 2026-12-22).

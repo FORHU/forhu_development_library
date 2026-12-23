@@ -1,8 +1,8 @@
 ---
 title: fox-passport-republic-mobile
 status: active
-updated: 2026-12-11
-updated_by: [eyyannnn, rmValdez]
+updated: 2026-12-23
+updated_by: [eyyannnn, rmValdez, Justieean]
 ---
 
 # fox-passport-republic-mobile
@@ -66,8 +66,9 @@ deliver. CI runs on `main` and `staging`; there is no deploy workflow.
 - **Feed controllers:** a feed list is keyed by a tab string; `author:<id>` and `post:<id>`
   reuse one controller for a person's posts and for a single post.
 - **Notifications:** the API sends a `postId`, and the app builds the post route from it.
-- **Local dev:** run `adb reverse tcp:6002 tcp:6002` so a phone reaches the API, and hot
-  restart after Dart changes.
+- **Local dev:** run `adb reverse tcp:6002 tcp:6002` so a phone reaches the API, and
+  `adb reverse tcp:9000 tcp:9000` so it reaches local MinIO (voice notes play from
+  `http://localhost:9000`; debug builds allow that plain http). Hot restart after Dart changes.
 - **Video posts** (up to 100 MB, with progress) need a real AWS S3 bucket on the API
   (`AWS_S3_VIDEO_BUCKET` plus keys, supplied by the developer); the API answers 503 until it
   is set, and never uses local MinIO.
