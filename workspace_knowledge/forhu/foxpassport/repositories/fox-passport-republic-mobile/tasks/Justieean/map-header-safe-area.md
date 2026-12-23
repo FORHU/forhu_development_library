@@ -1,8 +1,8 @@
 ---
 title: Map header fills the status-bar safe area
-status: in progress
+status: done
 created: 2026-12-15
-updated: 2026-12-15
+updated: 2026-12-21
 created_by: Justieean
 updated_by: []
 owner: Justieean
@@ -12,7 +12,7 @@ owner: Justieean
 
 ## Status and resume point
 
-- **State:** in progress. Fix and test are done in the worktree and uncommitted; waiting for Paul to check it on the phone and to ask for a commit and PR.
+- **State:** done. Merged to `staging` as mobile#671; issue #668 closed. Verified 2026-12-21.
 - **Done so far:**
   - Root cause: in `HomeMapPage` the header colour was inside the `SafeArea`, so it started below the status-bar inset, and it was 94% opaque, so the map showed above and through the header.
   - Fix: the `ColoredBox` now wraps the `SafeArea` and is opaque (`fox.ground`). Count chip position is unchanged.
