@@ -1,8 +1,8 @@
 ---
 title: Comment → private voice (voice comments, Voice card, private voice requests)
-status: in progress
+status: done
 created: 2026-12-15
-updated: 2026-12-15
+updated: 2026-12-21
 created_by: Justieean
 updated_by: []
 owner: Justieean
@@ -12,7 +12,7 @@ owner: Justieean
 
 ## Status and resume point
 
-- **State:** in progress. The PR is open and its CI passed; it is waiting for Paul to review and merge it.
+- **State:** done. mobile#673 and #678 merged to `staging`. Verified 2026-12-21.
 - **Done so far:**
   - All 9 planned phases are built and committed as 10 commits: the domain rules, the audio widgets, voice comments, the Voice card, request and top-up, the recipient screens, the private chat, the mock seeder and the tests.
   - The new backend pieces are mock only (`USE_MOCK=true`). Sign in as user@example.com for the demo data.

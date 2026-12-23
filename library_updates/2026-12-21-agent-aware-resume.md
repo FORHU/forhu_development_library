@@ -4,7 +4,7 @@ status: active
 updated: 2026-12-22
 created_by: rmValdez
 updated_by: [eyyannnn]
-applied_by: [eyyannnn]
+applied_by: [Justieean, eyyannnn]
 ---
 
 # Initialize the lock directory on each machine
