@@ -1,7 +1,7 @@
 ---
 title: FoxPassport Architecture & Stack
 status: active
-updated: 2026-12-16
+updated: 2026-12-23
 updated_by: [rmValdez, eyyannnn, Luwijiiiiiiii, As3l, Justieean]
 ---
 
@@ -65,6 +65,7 @@ Feature-specific designs and plans live in their own `deliverables/<github-usern
 
 | Deliverable | Date | Developer | Scope | Architecture & Roadmap |
 | :--- | :--- | :--- | :--- | :--- |
+| Event group chat with Foxer admins (api#888, mobile#783) | 2026-12-23 | Justieean | api, mobile | [architecture.md](deliverables/Justieean/2026-12-23-event-chat-admins/architecture.md), [deliverables.md](deliverables/Justieean/2026-12-23-event-chat-admins/deliverables.md), [diagrams.md](deliverables/Justieean/2026-12-23-event-chat-admins/diagrams.md) |
 | Full-platform independent live QA | 2026-12-21 | rmValdez | API, Web, Mobile | [Architecture](deliverables/rmValdez/2026-12-21-full-platform-live-qa/architecture.md), [Execution plan](deliverables/rmValdez/2026-12-21-full-platform-live-qa/deliverables.md), [QA evidence](audits/full-platform-live-qa-2026-12-21.md) |
 | D5 supplier withdrawal acceptance correction | 2026-12-18 | rmValdez | API, Web, Mobile | [Architecture](deliverables/rmValdez/2026-12-18-d5-supplier-withdrawal-acceptance/architecture.md), [Execution plan](deliverables/rmValdez/2026-12-18-d5-supplier-withdrawal-acceptance/deliverables.md), [User journey](deliverables/rmValdez/2026-12-18-d5-supplier-withdrawal-acceptance/diagrams.md) |
 | Real voice comments and voice requests | 2026-12-16 | Justieean | api, mobile | [architecture.md](deliverables/Justieean/2026-12-16-voice-requests/architecture.md) |
