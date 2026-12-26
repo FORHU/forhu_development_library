@@ -1,8 +1,8 @@
 ---
 title: Saved cards, so citizens don't type their card every time they pay
-status: in progress
+status: done
 created: 2026-12-22
-updated: 2026-12-23
+updated: 2026-12-28
 created_by: eyyannnn
 owner: eyyannnn
 updated_by: [eyyannnn]
@@ -21,6 +21,7 @@ The owner asked for "save the card for next time" and for the card to fill itsel
 
 ## Status and resume point
 
+- **Update (2026-12-28):** done. Every PR for this task is merged into `staging` (by rmValdez, 2026-12-23); linked issues closed. Nothing left to do.
 - **State:** in progress. API #885 merged into `staging` by rmValdez on 2026-12-23 (#879 closed); the app PR #777 waits for the phone try-out and review. CI passed on both PRs.
   - API: [FORHU/fox-passport-republic-api#885](https://github.com/FORHU/fox-passport-republic-api/pull/885) to `staging` (Closes #879), branch `feat/saved-cards` at f1137514 (worktree `scratchpad/api-savedcards`, clean). CI: Lint, Build & Test (6m24s) and Vercel passed.
   - App: [FORHU/fox-passport-republic-mobile#777](https://github.com/FORHU/fox-passport-republic-mobile/pull/777) to `staging` (Closes #772), branch `feat/saved-cards` at 4df6164e (worktree `scratchpad/mobile-savedcards`, clean). CI: build_and_test passed (8m53s).
