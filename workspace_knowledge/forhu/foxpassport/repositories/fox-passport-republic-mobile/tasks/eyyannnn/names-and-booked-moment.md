@@ -1,11 +1,11 @@
 ---
 title: Same names for people, and a moment when you're booked
-status: in progress
+status: done
 created: 2026-12-23
-updated: 2026-12-23
+updated: 2026-12-28
 created_by: eyyannnn
 owner: eyyannnn
-updated_by: []
+updated_by: [eyyannnn]
 repositories: [fox-passport-republic-mobile]
 ---
 
@@ -21,6 +21,7 @@ From the citizen-side rating (2026-12-23): the same person was "owner", "Supplie
 
 ## Status and resume point
 
+- **Update (2026-12-28):** done. Every PR for this task is merged into `staging` (by rmValdez, 2026-12-23); linked issues closed. Nothing left to do.
 - **State:** in progress, waiting for CI and review. [FORHU/fox-passport-republic-mobile#784](https://github.com/FORHU/fox-passport-republic-mobile/pull/784) to `staging` (Closes #782), branch `feat/names-and-booked-moment` at 7260f512 (worktree `scratchpad/mobile-names`, clean).
 - **Done (2026-12-23):** citizen strings changed and `...Host` variants added (`bookOverCapacityHost`, `bookNotesTitleHost`, `bookRequestSentSubHost`, `bookReqDeliveredBodyHost`), picked when the package has a host. Agreement messages either side can send are neutral. "Host commission" in the price breakdown. New `lib/shared/widgets/booked_check.dart` on the booked, item booked and payment success screens (circle in, tick drawn, ring once, one light vibration; still with Reduce Motion; a fix made the vibration fire once when Reduce Motion is on). Tests that expected the old words updated.
 - **Checks (2026-12-23):** format, `gen-l10n`, analyze, feature isolation clean; new `booked_check_test.dart` (3) and `citizen_names_test.dart` (5); full suite 2,905 passed.
