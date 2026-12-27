@@ -5,7 +5,7 @@ updated: 2026-12-27
 created_by: rmValdez
 updated_by: [rmValdez]
 owner: rmValdez
-agent: Codex (authorized correction; Ian's original implementation preserved)
+agent: Claude (sole agent from 2026-12-27 on rmValdez's instruction, because Codex is unavailable; Codex history preserved)
 issues: [fox-passport-republic-api#786, fox-passport-republic-api#787, fox-passport-republic-api#788]
 prs: [fox-passport-republic-api#791]
 ---

@@ -5,7 +5,7 @@ updated: 2026-12-18
 created_by: rmValdez
 updated_by: [rmValdez]
 owner: rmValdez
-agent: Codex     # Sole active implementation agent; independent security reviewer is unassigned
+agent: Claude (sole agent from 2026-12-27 on rmValdez's instruction, because Codex is unavailable; Codex history preserved)
 issues: []
 prs: [https://github.com/FORHU/fox-passport-republic-api/pull/800, https://github.com/FORHU/fox-passport-republic-api/pull/818]
 ---
