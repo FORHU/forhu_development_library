@@ -349,3 +349,65 @@ Transfer-machine check: recorded QA worktrees absent; API/Web/Mobile clones are 
 ### Next actionable task
 
 On the original development PC, verify the three worktree paths/heads and isolated runtime configuration, then bring up the pinned local API and Web QA services and Android emulator without touching Claude's worktrees or shared Docker data. Resume with stable notification-center navigation, then test invitation export authorization with separate synthetic authorized/unauthorized accounts. Continue Mobile ticket/QR and remaining safe cross-role journeys; update each result here. Keep the task in progress until coverage and blockers are resolved.
+
+## Continued live QA: reviews, event chat, Foxer spaces, notifications (2026-12-27, Claude)
+
+Requested by rmValdez. QA only: no product code was changed.
+
+### Runtime
+
+| Component | Revision | Runtime and isolation |
+|---|---|---|
+| API | `staging` `5b1331c5` (worktree `_wt-cl-qa-api-staging`) | `localhost:6002`. PostgreSQL `localhost:5433/foxpassportrepublic_codex_qa`; Redis `6378/2`. Object storage is a separate LocalStack S3 container `foxpassport-qa-s3` on `127.0.0.1:59100` with dummy keys, so uploads can never use the default AWS credential chain. |
+| Mobile | `staging` `d7149021` (worktree `_wt-cl-merge-791`, debug APK of 2026-12-23) | Pixel 7 API 36 emulator, **4 GB RAM** (at 2.4 GB the app refuses to start), API base `10.0.2.2:6002` |
+| Automated tests | API `staging` `5b1331c5` | New isolated DB `foxpassportrepublic_claude_qa1227_test` and Redis `6378/3` (`.env.test.local`, which git ignores) |
+
+Revisions: API, Web and Mobile `staging` had not moved since 2026-12-23.
+
+**Synthetic accounts.** No `SEED_PASSWORD` was set locally. I signed up a new synthetic account, `qa.claude.hashsrc@example.com`, with a random QA password kept only in the session scratchpad. I then copied its password hash onto these seed accounts **in the isolated QA DB only**: `user`, `host`, `mayor`, `servicefoxer`, `gearfoxer`, `admin`, `multi.client` and `partner` (all `@example.com`). No Dev or production data was touched.
+
+**Fixtures.** The seed already holds the needed relationships, so no new rows were inserted:
+
+- paid gear and service bookings whose last day has passed (Citizen `user@example.com`);
+- the event chat for `seed-booking-birthday-01` (2026-12-27), whose members are host `owner`, venue Foxer `admin`, and Citizen, Provider-as-guest and two guests as `member`.
+
+### Results
+
+| Area | Result | Evidence |
+|---|---|---|
+| Item reviews, API (mobile #781 / api#887) | **PASS, 9/9** | Refused with the correct reason: pending gear, pending service, another user's booking, a Provider reviewing a Citizen's booking, both IDs given, rating 6, and a duplicate. Accepted: gear `seed-abooking-may-speakers` (5★) and service `seed-sbooking-may-photography` (4★). |
+| Item reviews, Mobile UI | **PASS** | On *Stage Speakers XL* (paid, ended Jun 23) the pass showed **Rate it**. A 4★ review with a comment was posted, the button changed to **Reviewed**, and the row was saved in `reviews` (`assetBookingId=seed-abooking-speakers-xl`). [Rate it](evidence/full-platform-live-qa-2026-12-21/qa-1227-item-pass-rate-it.png), [Reviewed](evidence/full-platform-live-qa-2026-12-21/qa-1227-item-pass-reviewed.png). |
+| Event chat tools, API (api#889 / mobile #788) | **PASS, 13 cases** | See the list below. |
+| Event chat, Citizen UI | **PASS** | "Voice only" label, pinned host message, system messages for each toggle, **Tap to talk**, and "This chat closes when the event ends." When the host switched admins-only on, the composer was replaced live by "Only the event's Foxers can send right now." [Screenshot](evidence/full-platform-live-qa-2026-12-21/qa-1227-citizen-event-chat-voice-only.png). |
+| Event chat, host UI | **PASS** | Typing composer with photo and voice. More menu: Mute, Pin chat, People in this chat, and the Only Foxers can send / Let everyone send toggle. Toggling from the UI changed `conversations.adminsOnly` t → f. People list: the venue Foxer is labelled "Foxer" with no remove option; members have "Take out of chat". [Screenshot](evidence/full-platform-live-qa-2026-12-21/qa-1227-host-chat-people.png). |
+| Voice notes (mobile #779) | **BLOCKED (environment)** | The API transcodes every recording with ffmpeg, which isn't installed on this PC, so even a valid upload is refused with `VOICE_UNREADABLE`. The admins-only gate on voice was verified (403 `CHAT_ADMINS_ONLY`). Playback over plain http could not be tested. Needs ffmpeg installed locally (owner approval). |
+| Foxer spaces header (mobile #768) | **PASS (Event space)** | Space pill and bell on Dashboard, Events, Calendar, Earnings and More. Greeting by time of day ("Good morning, Host" at 09:21). More has a **Settings** row and no Switch space row. [Screenshot](evidence/full-platform-live-qa-2026-12-21/qa-1227-event-space-dashboard.png). Venue, Gear and Services spaces were not run this session. |
+| Studio flow (mobile #776 / #778) | **PARTIAL, defect filed** | New event shows a round back button, "Save draft" chip, step bar "1 · Basics … 5 · Review", Photos & video step and a Continue pill. **Defect:** Continue moves on with required fields empty, unlike what #776 describes. Filed [mobile#797](https://github.com/FORHU/fox-passport-republic-mobile/issues/797). [Screenshot](evidence/full-platform-live-qa-2026-12-21/qa-1227-studio-continue-empty-step1.png). Nothing was saved. |
+| Notification navigation | **PASS (as designed)** | `BOOKING_REMINDER`, `BOOKING_CANCELLED` and `BOOKING_INVITATION_ACCEPTED` open the Bookings tab: their `/booking/<id>` links map to Tickets by design (`notification_route.dart`). `BOOKING_INVITATION_CLAIM` opens that booking's guest list. |
+| Cancel after a booking is over | **DEFECT filed** | The pass offers **Cancel booking** on a delivered, reviewed booking that ended in June. The API's asset and service `cancelWithRefund` check only the status, never the end date. Filed [api#894](https://github.com/FORHU/fox-passport-republic-api/issues/894). I stopped at the confirmation step, so no cancellation or refund was made. [Screenshot](evidence/full-platform-live-qa-2026-12-21/qa-1227-cancel-offered-after-end.png). |
+| #796 delivery address | **NOT REPRODUCED (environment)** | With GPS at Legazpi (13.1391, 123.7438), today's emulator geocoder returned no placemark, so the lookup ended empty (`LocateOutcome.failed`) instead of messy. The 2026-12-23 evidence still stands, and #796 stays open. [Screenshot](evidence/full-platform-live-qa-2026-12-21/qa-1227-delivery-locate-empty.png). |
+| Payments, saved cards (#777), top-up | **BLOCKED** | No Stripe test keys locally. |
+
+**Event chat API cases:**
+
+- `myRole` returned correctly per viewer: owner, admin and member.
+- The admins-only toggle (`{"on": bool}`) is refused for the Citizen and for the Provider-as-member (403) and allowed for the host and the venue admin.
+- Citizen text is refused (403 `VOICE_ONLY`). Citizen voice while admins-only is on is refused (403 `CHAT_ADMINS_ONLY`).
+- Admin text is allowed while admins-only is on.
+- Removing a member is refused for the Citizen (403), allowed for the host on a citizen member, and refused for the host on a Foxer admin (400).
+- Pinning is refused for the Citizen and the Provider-as-member (403), allowed for the host, and the pinned message is visible to the Citizen.
+
+### Regression suites (Stripe mocked)
+
+32 files, 256 tests, 0 failures, on API `staging` `5b1331c5` in the new isolated test DB. The files cover:
+
+- **D3:** the account-deletion suites;
+- **D5:** supplier-withdrawal, suppliers-not-ready, supplier-decline and payment.awaiting-suppliers;
+- **D6:** rejection-reason, dispute rejection, role-reason, decline-reason-text and provider-specialty;
+- **Refunds:** refund.claims (timeout, 408 and lost-response outcomes stay pending), cancel-refund-once, event-checkout concurrency, payout currency and item refund, itemized and capped admin refunds, and refund-in-full.
+
+**These suites do not replace Stripe sandbox acceptance.**
+
+### Verdict
+
+PARTIALLY VERIFIED. Two new defects (api#894, mobile#797). Blocked: Stripe-dependent flows, voice transcoding (ffmpeg), and the Venue, Gear and Services spaces, which were not exercised.
