@@ -12,7 +12,7 @@ agent: Claude (sole agent from 2026-12-27 on rmValdez's instruction, because Cod
 
 ## Status and resume point
 
-- **2026-12-27 To-Do pass (Claude):** see the report summary section "To-Do board pass". Open for review: api#905 (#873), api#906 + app#632 + mobile#806 (#859). In progress: api#858 on `feat/858-package-billing` (API done, full run pending; Web/Mobile next). Next: #860, #857.
+- **2026-12-27 To-Do pass (Claude), done:** see the report summary section "To-Do board pass". Open for review: api#905 (#873); api#906 + app#632 + mobile#806 (#859); api#907 + app#633 + mobile#807 (#858); api#908 (#860, after #906); api#909 (#857). Every other To-Do issue is closed or blocked (owner decisions, credentials, devices, teammates, uncloned partners repo). Next: watch CI on api#909, then independent review of the open PRs.
 
 - **2026-12-27 checkpoint (Claude):** api#900 merged to `staging` (`be719a8d`), #899 closed. Next: read the #903/#904 full API runs and `staging` CI. Open for review: api#903, api#904, mobile#803 (needs a real phone for #796), mobile#805.
 
