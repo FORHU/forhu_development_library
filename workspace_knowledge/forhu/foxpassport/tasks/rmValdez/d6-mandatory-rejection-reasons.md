@@ -16,6 +16,8 @@ Approved by the owner on 2026-12-15. The rule: trimmed, 10 to 1,000 characters; 
 
 ## Status and resume point
 
+- **2026-12-27 evening (Claude):** api#795 parts 1 and 2 are on `staging`. Web's dispute reject sent no reason (app#630), fixed in PR app#631. Part 3 (event rejection emails) was verified with no defect. Waiting on app#631, mobile#802 and the owner's closure of #795.
+
 - **2026-12-27 afternoon (Claude):** the Mobile gap is now mobile#799, implemented in PR mobile#802 and checked live: the admin reject refuses a short reason, and the applicant sees NOT APPROVED with the reason. api#795's own API scope (specialty suggestion and dispute reasons) is unchanged and still open.
 
 - **Refresh (2026-12-27, Claude):**
