@@ -5,7 +5,7 @@ updated: 2026-12-27
 created_by: rmValdez
 updated_by: [rmValdez]
 owner: rmValdez
-agent: Codex (primary active agent; Claude Code historical contributor)
+agent: Claude (sole agent from 2026-12-27 on rmValdez's instruction, because Codex is unavailable; Codex history preserved)
 issues: [fox-passport-republic-api#782, fox-passport-republic-app#570]
 prs: [fox-passport-republic-api#784, fox-passport-republic-app#572, fox-passport-republic-api#811, fox-passport-republic-app#579, fox-passport-republic-app#581]
 ---

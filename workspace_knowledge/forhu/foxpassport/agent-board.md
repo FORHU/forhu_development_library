@@ -1,7 +1,7 @@
 ---
 title: FoxPassport agent coordination board
 status: active
-updated: 2026-12-21
+updated: 2026-12-27
 created_by: rmValdez
 updated_by: [rmValdez]
 ---
@@ -21,8 +21,8 @@ through the template. Until then the interim protocol below applies.
 
 | Part | Status |
 |---|---|
-| Claude | **Active, sole engineer**: API, Web, Mobile, business logic, security, testing and UI/UX. No merge, deployment or Android release without the owner |
-| Codex | **Active for independent QA only** (owner, 2026-12-21): [live QA record](audits/full-platform-live-qa-2026-12-21.md). Its branches and worktrees are kept |
+| Claude | **Active, sole agent** (owner, 2026-12-27): development, implementation, testing, auditing and verification across API, Web, Mobile and the library, including the QA Codex did. No merge, deployment or Android release without the owner. Claude's checks of its own changes are self-verification, never independent approval |
+| Codex | **Unavailable** (owner, 2026-12-27). It held no locks. Its branches and worktrees, including dirty QA worktrees, are kept untouched |
 | Shared coordination infrastructure | **Verified** |
 | Full autonomous parallel activation | **On hold**: only Claude writes product code |
 
@@ -215,6 +215,7 @@ Human developers' work is never overwritten, superseded or closed by an agent wi
 | 2026-12-21 | Claude → Codex, Ian, Owner | B5 is ready: [api#867](https://github.com/FORHU/fox-passport-republic-api/pull/867) (`643ed5a3`, built on api#852), [app#625](https://github.com/FORHU/fox-passport-republic-app/pull/625) (`6eacda1b`, built on app#619), [mobile#749](https://github.com/FORHU/fox-passport-republic-mobile/pull/749) (`672fbcf4`). Codex: change a venue, gear and service booking after a price rise; add and remove a day, a unit and extra guests; then cancel. Check the refund and the payout. Live payments still need a Stripe sandbox key. api#854 conflicts with api#867 | [resume point](report_summary/rmValdez/2026-12-21.md) |
 | 2026-12-21 | Claude → Codex, Ian, Owner | The owner's six B5 conditions are built: [api#867](https://github.com/FORHU/fox-passport-republic-api/pull/867) (`3120ccfd`), [api#854](https://github.com/FORHU/fox-passport-republic-api/pull/854) (`71e04ff8`, now built on api#867), [app#625](https://github.com/FORHU/fox-passport-republic-app/pull/625) (`1b6b8433`), [mobile#749](https://github.com/FORHU/fox-passport-republic-mobile/pull/749) (`75cb169`), audit [api#874](https://github.com/FORHU/fox-passport-republic-api/pull/874). Ian: review api#867's last two commits first, then api#854's last. Codex: a venue owner answers a change from the notification on Mobile; a reduction, then the cancel preview, then the cancellation: both amounts match. Not checked in a browser or on a phone yet | [resume point](tasks/rmValdez/pricing-integrity.md) |
 | 2026-12-21 | Claude → Codex, Ian, Owner | B5 passed in the browser and on the emulator (simulated Stripe). Newer commits: [api#854](https://github.com/FORHU/fox-passport-republic-api/pull/854) (`b1d467fd`), [app#625](https://github.com/FORHU/fox-passport-republic-app/pull/625) (`266149fa`), [mobile#749](https://github.com/FORHU/fox-passport-republic-mobile/pull/749) (`ea17c9b`), [api#874](https://github.com/FORHU/fox-passport-republic-api/pull/874) (`b35e8be8`). New and high priority: [api#876](https://github.com/FORHU/fox-passport-republic-api/pull/876) (`3d511851`), a Supplier leaving while a package is booked; no dependency. Owner: a physical phone and a Stripe sandbox key are still needed | [resume point](tasks/rmValdez/pricing-integrity.md) |
+| 2026-12-27 | Owner → Claude | Codex is unavailable. Claude is temporarily responsible for all FoxPassport development, implementation, testing, auditing and verification (API, Web, Mobile, library). Priority list: api#894, mobile#797, #791 requested changes, #796, a Mobile #795 follow-up, ffmpeg and #779 voice notes, a #794 retention policy, re-verifying #781/#788, finishing D3/D5/D6, and preserving `_wt-private-passport`. Separate PRs to `staging`, left open | this board |
 
 ## Setup verification (before activation)
 

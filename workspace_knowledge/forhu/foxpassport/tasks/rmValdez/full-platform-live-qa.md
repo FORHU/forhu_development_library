@@ -5,7 +5,7 @@ updated: 2026-12-27
 created_by: rmValdez
 updated_by: [rmValdez]
 owner: rmValdez
-agent: Codex (independent QA only; Claude owns implementation)
+agent: Claude (sole agent from 2026-12-27 on rmValdez's instruction, because Codex is unavailable; Codex history preserved)
 ---
 
 # FoxPassport full-platform independent live QA
