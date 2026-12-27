@@ -411,3 +411,22 @@ Revisions: API, Web and Mobile `staging` had not moved since 2026-12-23.
 ### Verdict
 
 PARTIALLY VERIFIED. Two new defects (api#894, mobile#797). Blocked: Stripe-dependent flows and voice transcoding (ffmpeg).
+
+## Live checks of the 12-27 fixes and voice notes (2026-12-27 afternoon, Claude)
+
+Self-verification only. Pixel 7 emulator (Android 36), running a local build of Mobile `staging` `d7149021` with branches #798, #800, #801 and #802 merged in (they merge cleanly) and `VOICE_REQUESTS=true`. Isolated QA API on `staging` `5b1331c5`, with FFmpeg 9.1 (gyan.dev, from winget) and LocalStack S3.
+
+| Check | Result | Evidence |
+|---|---|---|
+| mobile#798: event studio Continue and the Review dot held at Basics; filled Basics moves on | Pass | `qa-1227-797-gate.png` |
+| mobile#801: an ended confirmed gear booking shows Report a problem, no Cancel | Pass | `qa-1227-over-booking-no-cancel.png` |
+| D6 and mobile#802: admin reject refuses a 2-character reason and accepts a full one; the notification opens Roles; NOT APPROVED with the reason; Apply stays | Pass | `qa-1227-role-rejected-notification.png`, `qa-1227-roles-not-approved.png`, `qa-1227-roles-rejected-sheet.png` |
+| mobile#800 (delivery address) | Not checked: the emulator's geocoder returns nothing and there's no Mapbox token, so unit tests only; needs a real phone | - |
+| #779 voice: API stores 3 s; refuses a 130 s clip and random bytes with clear messages | Pass | API responses |
+| #779 voice: another person's comment plays (S3 200 then 206; the button turns to Pause) | Pass | `qa-1227-voice-comments.png`, `qa-1227-voice-playing.png` |
+| #779 voice: failure toast when storage can't be reached (refused connection) | Pass; the 15 s timeout path wasn't reproduced | - |
+| #779 Voice card opens from a comment | Pass; private requests are gated by ID verification (as designed) | `qa-1227-voice-card.png` |
+| System dark mode | The app stays light (`ThemeMode.light`, by design) | `qa-1227-dark-system.png` |
+| D3: a deleted author's card returns `isDeleted: true` and the profile returns 404 | Pass (API); Web still linked the author, a new defect | - |
+
+New defects, both fixed: api#897 (raw role code in notifications), PR api#898; app#628 (Web links deleted authors), PR app#629.
