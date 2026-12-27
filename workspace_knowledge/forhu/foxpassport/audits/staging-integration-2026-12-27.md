@@ -86,6 +86,14 @@ All of these used synthetic seed accounts and the isolated QA database.
   - Nothing changed in the database.
 - **New defect, api#899 (low):** cancelling someone else's booking answered "Only the person who booked this can cancel it". A missing id says "not found", so the route confirmed the id exists. Fixed on `fix/899-cancel-not-found`; PR left open.
 
+## Live check of the mobile#798 fix (Android emulator, Mobile staging `59474390`)
+
+- **Account:** synthetic Event Foxer `ef-01@foxers.ph` (seed data; it was given the QA password in the isolated QA database).
+- **Setup:** opened the published package "Mini Music Festival" (category Other, no label) and chose Edit event.
+- **Result:** Basics shows Other selected with an empty label. Continue moved to step 2 (Location); before the fix it held on Basics. Nothing was saved.
+- **Evidence:** `evidence/full-platform-live-qa-2026-12-21/qa-1227-798-live-basics.png` and `qa-1227-798-live-continue.png`.
+- **Follow-up:** api#899's fix is in PR api#900, left open for review.
+
 ## Issues
 
 - **Closed with evidence:** api#894, api#897, api#795, mobile#797, mobile#799, app#628, app#630.
