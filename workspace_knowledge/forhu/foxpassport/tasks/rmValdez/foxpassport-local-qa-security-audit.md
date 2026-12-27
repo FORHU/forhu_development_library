@@ -5,7 +5,7 @@ updated: 2026-12-18
 created_by: rmValdez
 updated_by: [rmValdez]
 owner: rmValdez
-agent: Codex (active execution; Claude Code historical contributor)
+agent: Claude (sole agent from 2026-12-27 on rmValdez's instruction, because Codex is unavailable; Codex history preserved)
 ---
 
 # FoxPassport local QA, business-flow and security audit
