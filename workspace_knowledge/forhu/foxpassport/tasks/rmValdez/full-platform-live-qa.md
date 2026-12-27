@@ -16,14 +16,13 @@ agent: Codex (independent QA only; Claude owns implementation)
   - **Passed:**
     - item reviews: API 9/9, plus the Mobile UI Rate it → Reviewed flow saved to the DB;
     - event chat tools: 13 API cases, plus the Citizen and host UI, including the admins-only toggle written to the DB;
-    - the Event-space header and More settings (#768);
+    - the Foxer header and More settings (#768) in the Event, Venue, Services and Gear spaces;
     - notification navigation, which works as designed.
   - **Defects filed (To-Do on the board):**
     - [api#894](https://github.com/FORHU/fox-passport-republic-api/issues/894): an ended gear or service booking can still be cancelled;
     - [mobile#797](https://github.com/FORHU/fox-passport-republic-mobile/issues/797): studio Continue ignores empty required fields.
   - **#796** was not reproduced, because the emulator geocoder returned no address today. It stays open.
   - **Blocked:** voice notes (#779), because the API needs ffmpeg and it isn't installed on this PC; Stripe flows.
-  - **Not run:** the Venue, Gear and Services spaces.
   - **Independence caveat:** Claude merged #788 and resolved #781's conflicts on 2026-12-23. Claude's QA of those two PRs is therefore not independent; Codex or a human should confirm them.
   - **Runtime:** see the audit. QA passwords for the seeded accounts exist in the isolated QA DB and the session scratchpad only.
 - **State:** in progress; combined verdict PENDING, PARTIALLY VERIFIED.
