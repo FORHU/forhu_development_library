@@ -1,6 +1,6 @@
 ---
 title: D6 mandatory rejection reasons
-status: in progress
+status: done
 updated: 2026-12-27
 created_by: rmValdez
 updated_by: [rmValdez]
@@ -15,6 +15,8 @@ prs: [fox-passport-republic-api#784, fox-passport-republic-app#572, fox-passport
 Approved by the owner on 2026-12-15. The rule: trimmed, 10 to 1,000 characters; the applicant sees the reason; it's audited; no internal note in v1; no backfill; resubmission rules unchanged. Scope: [D6 scope](../../deliverables/rmValdez/2026-12-15-decision-brief/d6-rejection-reasons-scope.md). Issues: [api#782](https://github.com/FORHU/fox-passport-republic-api/issues/782), [app#570](https://github.com/FORHU/fox-passport-republic-app/issues/570).
 
 ## Status and resume point
+
+- **2026-12-27 night (Claude): done.** app#631 and mobile#802 are merged to `staging` and pass the full suites on the integrated staging, so api#795 is closed with evidence. Every check was Claude's own; there is no independent human review (PR #581 never had one either).
 
 - **2026-12-27 evening (Claude):** api#795 parts 1 and 2 are on `staging`. Web's dispute reject sent no reason (app#630), fixed in PR app#631. Part 3 (event rejection emails) was verified with no defect. Waiting on app#631, mobile#802 and the owner's closure of #795.
 

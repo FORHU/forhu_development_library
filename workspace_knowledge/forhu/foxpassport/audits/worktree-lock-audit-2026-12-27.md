@@ -53,3 +53,7 @@ Branches are never deleted (library rule). Removing a worktree directory needs t
 - The 290 "changes" aren't original work. They are an **unfinished merge** of API `staging` (`49fb7c64`) into local branch `fix/private-passport-balance`: 289 staged files from `staging`, plus one unresolved conflict in `src/modules/passport/passport.controller.ts` (raw conflict markers, no hand edits).
 - The branch's only own commit, `e7f5beb2` (api#711, private Token balance), is **superseded**. api#711 is closed via api#731, which is merged and on `staging` with its own test, `tests/passport.balance-privacy.integration.test.ts`.
 - Preserved anyway: `e7f5beb2` was pushed to `origin/backup/private-passport-balance-e7f5beb2`. The worktree and its merge state are untouched. Removing it is the owner's decision.
+
+## Cleanup done (2026-12-27 night, Claude, owner-authorized)
+
+Removed 34 clean, pushed and merged worktrees; branches kept. The private-passport backup branch was verified equal to `e7f5beb2`; that worktree is kept (290 uncommitted files). Details: [staging integration audit](staging-integration-2026-12-27.md#worktrees).
