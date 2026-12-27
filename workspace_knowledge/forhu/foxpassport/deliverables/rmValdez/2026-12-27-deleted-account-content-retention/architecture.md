@@ -61,6 +61,7 @@ From `account-deletion.service.ts` (api#684, decision 2b; D3, 2026-12-15):
 3. Reviews: keep rating and text (proposed), or remove the text and keep only the rating.
 4. Grace period length (30 days proposed).
 5. Who reviews the statutory retention periods (counsel).
+6. Mentions: other people's posts can still show the deleted person's old `@handle` as text (it now leads to a "not found" page). Leave the text as written (proposed: it's the other person's words), or blank the handle.
 
 ## Collisions
 
