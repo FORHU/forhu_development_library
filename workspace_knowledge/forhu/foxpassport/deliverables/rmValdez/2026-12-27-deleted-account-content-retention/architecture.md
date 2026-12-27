@@ -8,7 +8,7 @@ updated: 2026-12-27
 
 # What happens to a deleted account's content
 
-**Status: proposal for the owner to decide.** Written by Claude on 2026-12-27, from the code on API `staging` `5b1331c5`. Nothing here is built. The steps are in [deliverables.md](deliverables.md), and a plain explanation is in [diagrams.md](diagrams.md).
+**Status: direction approved 2026-12-27 (privacy-first); legal periods Pending counsel.** The detailed audit and build plan is [implementation-plan.md](implementation-plan.md). Original proposal below: Written by Claude on 2026-12-27, from the code on API `staging` `5b1331c5`. Nothing here is built. The steps are in [deliverables.md](deliverables.md), and a plain explanation is in [diagrams.md](diagrams.md).
 
 This is not legal advice. The retention periods below are proposals; counsel should confirm the statutory ones (Philippine Data Privacy Act RA 10173, tax and payment record keeping) before they become policy.
 
