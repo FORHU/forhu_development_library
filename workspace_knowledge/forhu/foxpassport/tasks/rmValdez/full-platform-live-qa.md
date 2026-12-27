@@ -12,6 +12,8 @@ agent: Claude (sole agent from 2026-12-27 on rmValdez's instruction, because Cod
 
 ## Status and resume point
 
+- **2026-12-27 review, live QA and staging merges (Claude):** see the report summary section "Review, live QA and staging merges". Merged to staging: api#905, #906, #908, #909, app#632, mobile#806, #809; issues api#873, #859, #860, #857 and mobile#808 closed. Open: mobile#811 (#796 review fix, merge when CI passes; #796 stays open for a real phone); api#907, app#633, mobile#807 held for the owner's #858 decision. New issues api#910, #911, #912, app#634, mobile#810. Partners App deferred by the owner. Next: merge mobile#811 after CI, confirm staging CI on api `2f80cf7b`, app `69befd00`, mobile `999dcbb7`, then the next actionable To-Do issue.
+
 - **2026-12-27 To-Do pass (Claude), done:** see the report summary section "To-Do board pass". Open for review: api#905 (#873); api#906 + app#632 + mobile#806 (#859); api#907 + app#633 + mobile#807 (#858); api#908 (#860, after #906); api#909 (#857); mobile#809 (#808, test flake). All CIs pass. Every other To-Do issue is closed or blocked (owner decisions, credentials, devices, teammates, uncloned partners repo). Next: independent review of the open PRs.
 
 - **2026-12-27 checkpoint (Claude):** api#900 merged to `staging` (`be719a8d`), #899 closed. Next: read the #903/#904 full API runs and `staging` CI. Open for review: api#903, api#904, mobile#803 (needs a real phone for #796), mobile#805.
