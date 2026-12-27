@@ -8,7 +8,7 @@ updated: 2026-12-27
 
 # Steps (only after the owner decides)
 
-Design: [architecture.md](architecture.md).
+Design: [architecture.md](architecture.md). The detailed plan, audit and delivery slices (2026-12-27) are in [implementation-plan.md](implementation-plan.md); it supersedes these steps where they differ.
 
 1. **Owner decision** on the five questions in architecture.md. Counsel confirms the statutory periods.
 2. **API, schema:** add `removedAt` to `Post`, `PostComment`, `Message` (attachments and voice only) and `Review` photos; add `legalHoldUntil` to `User`. Write a migration.
