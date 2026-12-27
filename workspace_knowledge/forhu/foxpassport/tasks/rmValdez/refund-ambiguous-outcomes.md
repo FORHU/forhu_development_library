@@ -1,7 +1,7 @@
 ---
 title: Prevent duplicate refunds after ambiguous Stripe responses
-status: in progress
-updated: 2026-12-18
+status: blocked
+updated: 2026-12-27
 created_by: rmValdez
 updated_by: [rmValdez]
 owner: rmValdez
@@ -14,6 +14,16 @@ prs: [fox-passport-republic-api#791]
 
 ## Status and resume point
 
+- **Refresh (2026-12-27, Claude):**
+  - **GitHub:** issues #786, #787 and #788 are now CLOSED. #791 is merged and released. Its last review is still the owner's CHANGES_REQUESTED (2026-12-16); no later approval or independent financial review is recorded.
+  - **Simulated-response regression** re-run on API `staging` `5b1331c5` in a fresh isolated test DB, with Stripe mocked. These suites passed, as part of a 32-file / 256-test run with no failures:
+    - refund.claims (timeout, 408 and lost-response outcomes stay pending)
+    - booking.cancel-refund-once and event-checkout.concurrency
+    - payout.currency and payout.item-refund
+    - admin-itemized-refund and admin-manual-refund-cap
+    - asset-booking.refund-in-full, refund-itemized-fks and refund.no-policy-full-refund
+  - **Not passed: real Stripe sandbox acceptance**, because no test keys are configured locally.
+  - **Blocked on:** Stripe test keys, and either an independent financial review or the owner clearing the CHANGES_REQUESTED review.
 - **Synthetic regression refresh (2026-12-18):** on the isolated `foxpassport_d5_acceptance_test` DB, `refund.claims.spec.ts`, `booking.cancel-refund-once.spec.ts`, `payout.currency.spec.ts`, and `event-checkout.concurrency.test.ts` passed **21/21**. These suites mock Stripe; no sandbox request, real refund, or financial transaction occurred. This adds regression evidence for ambiguous responses, duplicate/concurrent prevention, retry behavior and currency handling, but does not replace a real Stripe sandbox check or the required independent financial review. Issues #786–#788 remain open. **Next:** coordinate the approved sandbox and independent review with Ian/owner; refresh GitHub status when access returns.
 
 - **Acceptance refresh (2026-12-18):** API #791 is recorded as released; issues #786–#788 remain open. No Stripe sandbox was available or used in this session, and no refund request or financial transaction was made. Idempotency/ambiguous-response code has prior regression evidence, but concurrency and currency behavior were not newly verified. Independent financial review remains mandatory; Codex source review cannot replace it. **Next:** with Ian/owner approval and sandbox credentials, run synthetic idempotency, lost-response, duplicate, concurrency, and currency cases; retain issues open until independent review and acceptance.
