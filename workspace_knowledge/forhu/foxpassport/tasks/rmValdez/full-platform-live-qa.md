@@ -12,6 +12,8 @@ agent: Claude (sole agent from 2026-12-27 on rmValdez's instruction, because Cod
 
 ## Status and resume point
 
+- **2026-12-27 checkpoint (Claude):** api#900 merged to `staging` (`be719a8d`), #899 closed. Next: read the #903/#904 full API runs and `staging` CI. Open for review: api#903, api#904, mobile#803 (needs a real phone for #796), mobile#805.
+
 - **2026-12-27 late night (Claude):** see the report summary section "Late night": api#900 extended, new PRs api#903, api#904, mobile#805 for defects api#901, api#902, mobile#804 found in the #794 audit; mobile#803 formatting fixed.
 
 - **2026-12-27 night (Claude):** the 10 fixes from today are merged to `staging`. Live checks on the QA API at `23349da6` (#894, #897, cross-role authorization) pass; the sweep found api#899 (low), fixed in an open PR. See the [staging integration audit](../../audits/staging-integration-2026-12-27.md). Still pending: Stripe test keys, a real phone for #796, a verified-ID test user with a microphone for voice hellos, AWS/CDN/Mapbox access, and independent security and financial review.
