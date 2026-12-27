@@ -16,6 +16,8 @@ Approved by the owner on 2026-12-15 (targeted implementation of the gaps in the 
 
 ## Status and resume point
 
+- **2026-12-27 afternoon (Claude):** live on the QA API, a deleted author's card returns `isDeleted: true` and the profile returns 404. Web didn't use the flag (app#628), so it's fixed in app#629. Part 3 retention proposal: [deliverable](../../deliverables/rmValdez/2026-12-27-deleted-account-content-retention/architecture.md), waiting on owner decisions. #794 stays open.
+
 - **Refresh (2026-12-27, Claude):**
   - **Merged:** all D3 code is on `staging`: API #783 and #808, Web #571, and Mobile #699 (2026-12-18). api#781 is closed.
   - **Re-verified** on API `staging` `5b1331c5` in a fresh isolated test DB. The account-deletion public-access, follow-ups, anonymize and obligations integration suites passed, as part of a 32-file / 256-test run with no failures.

@@ -47,3 +47,9 @@ Also kept, as QA runtimes: `_wt-cl-db-setup`, `_wt-cl-evidence` and `_wt-cl-qa-a
 **Not worktrees:** `_wt-auth-form-fallback`, `_wt-foxer-score-prefix`, `_wt-policy-snapshot` and `_wt-refund-foreign-keys` are empty folders, which Git resolves to the library checkout.
 
 Branches are never deleted (library rule). Removing a worktree directory needs the owner's go-ahead.
+
+## `_wt-private-passport` investigated and preserved (2026-12-27 afternoon, Claude)
+
+- The 290 "changes" aren't original work. They are an **unfinished merge** of API `staging` (`49fb7c64`) into local branch `fix/private-passport-balance`: 289 staged files from `staging`, plus one unresolved conflict in `src/modules/passport/passport.controller.ts` (raw conflict markers, no hand edits).
+- The branch's only own commit, `e7f5beb2` (api#711, private Token balance), is **superseded**. api#711 is closed via api#731, which is merged and on `staging` with its own test, `tests/passport.balance-privacy.integration.test.ts`.
+- Preserved anyway: `e7f5beb2` was pushed to `origin/backup/private-passport-balance-e7f5beb2`. The worktree and its merge state are untouched. Removing it is the owner's decision.

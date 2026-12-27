@@ -12,6 +12,8 @@ agent: Claude (sole agent from 2026-12-27 on rmValdez's instruction, because Cod
 
 ## Status and resume point
 
+- **2026-12-27 afternoon (Claude):** fixes and live checks are recorded in the [QA audit](../../audits/full-platform-live-qa-2026-12-21.md) ("Live checks of the 12-27 fixes"). New defects api#897 and app#628 are fixed in PRs api#898 and app#629. Still open: Stripe acceptance (keys), mobile#800 on a real phone, the #779 hello (ID-verified user plus microphone), and an independent re-check of #781/#788.
+
 - **2026-12-27 (Claude, at rmValdez's request):** results are in the [audit section](../../audits/full-platform-live-qa-2026-12-21.md) "Continued live QA: reviews, event chat, Foxer spaces, notifications (2026-12-27)".
   - **Passed:**
     - item reviews: API 9/9, plus the Mobile UI Rate it → Reviewed flow saved to the DB;
