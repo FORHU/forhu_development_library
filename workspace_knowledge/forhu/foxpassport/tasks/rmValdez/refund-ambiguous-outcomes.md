@@ -7,12 +7,14 @@ updated_by: [rmValdez]
 owner: rmValdez
 agent: Claude (sole agent from 2026-12-27 on rmValdez's instruction, because Codex is unavailable; Codex history preserved)
 issues: [fox-passport-republic-api#786, fox-passport-republic-api#787, fox-passport-republic-api#788]
-prs: [fox-passport-republic-api#791]
+prs: [fox-passport-republic-api#791, fox-passport-republic-api#896]
 ---
 
 # Prevent duplicate refunds after ambiguous Stripe responses
 
 ## Status and resume point
+
+- **2026-12-27 (afternoon, Claude):** the owner's #791 finding was re-checked on `staging` `5b1331c5`. It is fixed: ambiguous outcomes keep their key, `retryRefund` accepts only failed rows, and the worker looks the refund up at Stripe before creating one. The requested test passes. The remaining gap (no test of the worker finding an accepted refund) is closed by test-only PR api#896, which fails when the lookup is disabled. Stripe is mocked throughout, so real Stripe acceptance and an independent financial review are still blocked.
 
 - **Refresh (2026-12-27, Claude):**
   - **GitHub:** issues #786, #787 and #788 are now CLOSED. #791 is merged and released. Its last review is still the owner's CHANGES_REQUESTED (2026-12-16); no later approval or independent financial review is recorded.
