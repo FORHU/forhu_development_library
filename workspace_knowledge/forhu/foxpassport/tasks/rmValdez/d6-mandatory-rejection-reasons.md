@@ -16,6 +16,8 @@ Approved by the owner on 2026-12-15. The rule: trimmed, 10 to 1,000 characters; 
 
 ## Status and resume point
 
+- **2026-12-27 afternoon (Claude):** the Mobile gap is now mobile#799, implemented in PR mobile#802 and checked live: the admin reject refuses a short reason, and the applicant sees NOT APPROVED with the reason. api#795's own API scope (specialty suggestion and dispute reasons) is unchanged and still open.
+
 - **Refresh (2026-12-27, Claude):**
   - **PR #581:** merged to `staging` on 2026-12-17 with no reviews recorded, so it was never independently reviewed before merging. The resume point's "refresh #581 and request review" step is therefore out of date.
   - **Merged:** API #784 and #811, Web #572 and #579, and the dispute-rejection reason commit `4a949c68` are all on `staging`. api#782 and app#570 are closed.
