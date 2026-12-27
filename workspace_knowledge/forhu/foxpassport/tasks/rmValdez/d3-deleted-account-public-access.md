@@ -1,7 +1,7 @@
 ---
 title: D3 deleted accounts no longer publicly reachable
 status: in progress
-updated: 2026-12-18
+updated: 2026-12-27
 created_by: rmValdez
 updated_by: [rmValdez]
 owner: rmValdez
@@ -16,6 +16,11 @@ Approved by the owner on 2026-12-15 (targeted implementation of the gaps in the 
 
 ## Status and resume point
 
+- **Refresh (2026-12-27, Claude):**
+  - **Merged:** all D3 code is on `staging`: API #783 and #808, Web #571, and Mobile #699 (2026-12-18). api#781 is closed.
+  - **Re-verified** on API `staging` `5b1331c5` in a fresh isolated test DB. The account-deletion public-access, follow-ups, anonymize and obligations integration suites passed, as part of a 32-file / 256-test run with no failures.
+  - **Remaining, owner only:** api#794 is still OPEN because #808 only refers to it. Parts 1 and 2 are implemented. Part 3 (retained content that can identify a person) is an owner decision, not code.
+  - **Next:** the owner decides part 3 and closes #794.
 - **Acceptance refresh (2026-12-18):** read-only GitHub refresh confirms API issue #794 is OPEN; Mobile PR #699 merged to `staging` with exact-head Flutter CI success. In isolated `foxpassport_794_test` (210 migrations) and local Redis, four API D3 integration suites passed 26/26; focused Web public-profile/history regressions passed 24/24. Mobile Republic feed/comment/video/saved tests passed 54/54. Two previously failing profile-navigation tests shared the LaunchOverlay disabled-disposal defect; after separate fix #722, all 70 tests across the eight affected files pass, and the combined Mobile suite passes 2,620/2,620. No customer account or shared database was used. **Next:** keep #794 open pending owner acceptance/closure decision; run Dev-side acceptance when an authorized synthetic session is available.
 
 - **Final GitHub refresh (2026-12-17):** Mobile PR [#699](https://github.com/FORHU/fox-passport-republic-mobile/pull/699) remains OPEN to `staging`; exact-head Flutter CI passed (`49993722997`), with no review or merge. Local scoped analysis had no findings and Republic tests passed 223/223. API #808 and Web #571 are released to `main` through API #813 and Web #580; D3 follow-up issue #794 remains OPEN pending acceptance/owner closure decision. No issue was closed.

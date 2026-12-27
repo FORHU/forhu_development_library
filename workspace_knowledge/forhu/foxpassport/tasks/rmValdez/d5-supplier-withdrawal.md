@@ -1,13 +1,13 @@
 ---
 title: D5 supplier leaving a package — obligations, notices, audit, no new commitments
-status: in progress
-updated: 2026-12-18
+status: done
+updated: 2026-12-27
 created_by: rmValdez
 updated_by: [rmValdez]
 owner: rmValdez
-agent: Codex (active execution; Claude Code historical contributor)
+agent: Codex (active execution; Claude Code historical contributor; Claude verified closure 2026-12-27 at rmValdez's request)
 issues: [fox-passport-republic-api#725, fox-passport-republic-api#828, fox-passport-republic-mobile#722]
-prs: [fox-passport-republic-api#796, fox-passport-republic-api#798, fox-passport-republic-api#832, fox-passport-republic-app#585, fox-passport-republic-mobile#726]
+prs: [fox-passport-republic-api#796, fox-passport-republic-api#798, fox-passport-republic-api#832, fox-passport-republic-app#585, fox-passport-republic-mobile#726, fox-passport-republic-mobile#731]
 ---
 
 # D5: a Supplier leaving a package
@@ -15,6 +15,13 @@ prs: [fox-passport-republic-api#796, fox-passport-republic-api#798, fox-passport
 The owner approved the four-gap scope on 2026-12-15. The business rules and the check against the code are in the [D5 design record](../../deliverables/rmValdez/2026-12-15-decision-brief/d5-supplier-withdrawal-design.md). Issue: [api#725](https://github.com/FORHU/fox-passport-republic-api/issues/725). This builds on ADR 0010 and DEC-006 and rebuilds none of them.
 
 ## Status and resume point
+
+### Closure verification (2026-12-27, Claude, at rmValdez's request)
+
+- **Done.** Every D5 PR is merged to `staging`: API #796, #798 and #832 (2026-12-19); Web #585 (2026-12-19); Mobile #731 (2026-12-19) and LaunchOverlay fix #726.
+- **Re-verified** on API `staging` `5b1331c5` in a fresh isolated test DB (`foxpassportrepublic_claude_qa1227_test`). These suites passed, as part of a 32-file / 256-test targeted run with no failures: supplier-withdrawal, suppliers-not-ready, supplier-decline, payment.awaiting-suppliers and refund.supplier-not-replaced.
+- **Issues:** closed api#828 (fixed by #832) and mobile#722 (fixed by #726), both merged to `staging`. api#725 was already closed.
+- **Still open:** delivery to `main` is the owner's decision.
 
 ### Latest execution refresh (2026-12-18)
 

@@ -1,7 +1,7 @@
 ---
 title: D6 mandatory rejection reasons
 status: in progress
-updated: 2026-12-18
+updated: 2026-12-27
 created_by: rmValdez
 updated_by: [rmValdez]
 owner: rmValdez
@@ -16,6 +16,12 @@ Approved by the owner on 2026-12-15. The rule: trimmed, 10 to 1,000 characters; 
 
 ## Status and resume point
 
+- **Refresh (2026-12-27, Claude):**
+  - **PR #581:** merged to `staging` on 2026-12-17 with no reviews recorded, so it was never independently reviewed before merging. The resume point's "refresh #581 and request review" step is therefore out of date.
+  - **Merged:** API #784 and #811, Web #572 and #579, and the dispute-rejection reason commit `4a949c68` are all on `staging`. api#782 and app#570 are closed.
+  - **Re-verified** on API `staging` `5b1331c5` in a fresh isolated test DB. These suites passed, as part of a 32-file / 256-test run with no failures: rejection-reason integration, admin dispute-rejection (2 suites), role-reason, decline-reason-text, and provider-specialty suggestion/edit/search.
+  - **Remaining:** api#795 is OPEN because #811 said it does not close it. The 12-18 gap (Mobile does not show a Foxer-application rejection reason) still needs the assigned human's confirmation.
+  - **Next:** the owner either accepts and closes #795, or opens a Mobile issue for that gap.
 - **Acceptance refresh (2026-12-18):** API full suite passed (371 files / 4,697 tests), and focused rejection-reason integration passed **32/32** on the isolated synthetic DB. Focused Web reason/admin/applicant tests passed **8/8**; Mobile identity rejection-reason tests passed **7/7**. Read-only GitHub refresh confirms Web PR #581 merged to `staging` on 2026-12-17 with CI success; its merge commit is in Web release candidate #584 but not `main`. API #811 is already merged to `main`; follow-up issue #795 remains OPEN and unassigned. Source inspection confirms identity applicants see the stored reason; the Foxer-application rejection reason is still not shown in Mobile. **Next:** retain #795 open; confirm the Mobile Foxer-application requirement with the assigned human and obtain owner acceptance before closure.
 
 - **GitHub refresh and self-review (2026-12-17):** Web #581 remains OPEN to `staging`, mergeable, with CI `49973287735` SUCCESS and no review requests/reviews. Codex reviewed the queue/dialog implementation; this is self-review, not independent review. Per the owner's instruction, Codex will not request reviewers for #581; the owner will coordinate that review. The `staging` branch has no required-review branch protection and no repository ruleset was returned, so this is an owner/process review request rather than an enforced GitHub gate. API #795 remains OPEN. API #811 and Web #579 are already present on `main` through release PRs #813 and #580; API/Web Deploy Dev checks passed, but no D6 business-flow smoke test was evidenced. No issue was closed.
