@@ -1,7 +1,7 @@
 ---
 title: FoxPassport agent coordination board
 status: active
-updated: 2026-12-27
+updated: 2026-12-28
 created_by: rmValdez
 updated_by: [rmValdez]
 ---
@@ -122,6 +122,7 @@ fi
 
 | Agent / developer | Work | Repo | Branch / worktree | Paths | Status |
 |---|---|---|---|---|---|
+| Claude | Package pricing, sessions and replaced-Supplier refunds (api#858, #910, #914, #916, #922; app#634; mobile#810) | api, app, mobile | `_wt-cl-858-*`, `_wt-cl-91*`, `_wt-cl-922-*`, `_wt-cl-634-*`, `_wt-cl-810-*` | see the [2026-12-28 report](report_summary/rmValdez/2026-12-28.md) | All merged to `staging` 2026-12-28; human review of the money changes still needed. Next: api#924, api#921 |
 | Claude | Coordination setup (one-time exception) | development_library; this library | `feat/library-lock-coordination` (#168), stacked on #167 → #166 | `tools/task-lock.mjs`, shared skills/`AGENTS.md`; this board; `ide-work-split.md` | #166–#169 merged (development_library `f6a2359`); template #90 merged into `staging` (`2b8e313`) and release #91 into `main` (`16f1ec3`). FORHU team library [#211](https://github.com/FORHU/forhu_development_library/pull/211) open (template `main` → `staging`), awaiting owner approval |
 | Claude | Conflict fix for eyyannnn's PRs (owner-approved, 2026-12-19) | mobile | `feat/provider-categories-home` (#725) in `_wt-cl-mob-725`; #729 next | conflicted files only | #725 resolved (CI pass, 650 local tests) and merged; #729 resolved (773 local tests, CI pass) and merged. Done |
 | Claude | WUIX-07 Provider-first discovery ([app#586](https://github.com/FORHU/fox-passport-republic-app/issues/586), `agent:claude`) | app | `feat/wuix-07-provider-first-discovery` in `active_workspace/_wt-cl-wuix07-provider-discovery` | `src/app/search/_components/SearchClient.tsx`, `src/features/search/components/{EventFoxersSection,ProviderList}.tsx`, `src/app/search/_components/foxersTour.ts`, `src/features/search/components/EventFoxersSection.tsx`, `src/features/match/components/FoxerProfile.tsx`, tests (`search.ts` not touched) | Merged to `staging` (app#587); app#586 closed after before/after evidence, Dev – Done |
