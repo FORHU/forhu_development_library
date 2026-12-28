@@ -20,6 +20,10 @@ pr_mode: auto
 - **Very next action:** #946: merge `origin/staging` into its branch and continue.
 - **Merged 2026-12-29:** every PR in the table below is on `staging`, the #917 ones included.
 - **Release to `main`:** API [#981](https://github.com/FORHU/fox-passport-republic-api/pull/981), Web [#641](https://github.com/FORHU/fox-passport-republic-app/pull/641), Mobile [#828](https://github.com/FORHU/fox-passport-republic-mobile/pull/828) are open, not merged. The owner merges them, API first, after the checks listed in each.
+- **Start here next session:**
+  1. Check CI on the three release PRs (api#981 at `08e47513`, app#641 at `c5ffb56b`, mobile#828 at `f7d0a792`). It was still running at this checkpoint. Fix it if it failed.
+  2. The owner: get a person to review the money changes, back up the database, add `transfer.reversed` to the Stripe webhook, then merge api#981, app#641 and mobile#828 in that order.
+  3. Codex: continue #946, and release its locks on the closed issues.
 - **Resume point:** #945 is blocked on unapproved commercial and legal terms. #946 is claimed on `feat/946-agreement-lifecycle`: merge `origin/staging` into it, since #969 is now there. #947 still needs full journeys.
 - **Combined local integration:** API test/944-local-pr-integration at f65112cd; Web at 552cbb00; Mobile at a9cb417c. All open API PRs authored by rmValdez (including #925, #976 and #951/#963/#969), Web #636/#637/#638/#639, and Mobile #818/#822 are integrated locally. No integration branch was pushed or merged.
 - **PR mode:** auto; PRs target `staging` and are never merged by Codex. The owner ordered the 2026-12-29 merge.
