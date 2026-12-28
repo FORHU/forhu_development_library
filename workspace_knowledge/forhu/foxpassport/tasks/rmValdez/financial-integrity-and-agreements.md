@@ -168,3 +168,15 @@ remaining task. Finish with the consolidated financial readiness report.
 - **#945 blocked:** #941 states that the accepted agreement decides refund liability. The Event Foxer requirements are still proposed, other role requirements are marked [TO BE DECIDED], and the records do not define approved per-role defaults that would supersede current transaction snapshots. No policy or code was changed. Blocker comment: https://github.com/FORHU/fox-passport-republic-api/issues/945#issuecomment-8146255345. Lock remains active at branch feat/945-agreement-financial-terms, worktree active_workspace/_wt-cdx-api-945-agreement-terms.
 - **#946 claimed:** issue assigned to rmValdez, Codex label applied, project status In progress, branch feat/946-agreement-lifecycle at API #969 head d7a30761, worktree active_workspace/_wt-cdx-api-946-agreement-lifecycle. This stacks above #969 so API agreement foundation is present; no implementation changes yet.
 - **#947 review:** read-only adversarial AI review of authorization, concurrent acceptance/countersignature, expiry/deadline, amendment chain, DB immutability and termination settlement effects found no code-supported reproducible defect. Reviewer ran no tests. This is not human approval.
+
+
+### Codex backlog checkpoint — 2026-12-28
+
+- Next five unowned candidates, ranked by priority and current actionability:
+  1. API #917 — remove retired Organizer RoleType. Owner: unassigned. Approved predecessor api#564 says Event Coordinators are Providers with event_coordinators specialty. Started investigation; blocked because current Web/Mobile staging still expose/carry organizer, so removing the API enum is unsafe until compatibility is updated or builds/routes are retired. Evidence comment: https://github.com/FORHU/fox-passport-republic-api/issues/917#issuecomment-8146500352. No code change.
+  2. API #724 — pending deletion for Foxers with obligations. Owner: unassigned. DEC-005 is approved, but the issue explicitly reserves account state/finalization questions and asks for design/sign-off; leave implementation for owner decisions.
+  3. Mobile #650 — verify app card payment in Stripe test mode. Owner: unassigned. Existing payment verification only; requires the matching pk_test key and Android SDK licenses. Keep within the money review gate and do not claim verified until run.
+  4. API #576 — overnight stays. Owner: unassigned. Draft requirements leave inventory, pricing, cancellation and relationship to events undefined; not approved for implementation.
+  5. API #356 — Outdoor Games spec. Owner: unassigned. Its deliverable includes owner decisions on rewards, anti-cheat, safety and partner participation; prepare only after those requirements are authorized.
+- GitHub Project status update for #917 could not be verified: the project API returned rate-limit exceeded. Issue claim label and blocker comment succeeded.
+- #917 remains claimed and blocked; task lock and clean worktree are preserved for resumption.
