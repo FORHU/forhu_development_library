@@ -155,3 +155,12 @@ Never:
 Ask me only for a business decision, a credential or an approval that blocks every
 remaining task. Finish with the consolidated financial readiness report.
 ```
+
+
+## Codex checkpoint (2026-12-28)
+
+- #944 API/Web/Mobile implementation is pushed and open: API #969, Web #639 (and admin #638), Mobile #822. Local integration checks passed: API 5,635 passed / 1 skipped; Web 2,389 passed / 1 skipped + type-check/build; Mobile 3,091 passed, analyze 0 errors/warnings (32 info lints). API lint 0 errors / 6 existing warnings.
+- Separate AI review passes completed for #962, #967, #968, #925, app#636 and mobile#818; these are not human approval.
+- #940 is on branch audit/940-financial-reconciliation, commit 7bd85f54, PR #976 open to staging. Read-only DB report and optional test-mode Stripe comparison. Focused suites 10 passed; build/types/validators passed; lint has 6 existing warnings. AI review findings fixed and retested. No financial corrections applied. CI pending at checkpoint.
+- Next: #966, then admin refund screens, then #945/#946/#947, then repeat combined checks and Stripe test-mode journeys. App payouts with real Stripe remain Blocked (test account has no PHP balance).
+- Keep #940 task lock active until human PR review/handoff is recorded.
