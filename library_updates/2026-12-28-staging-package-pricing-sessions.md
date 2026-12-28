@@ -4,7 +4,7 @@ status: active
 updated: 2026-12-28
 created_by: rmValdez
 updated_by: []
-applied_by: [rmValdez]
+applied_by: [rmValdez, eyyannnn]
 ---
 
 # Pull the 2026-12-28 staging updates (packages, sessions, refunds, seeds)
