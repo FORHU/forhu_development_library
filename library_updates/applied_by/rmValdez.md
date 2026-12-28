@@ -14,3 +14,4 @@ updated: 2026-12-28
 | 2026-11-27-partners-app-handed-to-luwijiiiiiiii | foxpassport | 2026-11-27 | acknowledged (author) |
 | 2026-12-21-agent-aware-resume | core | 2026-12-28 | acknowledged (author) |
 | 2026-12-28-staging-package-pricing-sessions | foxpassport | 2026-12-28 | acknowledged (author) |
+| 2026-12-29-staging-refunds-agreements | foxpassport | 2026-12-29 | acknowledged (author) |
