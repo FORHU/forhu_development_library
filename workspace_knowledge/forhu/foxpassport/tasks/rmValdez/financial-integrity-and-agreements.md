@@ -1,7 +1,7 @@
 ---
 title: Financial integrity and Foxer agreements
 status: in progress
-updated: 2026-12-28
+updated: 2026-12-29
 created_by: rmValdez
 updated_by: [rmValdez]
 owner: rmValdez
@@ -17,6 +17,7 @@ pr_mode: auto
 
 - **State:** in progress
 - **Assigned agent:** Codex, owner-authorized takeover from Claude on 2026-12-28; active transferred locks remain in Codex ownership.
+- **Very next action:** the five fixes under "Claude's check of Codex's work" below, starting with api#980. Then #946.
 - **Resume point:** #945 is blocked on unresolved approved commercial/legal terms (see the 2026-12-28 checkpoint below); its task lock remains active. #946 is claimed and in progress on `feat/946-agreement-lifecycle`, based on open API #969 so existing agreement code is available. #947 received a read-only adversarial AI review; full journeys remain outstanding.
 - **Combined local integration:** API test/944-local-pr-integration at f65112cd; Web at 552cbb00; Mobile at a9cb417c. All open API PRs authored by rmValdez (including #925, #976 and #951/#963/#969), Web #636/#637/#638/#639, and Mobile #818/#822 are integrated locally. No integration branch was pushed or merged.
 - **PR mode:** auto; PRs target staging, remain open for human review, and are never merged by Codex.
@@ -40,7 +41,7 @@ pr_mode: auto
 | 4 | api#933 | #930 | `fix/930-cancel-refund-lock` | `1f503120` | passed |
 | 5 | api#948 | #934 | `fix/934-payout-single-send` | `f39f9b7a` | passed |
 | 6 | api#952 | #937 | `fix/937-investor-net-share` | `07c7eac1` | passed |
-| 7 | api#957 | #938, #955 | `fix/938-partial-external-refunds` | `97231f5b` | passed |
+| 7 | api#957 | #938, #955 | `fix/938-partial-external-refunds` | `90af8f42` | passed |
 | 8 | api#958 | #954 | `fix/954-missing-payouts` | `f627e289` | passed |
 | 9 | api#949 | part of #939 | `fix/939-retire-manual-refunds` | `000a93d0` | passed |
 | 10 | api#960 | #939 | `fix/939-admin-booking-refund` | `2d780814` | passed |
@@ -50,14 +51,18 @@ pr_mode: auto
 | 14 | api#962 | #953 | `fix/953-paid-during-cancel` | `cd0b0b3b` | passed |
 | 15 | api#967 | #964 | `fix/964-late-payment` | `1a19ea5a` | passed |
 | any | api#925 | #921 | `fix/921-replacement-search-limit` | `79b86e9e` | passed |
-| any | api#951, then #963, then #969 | #942, part of #943, part of #944 | `feat/942-*`, `feat/943-*`, `feat/944-*` | `21e98783`, `ceb82298`, `d7a30761` | passed, passed, passed |
-| any | app#638 | part of api#943 | `feat/api-943-agreement-admin` | `de4d5802` | no CI checks reported; local combined suite passed |
+| any | api#951, then #963, then #969 | #942, part of #943, part of #944 | `feat/942-*`, `feat/943-*`, `feat/944-*` | `21e98783`, `ceb82298`, `c368624c` | passed, passed, passed |
+| any | app#638 | part of api#943 | `feat/api-943-agreement-admin` | `de4d5802` | passed |
+| after app#638 | app#639 | part of #944 | `feat/api-944-foxer-agreement` | `3df2c589` | passed |
+| after app#639 | mobile#822 | part of #944 | `feat/api-944-mobile-agreement-link` | `4765243b` | passed |
+| after row 13 | api#976 | #940 | `audit/940-financial-reconciliation` | `7bd85f54` | passed |
+| **hold** | api#980, app#640, mobile#827 | #917 | `fix/917-*` | `d1ba2b3e`, `40a02ce8`, `376a7c11` | passed, but **must not merge yet**: see the check below |
 | any | app#636, mobile#818 | part of api#928 | `fix/api-928-payout-after-refunds` | `9ca47d8c`, `f0b2d98c` | passed |
 | after 1 and 3 | app#637 | part of api#939 | `fix/api-939-no-manual-refunds` | `8b8c4bcd` | passed |
 
 - Every PR in rows 1 to 15 moves money and has had AI review at most. **A person must review each before it merges.**
 - Release #926 with #932, and #968 with #957, #960 and #961.
-- CI first failed on #957, #958, #960 and #961: one test file needed a webhook secret CI doesn't have. Fixed in the test: #958, #960 and #961 now pass, and #957 was still running at this save.
+- CI first failed on #957, #958, #960 and #961: one test file needed a webhook secret CI doesn't have. Fixed in the test; all pass.
 
 ### Evidence
 
@@ -67,6 +72,27 @@ pr_mode: auto
 - API #957/#958/#960/#961/#968 current CI passed after the #957 test mock fix was stacked through dependent PRs. API #969 and #976 CI passed. App #637 and Mobile #822 CI passed. App #639 reports no CI checks; the combined Web suite passed. Human reviews remain pending.
 - #944 API #969, Web #639 and Mobile #822 remain open and titled as parts of #944. PDF routes return PDF bytes for Foxer and admin; role rendering covers Event Foxer, Venue Foxer, Provider Foxer and Investor; hash verification and safe unexpected-error responses are covered by API tests.
 - Reviewer guide: ../../audits/financial-pr-review-guide-2026-12-28.md, Library commit 16e877c.
+
+### Claude's check of Codex's work (2026-12-28 to 2026-12-29)
+
+Asked for by rmValdez. Run in separate clones and databases; no Codex branch or worktree was changed. AI review, not human approval.
+
+**Confirmed**
+
+- None of the commits handed over on 2026-12-28 was rewritten or removed. Codex added commits on top. `staging` is unchanged (`6b213d82`) and nothing is merged.
+- Codex's first combined run (API `a98ff464`: 5,635 passed, 1 skipped; Web `d7ff76f6`: 2,389 passed, 1 skipped) was repeated with the same totals. Mobile was not repeated.
+- api#966: the first version (`51191976`) had a bug. A second refund of the same size as one already matched to a dashboard reversal was never taken back: the Supplier kept 600 instead of 200, with no error for an admin. `90af8f42` on api#957 fixes it. The reproduction, a three-refund case and all 21 payout and refund test files pass on it (266 tests in those files).
+- Full API suite on the latest combined code (Codex's local `3f42f364`, with #957 at `90af8f42` and #969 at `c368624c`, without #980): 5,644 passed, 1 skipped, 2 failed; types pass. The 2 failures are in `milestone.integration.test.ts`: the run crossed midnight, and the test fixes "today" when it starts. Both pass when run again, and fail the same way when a midnight crossing is simulated. It is a flaw in the test, not in the app.
+
+**To fix, in this order**
+
+1. **api#980 breaks the database update once the agreement tables (api#951) exist.** Its migration ends with `DROP TYPE "RoleType_old"`, but `agreement_templates.role` and `agreements.role` still use that type: `ERROR: cannot drop type "RoleType_old" because other objects depend on it`. CI can't show this, because each PR is tested without the other. On a new database the agreements migration always runs first, so the merge order doesn't avoid it. Rebase #980 on the agreements branch, convert those two columns too, give the migration a later timestamp (it shares `20261228150000` with `refund_reviews`), and test it on the combined branch with agreement rows present.
+2. **api#980 also waits for the owner's checks** written on issue #917 on 2026-12-27: how many staging and production accounts still hold `organizer`, and whether a Mobile build still in the stores sends or reads it. Neither is answered.
+3. **api#958, #960, #961 and #968 hold the first #966 version** (`51191976`) without the fix in `90af8f42`. Merge `fix/938-partial-external-refunds` up through them and wait for CI on each. Until then, none of them may merge or deploy without #957 at `90af8f42`.
+4. **The combined Web run (`552cbb00`) is older than app#639's head** (`3df2c589`). Repeat it.
+5. **Agreement PDF font:** some Vietnamese letters, and Chinese, Arabic and Cyrillic, are missing, so such a name prints wrong on a signed record. Handle it or refuse with a clear message. The page layout hasn't been looked at.
+
+Smaller: app#637 shows "Booking refund submitted to Stripe" as a success even when the whole amount failed; the failed amount only appears in the line below.
 
 ### Next steps
 

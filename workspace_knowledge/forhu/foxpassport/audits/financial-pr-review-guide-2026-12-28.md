@@ -2,6 +2,8 @@
 
 Updated: 2026-12-28. This guide is for human review of the open financial PR stack. The examples are review arithmetic only; production records and policy remain unchanged. API checks and AI review do not replace a person's approval.
 
+> **Check on 2026-12-29:** start with API #926, #931, #932, #933 and #948. Wait with #958, #960, #961 and #968: they still hold the first version of the #966 fix, and get the corrected one from #957 (`90af8f42`) first. Don't merge API #980, App #640 or Mobile #827: the #980 database update fails once the agreement tables (#951) exist.
+
 ## Suggested merge order and release bundles
 
 1. **Foundation:** API #926 → #931 → #932 → #933. Release #926 with #932 because replaced-line refunds and payout deductions must agree about the same line and amount. #931 and #933 can follow in this order before later payout work.
