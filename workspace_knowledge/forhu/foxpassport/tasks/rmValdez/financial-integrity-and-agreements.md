@@ -179,4 +179,4 @@ remaining task. Finish with the consolidated financial readiness report.
   4. API #576 — overnight stays. Owner: unassigned. Draft requirements leave inventory, pricing, cancellation and relationship to events undefined; not approved for implementation.
   5. API #356 — Outdoor Games spec. Owner: unassigned. Its deliverable includes owner decisions on rewards, anti-cheat, safety and partner participation; prepare only after those requirements are authorized.
 - GitHub Project status update for #917 could not be verified: the project API returned rate-limit exceeded. Issue claim label and blocker comment succeeded.
-- #917 remains claimed and blocked; task lock and clean worktree are preserved for resumption.
+- #917 implementation is complete across API/Web/Mobile; PRs #980/#640/#827 are open and all current CI checks passed. No merge or deployment was performed. Production account inventory remains unverified because no production database was accessed.
