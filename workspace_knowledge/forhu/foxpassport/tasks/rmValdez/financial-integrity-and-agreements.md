@@ -17,8 +17,9 @@ pr_mode: auto
 
 - **State:** in progress
 - **Assigned agent:** Codex, owner-authorized takeover from Claude on 2026-12-28; active transferred locks remain in Codex ownership.
-- **Very next action:** fix api#980 (fixes 1 and 2 under "Claude's check of Codex's work"), starting from the new `staging`. Then #946.
-- **Merged 2026-12-29:** every PR in the table below except the held #917 ones is on `staging` (see "Merged to staging").
+- **Very next action:** #946: merge `origin/staging` into its branch and continue.
+- **Merged 2026-12-29:** every PR in the table below is on `staging`, the #917 ones included.
+- **Release to `main`:** API [#981](https://github.com/FORHU/fox-passport-republic-api/pull/981), Web [#641](https://github.com/FORHU/fox-passport-republic-app/pull/641), Mobile [#828](https://github.com/FORHU/fox-passport-republic-mobile/pull/828) are open, not merged. The owner merges them, API first, after the checks listed in each.
 - **Resume point:** #945 is blocked on unapproved commercial and legal terms. #946 is claimed on `feat/946-agreement-lifecycle`: merge `origin/staging` into it, since #969 is now there. #947 still needs full journeys.
 - **Combined local integration:** API test/944-local-pr-integration at f65112cd; Web at 552cbb00; Mobile at a9cb417c. All open API PRs authored by rmValdez (including #925, #976 and #951/#963/#969), Web #636/#637/#638/#639, and Mobile #818/#822 are integrated locally. No integration branch was pushed or merged.
 - **PR mode:** auto; PRs target `staging` and are never merged by Codex. The owner ordered the 2026-12-29 merge.
@@ -39,7 +40,11 @@ pr_mode: auto
 - **`staging` now:** API `9ad4ad62`, Web `8b6948f3`, Mobile `1c00d547`. Each is identical to the combined code tested before merging.
 - **Tests on that code:** API 5,806 passed, 1 skipped, 0 failed; types, lint, architecture and RBAC checks passed. Web 2,397 passed, 1 skipped; types and build passed. CI passed on the final `staging` commit of all three repositories. Mobile 3,123 passed, 1 failed: `voice_note_cache_test.dart` (mobile#823) compares folder paths written with `/`, so it fails on Windows only; it passes in CI. `flutter analyze`: 30 info notes.
 - **Conflicts resolved:** api#958 with api#978 in `admin.repository.ts` (`ecc773d8`), and api#962 in `booking.service.ts` (`02b3384b`). Both changes were kept in each.
-- **Held, still open:** api#980, app#640 and mobile#827 (#917).
+- **#917, fixed and merged later that day** by Claude on the owner's order (locks handed over from Codex, now released): api#980 (`e6b88c84`), app#640 (`573ddb39`), mobile#827 (`f94143a6`). `staging` is now API `08e47513`, Web `c5ffb56b`, Mobile `f7d0a792`.
+  - The migration is now `20261229010000_retire_organizer_role_type`. It converts the role columns on `agreements` and `agreement_templates`, and any remaining holder becomes a Provider with the specialty.
+  - Second mistake fixed: a Coordinator's event kinds would have become Provider services. They have an `eventCoordinator` tag, and the test that guards this is back.
+  - Tried on a database built from `staging` with an old-role account and a sent agreement: the agreement was unchanged and stayed protected.
+  - Tests: API 5,802 passed, 1 skipped, 1 failed; that test was corrected and its file rerun, not the whole suite. Web 2,398 passed. Mobile 3,124 passed, 1 failed on Windows only. CI passed on all three.
 - **Issues closed, `Dev - Done`:** #921, #924, #927 to #930, #934 to #940, #942, #943, #953 to #956, #964 to #966. #944 stays open: a role isn't yet activated by signing, and people who already have a role aren't asked to sign.
 - **Locks:** Codex still holds the locks of the closed issues and should release them.
 
@@ -68,7 +73,7 @@ pr_mode: auto
 | after app#638 | app#639 | part of #944 | `feat/api-944-foxer-agreement` | `3df2c589` | passed |
 | after app#639 | mobile#822 | part of #944 | `feat/api-944-mobile-agreement-link` | `4765243b` | passed |
 | after row 13 | api#976 | #940 | `audit/940-financial-reconciliation` | `7bd85f54` | passed |
-| **hold** | api#980, app#640, mobile#827 | #917 | `fix/917-*` | `d1ba2b3e`, `40a02ce8`, `376a7c11` | passed, but **must not merge yet**: see the check below |
+| last | api#980, app#640, mobile#827 | #917 | `fix/917-*` | `e6b88c84`, `573ddb39`, `f94143a6` | passed |
 | any | app#636, mobile#818 | part of api#928 | `fix/api-928-payout-after-refunds` | `9ca47d8c`, `f0b2d98c` | passed |
 | after 1 and 3 | app#637 | part of api#939 | `fix/api-939-no-manual-refunds` | `8b8c4bcd` | passed |
 
@@ -98,8 +103,8 @@ Asked for by rmValdez. Run in separate clones and databases; no Codex branch or 
 
 **To fix, in this order**
 
-1. **api#980 breaks the database update once the agreement tables (api#951) exist.** Its migration ends with `DROP TYPE "RoleType_old"`, but `agreement_templates.role` and `agreements.role` still use that type: `ERROR: cannot drop type "RoleType_old" because other objects depend on it`. CI can't show this, because each PR is tested without the other. On a new database the agreements migration always runs first, so the merge order doesn't avoid it. Rebase #980 on the agreements branch, convert those two columns too, give the migration a later timestamp (it shares `20261228150000` with `refund_reviews`), and test it on the combined branch with agreement rows present.
-2. **api#980 also waits for the owner's checks** written on issue #917 on 2026-12-27: how many staging and production accounts still hold `organizer`, and whether a Mobile build still in the stores sends or reads it. Neither is answered.
+1. **Done 2026-12-29.** api#980's migration works with the agreement tables.
+2. **Settled 2026-12-29.** The migration converts anyone who still holds the role, and the API still accepts `organizer` from older apps. The number of production holders is unknown.
 3. **Done 2026-12-29.** `staging` has the `90af8f42` fix from api#957.
 4. **Done 2026-12-29.** The combined Web run was repeated with app#639 at `3df2c589`.
 5. **Agreement PDF font:** some Vietnamese letters, and Chinese, Arabic and Cyrillic, are missing, so such a name prints wrong on a signed record. Handle it or refuse with a clear message. The page layout hasn't been looked at.

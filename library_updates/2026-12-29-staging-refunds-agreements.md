@@ -15,7 +15,7 @@ Saved as `library_updates/2026-12-29-staging-refunds-agreements.md`.
 
 ## What changed
 
-43 pull requests were merged to `staging` on 2026-12-29, yours included. Nothing went to `main` and nothing was deployed.
+46 pull requests were merged to `staging` on 2026-12-29, yours included. Nothing went to `main` and nothing was deployed.
 
 **Your pull requests that are in:**
 
@@ -41,7 +41,7 @@ Saved as `library_updates/2026-12-29-staging-refunds-agreements.md`.
 ## Steps for each developer
 
 1. In each code repository, get the latest `staging` and merge it into your open branches.
-2. **API:** run `pnpm install`, then `pnpm db:setup` on your local database. There are nine new migrations, `20261228100000_refund_clawback` to `20261228180000_refund_rejected_amount`.
+2. **API:** run `pnpm install`, then `pnpm db:setup` on your local database. There are ten new migrations, `20261228100000_refund_clawback` to `20261229010000_retire_organizer_role_type`.
 3. **Web and Mobile:** run them against an API on the new `staging`.
 4. **Eyan:**
    - Check `updateAssetBookingStatus` and `updateServiceBookingStatus` in `src/modules/admin/admin.repository.ts`. Your #978 and our #958 changed the same lines, and both changes were kept.
@@ -50,9 +50,13 @@ Saved as `library_updates/2026-12-29-staging-refunds-agreements.md`.
 6. **Please review the money changes.** No person has reviewed them, only automated tests and an AI review. Comment on the pull request, even though it is merged. The [review guide](../workspace_knowledge/forhu/foxpassport/audits/financial-pr-review-guide-2026-12-28.md) says what to look at.
 7. Add your login to `applied_by` at the top of this file.
 
-## Not merged
+## Organizer role removed
 
-API [#980](https://github.com/FORHU/fox-passport-republic-api/pull/980), Web [#640](https://github.com/FORHU/fox-passport-republic-app/pull/640) and Mobile [#827](https://github.com/FORHU/fox-passport-republic-mobile/pull/827), which remove the old Organizer role. The API's database update fails now that the agreement tables exist. **Don't merge them.**
+API [#980](https://github.com/FORHU/fox-passport-republic-api/pull/980), Web [#640](https://github.com/FORHU/fox-passport-republic-app/pull/640) and Mobile [#827](https://github.com/FORHU/fox-passport-republic-mobile/pull/827) are also merged. `organizer` is no longer an account role: use `providerFoxer` with the `event_coordinators` specialty. Applications use `eventCoordinator`.
+
+## Release to `main`
+
+API [#981](https://github.com/FORHU/fox-passport-republic-api/pull/981), Web [#641](https://github.com/FORHU/fox-passport-republic-app/pull/641), Mobile [#828](https://github.com/FORHU/fox-passport-republic-mobile/pull/828) are open. **Don't merge them:** rmValdez does, after the checks listed in each.
 
 ## Still open
 
