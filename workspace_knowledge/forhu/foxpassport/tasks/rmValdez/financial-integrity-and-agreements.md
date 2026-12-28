@@ -17,7 +17,7 @@ pr_mode: auto
 
 - **State:** in progress
 - **Assigned agent:** Codex, owner-authorized takeover from Claude on 2026-12-28; active transferred locks remain in Codex ownership.
-- **Very next action:** read the current #941 agreement requirements and existing owner decisions, verify open PR/file overlap and locks, then claim and implement #945. Keep reserved legal and business questions unresolved.
+- **Resume point:** #945 is blocked on unresolved approved commercial/legal terms (see the 2026-12-28 checkpoint below); its task lock remains active. #946 is claimed and in progress on `feat/946-agreement-lifecycle`, based on open API #969 so existing agreement code is available. #947 received a read-only adversarial AI review; full journeys remain outstanding.
 - **Combined local integration:** API test/944-local-pr-integration at f65112cd; Web at 552cbb00; Mobile at a9cb417c. All open API PRs authored by rmValdez (including #925, #976 and #951/#963/#969), Web #636/#637/#638/#639, and Mobile #818/#822 are integrated locally. No integration branch was pushed or merged.
 - **PR mode:** auto; PRs target staging, remain open for human review, and are never merged by Codex.
 - **Last verified:** 2026-12-28
@@ -70,13 +70,11 @@ pr_mode: auto
 
 ### Next steps
 
-1. **#944:** implementation is complete in open API #969, Web #639 and Mobile #822 PRs. Keep each marked 'part of #944' until all components are accepted together. No merge is authorized; human review remains pending.
-2. **#945:** transaction-bound agreement terms and ledger references. Start after checking the current #941 requirements and owner decisions. Preserve unresolved defaults and terms as blockers; do not invent them.
-3. **#946:** amendments, termination and disputes. Preserve existing booking/refund/payout obligations on termination; implement only rules supported by approved requirements.
-4. **#947:** agreement permissions, immutable history, concurrency, stale-version and expiry security, and the four role journeys. Obtain a separate adversarial review for signature/permission changes.
-5. Repeat the combined local integration check on all current open PR heads; run Stripe test-mode journeys. Report any app payout requiring a real Stripe transfer as Blocked because the test account has no PHP balance.
-6. Produce the consolidated financial readiness report, including human review status, reconciliation needs, legal/owner questions, merge order and production readiness.
-7. After the initiative, discover the remaining backlog, propose the next five issues with reasons and owners, and start only those with approved requirements and no owner.
+1. **#945 (blocked):** wait for owner/legal approval of the financial terms and default behavior that determine how signed terms govern commission, revenue share and refund liability. Do not invent them. Existing checkout and payout snapshots remain unchanged.
+2. **#946 (in progress):** inspect and complete amendment, termination and dispute lifecycle requirements on the stack above #969. Amendment/renewal and termination primitives already exist in #969; dispute records and payout-hold integration need assessment. Payout holds for affected transactions depend on #945 transaction-to-agreement linkage.
+3. **#947:** continue security review and full role journeys after #946; the read-only AI pass found no reproducible defect in the reviewed agreement foundation, but no tests were run and human review is still required.
+4. Repeat combined API/Web/Mobile verification after #945-#947 are actionable, run Stripe test-mode journeys, and write the readiness report. App payouts requiring a real Stripe transfer remain Blocked because the test account has no PHP balance.
+5. After the initiative, propose the next five issues with reasons and owners; start only approved, unowned work.
 
 ### Issues
 
@@ -163,3 +161,10 @@ remaining task. Finish with the consolidated financial readiness report.
 - #940 is on branch audit/940-financial-reconciliation, commit 7bd85f54, PR #976 open to staging. Read-only DB report and optional test-mode Stripe comparison. Focused suites 10 passed; build/types/validators passed; lint has 6 existing warnings. AI review findings fixed and retested. No financial corrections applied. CI pending at checkpoint.
 - Next: #966, then admin refund screens, then #945/#946/#947, then repeat combined checks and Stripe test-mode journeys. App payouts with real Stripe remain Blocked (test account has no PHP balance).
 - Keep #940 task lock active until human PR review/handoff is recorded.
+
+
+### Codex checkpoint — 2026-12-28
+
+- **#945 blocked:** #941 states that the accepted agreement decides refund liability. The Event Foxer requirements are still proposed, other role requirements are marked [TO BE DECIDED], and the records do not define approved per-role defaults that would supersede current transaction snapshots. No policy or code was changed. Blocker comment: https://github.com/FORHU/fox-passport-republic-api/issues/945#issuecomment-8146255345. Lock remains active at branch feat/945-agreement-financial-terms, worktree active_workspace/_wt-cdx-api-945-agreement-terms.
+- **#946 claimed:** issue assigned to rmValdez, Codex label applied, project status In progress, branch feat/946-agreement-lifecycle at API #969 head d7a30761, worktree active_workspace/_wt-cdx-api-946-agreement-lifecycle. This stacks above #969 so API agreement foundation is present; no implementation changes yet.
+- **#947 review:** read-only adversarial AI review of authorization, concurrent acceptance/countersignature, expiry/deadline, amendment chain, DB immutability and termination settlement effects found no code-supported reproducible defect. Reviewer ran no tests. This is not human approval.
