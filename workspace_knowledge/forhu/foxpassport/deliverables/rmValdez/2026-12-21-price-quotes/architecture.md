@@ -3,7 +3,7 @@ title: One price from quote to payment
 status: active
 created_by: rmValdez
 updated_by: [rmValdez]
-updated: 2026-12-21
+updated: 2026-12-28
 ---
 
 # One price from quote to payment
@@ -121,7 +121,7 @@ The owner's direction: the API is the only source of prices for Web, Mobile, boo
 
 | # | Decision | Issue | State |
 |---|---|---|---|
-| B1 | **Approved.** Packages can be priced per day or per event. Existing packages keep today's behaviour (per day) | [api#858](https://github.com/FORHU/fox-passport-republic-api/issues/858) | Planned |
+| B1 | **Approved.** Packages can be priced per day or per event. Existing packages keep today's behaviour (per day). Selling-price rule: [owner decision, 2026-12-28](../../../owner-decisions-and-actions.md#answered) | [api#858](https://github.com/FORHU/fox-passport-republic-api/issues/858) | Merged to `staging` 2026-12-28 |
 | B2 | **Revised.** A one-time service covers the agreed booking scope, which can span several days (event coordination, for example). Not limited to one calendar day | Part of [api#857](https://github.com/FORHU/fox-passport-republic-api/issues/857) | Web already allows days in a row for one-time services (app#621) |
 | B3 | **Approved with changes.** Several sessions in one service booking; charge the reserved sessions, not the gaps. Until then, prevent ambiguous selections. Days in a row alone don't solve the overnight charge | [api#857](https://github.com/FORHU/fox-passport-republic-api/issues/857); interim [app#621](https://github.com/FORHU/fox-passport-republic-app/issues/621) | Interim in review: an hourly service is one day; other rates need days in a row |
 | B4 | **Approved.** Remove unsupported billing options from the Studio | [app#620](https://github.com/FORHU/fox-passport-republic-app/issues/620) | In review: [app#622](https://github.com/FORHU/fox-passport-republic-app/pull/622) |

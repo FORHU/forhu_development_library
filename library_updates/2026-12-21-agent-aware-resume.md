@@ -3,8 +3,8 @@ title: Initialize the lock directory on each machine
 status: active
 updated: 2026-12-22
 created_by: rmValdez
-updated_by: [eyyannnn]
-applied_by: [Justieean, eyyannnn]
+updated_by: [eyyannnn, rmValdez]
+applied_by: [Justieean, eyyannnn, rmValdez]
 ---
 
 # Initialize the lock directory on each machine
