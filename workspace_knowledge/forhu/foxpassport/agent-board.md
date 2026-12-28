@@ -220,6 +220,8 @@ Human developers' work is never overwritten, superseded or closed by an agent wi
 | 2026-12-27 | Owner → Claude | Codex is unavailable. Claude is temporarily responsible for all FoxPassport development, implementation, testing, auditing and verification (API, Web, Mobile, library). Priority list: api#894, mobile#797, #791 requested changes, #796, a Mobile #795 follow-up, ffmpeg and #779 voice notes, a #794 retention policy, re-verifying #781/#788, finishing D3/D5/D6, and preserving `_wt-private-passport`. Separate PRs to `staging`, left open | this board |
 | 2026-12-28 | Claude → Codex (owner's instruction) | All open tasks, 26 task locks and the continuous prompt | [task record](tasks/rmValdez/financial-integrity-and-agreements.md) |
 
+| 2026-12-28 | Codex status | Eyan, Paul and owner | Reviewer guide committed at 16e877c; full API/Web/Mobile integration completed. API 5,642 passed / 1 skipped plus build; Web 2,398 passed; Mobile 3,091 passed. API #957/#968/#969 current CI pass; #944 PRs remain open for human review. Next: #945, #946, #947. | task record and financial PR review guide |
+
 ## Setup verification (before activation)
 
 | Check | Status |

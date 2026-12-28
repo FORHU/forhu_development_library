@@ -3,7 +3,7 @@ title: Financial integrity and Foxer agreements
 status: in progress
 updated: 2026-12-28
 created_by: rmValdez
-updated_by: []
+updated_by: [rmValdez]
 owner: rmValdez
 assigned_agent: codex
 priority: 0
@@ -16,10 +16,10 @@ pr_mode: auto
 ## Status and resume point
 
 - **State:** in progress
-- **Assigned agent:** codex, from claude, authorized by rmValdez on 2026-12-28 ("we will run checkpoint and let codex continue the tasks"). All task locks below were transferred.
-- **Very next action:** read CI on api#957, #968 and #969, then build the Foxer's acceptance screen (step 1 below).
-- **Working trees:** every worktree is clean and pushed. No code is uncommitted.
-- **PR mode:** `auto`; open PRs to `staging`, never merge.
+- **Assigned agent:** Codex, owner-authorized takeover from Claude on 2026-12-28; active transferred locks remain in Codex ownership.
+- **Very next action:** read the current #941 agreement requirements and existing owner decisions, verify open PR/file overlap and locks, then claim and implement #945. Keep reserved legal and business questions unresolved.
+- **Combined local integration:** API test/944-local-pr-integration at f65112cd; Web at 552cbb00; Mobile at a9cb417c. All open API PRs authored by rmValdez (including #925, #976 and #951/#963/#969), Web #636/#637/#638/#639, and Mobile #818/#822 are integrated locally. No integration branch was pushed or merged.
+- **PR mode:** auto; PRs target staging, remain open for human review, and are never merged by Codex.
 - **Last verified:** 2026-12-28
 
 ### Owner decisions (rmValdez, 2026-12-28)
@@ -40,20 +40,20 @@ pr_mode: auto
 | 4 | api#933 | #930 | `fix/930-cancel-refund-lock` | `1f503120` | passed |
 | 5 | api#948 | #934 | `fix/934-payout-single-send` | `f39f9b7a` | passed |
 | 6 | api#952 | #937 | `fix/937-investor-net-share` | `07c7eac1` | passed |
-| 7 | api#957 | #938, #955 | `fix/938-partial-external-refunds` | `45d0899f` | running |
-| 8 | api#958 | #954 | `fix/954-missing-payouts` | `10c9b061` | passed |
+| 7 | api#957 | #938, #955 | `fix/938-partial-external-refunds` | `97231f5b` | passed |
+| 8 | api#958 | #954 | `fix/954-missing-payouts` | `f627e289` | passed |
 | 9 | api#949 | part of #939 | `fix/939-retire-manual-refunds` | `000a93d0` | passed |
-| 10 | api#960 | #939 | `fix/939-admin-booking-refund` | `a0ef43e4` | passed |
+| 10 | api#960 | #939 | `fix/939-admin-booking-refund` | `2d780814` | passed |
 | 11 | api#950 | #935, #936 | `fix/935-refund-timing` | `6a4b0bee` | passed |
-| 12 | api#961 | #956 | `fix/956-sponsorship-cancel` | `9061f2cb` | passed |
-| 13 | api#968 | #965 | `fix/965-refund-review` | `4429ad7b` | running |
+| 12 | api#961 | #956 | `fix/956-sponsorship-cancel` | `a2d07270` | passed |
+| 13 | api#968 | #965 | `fix/965-refund-review` | `82861ee2` | passed |
 | 14 | api#962 | #953 | `fix/953-paid-during-cancel` | `cd0b0b3b` | passed |
 | 15 | api#967 | #964 | `fix/964-late-payment` | `1a19ea5a` | passed |
 | any | api#925 | #921 | `fix/921-replacement-search-limit` | `79b86e9e` | passed |
-| any | api#951, then #963, then #969 | #942, part of #943, part of #944 | `feat/942-*`, `feat/943-*`, `feat/944-*` | `21e98783`, `ceb82298`, `890ceac2` | passed, passed, running |
-| any | app#638 | part of api#943 | `feat/api-943-agreement-admin` | `de4d5802` | passed |
+| any | api#951, then #963, then #969 | #942, part of #943, part of #944 | `feat/942-*`, `feat/943-*`, `feat/944-*` | `21e98783`, `ceb82298`, `d7a30761` | passed, passed, passed |
+| any | app#638 | part of api#943 | `feat/api-943-agreement-admin` | `de4d5802` | no CI checks reported; local combined suite passed |
 | any | app#636, mobile#818 | part of api#928 | `fix/api-928-payout-after-refunds` | `9ca47d8c`, `f0b2d98c` | passed |
-| after 1 and 3 | app#637 | part of api#939 | `fix/api-939-no-manual-refunds` | `5e2c1dec` | passed |
+| after 1 and 3 | app#637 | part of api#939 | `fix/api-939-no-manual-refunds` | `8b8c4bcd` | passed |
 
 - Every PR in rows 1 to 15 moves money and has had AI review at most. **A person must review each before it merges.**
 - Release #926 with #932, and #968 with #957, #960 and #961.
@@ -61,38 +61,37 @@ pr_mode: auto
 
 ### Evidence
 
-- Full API suite and build on `qa/integration-1228f` (local, `b2dae603`: rows 1 to 12 and 14, #925, #951, #963): 5,590 passed, 1 skipped, 0 failed. **It doesn't include #967, #968 or #969.**
-- api#968: 10 new cases fail on the old code. Related suites: 1,424 passed. 22 cases in one file first failed because they called a removed helper; that file was updated and passes (31).
-- api#967: 16 new cases, related suites passed after stubbing the new check in two older test files (22).
-- api#969: 75 agreement tests passed.
-- Real Stripe test mode, earlier today: refunds and payout reversals matched our records.
+- Combined API integration branch test/944-local-pr-integration, f65112cd: pnpm test passed, 421 files, 5,642 passed, 1 skipped, 0 failed; current #967, #968 and #969 heads were included. pnpm build passed (Prisma generate, TypeScript and agreement-font copy; exit 0).
+- Combined Web branch test/944-local-pr-integration, 552cbb00: with API_REPO_DIR pointing at combined API, pnpm test passed, 330 files, 2,398 passed, 0 failed.
+- Combined Mobile branch test/944-local-pr-integration, a9cb417c: dart format --output=none --set-exit-if-changed . passed (945 files, 0 changed); flutter test passed, 3,091 tests, 0 failed. flutter analyze exited 1 on local Flutter 3.44.9 with 30 repository info diagnostics in existing files; no agreement notification-test diagnostic remains. Mobile #822 CI passed at head 4765243b.
+- API #957/#958/#960/#961/#968 current CI passed after the #957 test mock fix was stacked through dependent PRs. API #969 and #976 CI passed. App #637 and Mobile #822 CI passed. App #639 reports no CI checks; the combined Web suite passed. Human reviews remain pending.
+- #944 API #969, Web #639 and Mobile #822 remain open and titled as parts of #944. PDF routes return PDF bytes for Foxer and admin; role rendering covers Event Foxer, Venue Foxer, Provider Foxer and Investor; hash verification and safe unexpected-error responses are covered by API tests.
+- Reviewer guide: ../../audits/financial-pr-review-guide-2026-12-28.md, Library commit 16e877c.
 
 ### Next steps
 
-1. **api#944, the Foxer's agreement form** (asked for twice by the owner). Worktrees `_wt-cl-942-agreements` (API, `feat/944-agreement-acceptance`) and `_wt-cl-943-web` (Web, `feat/api-944-foxer-agreement`, no commits yet, starts from app#638).
-   - Web: `/user/agreements` and `/user/agreements/[id]`, so an applicant can open them too. Add `agreements` to `USER_PAGES` in `src/proxy.ts`. Show the text and terms, an "I agree" box, Accept (send back the `contentHash` that was shown), Decline with an optional reason, the state, the signatures and the reason when FoxPassport closed it. On 409 load it again. Reuse the admin's `AgreementText.tsx` and `AgreementUi.tsx`; move them to a shared place first. Also offer "standard draft" for all four roles in `TemplateVersions.tsx:160` (today only Event Foxer).
-   - API: `GET /agreements`, `GET /agreements/:id`, `POST /agreements/:id/accept` and `/decline` exist. **Nobody is told when an agreement is sent, countersigned, withdrawn or terminated:** add notices with a link (`src/utils/notification-links.ts`).
-   - PDF: from `agreementDocument` (what the hash covers), with the hash and signatures; for the Foxer and the admin. `pdfkit` is already used in `invitation-letter.pdf.ts`; its built-in fonts have no peso sign.
-   - Role activation after both signatures, and asking people who already have a role. Don't restrict existing Foxers until the owner answers question 1.
-   - Mobile: the same screen, or a link to the web page.
-2. **api#940, dry-run report of old wrong records.** Read-only, following `tools/audit-booking-changes.ts` (database holds the transaction read-only; `--expect-db`; ids and amounts only). Find: failed refunds still owed or given back since; rejected refunds that still count (audit action `refund.dispute.reject`, amount above 0); refunds recorded by hand, and ones Stripe also has; refunds above what was paid; payouts voided by a partial refund (`source_refunded`); old `itemRefundAmount` debts; completed bookings without payouts; paid payouts without a transfer; investor shares not adjusted; payment and invoice states that don't match their refunds. An optional part reads Stripe for duplicate or unknown transfers and refunds. Applying a correction is a separate step: by id, from a reviewed report, by a named admin, audited, safe to repeat. Base it on `fix/965-refund-review`.
-3. **Web screens for admins:** assign a dashboard refund to an item (api#957), refund an event booking (api#960), and hide Approve and Reject on pending refunds the API won't accept.
-4. **api#945**, then **#946** and **#947**: terms and agreement version on each transaction, amendments, termination, disputes, security review. The example in #941 is a test.
-5. **api#966** (P2): a dashboard refund with a matching transfer reversal is taken off twice.
-6. **Separate review passes** of #962, #967 and #968, and of #925, app#636 and mobile#818.
-7. **Combined check:** a new local integration branch with every PR, the full API suite and build, the Web and Mobile suites, then live journeys in Stripe test mode for Citizen, Event Foxer, Venue Foxer, Provider Foxer, Investor and Admin.
-8. **Consolidated financial readiness report** for the owner: PRs, test results, blockers, reconciliation needs, production readiness.
+1. **#944:** implementation is complete in open API #969, Web #639 and Mobile #822 PRs. Keep each marked 'part of #944' until all components are accepted together. No merge is authorized; human review remains pending.
+2. **#945:** transaction-bound agreement terms and ledger references. Start after checking the current #941 requirements and owner decisions. Preserve unresolved defaults and terms as blockers; do not invent them.
+3. **#946:** amendments, termination and disputes. Preserve existing booking/refund/payout obligations on termination; implement only rules supported by approved requirements.
+4. **#947:** agreement permissions, immutable history, concurrency, stale-version and expiry security, and the four role journeys. Obtain a separate adversarial review for signature/permission changes.
+5. Repeat the combined local integration check on all current open PR heads; run Stripe test-mode journeys. Report any app payout requiring a real Stripe transfer as Blocked because the test account has no PHP balance.
+6. Produce the consolidated financial readiness report, including human review status, reconciliation needs, legal/owner questions, merge order and production readiness.
+7. After the initiative, discover the remaining backlog, propose the next five issues with reasons and owners, and start only those with approved requirements and no owner.
 
 ### Issues
 
-In progress on the board: api#934 to #939, #942 to #944, #953 to #956, #964, #965. To-Do: api#940, #945, #946, #947, #966. Epic: api#941. None is closed, because nothing is merged.
+- #944 has open component PRs #969, #639 and #822, each kept as part of #944 pending human review and merge.
+- #940 implementation is in open API #976 (CI passed; read-only, no corrections).
+- #966 is included in API #957; admin refund screens are in app #637. Both are implemented, tested and open pending review.
+- Next: #945, #946 and #947. Each issue is assigned to rmValdez; the owner directly ordered this sequence. No decision or legal question is being treated as resolved.
+- The 15 open API money PRs still require human review before merge.
 
 ### Blockers and what wasn't tested
 
-- Sending a payout through the app with real Stripe: the test account settles in USD and has no peso balance.
-- iOS; the earnings screens in a browser or on a device; a real late payment.
-- The four Word forms weren't opened in Word on this PC. Only their contents were checked.
-- People: review of the money PRs, api#917, api#794 part 3, api#796 (real phone).
+- Combined Mobile flutter analyze is Failed under local Flutter 3.44.9: 30 info-level diagnostics in existing repository files. No agreement notification-test diagnostic remains. The #822 CI run on the pushed head passed. Full Mobile tests passed locally.
+- App payouts through real Stripe remain Blocked: the test account has no PHP balance. No payout was called passed based on database-only changes.
+- Final Stripe test-mode journeys for this initiative have not been run in this combined integration checkpoint. No live mode or production account was used.
+- All 15 money PR human reviews are still pending.
 
 ### Questions for the owner
 
