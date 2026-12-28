@@ -17,11 +17,12 @@ pr_mode: auto
 
 - **State:** in progress
 - **Assigned agent:** Codex, owner-authorized takeover from Claude on 2026-12-28; active transferred locks remain in Codex ownership.
-- **Very next action:** the five fixes under "Claude's check of Codex's work" below, starting with api#980. Then #946.
-- **Resume point:** #945 is blocked on unresolved approved commercial/legal terms (see the 2026-12-28 checkpoint below); its task lock remains active. #946 is claimed and in progress on `feat/946-agreement-lifecycle`, based on open API #969 so existing agreement code is available. #947 received a read-only adversarial AI review; full journeys remain outstanding.
+- **Very next action:** fix api#980 (fixes 1 and 2 under "Claude's check of Codex's work"), starting from the new `staging`. Then #946.
+- **Merged 2026-12-29:** every PR in the table below except the held #917 ones is on `staging` (see "Merged to staging").
+- **Resume point:** #945 is blocked on unapproved commercial and legal terms. #946 is claimed on `feat/946-agreement-lifecycle`: merge `origin/staging` into it, since #969 is now there. #947 still needs full journeys.
 - **Combined local integration:** API test/944-local-pr-integration at f65112cd; Web at 552cbb00; Mobile at a9cb417c. All open API PRs authored by rmValdez (including #925, #976 and #951/#963/#969), Web #636/#637/#638/#639, and Mobile #818/#822 are integrated locally. No integration branch was pushed or merged.
-- **PR mode:** auto; PRs target staging, remain open for human review, and are never merged by Codex.
-- **Last verified:** 2026-12-28
+- **PR mode:** auto; PRs target `staging` and are never merged by Codex. The owner ordered the 2026-12-29 merge.
+- **Last verified:** 2026-12-29
 
 ### Owner decisions (rmValdez, 2026-12-28)
 
@@ -31,7 +32,18 @@ pr_mode: auto
 - Every Foxer role signs an agreement with the company operating FoxPassport. Admins sign as its representatives.
 - Stripe test mode only. No merge of financial PRs and no deployment without the owner's approval. Partners App deferred.
 
-### Open pull requests, in merge order
+### Merged to `staging` (2026-12-29)
+
+- **Approved by:** rmValdez ("merge everything that can be merge today even at the work of eyan and justien or paul"). This replaced the rule that money PRs wait for a person's review. **Nobody has reviewed the money changes by hand yet; that is still needed before `main`.** Nothing went to `main` or was deployed.
+- **Merged:** 27 API, 4 Web and 12 Mobile PRs, including eyyannnn's (api#972, #974, #978, #979; mobile#813 to #816, #825) and Justieean's (api#959, #970, #975; mobile#817, #819, #820, #821, #823).
+- **`staging` now:** API `9ad4ad62`, Web `8b6948f3`, Mobile `1c00d547`. Each is identical to the combined code tested before merging.
+- **Tests on that code:** API 5,806 passed, 1 skipped, 0 failed; types, lint, architecture and RBAC checks passed. Web 2,397 passed, 1 skipped; types and build passed. CI passed on the final `staging` commit of all three repositories. Mobile 3,123 passed, 1 failed: `voice_note_cache_test.dart` (mobile#823) compares folder paths written with `/`, so it fails on Windows only; it passes in CI. `flutter analyze`: 30 info notes.
+- **Conflicts resolved:** api#958 with api#978 in `admin.repository.ts` (`ecc773d8`), and api#962 in `booking.service.ts` (`02b3384b`). Both changes were kept in each.
+- **Held, still open:** api#980, app#640 and mobile#827 (#917).
+- **Issues closed, `Dev - Done`:** #921, #924, #927 to #930, #934 to #940, #942, #943, #953 to #956, #964 to #966. #944 stays open: a role isn't yet activated by signing, and people who already have a role aren't asked to sign.
+- **Locks:** Codex still holds the locks of the closed issues and should release them.
+
+### Pull requests at the 2026-12-28 checkpoint, in merge order
 
 | Order | PR | Closes | Branch | Head | CI at save |
 |---|---|---|---|---|---|
@@ -88,8 +100,8 @@ Asked for by rmValdez. Run in separate clones and databases; no Codex branch or 
 
 1. **api#980 breaks the database update once the agreement tables (api#951) exist.** Its migration ends with `DROP TYPE "RoleType_old"`, but `agreement_templates.role` and `agreements.role` still use that type: `ERROR: cannot drop type "RoleType_old" because other objects depend on it`. CI can't show this, because each PR is tested without the other. On a new database the agreements migration always runs first, so the merge order doesn't avoid it. Rebase #980 on the agreements branch, convert those two columns too, give the migration a later timestamp (it shares `20261228150000` with `refund_reviews`), and test it on the combined branch with agreement rows present.
 2. **api#980 also waits for the owner's checks** written on issue #917 on 2026-12-27: how many staging and production accounts still hold `organizer`, and whether a Mobile build still in the stores sends or reads it. Neither is answered.
-3. **api#958, #960, #961 and #968 hold the first #966 version** (`51191976`) without the fix in `90af8f42`. Merge `fix/938-partial-external-refunds` up through them and wait for CI on each. Until then, none of them may merge or deploy without #957 at `90af8f42`.
-4. **The combined Web run (`552cbb00`) is older than app#639's head** (`3df2c589`). Repeat it.
+3. **Done 2026-12-29.** `staging` has the `90af8f42` fix from api#957.
+4. **Done 2026-12-29.** The combined Web run was repeated with app#639 at `3df2c589`.
 5. **Agreement PDF font:** some Vietnamese letters, and Chinese, Arabic and Cyrillic, are missing, so such a name prints wrong on a signed record. Handle it or refuse with a clear message. The page layout hasn't been looked at.
 
 Smaller: app#637 shows "Booking refund submitted to Stripe" as a success even when the whole amount failed; the failed amount only appears in the line below.
@@ -104,18 +116,18 @@ Smaller: app#637 shows "Booking refund submitted to Stripe" as a success even wh
 
 ### Issues
 
-- #944 has open component PRs #969, #639 and #822, each kept as part of #944 pending human review and merge.
-- #940 implementation is in open API #976 (CI passed; read-only, no corrections).
-- #966 is included in API #957; admin refund screens are in app #637. Both are implemented, tested and open pending review.
+- #944: its PRs #969, app#639 and mobile#822 are merged; role activation is still to do.
+- #940 is merged (api#976) and closed. The report hasn't been run on production data.
+- #966 (api#957) and the admin refund screens (app#637) are merged.
 - Next: #945, #946 and #947. Each issue is assigned to rmValdez; the owner directly ordered this sequence. No decision or legal question is being treated as resolved.
-- The 15 open API money PRs still require human review before merge.
+- The money PRs are on `staging` and still need a person's review before `main`.
 
 ### Blockers and what wasn't tested
 
 - Combined Mobile flutter analyze is Failed under local Flutter 3.44.9: 30 info-level diagnostics in existing repository files. No agreement notification-test diagnostic remains. The #822 CI run on the pushed head passed. Full Mobile tests passed locally.
 - App payouts through real Stripe remain Blocked: the test account has no PHP balance. No payout was called passed based on database-only changes.
 - Final Stripe test-mode journeys for this initiative have not been run in this combined integration checkpoint. No live mode or production account was used.
-- All 15 money PR human reviews are still pending.
+- Human review of all 15 money PRs is still pending, now before `main`.
 
 ### Questions for the owner
 
