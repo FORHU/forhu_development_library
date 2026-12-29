@@ -37,7 +37,7 @@ Unresolved. Do not launch to the public until each one is closed with evidence. 
 
 | # | Blocker | Who closes it | Status, 2026-12-29 |
 |---|---|---|---|
-| L1 | Private ID documents can be opened without a signed link ([item 21](#21-id-documents), [api#737](https://github.com/FORHU/fox-passport-republic-api/issues/737)) | AWS (Clyde), then a retest | Open; last tested 2026-12-15 |
+| L1 | Private ID documents can be opened without a signed link ([item 21](#21-id-documents), [api#737](https://github.com/FORHU/fox-passport-republic-api/issues/737)) | AWS (Clyde), then a retest | Open; CDN last tested 2026-12-15; API gate in progress 2026-12-29 |
 | L2 | Investor revenue shares: is SEC registration needed? ([item 22](#22-investors)) | Lawyer, Owner | Open; no written answer |
 | L3 | "FoxPassport Guarantee": keep with rules, or remove ([item 5](#5-refund-policy)) | Management | Open; text left unchanged |
 | L4 | Final legal approval of the policies and Foxer agreements (items 1 to 3, 5, [23](#23-foxer-agreements)) | Lawyer | Open; all texts are drafts |
@@ -60,8 +60,8 @@ A box is ticked only from the **Staging** stage on. "Fixed in a PR" is not done,
 | Payout rule for gear and services ([api#984](https://github.com/FORHU/fox-passport-republic-api/issues/984), Codex) | 16 | Not started; rule decided, 3 days at most | No | No | No |
 | Unused images without a proven licence deleted ([app#659](https://github.com/FORHU/fox-passport-republic-app/pull/659)) | 18 | Yes | No | No | No |
 | Saved proof of consent ([api#982](https://github.com/FORHU/fox-passport-republic-api/issues/982), Codex) | 6 | In progress | No | No | No |
-| Real ratings in the Foxer list ([api#985](https://github.com/FORHU/fox-passport-republic-api/pull/985), Codex) | 15 | Yes | No | No | No |
-| Mobile refund text ([mobile#829](https://github.com/FORHU/fox-passport-republic-mobile/issues/829), Codex) | 5 | Not started | No | No | No |
+| Real ratings in the Foxer list ([api#985](https://github.com/FORHU/fox-passport-republic-api/pull/985), Codex) | 15 | Yes; local full suite and CI passed, PR open | No | No | No |
+| Mobile refund text ([mobile#829](https://github.com/FORHU/fox-passport-republic-mobile/issues/829), Codex) | 5 | Implemented and CI passed in PR #830; open | No | No | No |
 
 ## Summary
 
@@ -210,7 +210,7 @@ The rule proves that the text exists, not that it is good. Check the wording dur
 
 - [x] Only someone whose booking was completed, checked in or has ended can review it. Evidence: [`review.service.ts`][review].
 - [x] The sample-data tool is limited to local databases. Evidence: [`seed.ts`][seed].
-- [ ] **Remove the made-up rating.** The Foxer cards in [`EventFoxersSection.tsx`][fixed5] show "5.0" for every Foxer, whatever their reviews say. Show the real rating, or none. *Dev* *Web removal is in [app#643](https://github.com/FORHU/fox-passport-republic-app/pull/643); real Foxer list ratings are implemented in [api#985](https://github.com/FORHU/fox-passport-republic-api/pull/985), local full suite passed, CI pending. This item remains open until both PRs are merged and verified.*
+- [ ] **Remove the made-up rating.** The Foxer cards in [`EventFoxersSection.tsx`][fixed5] show "5.0" for every Foxer, whatever their reviews say. Show the real rating, or none. *Dev* *Web removal is in [app#643](https://github.com/FORHU/fox-passport-republic-app/pull/643); real Foxer list ratings are implemented in [api#985](https://github.com/FORHU/fox-passport-republic-api/pull/985), local full suite and CI passed. Both PRs remain open, so this item remains open until merged and verified.*
 - [ ] Delete two unused pieces of code before someone uses them: "95% of recent guests gave the location a 5-star rating" ([`VenueSections.tsx`][dead95]) and a "4.9" shown when a venue has no rating ([`MobileVenueDetail.tsx`][dead49]). Users don't see them today. *Dev* *Fix waiting in [app#643](https://github.com/FORHU/fox-passport-republic-app/pull/643).*
 - [ ] Confirm that no sample accounts, listings or reviews are on the public site at launch. The dev server has 149 sample logins ([register, D10](../owner-decisions-and-actions.md)). *Dev, Owner*
 
@@ -265,7 +265,7 @@ A starting list for the lawyer, from general knowledge and not verified:
 The most sensitive data we hold.
 
 - [x] Documents open through ownership and role checks, with links that end after 5 minutes. Evidence: [register, A2 and D10](../owner-decisions-and-actions.md); tests on dev passed 12 of 12 on 2026-12-15.
-- [ ] **Block public access through the CDN.** On 2026-12-15, a dev test opened a file in the private folder without a signed link. Steps: [infra checklist](system-audit-2026-12-12/infra-checklist-private-storage.md), [api#737](https://github.com/FORHU/fox-passport-republic-api/issues/737). Evidence needed: the same test now refused. *AWS*
+- [ ] **Block public access through the CDN.** On 2026-12-15, a dev test opened a file in the private folder without a signed link. Steps: [infra checklist](system-audit-2026-12-12/infra-checklist-private-storage.md), [api#737](https://github.com/FORHU/fox-passport-republic-api/issues/737). Evidence needed: the same test now refused. *AWS* *API stopgap in progress on `fix/737-private-docs-default-off`: uploads and signed reads return 503 unless `PRIVATE_DOCUMENTS_ACCESS_VERIFIED=true`; this does not block CDN access or remediate existing objects.*
 - [ ] Move ID files uploaded before 2026-10-01 out of public storage. The owner deferred this on 2026-12-14 ([register, A6](../owner-decisions-and-actions.md)). *Owner, AWS*
 
 **Don't accept real IDs until the CDN box is ticked.**

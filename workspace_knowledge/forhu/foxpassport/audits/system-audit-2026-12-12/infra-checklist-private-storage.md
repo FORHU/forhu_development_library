@@ -2,7 +2,7 @@
 title: Private document storage — infrastructure verification checklist
 status: in progress
 created: 2026-12-12
-updated: 2026-12-14
+updated: 2026-12-29
 created_by: rmValdez
 updated_by: [rmValdez]
 ---
@@ -23,6 +23,8 @@ Owner decision D10, revised: "Retain the existing AWS S3 bucket. The dedicated p
 **Code merged into `staging` (2026-12-14):** [api#771](https://github.com/FORHU/fox-passport-republic-api/pull/771) `ba77d2f0` and admin web [app#566](https://github.com/FORHU/fox-passport-republic-app/pull/566) `a936ce73`. Not on dev until the owner releases `staging` to `main`.
 
 **Final (owner, 2026-12-14, latest): one bucket, one bucket setting.** `AWS_S3_PRIVATE_BUCKET` is removed entirely (API PR on branch `fix/737-one-bucket-setting`); documents always use `AWS_S3_BUCKET` under `users/<id>/private/`. Clyde sets **no variable**. **Once that change is released, document uploads switch on by themselves, so the rule below must be applied and verified before `staging` with that change is released to `main`.**
+
+**API fail-closed stopgap (2026-12-29):** branch `fix/737-private-docs-default-off` adds `PRIVATE_DOCUMENTS_ACCESS_VERIFIED`. The API returns 503 for private uploads and signed reads unless this value is exactly `true`. `.env.example` defaults it to `false`; the dev deployment workflow forwards the GitHub `staging` environment variable of the same name. Keep it unset or false until every applicable check below passes. After the AWS policy deny, CDN deny/invalidation, and header-only checks pass, the infrastructure/owner may set it true in the `staging` environment. Production needs its own successful verification and explicit setting. This API gate does not block direct CDN access, revoke an already-issued link before expiry, or remediate objects already stored. The API PR and its CI status will be linked on api#737 when ready.
 
 **For Clyde, in this order** (**authorized by the owner, 2026-12-14**). If any check fails, stop and report the blocker; the release then waits:
 
