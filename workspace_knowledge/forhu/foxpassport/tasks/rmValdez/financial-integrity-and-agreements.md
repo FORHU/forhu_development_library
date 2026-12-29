@@ -5,7 +5,7 @@ updated: 2026-12-29
 created_by: rmValdez
 updated_by: [rmValdez]
 owner: rmValdez
-assigned_agent: codex
+assigned_agent: claude
 priority: 0
 dependencies: []
 pr_mode: auto
@@ -16,8 +16,8 @@ pr_mode: auto
 ## Status and resume point
 
 - **State:** in progress
-- **Assigned agent:** Codex, owner-authorized takeover from Claude on 2026-12-28; the active #946 task lock remains Codex-owned.
-- **Very next action:** resume #946 verification from its eacb9eb0 checkpoint; #737 PR #986 has CI passed and its implementation lock is released, while AWS verification remains external. Then continue #947 role journeys and #944 agreement enforcement after the owner clarifies endpoint scope. #945 remains blocked on owner/lawyer terms.
+- **Assigned agent:** Claude, owner-authorized handoff from Codex on 2026-12-29; #946 lock transferred to Claude for the existing worktree.
+- **Very next action:** Claude resumes #946 from `active_workspace/_wt-cdx-api-946-agreement-lifecycle` at `eacb9eb0`; first configure and migrate the isolated `foxpassportrepublic_test` database, rerun the full suite, then continue the #945-dependent payout linkage assessment.
 - **Checkpoint 2026-12-29:** API #946 worktree active_workspace/_wt-cdx-api-946-agreement-lifecycle, branch feat/946-agreement-lifecycle, commit eacb9eb0 pushed as a mid-task checkpoint. It is based on the refreshed API staging line; the dispute schema, migration, API routes/service/repository and integration tests are committed, no PR is open, and the #946 lock remains active.
 - **Implemented so far:** agreement disputes can be opened by either party on a fully signed agreement, read by the Foxer or agreement managers, and resolved or dismissed by an authorized manager. State and decision history are persisted; signed-agreement and immutable-history guards are in the migration.
 - **Checks:** focused agreement integration suite passed (59/59); pnpm validate passed; pnpm validate:rbac passed at the existing 173-route baseline; pnpm lint passed with 6 existing warnings in venue.controller.ts; pnpm build passed. Full API Vitest run was interrupted after a long run without a summary; full-suite status is unverified.
@@ -225,3 +225,11 @@ remaining task. Finish with the consolidated financial readiness report.
   5. API #356 — Outdoor Games spec. Owner: unassigned. Its deliverable includes owner decisions on rewards, anti-cheat, safety and partner participation; prepare only after those requirements are authorized.
 - GitHub Project status update for #917 could not be verified: the project API returned rate-limit exceeded. Issue claim label and blocker comment succeeded.
 - #917 implementation is complete across API/Web/Mobile; PRs #980/#640/#827 are open and all current CI checks passed. No merge or deployment was performed. Production account inventory remains unverified because no production database was accessed.
+
+
+### #946 handoff to Claude (2026-12-29)
+
+- Owner-authorized task-lock handoff: Claude owns `fox-passport-republic-api#946`, branch `feat/946-agreement-lifecycle`, worktree `active_workspace/_wt-cdx-api-946-agreement-lifecycle`, checkpoint `eacb9eb06f2c62a2185a52ed6db54747c6ae9ef1`. The branch is pushed; working tree was clean.
+- Implemented dispute open/read/decision lifecycle, persisted decision history and immutable-history guards. Focused agreement suite previously passed 59/59; validate, RBAC, lint (6 existing venue warnings), and build passed.
+- Full-suite status is **blocked/unverified**, not passed: the initial run had no accepted test database and discovered suites with zero runnable tests; retrying with a temporary test config produced 247 failed files / 183 passed, 112 failed tests / 3,302 passed / 1,959 skipped. The local `foxpassportrepublic_test` database exists but its migrations/configuration were not successfully applied. Temporary `.env.test.local` was removed. First action is to configure/migrate that isolated test database and rerun.
+- No PR was opened. Dispute payout holds remain dependent on approved #945 transaction-to-agreement linkage and terms; no payout policy was invented.
