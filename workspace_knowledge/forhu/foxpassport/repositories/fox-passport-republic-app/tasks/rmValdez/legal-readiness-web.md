@@ -51,6 +51,16 @@ Also merged to `staging` on 2026-12-29: [app#681](https://github.com/FORHU/fox-p
 4. Review [mobile#843](https://github.com/FORHU/fox-passport-republic-mobile/pull/843) once Codex fixes the sign-up message.
 5. Deletion wording, held for the lawyer. Text to start from: the first version of [app#653](https://github.com/FORHU/fox-passport-republic-app/pull/653) and [app#661](https://github.com/FORHU/fox-passport-republic-app/pull/661).
 
+### Continue on another computer
+
+1. Switch the library to `docs/rmValdez-foxpassport-workspace` and pull, or run `/resume`.
+2. Update the three code clones from `origin/staging`. Last seen: API `87b95fd7`, Mobile `7e20149c`; Web is `staging` with app#685 merged. No finished Claude work is waiting to be pushed.
+3. Copy rmValdez's private notes by hand (three files and a read-me). They are not in Git while this library is public. Start with item 1 above from those notes.
+4. Create a new worktree from `origin/staging` for each task. Old worktrees were removed; the branches are kept.
+5. Task locks don't travel between computers. Before coding, check open pull requests and with Codex.
+
+**Only on the first computer, never pushed:** Codex's `feat/945-agreement-financial-terms` (API) and `test/944-local-pr-integration` (API, Web, Mobile). They are mostly merges of work already on `staging`; the API branches add two small commits. Codex decides whether to push them. Local test settings and databases also have to be set up again.
+
 **Needs a person:** a real screen reader (NVDA or VoiceOver) on the main journey; the live site after release.
 
 Done: claims review (app#652) and the [image inventory](../../../../audits/image-sources.md).
