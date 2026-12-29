@@ -57,7 +57,8 @@ A box is ticked only from the **Staging** stage on. "Fixed in a PR" is not done,
 | Payment, perk and deletion claims match the system ([app#653](https://github.com/FORHU/fox-passport-republic-app/pull/653)) | 16, 25 | Yes | No | No | No |
 | Dashboards, calendar and application choices by keyboard and screen reader ([app#657](https://github.com/FORHU/fox-passport-republic-app/pull/657)) | 10, 12, 13 | Yes | No | No | No |
 | Address and registration number shown once confirmed ([app#655](https://github.com/FORHU/fox-passport-republic-app/pull/655)) | 17 | Yes; empty for now | No | No | No |
-| Payout rule for gear and services ([api#984](https://github.com/FORHU/fox-passport-republic-api/issues/984), Codex) | 16 | Not started; needs an Owner decision | No | No | No |
+| Payout rule for gear and services ([api#984](https://github.com/FORHU/fox-passport-republic-api/issues/984), Codex) | 16 | Not started; rule decided, length of the wait still needed | No | No | No |
+| Unused images without a proven licence deleted ([app#659](https://github.com/FORHU/fox-passport-republic-app/pull/659)) | 18 | Yes | No | No | No |
 | Saved proof of consent ([api#982](https://github.com/FORHU/fox-passport-republic-api/issues/982), Codex) | 6 | In progress | No | No | No |
 | Real ratings in the Foxer list ([api#985](https://github.com/FORHU/fox-passport-republic-api/pull/985), Codex) | 15 | Yes | No | No | No |
 | Mobile refund text ([mobile#829](https://github.com/FORHU/fox-passport-republic-mobile/issues/829), Codex) | 5 | Not started | No | No | No |
@@ -221,7 +222,7 @@ Anything we promise must be true, and we must be able to prove it.
 - [ ] "FoxPassport Guarantee" at checkout. See item 5. *Owner*
 - [ ] Investor text: "you're paid automatically… whenever it earns" ([wizard][invest]). Add that earnings aren't guaranteed. *Owner, Lawyer*
 - [ ] **Payment, perk and deletion wording.** "100% safe in our vault", "held until you confirm", "3–5 business days", "24/7 dedicated event manager" and similar weren't true. Fix waiting in [app#653](https://github.com/FORHU/fox-passport-republic-app/pull/653), with a test that blocks the old phrases. *Dev*
-- [ ] **Decide when a gear or service provider is paid,** and what happens if the customer never confirms ([api#984](https://github.com/FORHU/fox-passport-republic-api/issues/984)). *Owner, then Dev*
+- [ ] **Pay gear and service providers by the Owner's rule** ([api#984](https://github.com/FORHU/fox-passport-republic-api/issues/984)): a short wait, then automatic payment if no problem is reported, also when the customer never confirms (Owner, 2026-12-29). Still needed: how long the wait is. *Owner, then Dev*
 - [ ] Privacy policy, section 7: "TLS 1.3" and "strict database firewalls". Confirm for production, or reword. *AWS, Lawyer*
 - [ ] Custom venue requests say creators "confirm within 24 hours". Confirm or reword. *Owner*
 - [ ] Passport perks: "Provider Verified" and "Provider Featured" were found in no API code besides the perk list, and "5% lower commission" is really no platform fee. Decide what each one gives. *Owner, Dev*
@@ -238,7 +239,7 @@ Anything we promise must be true, and we must be able to prove it.
 
 - [x] The landing page's Unsplash photos have their author, licence and link recorded. Evidence: [`data.ts`][photos].
 - [x] The licences of the fonts used for share images are stored with them. Evidence: `public/fonts/og/OFL-*.txt`.
-- [ ] Record the source and licence of the other images: the hero photos (`herosec1` to `herosec7`, `herobackground`), `public/destinations`, badges and logos. Replace any without proof. *Dev, Owner* *Web listed 2026-12-29 in the [image inventory](image-sources.md). Left: the open questions there, Mobile, and sample-listing photos.*
+- [ ] Record the source and licence of the other images: the hero photos (`herosec1` to `herosec7`, `herobackground`), `public/destinations`, badges and logos. Replace any without proof. *Dev, Owner* *Web listed 2026-12-29 in the [image inventory](image-sources.md). Unused ones deleted in [app#659](https://github.com/FORHU/fox-passport-republic-app/pull/659), waiting for review. Left: copies in the AWS bucket, the open questions there, Mobile, and sample-listing photos.*
 - [ ] Say in the Terms that users must own what they upload, and how to report a copyright problem. *Lawyer, Dev*
 
 ### 19. Applicable local laws
@@ -307,6 +308,7 @@ Add a row each time a box is ticked or unticked.
 
 | Date | Item | Change | Evidence | By |
 |---|---|---|---|---|
+| 2026-12-29 | 16, 18 | Owner decided the payout rule and approved deleting the unused images | [api#984](https://github.com/FORHU/fox-passport-republic-api/issues/984), [app#659](https://github.com/FORHU/fox-passport-republic-app/pull/659) | rmValdez |
 | 2026-12-29 | 10, 12, 13 | 26 dashboard, admin and application pages scanned; fixes opened. A local merge of all eight Web PRs passes 2,434 tests | [app#657](https://github.com/FORHU/fox-passport-republic-app/pull/657) | rmValdez |
 | 2026-12-29 | 17 | One place in the code for the company details; values still missing | [app#655](https://github.com/FORHU/fox-passport-republic-app/pull/655) | rmValdez |
 | 2026-12-29 | 18 | Web images listed; no box ticked | [inventory](image-sources.md) | rmValdez |

@@ -31,7 +31,7 @@ Supports [item 18](legal-readiness-checklist.md#18-image-copyright) of the legal
 | `public/destinations` (21 photos) | Wikimedia Commons; authors, links and licences were in the first version of `data.ts` (commit `0ec25f4d`). 18 need credit (CC BY or CC BY-SA), which no page gives now. Some show performers at concerts | Delete. One test uses `manila-1.jpg` and needs another photo |
 | `foxonly.png`, `foxpassportlogo.png`, `foxpasslogo.png`, `logofox.png`, `logofoxpassport.png`, `logologo.png` | Our logos; two made with Google AI, `logologo.png` made in Canva | Keep one master copy elsewhere, delete here |
 
-Deleting needs the Owner's yes. Copies may also be in the storage bucket under `static/`, which wasn't checked.
+**Owner approved deleting them, 2026-12-29:** [app#659](https://github.com/FORHU/fox-passport-republic-app/pull/659) removes them from `public/` and `static-assets/`, waiting for review. Copies may still be in the AWS bucket under `static/`; Clyde, or whoever has AWS access, removes those after the merge.
 
 ## Not covered yet
 
