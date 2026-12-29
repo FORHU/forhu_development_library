@@ -50,6 +50,9 @@ A box is ticked only from the **Staging** stage on. "Fixed in a PR" is not done,
 |---|---|---|---|---|---|
 | Ratings, refund text, Terms and privacy names, map credit, checkout agreement box ([app#643](https://github.com/FORHU/fox-passport-republic-app/pull/643)) | 1, 2, 5, 6, 9, 15 | Yes; tested with real Stripe test payments | No | No | No |
 | Gear and service checkout confirms a payment ([app#645](https://github.com/FORHU/fox-passport-republic-app/pull/645)) | Found while testing item 6 | Yes; tested with real Stripe test payments | No | No | No |
+| Labels on admin, dashboard and application forms ([app#647](https://github.com/FORHU/fox-passport-republic-app/pull/647)) | 10, 14 | Yes | No | No | No |
+| Complete cookie page; names no longer sent to an avatar service ([app#649](https://github.com/FORHU/fox-passport-republic-app/pull/649)) | 3, 8, 9 | Yes | No | No | No |
+| Text contrast ([app#650](https://github.com/FORHU/fox-passport-republic-app/issues/650)) | 10, 12 | In progress | No | No | No |
 | Saved proof of consent ([api#982](https://github.com/FORHU/fox-passport-republic-api/issues/982), Codex) | 6 | In progress | No | No | No |
 | Real ratings in the Foxer list ([api#983](https://github.com/FORHU/fox-passport-republic-api/issues/983), Codex) | 15 | In progress | No | No | No |
 | Mobile refund text ([mobile#829](https://github.com/FORHU/fox-passport-republic-mobile/issues/829), Codex) | 5 | Not started | No | No | No |
@@ -65,7 +68,7 @@ A box is ticked only from the **Staging** stage on. "Fixed in a PR" is not done,
 | ☐ | 5 | [Refund policy](#5-refund-policy) | Settle the refund promise; write a full policy | Owner, Dev, Lawyer |
 | ☐ | 6 | [Form consent](#6-form-consent) | Save a record; cover Google, Facebook and web checkout | Dev |
 | ☐ | 7 | [Only necessary data](#7-only-necessary-data) | Review each ID field; set how long to keep it | Owner, Dev, Lawyer |
-| ☑ | 8 | [Analytics tracking](#8-analytics-tracking) | Nothing now | |
+| ☐ | 8 | [Analytics tracking](#8-analytics-tracking) | Decide if Mapbox's usage events need consent | Lawyer, Owner |
 | ☐ | 9 | [Third-party embeds](#9-third-party-embeds) | Name Mapbox; check its required credit | Dev |
 | ☐ | 10 | [Accessibility](#10-accessibility) | A full check of the main pages | Dev |
 | ☑ | 11 | [Alt text](#11-alt-text) | Nothing now | |
@@ -122,7 +125,7 @@ The contract between FoxPassport and its users.
 A consent banner is normally for cookies the site doesn't strictly need. Ours lists only sign-in and Stripe fraud-prevention cookies.
 
 - [x] The policy states that only necessary cookies are used. Evidence: [page][cookies], section 2.
-- [ ] Confirm it in a real browser on the home, map, event and checkout pages: save the list of cookies and storage as evidence. *Dev*
+- [ ] Confirm it in a real browser on the home, map, event and checkout pages: save the list of cookies and storage as evidence. *Dev* *Partly done 2026-12-29: 25 pages checked, the only cookie was the sign-in one; the map also stores an ID (item 8). Left: cookies on checkout, and the live site.*
 - [ ] Lawyer confirms that no banner is needed, including for visitors from other countries. *Lawyer*
 - [ ] If analytics or ads are ever added, add a consent choice first. *Dev*
 
@@ -154,13 +157,16 @@ Collect only what each feature needs, and delete it when it is no longer needed.
 
 ### 8. Analytics tracking
 
-- [x] No analytics or advertising trackers in Web or Mobile. Evidence: a search on 2026-12-29 for Google Analytics and Tag Manager, PostHog, Mixpanel, Hotjar, Vercel Analytics and Sentry (Web), and Firebase Analytics, Crashlytics and Sentry (Mobile) found none.
+- [x] We added no analytics or advertising trackers to Web or Mobile. Evidence: a search on 2026-12-29 for Google Analytics and Tag Manager, PostHog, Mixpanel, Hotjar, Vercel Analytics and Sentry (Web), and Firebase Analytics, Crashlytics and Sentry (Mobile) found none.
 
-If one is added, reopen this item with items 1, 3 and 4.
+- [ ] **Decide whether Mapbox's usage events need consent.** Corrected 2026-12-29: the code search missed this. In a real browser, our maps, also on the home page, send usage events to Mapbox (`events.mapbox.com`) and keep a lasting random ID in the browser. Disclosure is waiting in [app#649](https://github.com/FORHU/fox-passport-republic-app/pull/649). *Lawyer, Owner*
+
+If another tracker is added, review items 1, 3 and 4 too.
 
 ### 9. Third-party embeds
 
 - [x] The policy names Google, Facebook, Stripe and AWS. Evidence: [page][privacy], sections 1, 2 and 4.
+- [ ] Name the other companies a page contacts: CARTO, NASA, Google Fonts and Unsplash. *Dev* *Fix waiting in [app#649](https://github.com/FORHU/fox-passport-republic-app/pull/649), which also stops sending people's names to an avatar service.*
 - [ ] Add Mapbox, which draws our maps and looks up addresses. *Dev* *Fix waiting in [app#643](https://github.com/FORHU/fox-passport-republic-app/pull/643).*
 - [ ] **Check Mapbox's credit rules.** Four maps switch off its credit line (`attributionControl: false`, for example [`MapBoxViewImpl.tsx`][mapbox]). Confirm that the credit appears some other way, or turn it back on. *Dev* *Fix waiting in [app#643](https://github.com/FORHU/fox-passport-republic-app/pull/643).*
 
@@ -170,7 +176,7 @@ People with disabilities can use the site. The usual target is WCAG 2.2 level AA
 
 - [x] Automatic checks run on every pull request. Evidence: [lint rules][eslint] and the CI run above.
 - [x] The sign-up and log-in window is tested for labels, focus and error messages. Evidence: [`authModalA11y.test.tsx`][a11y-test].
-- [ ] Run an accessibility scan on the home, search, event, checkout and application pages, and save the reports. *Dev*
+- [ ] Run an accessibility scan on the home, search, event, checkout and application pages, and save the reports. *Dev* *Partly done 2026-12-29: 25 pages, both themes, WCAG 2.2 A and AA. Labels, names and roles are clean; low contrast and three small findings are in [app#650](https://github.com/FORHU/fox-passport-republic-app/issues/650). Left: checkout, admin, creator dashboard, and most application forms.*
 - [ ] Try the main journey with a screen reader, on Web and Mobile. *Dev*
 
 ### 11. Alt text
@@ -192,7 +198,7 @@ The rule proves that the text exists, not that it is good. Check the wording dur
 ### 14. Clear button labels
 
 - [x] Unnamed buttons and unlabelled fields fail CI in sign-in, booking, checkout, search, landing and shared components. Evidence: [lint rules][eslint].
-- [ ] Fix the admin and dashboard forms, where the same rule is only a warning, then make it an error there too. *Dev*
+- [ ] Fix the admin and dashboard forms, where the same rule is only a warning, then make it an error there too. *Dev* *Fix waiting in [app#647](https://github.com/FORHU/fox-passport-republic-app/pull/647).*
 
 ### 15. No fake reviews
 
@@ -291,6 +297,7 @@ Add a row each time a box is ticked or unticked.
 
 | Date | Item | Change | Evidence | By |
 |---|---|---|---|---|
+| 2026-12-29 | 8 | **Reopened:** maps send usage events to Mapbox, which the first check missed | [app#648](https://github.com/FORHU/fox-passport-republic-app/issues/648) | rmValdez |
 | 2026-12-29 | 5, 6 | Checkout policy and agreement box verified on event, venue, gear and service with Stripe test payments; boxes stay open until merged | [test record](https://github.com/FORHU/fox-passport-republic-app/pull/643#issuecomment-8171680490) | rmValdez |
 | 2026-12-29 | 1, 2, 5, 6, 9, 15 | Fixes opened; boxes stay open until merged | [app#643](https://github.com/FORHU/fox-passport-republic-app/pull/643) | rmValdez |
 | 2026-12-29 | All | First check; boxes ticked where the code or a record proves them | Commits and CI run named at the top | rmValdez |
