@@ -24,15 +24,16 @@ Ordered by rmValdez, 2026-12-29. Source of truth for what is left: the [checklis
 | [app#646](https://github.com/FORHU/fox-passport-republic-app/issues/646) | Form labels | [app#647](https://github.com/FORHU/fox-passport-republic-app/pull/647) open; CI passed |
 | [app#648](https://github.com/FORHU/fox-passport-republic-app/issues/648) | Cookie page, outside services | [app#649](https://github.com/FORHU/fox-passport-republic-app/pull/649) open; CI passed |
 | [app#650](https://github.com/FORHU/fox-passport-republic-app/issues/650) | Text contrast and three small findings | [app#651](https://github.com/FORHU/fox-passport-republic-app/pull/651) open; CI passed |
-| [app#652](https://github.com/FORHU/fox-passport-republic-app/issues/652) | Payment, perk and deletion claims | [app#653](https://github.com/FORHU/fox-passport-republic-app/pull/653) open; CI running at this checkpoint |
+| [app#652](https://github.com/FORHU/fox-passport-republic-app/issues/652) | Payment, perk and deletion claims | [app#653](https://github.com/FORHU/fox-passport-republic-app/pull/653) open; CI passed |
+| [app#654](https://github.com/FORHU/fox-passport-republic-app/issues/654) | Company details, empty until confirmed | [app#655](https://github.com/FORHU/fox-passport-republic-app/pull/655) open; CI passed |
+| [app#656](https://github.com/FORHU/fox-passport-republic-app/issues/656) | Dashboards, calendar, application choices | [app#657](https://github.com/FORHU/fox-passport-republic-app/pull/657) open; CI running at this checkpoint |
 
-The PRs don't conflict with each other and can merge in any order. Each branch is pushed; locks are held by `claude` until its merge.
+The PRs can merge in any order: a local merge of all eight passed 2,434 tests. Each branch is pushed; locks are held by `claude` until its merge.
 
 **Next, in order:**
-1. Company details: one place in the code for the address and registration number, showing nothing until management confirms them.
-2. Consent on Web, once Codex publishes the contract on [api#982](https://github.com/FORHU/fox-passport-republic-api/issues/982). Then compare with Mobile.
-3. Accessibility scan of checkout, admin, creator dashboard and application forms.
-4. After each merge: tick the checklist with evidence and release the lock.
+1. Consent on Web, once Codex has the endpoints on a branch. Contract and open questions: [api#982](https://github.com/FORHU/fox-passport-republic-api/issues/982#issuecomment-8173283168). Then compare with Mobile.
+2. After each merge: tick the checklist with evidence and release the lock.
+3. Accessibility scan of checkout, dialogs, later application steps and the other admin sections.
 
 Done: claims review (app#652) and the [image inventory](../../../../audits/image-sources.md).
 

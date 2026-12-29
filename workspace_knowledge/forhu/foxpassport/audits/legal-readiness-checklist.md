@@ -55,9 +55,11 @@ A box is ticked only from the **Staging** stage on. "Fixed in a PR" is not done,
 | Complete cookie page; names no longer sent to an avatar service ([app#649](https://github.com/FORHU/fox-passport-republic-app/pull/649)) | 3, 8, 9 | Yes | No | No | No |
 | Text contrast and three small findings ([app#651](https://github.com/FORHU/fox-passport-republic-app/pull/651)) | 10, 12 | Yes | No | No | No |
 | Payment, perk and deletion claims match the system ([app#653](https://github.com/FORHU/fox-passport-republic-app/pull/653)) | 16, 25 | Yes | No | No | No |
+| Dashboards, calendar and application choices by keyboard and screen reader ([app#657](https://github.com/FORHU/fox-passport-republic-app/pull/657)) | 10, 12, 13 | Yes | No | No | No |
+| Address and registration number shown once confirmed ([app#655](https://github.com/FORHU/fox-passport-republic-app/pull/655)) | 17 | Yes; empty for now | No | No | No |
 | Payout rule for gear and services ([api#984](https://github.com/FORHU/fox-passport-republic-api/issues/984), Codex) | 16 | Not started; needs an Owner decision | No | No | No |
 | Saved proof of consent ([api#982](https://github.com/FORHU/fox-passport-republic-api/issues/982), Codex) | 6 | In progress | No | No | No |
-| Real ratings in the Foxer list ([api#983](https://github.com/FORHU/fox-passport-republic-api/issues/983), Codex) | 15 | In progress | No | No | No |
+| Real ratings in the Foxer list ([api#985](https://github.com/FORHU/fox-passport-republic-api/pull/985), Codex) | 15 | Yes | No | No | No |
 | Mobile refund text ([mobile#829](https://github.com/FORHU/fox-passport-republic-mobile/issues/829), Codex) | 5 | Not started | No | No | No |
 
 ## Summary
@@ -179,7 +181,7 @@ People with disabilities can use the site. The usual target is WCAG 2.2 level AA
 
 - [x] Automatic checks run on every pull request. Evidence: [lint rules][eslint] and the CI run above.
 - [x] The sign-up and log-in window is tested for labels, focus and error messages. Evidence: [`authModalA11y.test.tsx`][a11y-test].
-- [ ] Run an accessibility scan on the home, search, event, checkout and application pages, and save the reports. *Dev* *Partly done 2026-12-29: 25 pages, both themes, WCAG 2.2 A and AA. Labels, names and roles are clean; low contrast and three small findings are fixed in [app#651](https://github.com/FORHU/fox-passport-republic-app/pull/651), waiting for review (107 elements before, 15 after, each with a reason in the PR). Left: checkout, admin, creator dashboard, and most application forms.*
+- [ ] Run an accessibility scan on the home, search, event, checkout and application pages, and save the reports. *Dev* *Partly done 2026-12-29: 25 pages, both themes, WCAG 2.2 A and AA. Labels, names and roles are clean; low contrast and three small findings are fixed in [app#651](https://github.com/FORHU/fox-passport-republic-app/pull/651), waiting for review (107 elements before, 15 after, each with a reason in the PR). A second scan covered 26 admin, creator dashboard and application pages: no violations with [app#651](https://github.com/FORHU/fox-passport-republic-app/pull/651) and [app#657](https://github.com/FORHU/fox-passport-republic-app/pull/657) together. Left: checkout, open dialogs, later application steps, other admin sections, and the live site.*
 - [ ] Try the main journey with a screen reader, on Web and Mobile. *Dev*
 
 ### 11. Alt text
@@ -191,7 +193,7 @@ The rule proves that the text exists, not that it is good. Check the wording dur
 ### 12. Color contrast
 
 - [x] Listing badges meet 4.5:1 in light and dark mode, and the light payment form is tested. Evidence: [`lightThemeContrast.test.ts`][contrast].
-- [ ] Check the other pages in both themes; include the results in the item 10 reports. *Dev* *25 pages done, fix waiting in [app#651](https://github.com/FORHU/fox-passport-republic-app/pull/651). Left: checkout, admin, creator dashboard, most application forms.*
+- [ ] Check the other pages in both themes; include the results in the item 10 reports. *Dev* *51 pages scanned, fixes waiting in [app#651](https://github.com/FORHU/fox-passport-republic-app/pull/651) and [app#657](https://github.com/FORHU/fox-passport-republic-app/pull/657). Left: the same pages as item 10.*
 
 ### 13. Keyboard-friendly forms
 
@@ -305,6 +307,8 @@ Add a row each time a box is ticked or unticked.
 
 | Date | Item | Change | Evidence | By |
 |---|---|---|---|---|
+| 2026-12-29 | 10, 12, 13 | 26 dashboard, admin and application pages scanned; fixes opened. A local merge of all eight Web PRs passes 2,434 tests | [app#657](https://github.com/FORHU/fox-passport-republic-app/pull/657) | rmValdez |
+| 2026-12-29 | 17 | One place in the code for the company details; values still missing | [app#655](https://github.com/FORHU/fox-passport-republic-app/pull/655) | rmValdez |
 | 2026-12-29 | 18 | Web images listed; no box ticked | [inventory](image-sources.md) | rmValdez |
 | 2026-12-29 | 16, 25 | Claims compared with API `08e47513`; fixes opened, payout gap filed | [app#653](https://github.com/FORHU/fox-passport-republic-app/pull/653), [api#984](https://github.com/FORHU/fox-passport-republic-api/issues/984) | rmValdez |
 | 2026-12-29 | 10, 12 | Contrast fix opened after a scan of 25 pages | [app#651](https://github.com/FORHU/fox-passport-republic-app/pull/651) | rmValdez |
