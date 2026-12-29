@@ -35,5 +35,15 @@ Supports [item 18](legal-readiness-checklist.md#18-image-copyright) of the legal
 
 ## Not covered yet
 
-- The Mobile app's images, sounds and fonts.
-- Photos in the sample listings, and anything users upload.
+- Anything users upload.
+
+## Mobile and sample listings
+
+Read from Mobile and API `staging`, 2026-12-29.
+
+| Files | Source and licence | Left to do |
+|---|---|---|
+| 9 badge drawings and the logo (`assets/badges`, `assets/images`) | Added by Ian Julius Visperas, 2026-10 and 2026-11. No source recorded | Same questions as the Web badges and logo |
+| 5 font families (`assets/google_fonts`) | SIL Open Font License; licence files are stored with them | None |
+| 1 Unsplash photo | Only in the mock data used for development | None |
+| Sample-listing photos | Unsplash links, authors not recorded | Keep sample listings off the public site (checklist item 15) |
