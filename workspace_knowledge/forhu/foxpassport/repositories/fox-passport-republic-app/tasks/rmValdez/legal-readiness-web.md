@@ -33,12 +33,13 @@ Ordered by rmValdez, 2026-12-29. Source of truth for what is left: the [checklis
 
 | [app#664](https://github.com/FORHU/fox-passport-republic-app/issues/664) | FoxPassport Guarantee removed | [app#665](https://github.com/FORHU/fox-passport-republic-app/pull/665) merged to `staging` |
 | [app#666](https://github.com/FORHU/fox-passport-republic-app/issues/666) | Payment dialog focus, unrated dashboard, admin map | [app#667](https://github.com/FORHU/fox-passport-republic-app/pull/667) open; merge before api#985 |
+| [app#668](https://github.com/FORHU/fox-passport-republic-app/issues/668) | Every pop-up is a dialog with keyboard focus | [app#669](https://github.com/FORHU/fox-passport-republic-app/pull/669) open; builds on [app#667](https://github.com/FORHU/fox-passport-republic-app/pull/667), same worktree |
 
 Merged 2026-12-29 on the owner's order ("Merge verified, non-blocked PRs into staging"). `staging` `17e717fd`: 2,458 tests, types and architecture pass. Locks released; issues stay open at "Merged at staging". Nothing on `main`.
 
 **Next, in order:**
 1. [app#667](https://github.com/FORHU/fox-passport-republic-app/pull/667): CI passed, and all four checkouts were paid by keyboard. Merge once the owner agrees, then tell Codex on [api#985](https://github.com/FORHU/fox-passport-republic-api/pull/985).
-2. Other dialogs: use `useDialogFocus` (from [app#667](https://github.com/FORHU/fox-passport-republic-app/pull/667)). 15 have a dialog role; many more have none.
+2. [app#669](https://github.com/FORHU/fox-passport-republic-app/pull/669): other pop-ups, done with `DialogPanel`. Merge after [app#667](https://github.com/FORHU/fox-passport-republic-app/pull/667). Next: a Foxer application by keyboard.
 3. Keyboard only: choose a booking, a Foxer application, a cancellation.
 4. Draft PR for the deletion wording, held for the lawyer. Text to start from: the first version of [app#653](https://github.com/FORHU/fox-passport-republic-app/pull/653) and [app#661](https://github.com/FORHU/fox-passport-republic-app/pull/661).
 5. Consent on Web, once Codex has the endpoints ([contract](https://github.com/FORHU/fox-passport-republic-api/issues/982)).

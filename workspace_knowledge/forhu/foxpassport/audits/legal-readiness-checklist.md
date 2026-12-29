@@ -64,6 +64,7 @@ Merged Web code: `staging` `17e717fd`. On that commit, 2,458 tests, types and th
 | Privacy page and sign-up text share one full data list ([app#661](https://github.com/FORHU/fox-passport-republic-app/pull/661)) | 1, 9 | Technically verified | Awaiting legal approval |
 | False "visited recently" page retired; lists by keyboard ([app#663](https://github.com/FORHU/fox-passport-republic-app/pull/663)) | 10, 15 | Technically verified | Release |
 | Payment dialog focus, unrated dashboard, admin map ([app#667](https://github.com/FORHU/fox-passport-republic-app/pull/667)) | 10, 13, 15 | Implemented; paid by keyboard on event and service | Review and merge, before api#985 |
+| Every pop-up is a dialog with keyboard focus ([app#669](https://github.com/FORHU/fox-passport-republic-app/pull/669)) | 10, 13 | Implemented; three cancellations by keyboard in test mode | Merge after [app#667](https://github.com/FORHU/fox-passport-republic-app/pull/667) |
 | Real ratings in the Foxer list ([api#985](https://github.com/FORHU/fox-passport-republic-api/pull/985), Codex) | 15 | Implemented; reviewed by Claude | Merge only after [app#667](https://github.com/FORHU/fox-passport-republic-app/pull/667): it would crash the Web dashboard |
 | Mobile refund text ([mobile#830](https://github.com/FORHU/fox-passport-republic-mobile/pull/830), Codex) | 5 | Implemented; one problem found in review | Event packages must not promise a full refund |
 | Private document gate ([api#986](https://github.com/FORHU/fox-passport-republic-api/pull/986), Codex) | 21 | Implemented | Awaiting infrastructure (Clyde) |
@@ -206,7 +207,7 @@ The rule proves that the text exists, not that it is good. Check the wording dur
 ### 13. Keyboard-friendly forms
 
 - [x] The sign-up and log-in window works by keyboard: focus moves in, Esc closes it, and focus returns. Evidence: [`authModalA11y.test.tsx`][a11y-test].
-- [ ] Complete a booking, a payment, a Foxer application and a cancellation using only the keyboard. Record each result. *Dev* *Payment done 2026-12-29 in a browser: event, venue, gear and service were each paid with the keyboard only (test mode). Left: choosing a booking, a Foxer application and a cancellation.*
+- [ ] Complete a booking, a payment, a Foxer application and a cancellation using only the keyboard. Record each result. *Dev* *Payment done 2026-12-29 in a browser: event, venue, gear and service were each paid with the keyboard only (test mode). Left: choosing a booking, a Foxer application and a cancellation.* *Cancellation done 2026-12-29 on [app#669](https://github.com/FORHU/fox-passport-republic-app/pull/669)'s build (not merged): a venue and an event from the bookings list, and gear from its pass, keyboard only, each refunded in test mode. Left: choosing a booking and a Foxer application.*
 
 ### 14. Clear button labels
 
