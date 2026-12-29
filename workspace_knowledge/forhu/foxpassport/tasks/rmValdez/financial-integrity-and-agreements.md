@@ -17,13 +17,14 @@ pr_mode: auto
 
 - **State:** in progress
 - **Assigned agent:** Codex, owner-authorized takeover from Claude on 2026-12-28; the active #946 task lock remains Codex-owned.
-- **Very next action:** review the uncommitted #946 change after the full suite was interrupted, then continue the payout-hold integration assessment only when #945 transaction-to-agreement linkage is approved.
+- **Very next action:** resume #946 from its existing worktree and run its complete verification; then continue the payout-hold assessment only when #945 transaction-to-agreement linkage is approved. #983 is in PR review and #829 is handed off with CI passed.
 - **Checkpoint 2026-12-29:** API worktree active_workspace/_wt-cdx-api-946-agreement-lifecycle, branch feat/946-agreement-lifecycle, HEAD 08e47513 (fetched origin/staging). The worktree contains uncommitted dispute-case schema, migration, API routes/service/repository, and integration tests; no API PR is open.
 - **Implemented so far:** agreement disputes can be opened by either party on a fully signed agreement, read by the Foxer or agreement managers, and resolved or dismissed by an authorized manager. State and decision history are persisted; signed-agreement and immutable-history guards are in the migration.
 - **Checks:** focused agreement integration suite passed (59/59); pnpm validate passed; pnpm validate:rbac passed at the existing 173-route baseline; pnpm lint passed with 6 existing warnings in venue.controller.ts; pnpm build passed. Full API Vitest run was interrupted after a long run without a summary; full-suite status is unverified.
 - **Remaining acceptance gap:** dispute-linked payout holds are not implemented. #945 has no approved transaction-to-agreement linkage or legal terms, so no payout mapping or hold policy was invented.
 - **Resume:** #945 remains blocked on owner/lawyer decisions; #946 remains in progress pending full-suite verification and the payout-linkage dependency; #947 still needs full role journeys. Continue the independent legal-readiness queue after this checkpoint.
 - **Release to main:** API #981, Web #641 and Mobile #828 remain open; the owner handles release, API first. Nothing from this checkpoint is merged to main or deployed.
+- **Legal/security queue checkpoint (2026-12-29):** Mobile #829 is PR #830 to staging, CI passed, task lock released. API #983 is PR #985 to staging; focused tests 2/2 and full suite 431 files / 5,805 passed / 1 skipped / 0 failed; CI pending. API #982 remains blocked on approved immutable Terms/Privacy version identifiers and canonical URLs; no versions or legal acceptance policy were invented. API #737 remains blocked on AWS configuration and infra verification; the latest recorded dev CloudFront HEAD for a private ID path returned 200 on 2026-12-15. Exact policy and header-only verification are recorded in issue #737 and the private-storage infrastructure checklist. #946 remains active and unchanged.
 - **Last verified:** 2026-12-29
 
 ### Owner decisions (rmValdez, 2026-12-28)
