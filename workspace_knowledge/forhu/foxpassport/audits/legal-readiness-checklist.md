@@ -1,0 +1,304 @@
+---
+title: Legal readiness checklist
+status: active
+updated: 2026-12-29
+created_by: rmValdez
+updated_by: [rmValdez]
+---
+
+# Legal readiness checklist
+
+What FoxPassport needs in place to lower its legal risk, what we already have, and the proof. It covers the 20 points of a general website checklist, plus five that matter for a marketplace with IDs, payments and investors.
+
+This is a working list, not legal advice. A Philippine lawyer has to approve the final texts.
+
+## How to use it
+
+- **Tick a box only with evidence:** a link to the code, PR, test run, screenshot or signed document, and the date. "It should be there" is not evidence.
+- **An item in the summary is ticked only when all its boxes are ticked.**
+- **Who:** *Dev* changes the app. *Owner* decides. *Lawyer* approves wording and the law. *AWS* is whoever has AWS access (Clyde).
+- **If a page or feature changes later,** check its item again and untick what is no longer true.
+
+**First check, 2026-12-29:** made by reading the code on `staging` (Web `c5ffb56b`, API `08e47513`, Mobile `f7d0a792`). The live site was not opened, and the law was not researched. CI passed on that Web commit, including lint and tests ([run](https://github.com/FORHU/fox-passport-republic-app/actions/runs/52349227899)).
+
+## Fix first
+
+1. **Private ID documents could be opened without a signed link** through the CDN, when last tested on dev (2026-12-15). See [item 21](#21-id-documents).
+2. **Checkout promises a full refund that the Terms don't.** See [item 5](#5-refund-policy).
+3. **The privacy policy doesn't mention the IDs, selfies and NBI clearances we collect.** See [item 1](#1-privacy-policy).
+4. **No record is saved of who accepted the Terms.** See [item 6](#6-form-consent).
+5. **Foxer cards show a "5.0" rating that isn't real.** See [item 15](#15-no-fake-reviews).
+6. **Investor revenue shares may need SEC registration.** See [item 22](#22-investors).
+
+## Summary
+
+| Done | # | Item | What is left | Who |
+|---|---|---|---|---|
+| ☐ | 1 | [Privacy policy](#1-privacy-policy) | Add missing data and companies; legal review | Dev, Lawyer |
+| ☐ | 2 | [Terms and conditions](#2-terms-and-conditions) | Remove Organizer; add missing clauses; legal review | Dev, Owner, Lawyer |
+| ☐ | 3 | [Cookie policy](#3-cookie-policy) | Legal review, then remove the draft label | Lawyer, Dev |
+| ☐ | 4 | [Cookie consent](#4-cookie-consent) | Confirm in a real browser that no banner is needed | Dev, Lawyer |
+| ☐ | 5 | [Refund policy](#5-refund-policy) | Settle the refund promise; write a full policy | Owner, Dev, Lawyer |
+| ☐ | 6 | [Form consent](#6-form-consent) | Save a record; cover Google, Facebook and web checkout | Dev |
+| ☐ | 7 | [Only necessary data](#7-only-necessary-data) | Review each ID field; set how long to keep it | Owner, Dev, Lawyer |
+| ☑ | 8 | [Analytics tracking](#8-analytics-tracking) | Nothing now | |
+| ☐ | 9 | [Third-party embeds](#9-third-party-embeds) | Name Mapbox; check its required credit | Dev |
+| ☐ | 10 | [Accessibility](#10-accessibility) | A full check of the main pages | Dev |
+| ☑ | 11 | [Alt text](#11-alt-text) | Nothing now | |
+| ☐ | 12 | [Color contrast](#12-color-contrast) | Test the rest of the site | Dev |
+| ☐ | 13 | [Keyboard-friendly forms](#13-keyboard-friendly-forms) | Test booking, checkout and applications | Dev |
+| ☐ | 14 | [Clear button labels](#14-clear-button-labels) | Fix admin and dashboard forms | Dev |
+| ☐ | 15 | [No fake reviews](#15-no-fake-reviews) | Remove the fixed "5.0" rating; no sample reviews public | Dev, Owner |
+| ☐ | 16 | [Unsupported claims](#16-unsupported-claims) | Prove or reword three claims | Owner, Dev |
+| ☐ | 17 | [Business details](#17-business-details) | Address, registration, one company name | Owner, Dev |
+| ☐ | 18 | [Image copyright](#18-image-copyright) | Record the source of the other images | Dev, Owner |
+| ☐ | 19 | [Applicable local laws](#19-applicable-local-laws) | Lawyer confirms the list | Lawyer, Owner |
+| ☐ | 20 | [Other legal risks](#20-other-legal-risks) | Minors, taxes, event liability, user content | Owner, Lawyer |
+| ☐ | 21 | [ID documents](#21-id-documents) | Close the CDN gap; move old files | AWS, Owner |
+| ☐ | 22 | [Investors](#22-investors) | SEC question; risk notice | Owner, Lawyer |
+| ☐ | 23 | [Foxer agreements](#23-foxer-agreements) | Open terms; legal review | Owner, Lawyer |
+| ☐ | 24 | [Data breach plan](#24-data-breach-plan) | Write it | Owner, Lawyer |
+| ☐ | 25 | [Account deletion](#25-account-deletion) | Set how long content is kept; match the public page | Owner, Lawyer, Dev |
+
+---
+
+## Details and evidence
+
+### 1. Privacy policy
+
+Tells people what we collect, why, who gets it, and how to have it removed.
+
+- [x] A privacy page is public and linked in the footer. Evidence: [page][privacy], [footer][footer].
+- [x] It names the Data Privacy Act and lists people's rights. Evidence: [page][privacy], sections 6 and 8.
+- [ ] **Lists all the data we collect.** Missing: government IDs, selfies, NBI clearances, tax and permit files, messages, voice notes and investment details. The files are stored by the API ([`identity.prisma`][identity]). *Dev, Lawyer*
+- [ ] **Names every company that receives data.** Missing: Mapbox, and Resend if it sends our email. *Dev*
+- [ ] **The full page and the shorter text shown at sign-up say the same thing.** They are written separately ([page][privacy], [sign-up text][modal]). *Dev*
+- [ ] Names a Data Protection Officer and how to reach them. It gives only a shared support email today. *Owner*
+- [ ] Approved by a lawyer. *Lawyer*
+
+### 2. Terms and conditions
+
+The contract between FoxPassport and its users.
+
+- [x] A Terms page is public and linked in the footer. Evidence: [page][terms], [footer][footer].
+- [x] It covers bookings, payments, refunds, conduct and changes to the Terms. Evidence: [page][terms], clauses 3 to 8.
+- [ ] **Remove "Organizer" from the roles.** The role was retired on 2026-12-29 but is still in the [page][terms-organizer] and the [sign-up text][modal-organizer]. *Dev*
+- [ ] Add what is missing: minimum age, limits on our liability, who is responsible at an event, ending an account, governing law, and how disputes are settled. *Owner, Lawyer*
+- [ ] Decide how users get the 14 days' notice that clause 8 promises before the Terms change. *Owner, Dev*
+- [ ] Approved by a lawyer. *Lawyer*
+
+### 3. Cookie policy
+
+- [x] A cookie page lists each cookie, who sets it, why and for how long. Evidence: [page][cookies], [app#246](https://github.com/FORHU/fox-passport-republic-app/pull/246).
+- [ ] Approved by a lawyer. *Lawyer*
+- [ ] Then remove the "Draft, pending legal review" label ([line 130][cookies-draft]). *Dev*
+
+### 4. Cookie consent
+
+A consent banner is normally for cookies the site doesn't strictly need. Ours lists only sign-in and Stripe fraud-prevention cookies.
+
+- [x] The policy states that only necessary cookies are used. Evidence: [page][cookies], section 2.
+- [ ] Confirm it in a real browser on the home, map, event and checkout pages: save the list of cookies and storage as evidence. *Dev*
+- [ ] Lawyer confirms that no banner is needed, including for visitors from other countries. *Lawyer*
+- [ ] If analytics or ads are ever added, add a consent choice first. *Dev*
+
+### 5. Refund policy
+
+- [x] The Terms say that refunds follow the listing's cancellation policy. Evidence: [Terms][terms-refund], clause 6.
+- [x] A citizen sees a refund estimate before cancelling. Evidence: [`CancelBookingModal.tsx`][cancel].
+- [ ] **Settle the "FoxPassport Guarantee".** Checkout says: "If the vibe isn't as described, we've got your back with a full refund within 24 hours of the event." The Terms don't include this, and "vibe" is hard to judge. Keep it with clear rules, or remove it. It is in two places: [`CheckoutClient.tsx`][guarantee] and [`VenueCheckoutClient.tsx`][guarantee-venue]. *Owner, then Dev*
+- [ ] Check that the API really refunds this way: when a listing has no policy of its own, Web says "full refund if cancelled within 48 hours of booking" ([event page][free48]) and Mobile says "Free cancellation for 48 hours". *Dev*
+- [ ] Publish one refund page: who can get one, how much, how long it takes, how to complain, and what happens to fees. *Owner, Lawyer*
+- [ ] Show the listing's cancellation policy on the web payment page, before paying. It wasn't found there. *Dev*
+
+### 6. Form consent
+
+- [x] Email sign-up on the web needs the Terms and Privacy box ticked, after scrolling through both. Evidence: [`SignupForm.tsx`][signup], [`schema.ts`][schema].
+- [x] Mobile sign-up needs the same box ticked, and Mobile payment has its own box for the Terms and cancellation policy. Evidence: [`register_form.dart`][mob-register], [`pay_dialogs.dart`][mob-pay].
+- [ ] **Save proof of acceptance:** who, when, and which version. The box is only checked on the screen; no field for it was found in the API or database. *Dev*
+- [ ] Google and Facebook sign-ups accept the Terms too. Their buttons come before the step with the box, and no other acceptance step was found. *Dev*
+- [ ] Web checkout asks for agreement before paying, as Mobile does. Only footer links were found. *Dev*
+- [ ] Applicants agree separately to the use of their ID documents. Not checked yet. *Dev, Lawyer*
+
+### 7. Only necessary data
+
+Collect only what each feature needs, and delete it when it is no longer needed.
+
+- [x] Card numbers aren't stored by us; Stripe handles them. Evidence: this is how checkout is built (Stripe's payment form); also stated in the [policy][privacy], section 1.
+- [ ] List every ID field per Foxer role with the reason we need it, and drop those without one. *Owner, Dev*
+- [ ] Set how long ID documents are kept after approval, rejection and account deletion. *Owner, Lawyer*
+
+### 8. Analytics tracking
+
+- [x] No analytics or advertising trackers in Web or Mobile. Evidence: a search on 2026-12-29 for Google Analytics and Tag Manager, PostHog, Mixpanel, Hotjar, Vercel Analytics and Sentry (Web), and Firebase Analytics, Crashlytics and Sentry (Mobile) found none.
+
+If one is added, reopen this item with items 1, 3 and 4.
+
+### 9. Third-party embeds
+
+- [x] The policy names Google, Facebook, Stripe and AWS. Evidence: [page][privacy], sections 1, 2 and 4.
+- [ ] Add Mapbox, which draws our maps and looks up addresses. *Dev*
+- [ ] **Check Mapbox's credit rules.** Four maps switch off its credit line (`attributionControl: false`, for example [`MapBoxViewImpl.tsx`][mapbox]). Confirm that the credit appears some other way, or turn it back on. *Dev*
+
+### 10. Accessibility
+
+People with disabilities can use the site. The usual target is WCAG 2.2 level AA.
+
+- [x] Automatic checks run on every pull request. Evidence: [lint rules][eslint] and the CI run above.
+- [x] The sign-up and log-in window is tested for labels, focus and error messages. Evidence: [`authModalA11y.test.tsx`][a11y-test].
+- [ ] Run an accessibility scan on the home, search, event, checkout and application pages, and save the reports. *Dev*
+- [ ] Try the main journey with a screen reader, on Web and Mobile. *Dev*
+
+### 11. Alt text
+
+- [x] An image without alt text fails CI on the web. Evidence: `jsx-a11y/alt-text` is an error in the [lint rules][eslint]; CI passed.
+
+The rule proves that the text exists, not that it is good. Check the wording during item 10.
+
+### 12. Color contrast
+
+- [x] Listing badges meet 4.5:1 in light and dark mode, and the light payment form is tested. Evidence: [`lightThemeContrast.test.ts`][contrast].
+- [ ] Check the other pages in both themes; include the results in the item 10 reports. *Dev*
+
+### 13. Keyboard-friendly forms
+
+- [x] The sign-up and log-in window works by keyboard: focus moves in, Esc closes it, and focus returns. Evidence: [`authModalA11y.test.tsx`][a11y-test].
+- [ ] Complete a booking, a payment, a Foxer application and a cancellation using only the keyboard. Record each result. *Dev*
+
+### 14. Clear button labels
+
+- [x] Unnamed buttons and unlabelled fields fail CI in sign-in, booking, checkout, search, landing and shared components. Evidence: [lint rules][eslint].
+- [ ] Fix the admin and dashboard forms, where the same rule is only a warning, then make it an error there too. *Dev*
+
+### 15. No fake reviews
+
+- [x] Only someone whose booking was completed, checked in or has ended can review it. Evidence: [`review.service.ts`][review].
+- [x] The sample-data tool is limited to local databases. Evidence: [`seed.ts`][seed].
+- [ ] **Remove the made-up rating.** The Foxer cards in [`EventFoxersSection.tsx`][fixed5] show "5.0" for every Foxer, whatever their reviews say. Show the real rating, or none. *Dev*
+- [ ] Delete two unused pieces of code before someone uses them: "95% of recent guests gave the location a 5-star rating" ([`VenueSections.tsx`][dead95]) and a "4.9" shown when a venue has no rating ([`MobileVenueDetail.tsx`][dead49]). Users don't see them today. *Dev*
+- [ ] Confirm that no sample accounts, listings or reviews are on the public site at launch. The dev server has 149 sample logins ([register, D10](../owner-decisions-and-actions.md)). *Dev, Owner*
+
+### 16. Unsupported claims
+
+Anything we promise must be true, and we must be able to prove it.
+
+- [ ] "Every Foxer is verified by our team before a listing goes live" ([page][verified]). Confirm that this is always so, or reword it. *Owner, Dev*
+- [ ] "FoxPassport Guarantee" at checkout. See item 5. *Owner*
+- [ ] Investor text: "you're paid automatically… whenever it earns" ([wizard][invest]). Add that earnings aren't guaranteed. *Owner, Lawyer*
+- [ ] Read all marketing pages, store listings and social pages for other claims. Only a keyword search has been done. *Owner*
+
+### 17. Business details
+
+- [x] A company name and contact email are shown. Evidence: [privacy page][privacy], section 9.
+- [ ] Use one exact registered name. We show "Fox Passport Republic, Inc.", "FoxPassport Inc." ([footer][footer]) and "FoxPassport, Inc." *Owner, then Dev*
+- [ ] Show the business address and registration number. Neither was found on the legal pages or in the footer. *Owner, then Dev*
+- [ ] File the registration, tax and permit papers where the owner and lawyer can find them. Don't put copies in this library. *Owner*
+
+### 18. Image copyright
+
+- [x] The landing page's Unsplash photos have their author, licence and link recorded. Evidence: [`data.ts`][photos].
+- [x] The licences of the fonts used for share images are stored with them. Evidence: `public/fonts/og/OFL-*.txt`.
+- [ ] Record the source and licence of the other images: the hero photos (`herosec1` to `herosec7`, `herobackground`), `public/destinations`, badges and logos. Replace any without proof. *Dev, Owner*
+- [ ] Say in the Terms that users must own what they upload, and how to report a copyright problem. *Lawyer, Dev*
+
+### 19. Applicable local laws
+
+A starting list for the lawyer, from general knowledge and not verified:
+
+- [ ] **Data Privacy Act (RA 10173):** Data Protection Officer, registration with the National Privacy Commission, breach reporting. *Lawyer, Owner*
+- [ ] **Internet Transactions Act (RA 11967):** duties of online marketplaces and sellers. *Lawyer*
+- [ ] **Consumer Act (RA 7394):** refunds and advertising. *Lawyer*
+- [ ] **Securities Regulation Code (RA 8799):** see item 22. *Lawyer*
+- [ ] **Tax:** receipts, VAT and withholding on Foxer payouts. *Owner, accountant*
+- [ ] **Other countries:** the privacy page says that we operate "globally". Decide where we really launch, then check those laws. *Owner, Lawyer*
+
+### 20. Other legal risks
+
+- [ ] **Minors:** set a minimum age. No birth date or age check was found in the API's data. *Owner, Lawyer*
+- [ ] **Injury or damage at an event:** decide who is responsible and whether insurance is needed. *Owner, Lawyer*
+- [ ] **Alcohol, permits and safety:** decide what a Foxer must have for each kind of event. *Owner, Lawyer*
+- [ ] **User posts:** write down how reports are handled and how fast. *Owner*
+
+### 21. ID documents
+
+The most sensitive data we hold.
+
+- [x] Documents open through ownership and role checks, with links that end after 5 minutes. Evidence: [register, A2 and D10](../owner-decisions-and-actions.md); tests on dev passed 12 of 12 on 2026-12-15.
+- [ ] **Block public access through the CDN.** On 2026-12-15, a dev test opened a file in the private folder without a signed link. Steps: [infra checklist](system-audit-2026-12-12/infra-checklist-private-storage.md), [api#737](https://github.com/FORHU/fox-passport-republic-api/issues/737). Evidence needed: the same test now refused. *AWS*
+- [ ] Move ID files uploaded before 2026-10-01 out of public storage. The owner deferred this on 2026-12-14 ([register, A6](../owner-decisions-and-actions.md)). *Owner, AWS*
+
+**Don't accept real IDs until the CDN box is ticked.**
+
+### 22. Investors
+
+People put money into a venue and receive a share of what it earns. That may count as selling securities.
+
+- [x] The venue's owner must accept an investment before its share is paid. Evidence: [`investment.service.ts`][investment].
+- [ ] A lawyer answers in writing whether Philippine SEC registration is needed. *Lawyer*
+- [ ] Decide whether investing is open at launch or switched off until that answer. *Owner*
+- [ ] Show a risk notice before anyone invests. *Lawyer, Dev*
+
+### 23. Foxer agreements
+
+- [x] Admins can prepare agreements, and Foxers can accept or decline them and download a PDF. Evidence: [task record](../tasks/rmValdez/financial-integrity-and-agreements.md). On `staging`, not yet on `main`.
+- [ ] Decide every `[TO BE DECIDED]` term in the [four forms](../deliverables/rmValdez/2026-12-28-foxer-agreements/deliverables.md). *Owner*
+- [ ] Decide what existing Foxers can do before they sign. *Owner*
+- [ ] Fix names that print wrong in the PDF (some Vietnamese letters; Chinese, Arabic and Cyrillic). *Dev*
+- [ ] Approved by a lawyer. *Lawyer*
+
+### 24. Data breach plan
+
+No plan was found in this library.
+
+- [ ] Write one page: who is in charge, who to call, how to stop the leak, and who to tell and by when. The lawyer confirms the legal deadline. *Owner, Lawyer*
+- [ ] Practise it once and record the date. *Owner*
+
+### 25. Account deletion
+
+- [x] A user can delete their account, and it is made anonymous. Evidence: [`account-deletion.service.ts`][deletion].
+- [x] A public page explains how to ask for deletion. Evidence: [page][data-deletion].
+- [ ] **Make the page match what happens.** It says that data is "permanently purged" within 30 days, but accounts are made anonymous and some records are kept. *Lawyer, Dev*
+- [ ] Settle how long posts, messages and payment records are kept ([proposal](../deliverables/rmValdez/2026-12-27-deleted-account-content-retention/architecture.md)). *Owner, Lawyer*
+- [ ] People who signed up with Google or Facebook and have no password must email support to delete. Decide whether to let them do it in the app. *Owner, Dev*
+
+## Evidence log
+
+Add a row each time a box is ticked or unticked.
+
+| Date | Item | Change | Evidence | By |
+|---|---|---|---|---|
+| 2026-12-29 | All | First check; boxes ticked where the code or a record proves them | Commits and CI run named at the top | rmValdez |
+
+[privacy]: https://github.com/FORHU/fox-passport-republic-app/blob/c5ffb56b/src/app/privacy/page.tsx
+[terms]: https://github.com/FORHU/fox-passport-republic-app/blob/c5ffb56b/src/app/terms/page.tsx
+[terms-organizer]: https://github.com/FORHU/fox-passport-republic-app/blob/c5ffb56b/src/app/terms/page.tsx#L127
+[terms-refund]: https://github.com/FORHU/fox-passport-republic-app/blob/c5ffb56b/src/app/terms/page.tsx#L192
+[modal]: https://github.com/FORHU/fox-passport-republic-app/blob/c5ffb56b/src/features/auth/components/TermsPrivacyModal.tsx
+[modal-organizer]: https://github.com/FORHU/fox-passport-republic-app/blob/c5ffb56b/src/features/auth/components/TermsPrivacyModal.tsx#L299
+[cookies]: https://github.com/FORHU/fox-passport-republic-app/blob/c5ffb56b/src/app/cookies/page.tsx
+[cookies-draft]: https://github.com/FORHU/fox-passport-republic-app/blob/c5ffb56b/src/app/cookies/page.tsx#L130
+[data-deletion]: https://github.com/FORHU/fox-passport-republic-app/blob/c5ffb56b/src/app/data-deletion/page.tsx
+[footer]: https://github.com/FORHU/fox-passport-republic-app/blob/c5ffb56b/src/features/landing/components/sections/LandingFooter.tsx#L55
+[cancel]: https://github.com/FORHU/fox-passport-republic-app/blob/c5ffb56b/src/features/booking/components/CancelBookingModal.tsx#L177
+[guarantee]: https://github.com/FORHU/fox-passport-republic-app/blob/c5ffb56b/src/features/booking/components/CheckoutClient.tsx#L362
+[guarantee-venue]: https://github.com/FORHU/fox-passport-republic-app/blob/c5ffb56b/src/features/booking/components/VenueCheckoutClient.tsx#L563
+[free48]: https://github.com/FORHU/fox-passport-republic-app/blob/c5ffb56b/src/app/event/%5BeventId%5D/_components/EventVenueOverview.tsx#L158
+[signup]: https://github.com/FORHU/fox-passport-republic-app/blob/c5ffb56b/src/features/auth/components/SignupForm.tsx#L482
+[schema]: https://github.com/FORHU/fox-passport-republic-app/blob/c5ffb56b/src/shared/lib/schema.ts#L102
+[mapbox]: https://github.com/FORHU/fox-passport-republic-app/blob/c5ffb56b/src/shared/components/ui/MapBoxViewImpl.tsx#L160
+[eslint]: https://github.com/FORHU/fox-passport-republic-app/blob/c5ffb56b/eslint.config.mjs#L89
+[a11y-test]: https://github.com/FORHU/fox-passport-republic-app/blob/c5ffb56b/src/__tests__/auth/authModalA11y.test.tsx
+[contrast]: https://github.com/FORHU/fox-passport-republic-app/blob/c5ffb56b/src/__tests__/ui/lightThemeContrast.test.ts#L125
+[verified]: https://github.com/FORHU/fox-passport-republic-app/blob/c5ffb56b/src/features/landing/how/HowItWorksLanding.tsx#L224
+[invest]: https://github.com/FORHU/fox-passport-republic-app/blob/c5ffb56b/src/features/investment/components/CreateInvestmentWizard.tsx#L641
+[photos]: https://github.com/FORHU/fox-passport-republic-app/blob/c5ffb56b/src/features/landing/journey/data.ts#L395
+[identity]: https://github.com/FORHU/fox-passport-republic-api/blob/08e47513/prisma/schema/identity.prisma#L310
+[review]: https://github.com/FORHU/fox-passport-republic-api/blob/08e47513/src/modules/review/review.service.ts#L154
+[seed]: https://github.com/FORHU/fox-passport-republic-api/blob/08e47513/prisma/seed.ts#L46
+[investment]: https://github.com/FORHU/fox-passport-republic-api/blob/08e47513/src/modules/investment/investment.service.ts#L34
+[deletion]: https://github.com/FORHU/fox-passport-republic-api/blob/08e47513/src/modules/account-deletion/account-deletion.service.ts
+[mob-register]: https://github.com/FORHU/fox-passport-republic-mobile/blob/f7d0a792/lib/features/auth/presentation/widgets/register_form.dart#L334
+[mob-pay]: https://github.com/FORHU/fox-passport-republic-mobile/blob/f7d0a792/lib/features/booking/presentation/widgets/pay_dialogs.dart#L9
+[fixed5]: https://github.com/FORHU/fox-passport-republic-app/blob/c5ffb56b/src/features/search/components/EventFoxersSection.tsx#L217
+[dead95]: https://github.com/FORHU/fox-passport-republic-app/blob/c5ffb56b/src/features/venue/components/detail/VenueSections.tsx#L78
+[dead49]: https://github.com/FORHU/fox-passport-republic-app/blob/c5ffb56b/src/features/venue/components/MobileVenueDetail.tsx#L35
