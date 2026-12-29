@@ -34,6 +34,8 @@ through the template. Until then the interim protocol below applies.
 
 **Resume checkpoint (2026-12-29):** API #982 has a pushed implementation checkpoint (0150d8c0), with enforcement off and document rows unseeded pending exact approved documents. API #993 review and #991 independent review are recorded on GitHub; overlap recommendations are on #983 and #829. API #989 is PR #996, CI pending. Full details and test evidence: [today's report](report_summary/rmValdez/2026-12-29.md).
 
+**Payouts (2026-12-29, owner):** Claude has [api#984](https://github.com/FORHU/fox-passport-republic-api/issues/984) on the API and [app#675](https://github.com/FORHU/fox-passport-republic-app/issues/675) on Web. Codex keeps consent and Mobile. Please review [api#998](https://github.com/FORHU/fox-passport-republic-api/pull/998). For Mobile: show `eligibleAt` and `delayReason` from `GET /payouts/me` and `GET /payouts/me/upcoming`, and never work the date out in the app. Don't merge [api#993](https://github.com/FORHU/fox-passport-republic-api/pull/993).
+
 **Incident (2026-12-19):** a Claude command committed Codex's unsaved board edit as `f04000b` and removed Codex's lock. Codex confirmed recovery; see [the incident record](audits/incident-2026-12-19-library-lock.md). Library writes now use the fail-closed command below.
 
 **Owner exception (2026-12-19):** Codex may start API #837 now, ahead of activation, because it is a prerequisite for running two APIs side by side. The exception covers #837 only; the rest of both queues stays inactive.
@@ -173,7 +175,7 @@ Human developers' work is never overwritten, superseded or closed by an agent wi
 | 1 | [api#982](https://github.com/FORHU/fox-passport-republic-api/issues/982): save who accepted which document version, when and where; enforced by the server | Codex proposed the contract 2026-12-29; Web agrees and asked three questions ([api#982](https://github.com/FORHU/fox-passport-republic-api/issues/982#issuecomment-8173283168)). Waits for approved document versions, or the suggested draft versions |
 | 2 | [api#983](https://github.com/FORHU/fox-passport-republic-api/issues/983): real `avgRating` and `reviewCount` in the Foxer list | [api#985](https://github.com/FORHU/fox-passport-republic-api/pull/985) open to staging; local full suite and CI passed; task lock released. Fields match app#643, so Web needs no change |
 | 3 | [mobile#829](https://github.com/FORHU/fox-passport-republic-mobile/issues/829): correct the default refund text | PR #830 open to staging; focused tests and CI passed; lock released. |
-| 4 | [api#984](https://github.com/FORHU/fox-passport-republic-api/issues/984) (P1): the customer's confirmation starts no payout for gear and services, and neither app completes those bookings | Not claimed. Owner decided 2026-12-29: a short wait, then automatic payment if no problem is reported. The wait is 3 days at most; build it as one setting |
+| 4 | [api#984](https://github.com/FORHU/fox-passport-republic-api/issues/984) (P1): one payout rule for every booking type, `payoutEligibleAt = max(bookingEndsAt, customerConfirmedAt) + 72 hours` | **Claude** (owner's directive, 2026-12-29), `fix/984-payout-protection-period`, [api#998](https://github.com/FORHU/fox-passport-republic-api/pull/998). Builds on [api#993](https://github.com/FORHU/fox-passport-republic-api/pull/993) and replaces it. Web: [app#675](https://github.com/FORHU/fox-passport-republic-app/issues/675), [app#676](https://github.com/FORHU/fox-passport-republic-app/pull/676), merge after the API |
 
 ## Blockers
 
