@@ -65,6 +65,8 @@ Merged Web code: `staging` `17e717fd`. On that commit, 2,458 tests, types and th
 | False "visited recently" page retired; lists by keyboard ([app#663](https://github.com/FORHU/fox-passport-republic-app/pull/663)) | 10, 15 | Technically verified | Release |
 | Payment dialog focus, unrated dashboard, admin map ([app#667](https://github.com/FORHU/fox-passport-republic-app/pull/667)) | 10, 13, 15 | Implemented; paid by keyboard on event and service | Review and merge, before api#985 |
 | Every pop-up is a dialog with keyboard focus ([app#669](https://github.com/FORHU/fox-passport-republic-app/pull/669)) | 10, 13 | Implemented; three cancellations by keyboard in test mode | Merge after [app#667](https://github.com/FORHU/fox-passport-republic-app/pull/667) |
+| Application and ID upload keep the keyboard focus ([app#672](https://github.com/FORHU/fox-passport-republic-app/pull/672)) | 10, 13 | Implemented; a Provider application sent by keyboard on a local copy | Review and merge |
+| Two cookies from Stripe's payment form added to the Cookie Policy ([app#674](https://github.com/FORHU/fox-passport-republic-app/pull/674)) | 3, 4 | Implemented; cookies read at checkout in a browser | Review and merge |
 | Real ratings in the Foxer list ([api#985](https://github.com/FORHU/fox-passport-republic-api/pull/985), Codex) | 15 | Implemented; reviewed by Claude | Merge only after [app#667](https://github.com/FORHU/fox-passport-republic-app/pull/667): it would crash the Web dashboard |
 | Mobile refund text ([mobile#830](https://github.com/FORHU/fox-passport-republic-mobile/pull/830), Codex) | 5 | Implemented; one problem found in review | Event packages must not promise a full refund |
 | Private document gate ([api#986](https://github.com/FORHU/fox-passport-republic-api/pull/986), Codex) | 21 | Implemented | Awaiting infrastructure (Clyde) |
@@ -139,8 +141,8 @@ The contract between FoxPassport and its users.
 A consent banner is normally for cookies the site doesn't strictly need. Ours lists only sign-in and Stripe fraud-prevention cookies.
 
 - [x] The policy states that only necessary cookies are used. Evidence: [page][cookies], section 2.
-- [ ] Confirm it in a real browser on the home, map, event and checkout pages: save the list of cookies and storage as evidence. *Dev* *Partly done 2026-12-29: 25 pages checked, the only cookie was the sign-in one; the map also stores an ID (item 8). Left: cookies on checkout, and the live site.*
-- [ ] Lawyer confirms that no banner is needed, including for visitors from other countries. *Lawyer*
+- [ ] Confirm it in a real browser on the home, map, event and checkout pages: save the list of cookies and storage as evidence. *Dev* *Partly done 2026-12-29: 25 pages checked, the only cookie was the sign-in one; the map also stores an ID (item 8). Checkout done the same day: sign-in, `__stripe_mid`, `__stripe_sid`, Stripe's `m` and hCaptcha's `__cf_bm`; the last two are added in [app#674](https://github.com/FORHU/fox-passport-republic-app/pull/674). Left: the live site.*
+- [ ] Lawyer confirms that no banner is needed, including for visitors from other countries. *Lawyer* *Ask also: Stripe's `m` cookie is on its own domain and lasts over a year. Is it strictly necessary, and does "no cross-site tracking cookies" still hold?*
 - [ ] If analytics or ads are ever added, add a consent choice first. *Dev*
 
 ### 5. Refund policy
@@ -207,7 +209,7 @@ The rule proves that the text exists, not that it is good. Check the wording dur
 ### 13. Keyboard-friendly forms
 
 - [x] The sign-up and log-in window works by keyboard: focus moves in, Esc closes it, and focus returns. Evidence: [`authModalA11y.test.tsx`][a11y-test].
-- [ ] Complete a booking, a payment, a Foxer application and a cancellation using only the keyboard. Record each result. *Dev* *Payment done 2026-12-29 in a browser: event, venue, gear and service were each paid with the keyboard only (test mode). Left: choosing a booking, a Foxer application and a cancellation.* *Cancellation done 2026-12-29 on [app#669](https://github.com/FORHU/fox-passport-republic-app/pull/669)'s build (not merged): a venue and an event from the bookings list, and gear from its pass, keyboard only, each refunded in test mode. Left: choosing a booking and a Foxer application.*
+- [ ] Complete a booking, a payment, a Foxer application and a cancellation using only the keyboard. Record each result. *Dev* *Payment done 2026-12-29 in a browser: event, venue, gear and service were each paid with the keyboard only (test mode). Left: choosing a booking, a Foxer application and a cancellation.* *Cancellation done 2026-12-29 on [app#669](https://github.com/FORHU/fox-passport-republic-app/pull/669)'s build (not merged): a venue and an event from the bookings list, and gear from its pass, keyboard only, each refunded in test mode. * *Foxer application done 2026-12-29 on [app#672](https://github.com/FORHU/fox-passport-republic-app/pull/672)'s build (not merged): a Provider application with five documents, keyboard only, accepted by the API; the file upload itself was a local stand-in. Left: choosing a booking.*
 
 ### 14. Clear button labels
 
@@ -293,6 +295,7 @@ People put money into a venue and receive a share of what it earns. That may cou
 - [x] Admins can prepare agreements, and Foxers can accept or decline them and download a PDF. Evidence: [task record](../tasks/rmValdez/financial-integrity-and-agreements.md). On `staging`, not yet on `main`.
 - [ ] Decide every `[TO BE DECIDED]` term in the [four forms](../deliverables/rmValdez/2026-12-28-foxer-agreements/deliverables.md). *Owner*
 - [ ] Decide what existing Foxers can do before they sign. *Owner*
+- [ ] The application says that applicants agree to "FoxPassport's provider policies and quality standards", with no link to them. Say which documents these are, or change the line. *Owner, Lawyer*
 - [ ] Fix names that print wrong in the PDF (some Vietnamese letters; Chinese, Arabic and Cyrillic). *Dev*
 - [ ] Approved by a lawyer. *Lawyer*
 
