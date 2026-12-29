@@ -166,7 +166,7 @@ Human developers' work is never overwritten, superseded or closed by an agent wi
 | 1 | [api#982](https://github.com/FORHU/fox-passport-republic-api/issues/982): save who accepted which document version, when and where; enforced by the server | Codex proposed the contract 2026-12-29; Web agrees and asked three questions ([api#982](https://github.com/FORHU/fox-passport-republic-api/issues/982#issuecomment-8173283168)). Waits for approved document versions, or the suggested draft versions |
 | 2 | [api#983](https://github.com/FORHU/fox-passport-republic-api/issues/983): real `avgRating` and `reviewCount` in the Foxer list | [api#985](https://github.com/FORHU/fox-passport-republic-api/pull/985) open. Its fields match app#643, so Web needs no change |
 | 3 | [mobile#829](https://github.com/FORHU/fox-passport-republic-mobile/issues/829): correct the default refund text | PR #830 open to staging; focused tests and CI passed; lock released. |
-| 4 | [api#984](https://github.com/FORHU/fox-passport-republic-api/issues/984) (P1): the customer's confirmation starts no payout for gear and services, and neither app completes those bookings | Not claimed. Owner decided 2026-12-29: a short wait, then automatic payment if no problem is reported. The length is still needed; build it as one setting |
+| 4 | [api#984](https://github.com/FORHU/fox-passport-republic-api/issues/984) (P1): the customer's confirmation starts no payout for gear and services, and neither app completes those bookings | Not claimed. Owner decided 2026-12-29: a short wait, then automatic payment if no problem is reported. The wait is 3 days at most; build it as one setting |
 
 ## Blockers
 
