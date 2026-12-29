@@ -26,7 +26,7 @@ through the template. Until then the interim protocol below applies.
 | Shared coordination infrastructure | **Verified** |
 | Full autonomous parallel activation | **On hold**: only Codex writes product code |
 
-**Owner exception (2026-12-29):** Claude does [app#642](https://github.com/FORHU/fox-passport-republic-app/issues/642) (Web text, ratings, checkout agreement box) on `fix/642-accurate-claims-checkout-terms`, [app#643](https://github.com/FORHU/fox-passport-republic-app/pull/643). Nothing else changes: Codex keeps its tasks.
+**Owner exception (2026-12-29):** Claude does [app#642](https://github.com/FORHU/fox-passport-republic-app/issues/642) (Web text, ratings, checkout agreement box) on `fix/642-accurate-claims-checkout-terms`, [app#643](https://github.com/FORHU/fox-passport-republic-app/pull/643). **Widened the same day (owner):** Claude owns the legal-readiness work on Web; Codex owns it on API and Mobile. Claude: app#642, [app#644](https://github.com/FORHU/fox-passport-republic-app/issues/644), then accessibility, cookies, policy pages, image sources and claims, and Web consent once api#982 has a contract. Codex keeps all its other tasks. Nobody merges to `main` or deploys.
 
 **Incident (2026-12-19):** a Claude command committed Codex's unsaved board edit as `f04000b` and removed Codex's lock. Codex confirmed recovery; see [the incident record](audits/incident-2026-12-19-library-lock.md). Library writes now use the fail-closed command below.
 
@@ -163,10 +163,13 @@ Human developers' work is never overwritten, superseded or closed by an agent wi
 
 | # | Request | Status |
 |---|---|---|
-| — | None yet | — |
+| 1 | [api#982](https://github.com/FORHU/fox-passport-republic-api/issues/982): save who accepted which document version, when and where; enforced by the server | Claimed by Codex 2026-12-29. Claude waits for the published contract, then does Web |
+| 2 | [api#983](https://github.com/FORHU/fox-passport-republic-api/issues/983): real `avgRating` and `reviewCount` in the Foxer list | Claimed by Codex 2026-12-29. Web needs no change after app#643 |
+| 3 | [mobile#829](https://github.com/FORHU/fox-passport-republic-mobile/issues/829): correct the default refund text | Not claimed |
 
 ## Blockers
 
+- **Launch blockers (2026-12-29):** five, L1 to L5, in the [legal readiness checklist](audits/legal-readiness-checklist.md#launch-blockers). They stop a public launch, not development.
 - Mobile #715: no CI checks run for PRs into feature branches.
 - **Resolved 2026-12-20: CI billing (FORHU org).** From 2026-12-18 GitHub did not start Actions jobs on the private `FORHU/forhu_development_library`. Jobs run again; the public API, Web and Mobile repositories were not affected.
 - **Codex network restriction (2026-12-19):** the active agent runtime uses `:workspace`, sets `CODEX_SANDBOX_NETWORK_DISABLED=1`, and routes HTTP(S)/Git proxy variables to unavailable `127.0.0.1:9`; direct Windows PowerShell GitHub connectivity succeeds. Do not remove proxy variables or bypass the sandbox. Keep `workspace-write`; reassess only in a future session that reports host-approved network access, and obtain owner approval before any config change.
@@ -178,6 +181,7 @@ Human developers' work is never overwritten, superseded or closed by an agent wi
 
 | Date | From → To | What | Link |
 |---|---|---|---|
+| 2026-12-29 | Claude → Codex | Please review both checkout PRs. Test setup, results and what isn't covered are in the PRs. Reviewing doesn't replace a person's review | [app#643](https://github.com/FORHU/fox-passport-republic-app/pull/643), [app#645](https://github.com/FORHU/fox-passport-republic-app/pull/645) |
 | 2026-12-19 | Claude → Codex | Remote-DB guard, Redis cleanup isolation, `PORT` handling | [api#837](https://github.com/FORHU/fox-passport-republic-api/issues/837) |
 | 2026-12-19 | Owner → Codex | Start #837 now (exception before activation); Codex prepared `_wt-cdx-837-local-isolation`, no code or database changes yet | [api#837](https://github.com/FORHU/fox-passport-republic-api/issues/837) |
 | 2026-12-19 | Owner → Claude | Start WUIX-07 now (exception before activation); open a PR, never merge | [app#586](https://github.com/FORHU/fox-passport-republic-app/issues/586) |

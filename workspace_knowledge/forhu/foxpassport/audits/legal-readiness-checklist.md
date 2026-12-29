@@ -30,6 +30,30 @@ This is a working list, not legal advice. A Philippine lawyer has to approve the
 5. **Foxer cards show a "5.0" rating that isn't real.** See [item 15](#15-no-fake-reviews).
 6. **Investor revenue shares may need SEC registration.** See [item 22](#22-investors).
 
+## Launch blockers
+
+Unresolved. Do not launch to the public until each one is closed with evidence. Only the person named can close it.
+
+| # | Blocker | Who closes it | Status, 2026-12-29 |
+|---|---|---|---|
+| L1 | Private ID documents can be opened without a signed link ([item 21](#21-id-documents), [api#737](https://github.com/FORHU/fox-passport-republic-api/issues/737)) | AWS (Clyde), then a retest | Open; last tested 2026-12-15 |
+| L2 | Investor revenue shares: is SEC registration needed? ([item 22](#22-investors)) | Lawyer, Owner | Open; no written answer |
+| L3 | "FoxPassport Guarantee": keep with rules, or remove ([item 5](#5-refund-policy)) | Management | Open; text left unchanged |
+| L4 | Final legal approval of the policies and Foxer agreements (items 1 to 3, 5, [23](#23-foxer-agreements)) | Lawyer | Open; all texts are drafts |
+| L5 | Privacy and operations duties: Data Protection Officer, breach plan, how long data is kept, company details (items 1, 7, [17](#17-business-details), [24](#24-data-breach-plan), 25) | Management, Lawyer | Open; nobody named |
+
+## Progress of fixes
+
+A box is ticked only from the **Staging** stage on. "Fixed in a PR" is not done, and "on staging" is not live.
+
+| Fix | Items | In a PR | On staging | Released to main | Checked live |
+|---|---|---|---|---|---|
+| Ratings, refund text, Terms and privacy names, map credit, checkout agreement box ([app#643](https://github.com/FORHU/fox-passport-republic-app/pull/643)) | 1, 2, 5, 6, 9, 15 | Yes; tested with real Stripe test payments | No | No | No |
+| Gear and service checkout confirms a payment ([app#645](https://github.com/FORHU/fox-passport-republic-app/pull/645)) | Found while testing item 6 | Yes; tested with real Stripe test payments | No | No | No |
+| Saved proof of consent ([api#982](https://github.com/FORHU/fox-passport-republic-api/issues/982), Codex) | 6 | In progress | No | No | No |
+| Real ratings in the Foxer list ([api#983](https://github.com/FORHU/fox-passport-republic-api/issues/983), Codex) | 15 | In progress | No | No | No |
+| Mobile refund text ([mobile#829](https://github.com/FORHU/fox-passport-republic-mobile/issues/829), Codex) | 5 | Not started | No | No | No |
+
 ## Summary
 
 | Done | # | Item | What is left | Who |
@@ -115,7 +139,7 @@ A consent banner is normally for cookies the site doesn't strictly need. Ours li
 
 - [x] Email sign-up on the web needs the Terms and Privacy box ticked, after scrolling through both. Evidence: [`SignupForm.tsx`][signup], [`schema.ts`][schema].
 - [x] Mobile sign-up needs the same box ticked, and Mobile payment has its own box for the Terms and cancellation policy. Evidence: [`register_form.dart`][mob-register], [`pay_dialogs.dart`][mob-pay].
-- [ ] **Save proof of acceptance:** who, when, and which version. The box is only checked on the screen; no field for it was found in the API or database. *Dev*
+- [ ] **Save proof of acceptance:** who, when, and which version. The box is only checked on the screen; no field for it was found in the API or database. A ticked box alone is not proof. *Dev* *In progress in [api#982](https://github.com/FORHU/fox-passport-republic-api/issues/982).*
 - [ ] Google and Facebook sign-ups accept the Terms too. Their buttons come before the step with the box, and no other acceptance step was found. *Dev*
 - [ ] Web checkout asks for agreement before paying, as Mobile does. Only footer links were found. *Dev* *Fix waiting in [app#643](https://github.com/FORHU/fox-passport-republic-app/pull/643).*
 - [ ] Applicants agree separately to the use of their ID documents. Not checked yet. *Dev, Lawyer*
@@ -267,6 +291,7 @@ Add a row each time a box is ticked or unticked.
 
 | Date | Item | Change | Evidence | By |
 |---|---|---|---|---|
+| 2026-12-29 | 5, 6 | Checkout policy and agreement box verified on event, venue, gear and service with Stripe test payments; boxes stay open until merged | [test record](https://github.com/FORHU/fox-passport-republic-app/pull/643#issuecomment-8171680490) | rmValdez |
 | 2026-12-29 | 1, 2, 5, 6, 9, 15 | Fixes opened; boxes stay open until merged | [app#643](https://github.com/FORHU/fox-passport-republic-app/pull/643) | rmValdez |
 | 2026-12-29 | All | First check; boxes ticked where the code or a record proves them | Commits and CI run named at the top | rmValdez |
 
