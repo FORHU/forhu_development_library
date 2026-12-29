@@ -37,7 +37,7 @@ Ordered by rmValdez, 2026-12-29. Source of truth for what is left: the [checklis
 Merged 2026-12-29 on the owner's order ("Merge verified, non-blocked PRs into staging"). `staging` `17e717fd`: 2,458 tests, types and architecture pass. Locks released; issues stay open at "Merged at staging". Nothing on `main`.
 
 **Next, in order:**
-1. [app#667](https://github.com/FORHU/fox-passport-republic-app/pull/667): review and merge, then tell Codex on [api#985](https://github.com/FORHU/fox-passport-republic-api/pull/985).
+1. [app#667](https://github.com/FORHU/fox-passport-republic-app/pull/667): CI passed, and all four checkouts were paid by keyboard. Merge once the owner agrees, then tell Codex on [api#985](https://github.com/FORHU/fox-passport-republic-api/pull/985).
 2. Other dialogs: use `useDialogFocus` (from [app#667](https://github.com/FORHU/fox-passport-republic-app/pull/667)). 15 have a dialog role; many more have none.
 3. Keyboard only: choose a booking, a Foxer application, a cancellation.
 4. Draft PR for the deletion wording, held for the lawyer. Text to start from: the first version of [app#653](https://github.com/FORHU/fox-passport-republic-app/pull/653) and [app#661](https://github.com/FORHU/fox-passport-republic-app/pull/661).
