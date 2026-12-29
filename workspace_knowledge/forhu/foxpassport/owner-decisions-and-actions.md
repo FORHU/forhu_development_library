@@ -40,6 +40,10 @@ Everything that waits on the owner (rmValdez) or on someone outside the agents. 
 
 ## Answered
 
+2026-12-29 — **Gear and service payouts (owner):** wait a short time, then pay the provider automatically if no problem is reported, also when the customer never confirms. The length isn't set ([api#984](https://github.com/FORHU/fox-passport-republic-api/issues/984)).
+
+2026-12-29 — **Unused images (owner, approved):** delete them ([app#659](https://github.com/FORHU/fox-passport-republic-app/pull/659), [list](audits/image-sources.md)).
+
 2026-12-28 — **B1 selling price (owner), api#858:** the package owner sets the per-event selling price; the customer pays it once, however long the event is. Per-day packages charge each billable day. Suppliers are paid by their own rate for the time reserved, and the package owner carries that cost. A price that can't cover the Suppliers and the owner's fees blocks the booking until it is repriced. The customer's agreed price never rises silently, and the API is the only source for prices, payments, refunds and settlement. Built in api#907, app#633 and mobile#807; merged to `staging`, awaiting human review.
 
 2026-12-15 — **D3, approved (owner):** build the targeted fixes in the [specification](deliverables/rmValdez/2026-12-15-decision-brief/d3-deleted-accounts-spec.md): no public profile, passport, QR or referral code for a deleted account, enforced in the API; "Deleted User" and the default avatar; history (bookings, payments, reviews, financial and audit records, referrals already made) kept; the obligation refusal kept; no hard deletes or retention periods. Built under api#781: PRs api#783 and app#571, in review, not merged ([task](tasks/rmValdez/d3-deleted-account-public-access.md)).

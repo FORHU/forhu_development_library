@@ -26,9 +26,10 @@ Ordered by rmValdez, 2026-12-29. Source of truth for what is left: the [checklis
 | [app#650](https://github.com/FORHU/fox-passport-republic-app/issues/650) | Text contrast and three small findings | [app#651](https://github.com/FORHU/fox-passport-republic-app/pull/651) open; CI passed |
 | [app#652](https://github.com/FORHU/fox-passport-republic-app/issues/652) | Payment, perk and deletion claims | [app#653](https://github.com/FORHU/fox-passport-republic-app/pull/653) open; CI passed |
 | [app#654](https://github.com/FORHU/fox-passport-republic-app/issues/654) | Company details, empty until confirmed | [app#655](https://github.com/FORHU/fox-passport-republic-app/pull/655) open; CI passed |
-| [app#656](https://github.com/FORHU/fox-passport-republic-app/issues/656) | Dashboards, calendar, application choices | [app#657](https://github.com/FORHU/fox-passport-republic-app/pull/657) open; CI running at this checkpoint |
+| [app#656](https://github.com/FORHU/fox-passport-republic-app/issues/656) | Dashboards, calendar, application choices | [app#657](https://github.com/FORHU/fox-passport-republic-app/pull/657) open; CI passed |
+| [app#658](https://github.com/FORHU/fox-passport-republic-app/issues/658) | Unused images deleted | [app#659](https://github.com/FORHU/fox-passport-republic-app/pull/659) open; CI running at this checkpoint |
 
-The PRs can merge in any order: a local merge of all eight passed 2,434 tests. Each branch is pushed; locks are held by `claude` until its merge.
+The PRs can merge in any order: a local merge of the first eight passed 2,434 tests, and [app#659](https://github.com/FORHU/fox-passport-republic-app/pull/659) has no conflicts with them. Each branch is pushed; locks are held by `claude` until its merge.
 
 **Next, in order:**
 1. Consent on Web, once Codex has the endpoints on a branch. Contract and open questions: [api#982](https://github.com/FORHU/fox-passport-republic-api/issues/982#issuecomment-8173283168). Then compare with Mobile.
@@ -41,5 +42,5 @@ Done: claims review (app#652) and the [image inventory](../../../../audits/image
 
 - Lawyer, Owner: do Mapbox's usage events need consent?
 - Management: the FoxPassport Guarantee, and the company details.
-- Owner: when is a gear or service provider paid ([api#984](https://github.com/FORHU/fox-passport-republic-api/issues/984))?
-- Owner: may the unused images be deleted ([list](../../../../audits/image-sources.md))?
+- Owner: how long is the wait before a gear or service provider is paid ([api#984](https://github.com/FORHU/fox-passport-republic-api/issues/984))? The rule itself is decided.
+- Clyde: remove the unused images from the AWS bucket after [app#659](https://github.com/FORHU/fox-passport-republic-app/pull/659) merges ([list](../../../../audits/image-sources.md)).
