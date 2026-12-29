@@ -29,6 +29,7 @@ This is a working list, not legal advice. A Philippine lawyer has to approve the
 4. **No record is saved of who accepted the Terms.** See [item 6](#6-form-consent).
 5. **Foxer cards show a "5.0" rating that isn't real.** See [item 15](#15-no-fake-reviews).
 6. **Investor revenue shares may need SEC registration.** See [item 22](#22-investors).
+7. **Gear and service providers aren't paid the way the site says.** The customer's confirmation starts no payout, a provider can complete a paid booking alone, and no app has a button for it. [api#984](https://github.com/FORHU/fox-passport-republic-api/issues/984), Codex; the Owner sets the rule first. See [item 16](#16-unsupported-claims).
 
 ## Launch blockers
 
@@ -52,7 +53,9 @@ A box is ticked only from the **Staging** stage on. "Fixed in a PR" is not done,
 | Gear and service checkout confirms a payment ([app#645](https://github.com/FORHU/fox-passport-republic-app/pull/645)) | Found while testing item 6 | Yes; tested with real Stripe test payments | No | No | No |
 | Labels on admin, dashboard and application forms ([app#647](https://github.com/FORHU/fox-passport-republic-app/pull/647)) | 10, 14 | Yes | No | No | No |
 | Complete cookie page; names no longer sent to an avatar service ([app#649](https://github.com/FORHU/fox-passport-republic-app/pull/649)) | 3, 8, 9 | Yes | No | No | No |
-| Text contrast ([app#650](https://github.com/FORHU/fox-passport-republic-app/issues/650)) | 10, 12 | In progress | No | No | No |
+| Text contrast and three small findings ([app#651](https://github.com/FORHU/fox-passport-republic-app/pull/651)) | 10, 12 | Yes | No | No | No |
+| Payment, perk and deletion claims match the system ([app#653](https://github.com/FORHU/fox-passport-republic-app/pull/653)) | 16, 25 | Yes | No | No | No |
+| Payout rule for gear and services ([api#984](https://github.com/FORHU/fox-passport-republic-api/issues/984), Codex) | 16 | Not started; needs an Owner decision | No | No | No |
 | Saved proof of consent ([api#982](https://github.com/FORHU/fox-passport-republic-api/issues/982), Codex) | 6 | In progress | No | No | No |
 | Real ratings in the Foxer list ([api#983](https://github.com/FORHU/fox-passport-republic-api/issues/983), Codex) | 15 | In progress | No | No | No |
 | Mobile refund text ([mobile#829](https://github.com/FORHU/fox-passport-republic-mobile/issues/829), Codex) | 5 | Not started | No | No | No |
@@ -176,7 +179,7 @@ People with disabilities can use the site. The usual target is WCAG 2.2 level AA
 
 - [x] Automatic checks run on every pull request. Evidence: [lint rules][eslint] and the CI run above.
 - [x] The sign-up and log-in window is tested for labels, focus and error messages. Evidence: [`authModalA11y.test.tsx`][a11y-test].
-- [ ] Run an accessibility scan on the home, search, event, checkout and application pages, and save the reports. *Dev* *Partly done 2026-12-29: 25 pages, both themes, WCAG 2.2 A and AA. Labels, names and roles are clean; low contrast and three small findings are in [app#650](https://github.com/FORHU/fox-passport-republic-app/issues/650). Left: checkout, admin, creator dashboard, and most application forms.*
+- [ ] Run an accessibility scan on the home, search, event, checkout and application pages, and save the reports. *Dev* *Partly done 2026-12-29: 25 pages, both themes, WCAG 2.2 A and AA. Labels, names and roles are clean; low contrast and three small findings are fixed in [app#651](https://github.com/FORHU/fox-passport-republic-app/pull/651), waiting for review (107 elements before, 15 after, each with a reason in the PR). Left: checkout, admin, creator dashboard, and most application forms.*
 - [ ] Try the main journey with a screen reader, on Web and Mobile. *Dev*
 
 ### 11. Alt text
@@ -188,7 +191,7 @@ The rule proves that the text exists, not that it is good. Check the wording dur
 ### 12. Color contrast
 
 - [x] Listing badges meet 4.5:1 in light and dark mode, and the light payment form is tested. Evidence: [`lightThemeContrast.test.ts`][contrast].
-- [ ] Check the other pages in both themes; include the results in the item 10 reports. *Dev*
+- [ ] Check the other pages in both themes; include the results in the item 10 reports. *Dev* *25 pages done, fix waiting in [app#651](https://github.com/FORHU/fox-passport-republic-app/pull/651). Left: checkout, admin, creator dashboard, most application forms.*
 
 ### 13. Keyboard-friendly forms
 
@@ -212,15 +215,20 @@ The rule proves that the text exists, not that it is good. Check the wording dur
 
 Anything we promise must be true, and we must be able to prove it.
 
-- [ ] "Every Foxer is verified by our team before a listing goes live" ([page][verified]). Confirm that this is always so, or reword it. *Owner, Dev*
+- [ ] "Every Foxer is verified by our team before a listing goes live" ([page][verified]). Confirm that this is always so, or reword it. *Owner, Dev* *Checked 2026-12-29: today's application form requires an ID, selfie, NBI clearance, TIN and BIR papers, and an admin approves it. Not known: Foxers approved before that rule, and roles an admin gives directly.*
 - [ ] "FoxPassport Guarantee" at checkout. See item 5. *Owner*
 - [ ] Investor text: "you're paid automatically… whenever it earns" ([wizard][invest]). Add that earnings aren't guaranteed. *Owner, Lawyer*
+- [ ] **Payment, perk and deletion wording.** "100% safe in our vault", "held until you confirm", "3–5 business days", "24/7 dedicated event manager" and similar weren't true. Fix waiting in [app#653](https://github.com/FORHU/fox-passport-republic-app/pull/653), with a test that blocks the old phrases. *Dev*
+- [ ] **Decide when a gear or service provider is paid,** and what happens if the customer never confirms ([api#984](https://github.com/FORHU/fox-passport-republic-api/issues/984)). *Owner, then Dev*
+- [ ] Privacy policy, section 7: "TLS 1.3" and "strict database firewalls". Confirm for production, or reword. *AWS, Lawyer*
+- [ ] Custom venue requests say creators "confirm within 24 hours". Confirm or reword. *Owner*
+- [ ] Passport perks: "Provider Verified" and "Provider Featured" were found in no API code besides the perk list, and "5% lower commission" is really no platform fee. Decide what each one gives. *Owner, Dev*
 - [ ] Read all marketing pages, store listings and social pages for other claims. Only a keyword search has been done. *Owner*
 
 ### 17. Business details
 
 - [x] A company name and contact email are shown. Evidence: [privacy page][privacy], section 9.
-- [ ] Use one exact registered name. We show "Fox Passport Republic, Inc.", "FoxPassport Inc." ([footer][footer]) and "FoxPassport, Inc." *Owner, then Dev*
+- [ ] Use one exact registered name. We show "Fox Passport Republic, Inc.", "FoxPassport Inc." ([footer][footer]) and "FoxPassport, Inc." *Owner, then Dev* *20 places on Web to change once the name is confirmed: search for `Passport Republic, Inc` and `FoxPassport,? Inc`.*
 - [ ] Show the business address and registration number. Neither was found on the legal pages or in the footer. *Owner, then Dev*
 - [ ] File the registration, tax and permit papers where the owner and lawyer can find them. Don't put copies in this library. *Owner*
 
@@ -228,7 +236,7 @@ Anything we promise must be true, and we must be able to prove it.
 
 - [x] The landing page's Unsplash photos have their author, licence and link recorded. Evidence: [`data.ts`][photos].
 - [x] The licences of the fonts used for share images are stored with them. Evidence: `public/fonts/og/OFL-*.txt`.
-- [ ] Record the source and licence of the other images: the hero photos (`herosec1` to `herosec7`, `herobackground`), `public/destinations`, badges and logos. Replace any without proof. *Dev, Owner*
+- [ ] Record the source and licence of the other images: the hero photos (`herosec1` to `herosec7`, `herobackground`), `public/destinations`, badges and logos. Replace any without proof. *Dev, Owner* *Web listed 2026-12-29 in the [image inventory](image-sources.md). Left: the open questions there, Mobile, and sample-listing photos.*
 - [ ] Say in the Terms that users must own what they upload, and how to report a copyright problem. *Lawyer, Dev*
 
 ### 19. Applicable local laws
@@ -287,7 +295,7 @@ No plan was found in this library.
 
 - [x] A user can delete their account, and it is made anonymous. Evidence: [`account-deletion.service.ts`][deletion].
 - [x] A public page explains how to ask for deletion. Evidence: [page][data-deletion].
-- [ ] **Make the page match what happens.** It says that data is "permanently purged" within 30 days, but accounts are made anonymous and some records are kept. *Lawyer, Dev*
+- [ ] **Make the page match what happens.** It says that data is "permanently purged" within 30 days, but accounts are made anonymous and some records are kept. *Lawyer, Dev* *Web text corrected in [app#653](https://github.com/FORHU/fox-passport-republic-app/pull/653), waiting for review; the lawyer still approves it.*
 - [ ] Settle how long posts, messages and payment records are kept ([proposal](../deliverables/rmValdez/2026-12-27-deleted-account-content-retention/architecture.md)). *Owner, Lawyer*
 - [ ] People who signed up with Google or Facebook and have no password must email support to delete. Decide whether to let them do it in the app. *Owner, Dev*
 
@@ -297,6 +305,9 @@ Add a row each time a box is ticked or unticked.
 
 | Date | Item | Change | Evidence | By |
 |---|---|---|---|---|
+| 2026-12-29 | 18 | Web images listed; no box ticked | [inventory](image-sources.md) | rmValdez |
+| 2026-12-29 | 16, 25 | Claims compared with API `08e47513`; fixes opened, payout gap filed | [app#653](https://github.com/FORHU/fox-passport-republic-app/pull/653), [api#984](https://github.com/FORHU/fox-passport-republic-api/issues/984) | rmValdez |
+| 2026-12-29 | 10, 12 | Contrast fix opened after a scan of 25 pages | [app#651](https://github.com/FORHU/fox-passport-republic-app/pull/651) | rmValdez |
 | 2026-12-29 | 8 | **Reopened:** maps send usage events to Mapbox, which the first check missed | [app#648](https://github.com/FORHU/fox-passport-republic-app/issues/648) | rmValdez |
 | 2026-12-29 | 5, 6 | Checkout policy and agreement box verified on event, venue, gear and service with Stripe test payments; boxes stay open until merged | [test record](https://github.com/FORHU/fox-passport-republic-app/pull/643#issuecomment-8171680490) | rmValdez |
 | 2026-12-29 | 1, 2, 5, 6, 9, 15 | Fixes opened; boxes stay open until merged | [app#643](https://github.com/FORHU/fox-passport-republic-app/pull/643) | rmValdez |
