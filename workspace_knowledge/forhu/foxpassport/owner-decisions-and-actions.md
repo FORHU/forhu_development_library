@@ -40,7 +40,7 @@ Everything that waits on the owner (rmValdez) or on someone outside the agents. 
 
 ## Answered
 
-2026-12-29 — **Gear and service payouts (owner):** wait a short time, then pay the provider automatically if no problem is reported, also when the customer never confirms. The wait is 3 days at most. When it starts is proposed, not decided: when the customer confirms, or when the booking ends ([api#984](https://github.com/FORHU/fox-passport-republic-api/issues/984)).
+2026-12-29 — **Gear and service payouts (owner):** wait a short time, then pay the provider automatically if no problem is reported, also when the customer never confirms. The wait is 3 days at most. It starts when the customer confirms or, if they never do, when the booking ends ([api#984](https://github.com/FORHU/fox-passport-republic-api/issues/984)).
 
 2026-12-29 — **Unused images (owner, approved):** delete them ([app#659](https://github.com/FORHU/fox-passport-republic-app/pull/659), [list](audits/image-sources.md)).
 
