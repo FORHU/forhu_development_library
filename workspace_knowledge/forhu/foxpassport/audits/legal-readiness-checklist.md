@@ -29,7 +29,7 @@ This is a working list, not legal advice. A Philippine lawyer has to approve the
 4. **No record is saved of who accepted the Terms.** See [item 6](#6-form-consent).
 5. ~~Foxer cards show a "5.0" rating that isn't real.~~ Removed on `staging`; the dashboard's is in [app#667](https://github.com/FORHU/fox-passport-republic-app/pull/667). See [item 15](#15-no-fake-reviews).
 6. **Investor revenue shares may need SEC registration.** See [item 22](#22-investors).
-7. **Gear and service providers aren't paid the way the site says.** The customer's confirmation starts no payout, a provider can complete a paid booking alone, and no app has a button for it. [api#984](https://github.com/FORHU/fox-passport-republic-api/issues/984), Codex; the Owner sets the rule first. See [item 16](#16-unsupported-claims).
+7. **Payouts don't follow the Owner's rule yet.** On `staging` every booking pays the moment it is completed, and gear and services have no way to complete by themselves. [api#998](https://github.com/FORHU/fox-passport-republic-api/pull/998) fixes both; not merged. Event customers still can't report a problem in the apps. See [item 16](#16-unsupported-claims).
 
 ## Launch blockers
 
@@ -71,7 +71,7 @@ Merged Web code: `staging` `17e717fd`. On that commit, 2,458 tests, types and th
 | Mobile refund text ([mobile#830](https://github.com/FORHU/fox-passport-republic-mobile/pull/830), Codex) | 5 | Implemented; one problem found in review | Event packages must not promise a full refund |
 | Private document gate ([api#986](https://github.com/FORHU/fox-passport-republic-api/pull/986), Codex) | 21 | Implemented | Awaiting infrastructure (Clyde) |
 | Saved proof of consent ([api#982](https://github.com/FORHU/fox-passport-republic-api/issues/982), Codex) | 6 | In progress | Codex: endpoints. Then Web |
-| Payout rule for gear and services ([api#984](https://github.com/FORHU/fox-passport-republic-api/issues/984), Codex) | 16 | Not started; rule decided | Codex |
+| Payout rule for every booking type ([api#998](https://github.com/FORHU/fox-passport-republic-api/pull/998), [app#676](https://github.com/FORHU/fox-passport-republic-app/pull/676)) | 16 | Implemented; 5,860 tests pass, 1 skipped; no real Stripe transfer tried | Review and merge, API first |
 
 ## Summary
 
@@ -233,7 +233,8 @@ Anything we promise must be true, and we must be able to prove it.
 - [x] "FoxPassport Guarantee" at checkout. See item 5. *Owner* **Done on `staging`, 2026-12-29:** removed, [app#665](https://github.com/FORHU/fox-passport-republic-app/pull/665).
 - [ ] Investor text: "you're paid automatically… whenever it earns" ([wizard][invest]). Add that earnings aren't guaranteed. *Owner, Lawyer*
 - [x] **Payment, perk and deletion wording.** "100% safe in our vault", "held until you confirm", "3–5 business days", "24/7 dedicated event manager" and similar weren't true. **Done on `staging`, 2026-12-29:** [app#653](https://github.com/FORHU/fox-passport-republic-app/pull/653), with a test that blocks the old phrases. The public deletion page is not part of this: item 25.
-- [ ] **Pay gear and service providers by the Owner's rule** ([api#984](https://github.com/FORHU/fox-passport-republic-api/issues/984)): a short wait, then automatic payment if no problem is reported, also when the customer never confirms (Owner, 2026-12-29). The wait is 3 days at most, from the customer's confirmation or, without one, from the end of the booking. *Dev*
+- [ ] **Pay every provider by the Owner's rule** ([api#984](https://github.com/FORHU/fox-passport-republic-api/issues/984)): 72 hours after the booking ends or the customer confirms it, whichever is later, unless something stops it (Owner, 2026-12-29). *Implemented in [api#998](https://github.com/FORHU/fox-passport-republic-api/pull/998), not merged. Dev*
+- [ ] Let event, venue and package customers report a problem in the apps, and decide when an event nobody was checked in to completes ([D11 and D12](../owner-decisions-and-actions.md#decisions)). *Owner, Dev*
 - [ ] Privacy policy, section 7: "TLS 1.3" and "strict database firewalls". Confirm for production, or reword. *AWS, Lawyer*
 - [ ] Custom venue requests say creators "confirm within 24 hours". Confirm or reword. *Owner*
 - [ ] Passport perks: "Provider Verified" and "Provider Featured" were found in no API code besides the perk list, and "5% lower commission" is really no platform fee. Decide what each one gives. *Owner, Dev*
@@ -320,6 +321,7 @@ Add a row each time a box is ticked or unticked.
 
 | Date | Item | Change | Evidence | By |
 |---|---|---|---|---|
+| 2026-12-29 | 16 | Owner set one payout rule for every booking type; implemented, not merged, no box ticked | [api#998](https://github.com/FORHU/fox-passport-republic-api/pull/998): 5,860 tests pass, 1 skipped; no real Stripe transfer tried. [app#676](https://github.com/FORHU/fox-passport-republic-app/pull/676): 2,467 tests pass; not tried in a browser yet | rmValdez |
 | 2026-12-29 | 1, 2, 5, 6, 9, 14, 15, 16 | **13 boxes ticked; items 9 and 14 done on `staging`.** The eleven Web PRs were reviewed, corrected and merged, plus the Guarantee removal | `staging` `17e717fd`: 2,458 tests, types and architecture pass. Stripe test payments on event, venue, gear and service, one with a declined card first. [app#643](https://github.com/FORHU/fox-passport-republic-app/pull/643) to [app#665](https://github.com/FORHU/fox-passport-republic-app/pull/665) | rmValdez |
 | 2026-12-29 | 1, 5, 6, 10, 12, 15, 18 | Data list, third accessibility scan, refund draft, Mobile images. A local merge of all eleven Web branches passes 2,440 tests; no box ticked, nothing merged | [app#651](https://github.com/FORHU/fox-passport-republic-app/pull/651), [app#661](https://github.com/FORHU/fox-passport-republic-app/pull/661), [app#663](https://github.com/FORHU/fox-passport-republic-app/pull/663), [draft](refund-page-draft.md) | rmValdez |
 | 2026-12-29 | 16, 18 | Owner decided the payout rule and approved deleting the unused images | [api#984](https://github.com/FORHU/fox-passport-republic-api/issues/984), [app#659](https://github.com/FORHU/fox-passport-republic-app/pull/659) | rmValdez |
