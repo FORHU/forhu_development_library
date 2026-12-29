@@ -16,17 +16,14 @@ pr_mode: auto
 ## Status and resume point
 
 - **State:** in progress
-- **Assigned agent:** Codex, owner-authorized takeover from Claude on 2026-12-28; active transferred locks remain in Codex ownership.
-- **Very next action:** #946: merge `origin/staging` into its branch and continue.
-- **Merged 2026-12-29:** every PR in the table below is on `staging`, the #917 ones included.
-- **Release to `main`:** API [#981](https://github.com/FORHU/fox-passport-republic-api/pull/981), Web [#641](https://github.com/FORHU/fox-passport-republic-app/pull/641), Mobile [#828](https://github.com/FORHU/fox-passport-republic-mobile/pull/828) are open, not merged. The owner merges them, API first, after the checks listed in each.
-- **Start here next session:**
-  1. Check CI on the three release PRs (api#981 at `08e47513`, app#641 at `c5ffb56b`, mobile#828 at `f7d0a792`). It was still running at this checkpoint. Fix it if it failed.
-  2. The owner: get a person to review the money changes, back up the database, add `transfer.reversed` to the Stripe webhook, then merge api#981, app#641 and mobile#828 in that order.
-  3. Codex: continue #946, and release its locks on the closed issues.
-- **Resume point:** #945 is blocked on unapproved commercial and legal terms. #946 is claimed on `feat/946-agreement-lifecycle`: merge `origin/staging` into it, since #969 is now there. #947 still needs full journeys.
-- **Combined local integration:** API test/944-local-pr-integration at f65112cd; Web at 552cbb00; Mobile at a9cb417c. All open API PRs authored by rmValdez (including #925, #976 and #951/#963/#969), Web #636/#637/#638/#639, and Mobile #818/#822 are integrated locally. No integration branch was pushed or merged.
-- **PR mode:** auto; PRs target `staging` and are never merged by Codex. The owner ordered the 2026-12-29 merge.
+- **Assigned agent:** Codex, owner-authorized takeover from Claude on 2026-12-28; the active #946 task lock remains Codex-owned.
+- **Very next action:** review the uncommitted #946 change after the full suite was interrupted, then continue the payout-hold integration assessment only when #945 transaction-to-agreement linkage is approved.
+- **Checkpoint 2026-12-29:** API worktree active_workspace/_wt-cdx-api-946-agreement-lifecycle, branch feat/946-agreement-lifecycle, HEAD 08e47513 (fetched origin/staging). The worktree contains uncommitted dispute-case schema, migration, API routes/service/repository, and integration tests; no API PR is open.
+- **Implemented so far:** agreement disputes can be opened by either party on a fully signed agreement, read by the Foxer or agreement managers, and resolved or dismissed by an authorized manager. State and decision history are persisted; signed-agreement and immutable-history guards are in the migration.
+- **Checks:** focused agreement integration suite passed (59/59); pnpm validate passed; pnpm validate:rbac passed at the existing 173-route baseline; pnpm lint passed with 6 existing warnings in venue.controller.ts; pnpm build passed. Full API Vitest run was interrupted after a long run without a summary; full-suite status is unverified.
+- **Remaining acceptance gap:** dispute-linked payout holds are not implemented. #945 has no approved transaction-to-agreement linkage or legal terms, so no payout mapping or hold policy was invented.
+- **Resume:** #945 remains blocked on owner/lawyer decisions; #946 remains in progress pending full-suite verification and the payout-linkage dependency; #947 still needs full role journeys. Continue the independent legal-readiness queue after this checkpoint.
+- **Release to main:** API #981, Web #641 and Mobile #828 remain open; the owner handles release, API first. Nothing from this checkpoint is merged to main or deployed.
 - **Last verified:** 2026-12-29
 
 ### Owner decisions (rmValdez, 2026-12-28)
