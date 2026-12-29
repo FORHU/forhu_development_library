@@ -27,9 +27,9 @@ This is a working list, not legal advice. A Philippine lawyer has to approve the
 2. ~~Checkout promises a full refund that the Terms don't.~~ Removed on `staging` 2026-12-29; live until the next release. See [item 5](#5-refund-policy).
 3. **The privacy policy now lists IDs, selfies and NBI clearances on `staging`,** but not why or how long we keep them. See [item 1](#1-privacy-policy).
 4. **No record is saved of who accepted the Terms.** See [item 6](#6-form-consent).
-5. ~~Foxer cards show a "5.0" rating that isn't real.~~ Removed on `staging`; the dashboard's is in [app#667](https://github.com/FORHU/fox-passport-republic-app/pull/667). See [item 15](#15-no-fake-reviews).
+5. ~~Foxer cards show a "5.0" rating that isn't real.~~ Removed on `staging`, also on the dashboard. See [item 15](#15-no-fake-reviews).
 6. **Investor revenue shares may need SEC registration.** See [item 22](#22-investors).
-7. **Payouts don't follow the Owner's rule yet.** On `staging` every booking pays the moment it is completed, and gear and services have no way to complete by themselves. [api#998](https://github.com/FORHU/fox-passport-republic-api/pull/998) fixes both; not merged. Event customers still can't report a problem in the apps. See [item 16](#16-unsupported-claims).
+7. **The payout rule is on `staging`, not live.** [api#998](https://github.com/FORHU/fox-passport-republic-api/pull/998) makes every booking type wait 72 hours. Before release, count the old gear and service bookings it would pay at once ([D14](../owner-decisions-and-actions.md#decisions)). Event customers still can't report a problem in the apps. See [item 16](#16-unsupported-claims).
 
 ## Launch blockers
 
@@ -63,15 +63,15 @@ Merged Web code: `staging` `17e717fd`. On that commit, 2,458 tests, types and th
 | Unused images deleted ([app#659](https://github.com/FORHU/fox-passport-republic-app/pull/659)) | 18 | Merged to staging | Awaiting infrastructure: copies in the AWS bucket (Clyde) |
 | Privacy page and sign-up text share one full data list ([app#661](https://github.com/FORHU/fox-passport-republic-app/pull/661)) | 1, 9 | Technically verified | Awaiting legal approval |
 | False "visited recently" page retired; lists by keyboard ([app#663](https://github.com/FORHU/fox-passport-republic-app/pull/663)) | 10, 15 | Technically verified | Release |
-| Payment dialog focus, unrated dashboard, admin map ([app#667](https://github.com/FORHU/fox-passport-republic-app/pull/667)) | 10, 13, 15 | Implemented; paid by keyboard on event and service | Review and merge, before api#985 |
-| Every pop-up is a dialog with keyboard focus ([app#669](https://github.com/FORHU/fox-passport-republic-app/pull/669)) | 10, 13 | Implemented; three cancellations by keyboard in test mode | Merge after [app#667](https://github.com/FORHU/fox-passport-republic-app/pull/667) |
-| Application and ID upload keep the keyboard focus ([app#672](https://github.com/FORHU/fox-passport-republic-app/pull/672)) | 10, 13 | Implemented; a Provider application sent by keyboard on a local copy | Review and merge |
-| Two cookies from Stripe's payment form added to the Cookie Policy ([app#674](https://github.com/FORHU/fox-passport-republic-app/pull/674)) | 3, 4 | Implemented; cookies read at checkout in a browser | Review and merge |
-| Real ratings in the Foxer list ([api#985](https://github.com/FORHU/fox-passport-republic-api/pull/985), Codex) | 15 | Implemented; reviewed by Claude | Merge only after [app#667](https://github.com/FORHU/fox-passport-republic-app/pull/667): it would crash the Web dashboard |
+| Payment dialog focus, unrated dashboard, admin map ([app#667](https://github.com/FORHU/fox-passport-republic-app/pull/667)) | 10, 13, 15 | Merged to staging; paid by keyboard on event and service | Release |
+| Every pop-up is a dialog with keyboard focus ([app#669](https://github.com/FORHU/fox-passport-republic-app/pull/669)) | 10, 13 | Merged to staging; three cancellations by keyboard in test mode | Release |
+| Application and ID upload keep the keyboard focus ([app#672](https://github.com/FORHU/fox-passport-republic-app/pull/672)) | 10, 13 | Merged to staging; a Provider application sent by keyboard on a local copy | Release |
+| Two cookies from Stripe's payment form added to the Cookie Policy ([app#674](https://github.com/FORHU/fox-passport-republic-app/pull/674)) | 3, 4 | Merged to staging; cookies read at checkout in a browser | Release; lawyer reviews the policy |
+| Real ratings in the Foxer list ([api#985](https://github.com/FORHU/fox-passport-republic-api/pull/985), Codex) | 15 | Implemented; reviewed by Claude | Choose this or [api#992](https://github.com/FORHU/fox-passport-republic-api/pull/992) (Ian); [app#667](https://github.com/FORHU/fox-passport-republic-app/pull/667) is on `staging`, so nothing blocks it |
 | Mobile refund text ([mobile#830](https://github.com/FORHU/fox-passport-republic-mobile/pull/830), Codex) | 5 | Implemented; one problem found in review | Event packages must not promise a full refund |
 | Private document gate ([api#986](https://github.com/FORHU/fox-passport-republic-api/pull/986), Codex) | 21 | Implemented | Awaiting infrastructure (Clyde) |
 | Saved proof of consent ([api#982](https://github.com/FORHU/fox-passport-republic-api/issues/982), Codex) | 6 | In progress | Codex: endpoints. Then Web |
-| Payout rule for every booking type ([api#998](https://github.com/FORHU/fox-passport-republic-api/pull/998), [app#676](https://github.com/FORHU/fox-passport-republic-app/pull/676)) | 16 | Implemented; 5,860 tests pass, 1 skipped; no real Stripe transfer tried | Review and merge, API first |
+| Payout rule for every booking type ([api#998](https://github.com/FORHU/fox-passport-republic-api/pull/998), [app#676](https://github.com/FORHU/fox-passport-republic-app/pull/676)) | 16 | Merged to staging; 5,860 tests pass, 1 skipped; no real Stripe transfer tried | D14 count before release; D11 to D13 |
 
 ## Summary
 
@@ -91,7 +91,7 @@ Merged Web code: `staging` `17e717fd`. On that commit, 2,458 tests, types and th
 | ☐ | 12 | [Color contrast](#12-color-contrast) | Test the rest of the site | Dev |
 | ☐ | 13 | [Keyboard-friendly forms](#13-keyboard-friendly-forms) | Test a booking, an application and a cancellation | Dev |
 | ☑ | 14 | [Clear button labels](#14-clear-button-labels) | Nothing now; check live after release |  |
-| ☐ | 15 | [No fake reviews](#15-no-fake-reviews) | Merge app#667, then api#985; no sample reviews public | Dev, Owner |
+| ☐ | 15 | [No fake reviews](#15-no-fake-reviews) | Merge api#985 or api#992; no sample reviews public | Dev, Owner |
 | ☐ | 16 | [Unsupported claims](#16-unsupported-claims) | Prove or reword the claims left; payout rule | Owner, Codex |
 | ☐ | 17 | [Business details](#17-business-details) | Address, registration, one company name | Owner, Dev |
 | ☐ | 18 | [Image copyright](#18-image-copyright) | Record the source of the other images | Dev, Owner |
@@ -141,7 +141,7 @@ The contract between FoxPassport and its users.
 A consent banner is normally for cookies the site doesn't strictly need. Ours lists only sign-in and Stripe fraud-prevention cookies.
 
 - [x] The policy states that only necessary cookies are used. Evidence: [page][cookies], section 2.
-- [ ] Confirm it in a real browser on the home, map, event and checkout pages: save the list of cookies and storage as evidence. *Dev* *Partly done 2026-12-29: 25 pages checked, the only cookie was the sign-in one; the map also stores an ID (item 8). Checkout done the same day: sign-in, `__stripe_mid`, `__stripe_sid`, Stripe's `m` and hCaptcha's `__cf_bm`; the last two are added in [app#674](https://github.com/FORHU/fox-passport-republic-app/pull/674). Left: the live site.*
+- [ ] Confirm it in a real browser on the home, map, event and checkout pages: save the list of cookies and storage as evidence. *Dev* *Partly done 2026-12-29: 25 pages checked, the only cookie was the sign-in one; the map also stores an ID (item 8). Checkout done the same day: sign-in, `__stripe_mid`, `__stripe_sid`, Stripe's `m` and hCaptcha's `__cf_bm`; the last two were added to the policy, on `staging`, in [app#674](https://github.com/FORHU/fox-passport-republic-app/pull/674). Left: the live site.*
 - [ ] Lawyer confirms that no banner is needed, including for visitors from other countries. *Lawyer* *Ask also: Stripe's `m` cookie is on its own domain and lasts over a year. Is it strictly necessary, and does "no cross-site tracking cookies" still hold?*
 - [ ] If analytics or ads are ever added, add a consent choice first. *Dev*
 
@@ -209,7 +209,7 @@ The rule proves that the text exists, not that it is good. Check the wording dur
 ### 13. Keyboard-friendly forms
 
 - [x] The sign-up and log-in window works by keyboard: focus moves in, Esc closes it, and focus returns. Evidence: [`authModalA11y.test.tsx`][a11y-test].
-- [ ] Complete a booking, a payment, a Foxer application and a cancellation using only the keyboard. Record each result. *Dev* *Payment done 2026-12-29 in a browser: event, venue, gear and service were each paid with the keyboard only (test mode). Left: choosing a booking, a Foxer application and a cancellation.* *Cancellation done 2026-12-29 on [app#669](https://github.com/FORHU/fox-passport-republic-app/pull/669)'s build (not merged): a venue and an event from the bookings list, and gear from its pass, keyboard only, each refunded in test mode. * *Foxer application done 2026-12-29 on [app#672](https://github.com/FORHU/fox-passport-republic-app/pull/672)'s build (not merged): a Provider application with five documents, keyboard only, accepted by the API; the file upload itself was a local stand-in. Left: choosing a booking.*
+- [ ] Complete a booking, a payment, a Foxer application and a cancellation using only the keyboard. Record each result. *Dev* *Payment done 2026-12-29 in a browser: event, venue, gear and service were each paid with the keyboard only (test mode).* *Cancellation done 2026-12-29 on [app#669](https://github.com/FORHU/fox-passport-republic-app/pull/669)'s build (now on `staging`): a venue and an event from the bookings list, and gear from its pass, keyboard only, each refunded in test mode.* *Foxer application done 2026-12-29 on [app#672](https://github.com/FORHU/fox-passport-republic-app/pull/672)'s build (now on `staging`): a Provider application with five documents, keyboard only, accepted by the API; the file upload itself was a local stand-in. Left: choosing a booking.*
 
 ### 14. Clear button labels
 
@@ -220,7 +220,8 @@ The rule proves that the text exists, not that it is good. Check the wording dur
 
 - [x] Only someone whose booking was completed, checked in or has ended can review it. Evidence: [`review.service.ts`][review].
 - [x] The sample-data tool is limited to local databases. Evidence: [`seed.ts`][seed].
-- [ ] **Remove the made-up rating.** The Foxer cards in [`EventFoxersSection.tsx`][fixed5] show "5.0" for every Foxer, whatever their reviews say. Show the real rating, or none. *Dev* *Web cards are on `staging` ([app#643](https://github.com/FORHU/fox-passport-republic-app/pull/643)). The Foxer dashboard also showed 5.0 while loading: [app#667](https://github.com/FORHU/fox-passport-republic-app/pull/667). Real list ratings: [api#985](https://github.com/FORHU/fox-passport-republic-api/pull/985), to merge after it.*
+- [x] **Remove the made-up rating.** The Foxer cards showed "5.0" for every Foxer, and the dashboard did for a Foxer with no reviews. *Merged to `staging`, not live: [app#643](https://github.com/FORHU/fox-passport-republic-app/pull/643) (cards), [app#667](https://github.com/FORHU/fox-passport-republic-app/pull/667) (dashboard).*
+- [ ] Show real ratings in the Foxer list: [api#985](https://github.com/FORHU/fox-passport-republic-api/pull/985) or [api#992](https://github.com/FORHU/fox-passport-republic-api/pull/992), not both. *Codex, Ian*
 - [x] Delete two unused pieces of code before someone uses them: "95% of recent guests gave the location a 5-star rating" ([`VenueSections.tsx`][dead95]) and a "4.9" shown when a venue has no rating ([`MobileVenueDetail.tsx`][dead49]). Users don't see them today. *Dev* **Done on `staging`, 2026-12-29:** [app#643](https://github.com/FORHU/fox-passport-republic-app/pull/643).
 - [x] **Remove the false "visited recently" list.** `/reviews/select` showed everyone the same first four venues as places they had visited. Nothing linked to it. *Dev* **Done on `staging`, 2026-12-29:** [app#663](https://github.com/FORHU/fox-passport-republic-app/pull/663).
 - [ ] Confirm that no sample accounts, listings or reviews are on the public site at launch. The dev server has 149 sample logins ([register, D10](../owner-decisions-and-actions.md)). *Dev, Owner*
@@ -233,7 +234,7 @@ Anything we promise must be true, and we must be able to prove it.
 - [x] "FoxPassport Guarantee" at checkout. See item 5. *Owner* **Done on `staging`, 2026-12-29:** removed, [app#665](https://github.com/FORHU/fox-passport-republic-app/pull/665).
 - [ ] Investor text: "you're paid automatically… whenever it earns" ([wizard][invest]). Add that earnings aren't guaranteed. *Owner, Lawyer*
 - [x] **Payment, perk and deletion wording.** "100% safe in our vault", "held until you confirm", "3–5 business days", "24/7 dedicated event manager" and similar weren't true. **Done on `staging`, 2026-12-29:** [app#653](https://github.com/FORHU/fox-passport-republic-app/pull/653), with a test that blocks the old phrases. The public deletion page is not part of this: item 25.
-- [ ] **Pay every provider by the Owner's rule** ([api#984](https://github.com/FORHU/fox-passport-republic-api/issues/984)): 72 hours after the booking ends or the customer confirms it, whichever is later, unless something stops it (Owner, 2026-12-29). *Implemented in [api#998](https://github.com/FORHU/fox-passport-republic-api/pull/998), not merged. Dev*
+- [ ] **Pay every provider by the Owner's rule** ([api#984](https://github.com/FORHU/fox-passport-republic-api/issues/984)): 72 hours after the booking ends or the customer confirms it, whichever is later, unless something stops it (Owner, 2026-12-29). *[api#998](https://github.com/FORHU/fox-passport-republic-api/pull/998) and [app#676](https://github.com/FORHU/fox-passport-republic-app/pull/676) are on `staging`. Left: a real transfer in Stripe test mode, and the D14 count. Dev, Owner*
 - [ ] Let event, venue and package customers report a problem in the apps, and decide when an event nobody was checked in to completes ([D11 and D12](../owner-decisions-and-actions.md#decisions)). *Owner, Dev*
 - [ ] Privacy policy, section 7: "TLS 1.3" and "strict database firewalls". Confirm for production, or reword. *AWS, Lawyer*
 - [ ] Custom venue requests say creators "confirm within 24 hours". Confirm or reword. *Owner*
@@ -321,6 +322,7 @@ Add a row each time a box is ticked or unticked.
 
 | Date | Item | Change | Evidence | By |
 |---|---|---|---|---|
+| 2026-12-29 | 3, 4, 10, 13, 15, 16 | Six PRs merged to `staging` on the owner's order; the made-up rating box ticked | [app#667](https://github.com/FORHU/fox-passport-republic-app/pull/667), [app#669](https://github.com/FORHU/fox-passport-republic-app/pull/669), [app#672](https://github.com/FORHU/fox-passport-republic-app/pull/672), [app#674](https://github.com/FORHU/fox-passport-republic-app/pull/674), [app#676](https://github.com/FORHU/fox-passport-republic-app/pull/676): Web `9f4b3053`, 2,477 tests pass. [api#998](https://github.com/FORHU/fox-passport-republic-api/pull/998): API `7b675121`, 5,860 pass, 1 skipped | rmValdez |
 | 2026-12-29 | 16 | Owner set one payout rule for every booking type; implemented, not merged, no box ticked | [api#998](https://github.com/FORHU/fox-passport-republic-api/pull/998): 5,860 tests pass, 1 skipped; no real Stripe transfer tried. [app#676](https://github.com/FORHU/fox-passport-republic-app/pull/676): 2,467 tests pass; not tried in a browser yet | rmValdez |
 | 2026-12-29 | 1, 2, 5, 6, 9, 14, 15, 16 | **13 boxes ticked; items 9 and 14 done on `staging`.** The eleven Web PRs were reviewed, corrected and merged, plus the Guarantee removal | `staging` `17e717fd`: 2,458 tests, types and architecture pass. Stripe test payments on event, venue, gear and service, one with a declined card first. [app#643](https://github.com/FORHU/fox-passport-republic-app/pull/643) to [app#665](https://github.com/FORHU/fox-passport-republic-app/pull/665) | rmValdez |
 | 2026-12-29 | 1, 5, 6, 10, 12, 15, 18 | Data list, third accessibility scan, refund draft, Mobile images. A local merge of all eleven Web branches passes 2,440 tests; no box ticked, nothing merged | [app#651](https://github.com/FORHU/fox-passport-republic-app/pull/651), [app#661](https://github.com/FORHU/fox-passport-republic-app/pull/661), [app#663](https://github.com/FORHU/fox-passport-republic-app/pull/663), [draft](refund-page-draft.md) | rmValdez |
