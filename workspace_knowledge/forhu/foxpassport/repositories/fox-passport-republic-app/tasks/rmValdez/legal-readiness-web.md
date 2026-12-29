@@ -33,10 +33,10 @@ Ordered by rmValdez, 2026-12-29. Source of truth for what is left: the [checklis
 
 | [app#664](https://github.com/FORHU/fox-passport-republic-app/issues/664) | FoxPassport Guarantee removed | [app#665](https://github.com/FORHU/fox-passport-republic-app/pull/665) merged to `staging` |
 | [app#666](https://github.com/FORHU/fox-passport-republic-app/issues/666) | Payment dialog focus, unrated dashboard, admin map | [app#667](https://github.com/FORHU/fox-passport-republic-app/pull/667) merged to `staging` |
-| [app#668](https://github.com/FORHU/fox-passport-republic-app/issues/668) | Every pop-up is a dialog with keyboard focus | [app#669](https://github.com/FORHU/fox-passport-republic-app/pull/669) open; builds on [app#667](https://github.com/FORHU/fox-passport-republic-app/pull/667), same worktree |
-| [app#671](https://github.com/FORHU/fox-passport-republic-app/issues/671) | Keyboard focus in applications and ID uploads | [app#672](https://github.com/FORHU/fox-passport-republic-app/pull/672) open |
-| [app#675](https://github.com/FORHU/fox-passport-republic-app/issues/675) | When a Foxer is paid, and why a payout waits | [app#676](https://github.com/FORHU/fox-passport-republic-app/pull/676) open; merge after [api#998](https://github.com/FORHU/fox-passport-republic-api/pull/998) |
-| [app#673](https://github.com/FORHU/fox-passport-republic-app/issues/673) | Cookies from Stripe's payment form | [app#674](https://github.com/FORHU/fox-passport-republic-app/pull/674) open |
+| [app#668](https://github.com/FORHU/fox-passport-republic-app/issues/668) | Every pop-up is a dialog with keyboard focus | [app#669](https://github.com/FORHU/fox-passport-republic-app/pull/669) merged to `staging` |
+| [app#671](https://github.com/FORHU/fox-passport-republic-app/issues/671) | Keyboard focus in applications and ID uploads | [app#672](https://github.com/FORHU/fox-passport-republic-app/pull/672) merged to `staging` |
+| [app#675](https://github.com/FORHU/fox-passport-republic-app/issues/675) | When a Foxer is paid, and why a payout waits | [app#676](https://github.com/FORHU/fox-passport-republic-app/pull/676) merged to `staging` |
+| [app#673](https://github.com/FORHU/fox-passport-republic-app/issues/673) | Cookies from Stripe's payment form | [app#674](https://github.com/FORHU/fox-passport-republic-app/pull/674) merged to `staging` |
 
 Merged 2026-12-29 on the owner's order ("Merge verified, non-blocked PRs into staging"). `staging` `17e717fd`: 2,458 tests, types and architecture pass. Locks released; issues stay open at "Merged at staging". Nothing on `main`.
 
