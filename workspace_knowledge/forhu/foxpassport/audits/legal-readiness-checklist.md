@@ -71,7 +71,7 @@ Tells people what we collect, why, who gets it, and how to have it removed.
 - [x] A privacy page is public and linked in the footer. Evidence: [page][privacy], [footer][footer].
 - [x] It names the Data Privacy Act and lists people's rights. Evidence: [page][privacy], sections 6 and 8.
 - [ ] **Lists all the data we collect.** Missing: government IDs, selfies, NBI clearances, tax and permit files, messages, voice notes and investment details. The files are stored by the API ([`identity.prisma`][identity]). *Dev, Lawyer*
-- [ ] **Names every company that receives data.** Missing: Mapbox, and Resend if it sends our email. *Dev*
+- [ ] **Names every company that receives data.** Missing: Mapbox, CARTO (backup maps) and Resend. *Dev* *Fix waiting in [app#643](https://github.com/FORHU/fox-passport-republic-app/pull/643).*
 - [ ] **The full page and the shorter text shown at sign-up say the same thing.** They are written separately ([page][privacy], [sign-up text][modal]). *Dev*
 - [ ] Names a Data Protection Officer and how to reach them. It gives only a shared support email today. *Owner*
 - [ ] Approved by a lawyer. *Lawyer*
@@ -82,7 +82,7 @@ The contract between FoxPassport and its users.
 
 - [x] A Terms page is public and linked in the footer. Evidence: [page][terms], [footer][footer].
 - [x] It covers bookings, payments, refunds, conduct and changes to the Terms. Evidence: [page][terms], clauses 3 to 8.
-- [ ] **Remove "Organizer" from the roles.** The role was retired on 2026-12-29 but is still in the [page][terms-organizer] and the [sign-up text][modal-organizer]. *Dev*
+- [ ] **Remove "Organizer" from the roles.** The role was retired on 2026-12-29 but is still in the [page][terms-organizer] and the [sign-up text][modal-organizer]. *Dev* *Fix waiting in [app#643](https://github.com/FORHU/fox-passport-republic-app/pull/643).*
 - [ ] Add what is missing: minimum age, limits on our liability, who is responsible at an event, ending an account, governing law, and how disputes are settled. *Owner, Lawyer*
 - [ ] Decide how users get the 14 days' notice that clause 8 promises before the Terms change. *Owner, Dev*
 - [ ] Approved by a lawyer. *Lawyer*
@@ -107,9 +107,9 @@ A consent banner is normally for cookies the site doesn't strictly need. Ours li
 - [x] The Terms say that refunds follow the listing's cancellation policy. Evidence: [Terms][terms-refund], clause 6.
 - [x] A citizen sees a refund estimate before cancelling. Evidence: [`CancelBookingModal.tsx`][cancel].
 - [ ] **Settle the "FoxPassport Guarantee".** Checkout says: "If the vibe isn't as described, we've got your back with a full refund within 24 hours of the event." The Terms don't include this, and "vibe" is hard to judge. Keep it with clear rules, or remove it. It is in two places: [`CheckoutClient.tsx`][guarantee] and [`VenueCheckoutClient.tsx`][guarantee-venue]. *Owner, then Dev*
-- [ ] Check that the API really refunds this way: when a listing has no policy of its own, Web says "full refund if cancelled within 48 hours of booking" ([event page][free48]) and Mobile says "Free cancellation for 48 hours". *Dev*
+- [ ] **Correct the default refund text.** Checked 2026-12-29: when a listing has no policy, the API refunds in full any time before the start. Web says "within 48 hours of booking" ([event page][free48]) and Mobile says "Free cancellation for 48 hours"; both are wrong. *Dev* *Web fix waiting in [app#643](https://github.com/FORHU/fox-passport-republic-app/pull/643); Mobile not started.*
 - [ ] Publish one refund page: who can get one, how much, how long it takes, how to complain, and what happens to fees. *Owner, Lawyer*
-- [ ] Show the listing's cancellation policy on the web payment page, before paying. It wasn't found there. *Dev*
+- [ ] Show the listing's cancellation policy on the web payment page, before paying. It wasn't found there. *Dev* *Fix waiting in [app#643](https://github.com/FORHU/fox-passport-republic-app/pull/643).*
 
 ### 6. Form consent
 
@@ -117,7 +117,7 @@ A consent banner is normally for cookies the site doesn't strictly need. Ours li
 - [x] Mobile sign-up needs the same box ticked, and Mobile payment has its own box for the Terms and cancellation policy. Evidence: [`register_form.dart`][mob-register], [`pay_dialogs.dart`][mob-pay].
 - [ ] **Save proof of acceptance:** who, when, and which version. The box is only checked on the screen; no field for it was found in the API or database. *Dev*
 - [ ] Google and Facebook sign-ups accept the Terms too. Their buttons come before the step with the box, and no other acceptance step was found. *Dev*
-- [ ] Web checkout asks for agreement before paying, as Mobile does. Only footer links were found. *Dev*
+- [ ] Web checkout asks for agreement before paying, as Mobile does. Only footer links were found. *Dev* *Fix waiting in [app#643](https://github.com/FORHU/fox-passport-republic-app/pull/643).*
 - [ ] Applicants agree separately to the use of their ID documents. Not checked yet. *Dev, Lawyer*
 
 ### 7. Only necessary data
@@ -137,8 +137,8 @@ If one is added, reopen this item with items 1, 3 and 4.
 ### 9. Third-party embeds
 
 - [x] The policy names Google, Facebook, Stripe and AWS. Evidence: [page][privacy], sections 1, 2 and 4.
-- [ ] Add Mapbox, which draws our maps and looks up addresses. *Dev*
-- [ ] **Check Mapbox's credit rules.** Four maps switch off its credit line (`attributionControl: false`, for example [`MapBoxViewImpl.tsx`][mapbox]). Confirm that the credit appears some other way, or turn it back on. *Dev*
+- [ ] Add Mapbox, which draws our maps and looks up addresses. *Dev* *Fix waiting in [app#643](https://github.com/FORHU/fox-passport-republic-app/pull/643).*
+- [ ] **Check Mapbox's credit rules.** Four maps switch off its credit line (`attributionControl: false`, for example [`MapBoxViewImpl.tsx`][mapbox]). Confirm that the credit appears some other way, or turn it back on. *Dev* *Fix waiting in [app#643](https://github.com/FORHU/fox-passport-republic-app/pull/643).*
 
 ### 10. Accessibility
 
@@ -174,8 +174,8 @@ The rule proves that the text exists, not that it is good. Check the wording dur
 
 - [x] Only someone whose booking was completed, checked in or has ended can review it. Evidence: [`review.service.ts`][review].
 - [x] The sample-data tool is limited to local databases. Evidence: [`seed.ts`][seed].
-- [ ] **Remove the made-up rating.** The Foxer cards in [`EventFoxersSection.tsx`][fixed5] show "5.0" for every Foxer, whatever their reviews say. Show the real rating, or none. *Dev*
-- [ ] Delete two unused pieces of code before someone uses them: "95% of recent guests gave the location a 5-star rating" ([`VenueSections.tsx`][dead95]) and a "4.9" shown when a venue has no rating ([`MobileVenueDetail.tsx`][dead49]). Users don't see them today. *Dev*
+- [ ] **Remove the made-up rating.** The Foxer cards in [`EventFoxersSection.tsx`][fixed5] show "5.0" for every Foxer, whatever their reviews say. Show the real rating, or none. *Dev* *Web fix waiting in [app#643](https://github.com/FORHU/fox-passport-republic-app/pull/643), which shows none for now: the API's Foxer list doesn't send ratings yet.*
+- [ ] Delete two unused pieces of code before someone uses them: "95% of recent guests gave the location a 5-star rating" ([`VenueSections.tsx`][dead95]) and a "4.9" shown when a venue has no rating ([`MobileVenueDetail.tsx`][dead49]). Users don't see them today. *Dev* *Fix waiting in [app#643](https://github.com/FORHU/fox-passport-republic-app/pull/643).*
 - [ ] Confirm that no sample accounts, listings or reviews are on the public site at launch. The dev server has 149 sample logins ([register, D10](../owner-decisions-and-actions.md)). *Dev, Owner*
 
 ### 16. Unsupported claims
@@ -267,6 +267,7 @@ Add a row each time a box is ticked or unticked.
 
 | Date | Item | Change | Evidence | By |
 |---|---|---|---|---|
+| 2026-12-29 | 1, 2, 5, 6, 9, 15 | Fixes opened; boxes stay open until merged | [app#643](https://github.com/FORHU/fox-passport-republic-app/pull/643) | rmValdez |
 | 2026-12-29 | All | First check; boxes ticked where the code or a record proves them | Commits and CI run named at the top | rmValdez |
 
 [privacy]: https://github.com/FORHU/fox-passport-republic-app/blob/c5ffb56b/src/app/privacy/page.tsx
