@@ -42,12 +42,14 @@ Merged 2026-12-29 on the owner's order ("Merge verified, non-blocked PRs into st
 
 Second merge the same day ("merge everything to staging"): [app#667](https://github.com/FORHU/fox-passport-republic-app/pull/667), [app#669](https://github.com/FORHU/fox-passport-republic-app/pull/669), [app#672](https://github.com/FORHU/fox-passport-republic-app/pull/672), [app#674](https://github.com/FORHU/fox-passport-republic-app/pull/674), [app#676](https://github.com/FORHU/fox-passport-republic-app/pull/676) and [api#998](https://github.com/FORHU/fox-passport-republic-api/pull/998). Web `staging` `9f4b3053`: 2,477 tests, types, lint and architecture pass. Nothing on `main`.
 
+Also merged to `staging` on 2026-12-29: [app#681](https://github.com/FORHU/fox-passport-republic-app/pull/681) (saved consent at checkout), [app#683](https://github.com/FORHU/fox-passport-republic-app/pull/683) (choosing dates by keyboard) and [app#685](https://github.com/FORHU/fox-passport-republic-app/pull/685) (price, payout and availability wording). Working branches: none open.
+
 **Next, in order:**
-1. Marketing claims beyond the keyword search.
-2. Choose a booking by keyboard.
-3. Review Ian's PRs: [api#992](https://github.com/FORHU/fox-passport-republic-api/pull/992), [mobile#833](https://github.com/FORHU/fox-passport-republic-mobile/pull/833) to [mobile#836](https://github.com/FORHU/fox-passport-republic-mobile/pull/836).
-4. Draft PR for the deletion wording, held for the lawyer. Text to start from: the first version of [app#653](https://github.com/FORHU/fox-passport-republic-app/pull/653) and [app#661](https://github.com/FORHU/fox-passport-republic-app/pull/661).
-5. Consent on Web, once Codex has the endpoints ([contract](https://github.com/FORHU/fox-passport-republic-api/issues/982)).
+1. Finish the access review for every role. The working notes are kept locally (rmValdez).
+2. Booking to payout with made-up data and Stripe test mode, disputes included.
+3. The release readiness report.
+4. Review [mobile#843](https://github.com/FORHU/fox-passport-republic-mobile/pull/843) once Codex fixes the sign-up message.
+5. Deletion wording, held for the lawyer. Text to start from: the first version of [app#653](https://github.com/FORHU/fox-passport-republic-app/pull/653) and [app#661](https://github.com/FORHU/fox-passport-republic-app/pull/661).
 
 **Needs a person:** a real screen reader (NVDA or VoiceOver) on the main journey; the live site after release.
 
