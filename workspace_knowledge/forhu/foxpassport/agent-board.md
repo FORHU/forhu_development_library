@@ -26,6 +26,8 @@ through the template. Until then the interim protocol below applies.
 | Shared coordination infrastructure | **Verified** |
 | Full autonomous parallel activation | **On hold**: only Codex writes product code |
 
+**Owner exception (2026-12-29):** Claude does [app#642](https://github.com/FORHU/fox-passport-republic-app/issues/642) (Web text, ratings, checkout agreement box) on `fix/642-accurate-claims-checkout-terms`, [app#643](https://github.com/FORHU/fox-passport-republic-app/pull/643). Nothing else changes: Codex keeps its tasks.
+
 **Incident (2026-12-19):** a Claude command committed Codex's unsaved board edit as `f04000b` and removed Codex's lock. Codex confirmed recovery; see [the incident record](audits/incident-2026-12-19-library-lock.md). Library writes now use the fail-closed command below.
 
 **Owner exception (2026-12-19):** Codex may start API #837 now, ahead of activation, because it is a prerequisite for running two APIs side by side. The exception covers #837 only; the rest of both queues stays inactive.
