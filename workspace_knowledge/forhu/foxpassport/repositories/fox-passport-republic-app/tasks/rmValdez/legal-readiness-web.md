@@ -27,7 +27,7 @@ Ordered by rmValdez, 2026-12-29. Source of truth for what is left: the [checklis
 | [app#652](https://github.com/FORHU/fox-passport-republic-app/issues/652) | Payment, perk and deletion claims | [app#653](https://github.com/FORHU/fox-passport-republic-app/pull/653) open; CI passed |
 | [app#654](https://github.com/FORHU/fox-passport-republic-app/issues/654) | Company details, empty until confirmed | [app#655](https://github.com/FORHU/fox-passport-republic-app/pull/655) open; CI passed |
 | [app#656](https://github.com/FORHU/fox-passport-republic-app/issues/656) | Dashboards, calendar, application choices | [app#657](https://github.com/FORHU/fox-passport-republic-app/pull/657) open; CI passed |
-| [app#658](https://github.com/FORHU/fox-passport-republic-app/issues/658) | Unused images deleted | [app#659](https://github.com/FORHU/fox-passport-republic-app/pull/659) open; CI running at this checkpoint |
+| [app#658](https://github.com/FORHU/fox-passport-republic-app/issues/658) | Unused images deleted | [app#659](https://github.com/FORHU/fox-passport-republic-app/pull/659) open; CI passed |
 
 The PRs can merge in any order: a local merge of the first eight passed 2,434 tests, and [app#659](https://github.com/FORHU/fox-passport-republic-app/pull/659) has no conflicts with them. Each branch is pushed; locks are held by `claude` until its merge.
 
@@ -42,5 +42,5 @@ Done: claims review (app#652) and the [image inventory](../../../../audits/image
 
 - Lawyer, Owner: do Mapbox's usage events need consent?
 - Management: the FoxPassport Guarantee, and the company details.
-- Owner: how long is the wait before a gear or service provider is paid ([api#984](https://github.com/FORHU/fox-passport-republic-api/issues/984))? The rule itself is decided.
+- Owner: confirm when the 3-day wait before a gear or service payout starts ([api#984](https://github.com/FORHU/fox-passport-republic-api/issues/984)). Proposed: when the customer confirms, or when the booking ends.
 - Clyde: remove the unused images from the AWS bucket after [app#659](https://github.com/FORHU/fox-passport-republic-app/pull/659) merges ([list](../../../../audits/image-sources.md)).
