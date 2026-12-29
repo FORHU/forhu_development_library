@@ -24,10 +24,10 @@ This is a working list, not legal advice. A Philippine lawyer has to approve the
 ## Fix first
 
 1. **Private ID documents could be opened without a signed link** through the CDN, when last tested on dev (2026-12-15). See [item 21](#21-id-documents).
-2. **Checkout promises a full refund that the Terms don't.** See [item 5](#5-refund-policy).
-3. **The privacy policy doesn't mention the IDs, selfies and NBI clearances we collect.** See [item 1](#1-privacy-policy).
+2. ~~Checkout promises a full refund that the Terms don't.~~ Removed on `staging` 2026-12-29; live until the next release. See [item 5](#5-refund-policy).
+3. **The privacy policy now lists IDs, selfies and NBI clearances on `staging`,** but not why or how long we keep them. See [item 1](#1-privacy-policy).
 4. **No record is saved of who accepted the Terms.** See [item 6](#6-form-consent).
-5. **Foxer cards show a "5.0" rating that isn't real.** See [item 15](#15-no-fake-reviews).
+5. ~~Foxer cards show a "5.0" rating that isn't real.~~ Removed on `staging`; the dashboard's is in [app#667](https://github.com/FORHU/fox-passport-republic-app/pull/667). See [item 15](#15-no-fake-reviews).
 6. **Investor revenue shares may need SEC registration.** See [item 22](#22-investors).
 7. **Gear and service providers aren't paid the way the site says.** The customer's confirmation starts no payout, a provider can complete a paid booking alone, and no app has a button for it. [api#984](https://github.com/FORHU/fox-passport-republic-api/issues/984), Codex; the Owner sets the rule first. See [item 16](#16-unsupported-claims).
 
@@ -39,52 +39,57 @@ Unresolved. Do not launch to the public until each one is closed with evidence. 
 |---|---|---|---|
 | L1 | Private ID documents can be opened without a signed link ([item 21](#21-id-documents), [api#737](https://github.com/FORHU/fox-passport-republic-api/issues/737)) | AWS (Clyde), then a retest | Open; CDN last tested 2026-12-15; API gate in progress 2026-12-29 |
 | L2 | Investor revenue shares: is SEC registration needed? ([item 22](#22-investors)) | Lawyer, Owner | Open; no written answer |
-| L3 | "FoxPassport Guarantee": keep with rules, or remove ([item 5](#5-refund-policy)) | Management | Open; text left unchanged |
+| L3 | "FoxPassport Guarantee" ([item 5](#5-refund-policy)) | Owner (release, earlier bookings), Lawyer | Removal approved and on `staging` 2026-12-29. Still live until the release. Open: [earlier bookings](guarantee-affected-bookings.md) |
 | L4 | Final legal approval of the policies and Foxer agreements (items 1 to 3, 5, [23](#23-foxer-agreements)) | Lawyer | Open; all texts are drafts |
 | L5 | Privacy and operations duties: Data Protection Officer, breach plan, how long data is kept, company details (items 1, 7, [17](#17-business-details), [24](#24-data-breach-plan), 25) | Management, Lawyer | Open; nobody named |
 
 ## Progress of fixes
 
-A box is ticked only from the **Staging** stage on. "Fixed in a PR" is not done, and "on staging" is not live.
+Stages, in order: **Implemented** (in a PR), **Merged to staging**, **Technically verified** (tested on the merged code), **Production verified**, **Complete**. Waiting states: **awaiting owner decision**, **awaiting legal approval**, **awaiting infrastructure**. A technical box is ticked from "Technically verified" on. A merged PR or a passing CI run never completes a legal requirement. **Nothing below is on `main` or checked live.**
 
-| Fix | Items | In a PR | On staging | Released to main | Checked live |
-|---|---|---|---|---|---|
-| Ratings, refund text, Terms and privacy names, map credit, checkout agreement box ([app#643](https://github.com/FORHU/fox-passport-republic-app/pull/643)) | 1, 2, 5, 6, 9, 15 | Yes; tested with real Stripe test payments | No | No | No |
-| Gear and service checkout confirms a payment ([app#645](https://github.com/FORHU/fox-passport-republic-app/pull/645)) | Found while testing item 6 | Yes; tested with real Stripe test payments | No | No | No |
-| Labels on admin, dashboard and application forms ([app#647](https://github.com/FORHU/fox-passport-republic-app/pull/647)) | 10, 14 | Yes | No | No | No |
-| Complete cookie page; names no longer sent to an avatar service ([app#649](https://github.com/FORHU/fox-passport-republic-app/pull/649)) | 3, 8, 9 | Yes | No | No | No |
-| Text contrast and three small findings ([app#651](https://github.com/FORHU/fox-passport-republic-app/pull/651)) | 10, 12 | Yes | No | No | No |
-| Payment, perk and deletion claims match the system ([app#653](https://github.com/FORHU/fox-passport-republic-app/pull/653)) | 16, 25 | Yes | No | No | No |
-| Dashboards, calendar and application choices by keyboard and screen reader ([app#657](https://github.com/FORHU/fox-passport-republic-app/pull/657)) | 10, 12, 13 | Yes | No | No | No |
-| Address and registration number shown once confirmed ([app#655](https://github.com/FORHU/fox-passport-republic-app/pull/655)) | 17 | Yes; empty for now | No | No | No |
-| Payout rule for gear and services ([api#984](https://github.com/FORHU/fox-passport-republic-api/issues/984), Codex) | 16 | Not started; rule decided, 3 days at most | No | No | No |
-| Unused images without a proven licence deleted ([app#659](https://github.com/FORHU/fox-passport-republic-app/pull/659)) | 18 | Yes | No | No | No |
-| Privacy page and sign-up text list all the data we collect ([app#661](https://github.com/FORHU/fox-passport-republic-app/pull/661)) | 1, 9 | Yes | No | No | No |
-| Broken review picker retired; two lists fixed for screen readers and keyboard ([app#663](https://github.com/FORHU/fox-passport-republic-app/pull/663)) | 10, 15 | Yes | No | No | No |
-| Saved proof of consent ([api#982](https://github.com/FORHU/fox-passport-republic-api/issues/982), Codex) | 6 | In progress | No | No | No |
-| Real ratings in the Foxer list ([api#985](https://github.com/FORHU/fox-passport-republic-api/pull/985), Codex) | 15 | Yes; local full suite and CI passed, PR open | No | No | No |
-| Mobile refund text ([mobile#829](https://github.com/FORHU/fox-passport-republic-mobile/issues/829), Codex) | 5 | Implemented and CI passed in PR #830; open | No | No | No |
+Merged Web code: `staging` `17e717fd`. On that commit, 2,458 tests, types and the architecture check pass; CI passed on every PR before its merge.
+
+| Fix | Items | Stage | Next |
+|---|---|---|---|
+| Ratings, refund text, Terms and privacy names, map credit, checkout agreement box ([app#643](https://github.com/FORHU/fox-passport-republic-app/pull/643)) | 1, 2, 5, 6, 9, 15 | Technically verified; Stripe test payments on all four checkouts | Release |
+| Gear and service checkout confirms a payment; unfinished payments are not shown as paid ([app#645](https://github.com/FORHU/fox-passport-republic-app/pull/645)) | Found while testing item 6 | Technically verified; Stripe test payments | Release |
+| FoxPassport Guarantee removed ([app#665](https://github.com/FORHU/fox-passport-republic-app/pull/665)) | 5, 16 | Technically verified | Release; awaiting owner decision on [earlier bookings](guarantee-affected-bookings.md) |
+| Labels on all forms, with a test ([app#647](https://github.com/FORHU/fox-passport-republic-app/pull/647)) | 10, 14 | Technically verified | Release |
+| Complete cookie page; names no longer sent to an avatar service ([app#649](https://github.com/FORHU/fox-passport-republic-app/pull/649)) | 3, 8, 9 | Technically verified | Awaiting legal approval |
+| Text contrast ([app#651](https://github.com/FORHU/fox-passport-republic-app/pull/651)) | 10, 12 | Technically verified | Release |
+| Payment and perk claims match the system ([app#653](https://github.com/FORHU/fox-passport-republic-app/pull/653)) | 16 | Technically verified | Release |
+| Dashboards, calendar and application choices by keyboard ([app#657](https://github.com/FORHU/fox-passport-republic-app/pull/657)) | 10, 12, 13 | Technically verified | Release |
+| Place for the address and registration number ([app#655](https://github.com/FORHU/fox-passport-republic-app/pull/655)) | 17 | Technically verified; empty | Awaiting owner decision (the details) |
+| Unused images deleted ([app#659](https://github.com/FORHU/fox-passport-republic-app/pull/659)) | 18 | Merged to staging | Awaiting infrastructure: copies in the AWS bucket (Clyde) |
+| Privacy page and sign-up text share one full data list ([app#661](https://github.com/FORHU/fox-passport-republic-app/pull/661)) | 1, 9 | Technically verified | Awaiting legal approval |
+| False "visited recently" page retired; lists by keyboard ([app#663](https://github.com/FORHU/fox-passport-republic-app/pull/663)) | 10, 15 | Technically verified | Release |
+| Payment dialog focus, unrated dashboard, admin map ([app#667](https://github.com/FORHU/fox-passport-republic-app/pull/667)) | 10, 13, 15 | Implemented; paid by keyboard on event and service | Review and merge, before api#985 |
+| Real ratings in the Foxer list ([api#985](https://github.com/FORHU/fox-passport-republic-api/pull/985), Codex) | 15 | Implemented; reviewed by Claude | Merge only after [app#667](https://github.com/FORHU/fox-passport-republic-app/pull/667): it would crash the Web dashboard |
+| Mobile refund text ([mobile#830](https://github.com/FORHU/fox-passport-republic-mobile/pull/830), Codex) | 5 | Implemented; one problem found in review | Event packages must not promise a full refund |
+| Private document gate ([api#986](https://github.com/FORHU/fox-passport-republic-api/pull/986), Codex) | 21 | Implemented | Awaiting infrastructure (Clyde) |
+| Saved proof of consent ([api#982](https://github.com/FORHU/fox-passport-republic-api/issues/982), Codex) | 6 | In progress | Codex: endpoints. Then Web |
+| Payout rule for gear and services ([api#984](https://github.com/FORHU/fox-passport-republic-api/issues/984), Codex) | 16 | Not started; rule decided | Codex |
 
 ## Summary
 
 | Done | # | Item | What is left | Who |
 |---|---|---|---|---|
-| ☐ | 1 | [Privacy policy](#1-privacy-policy) | Add missing data and companies; legal review | Dev, Lawyer |
-| ☐ | 2 | [Terms and conditions](#2-terms-and-conditions) | Remove Organizer; add missing clauses; legal review | Dev, Owner, Lawyer |
+| ☐ | 1 | [Privacy policy](#1-privacy-policy) | Reasons and how long we keep data; privacy officer; legal review | Owner, Lawyer |
+| ☐ | 2 | [Terms and conditions](#2-terms-and-conditions) | Add missing clauses; legal review | Owner, Lawyer |
 | ☐ | 3 | [Cookie policy](#3-cookie-policy) | Legal review, then remove the draft label | Lawyer, Dev |
 | ☐ | 4 | [Cookie consent](#4-cookie-consent) | Confirm in a real browser that no banner is needed | Dev, Lawyer |
-| ☐ | 5 | [Refund policy](#5-refund-policy) | Settle the refund promise; write a full policy | Owner, Dev, Lawyer |
-| ☐ | 6 | [Form consent](#6-form-consent) | Save a record; cover Google, Facebook and web checkout | Dev |
+| ☐ | 5 | [Refund policy](#5-refund-policy) | Mobile text; write a full policy; earlier Guarantee bookings | Codex, Owner, Lawyer |
+| ☐ | 6 | [Form consent](#6-form-consent) | Save a record; cover Google and Facebook; ID documents | Codex, Dev, Lawyer |
 | ☐ | 7 | [Only necessary data](#7-only-necessary-data) | Review each ID field; set how long to keep it | Owner, Dev, Lawyer |
 | ☐ | 8 | [Analytics tracking](#8-analytics-tracking) | Decide if Mapbox's usage events need consent | Lawyer, Owner |
-| ☐ | 9 | [Third-party embeds](#9-third-party-embeds) | Name Mapbox; check its required credit | Dev |
+| ☑ | 9 | [Third-party embeds](#9-third-party-embeds) | Nothing now; check live after release |  |
 | ☐ | 10 | [Accessibility](#10-accessibility) | A full check of the main pages | Dev |
 | ☑ | 11 | [Alt text](#11-alt-text) | Nothing now | |
 | ☐ | 12 | [Color contrast](#12-color-contrast) | Test the rest of the site | Dev |
-| ☐ | 13 | [Keyboard-friendly forms](#13-keyboard-friendly-forms) | Test booking, checkout and applications | Dev |
-| ☐ | 14 | [Clear button labels](#14-clear-button-labels) | Fix admin and dashboard forms | Dev |
-| ☐ | 15 | [No fake reviews](#15-no-fake-reviews) | Remove the fixed "5.0" rating; no sample reviews public | Dev, Owner |
-| ☐ | 16 | [Unsupported claims](#16-unsupported-claims) | Prove or reword three claims | Owner, Dev |
+| ☐ | 13 | [Keyboard-friendly forms](#13-keyboard-friendly-forms) | Test a booking, an application and a cancellation | Dev |
+| ☑ | 14 | [Clear button labels](#14-clear-button-labels) | Nothing now; check live after release |  |
+| ☐ | 15 | [No fake reviews](#15-no-fake-reviews) | Merge app#667, then api#985; no sample reviews public | Dev, Owner |
+| ☐ | 16 | [Unsupported claims](#16-unsupported-claims) | Prove or reword the claims left; payout rule | Owner, Codex |
 | ☐ | 17 | [Business details](#17-business-details) | Address, registration, one company name | Owner, Dev |
 | ☐ | 18 | [Image copyright](#18-image-copyright) | Record the source of the other images | Dev, Owner |
 | ☐ | 19 | [Applicable local laws](#19-applicable-local-laws) | Lawyer confirms the list | Lawyer, Owner |
@@ -105,9 +110,9 @@ Tells people what we collect, why, who gets it, and how to have it removed.
 
 - [x] A privacy page is public and linked in the footer. Evidence: [page][privacy], [footer][footer].
 - [x] It names the Data Privacy Act and lists people's rights. Evidence: [page][privacy], sections 6 and 8.
-- [ ] **Lists all the data we collect.** Missing: government IDs, selfies, NBI clearances, tax and permit files, messages, voice notes and investment details. The files are stored by the API ([`identity.prisma`][identity]). *Dev, Lawyer* *Fix waiting in [app#661](https://github.com/FORHU/fox-passport-republic-app/pull/661); the lawyer still approves the wording and adds why we keep each kind and for how long.*
-- [ ] **Names every company that receives data.** Missing: Mapbox, CARTO (backup maps) and Resend. *Dev* *Fix waiting in [app#643](https://github.com/FORHU/fox-passport-republic-app/pull/643).*
-- [ ] **The full page and the shorter text shown at sign-up say the same thing.** They are written separately ([page][privacy], [sign-up text][modal]). *Dev* *[app#661](https://github.com/FORHU/fox-passport-republic-app/pull/661) gives both one shared list of data, and corrects what the sign-up text says about deletion. Other sections are still written twice.*
+- [ ] **Lists all the data we collect.** Missing: government IDs, selfies, NBI clearances, tax and permit files, messages, voice notes and investment details. The files are stored by the API ([`identity.prisma`][identity]). *Dev, Lawyer* *On `staging` ([app#661](https://github.com/FORHU/fox-passport-republic-app/pull/661)): both texts list it. Awaiting legal approval, and why we keep each kind and for how long.*
+- [x] **Names every company that receives data.** Missing: Mapbox, CARTO (backup maps) and Resend. *Dev* **Done on `staging`, 2026-12-29:** [app#643](https://github.com/FORHU/fox-passport-republic-app/pull/643), [app#649](https://github.com/FORHU/fox-passport-republic-app/pull/649), [app#661](https://github.com/FORHU/fox-passport-republic-app/pull/661).
+- [ ] **The full page and the shorter text shown at sign-up say the same thing.** They are written separately ([page][privacy], [sign-up text][modal]). *Dev* *On `staging` ([app#661](https://github.com/FORHU/fox-passport-republic-app/pull/661)): one shared list of data. Other sections are still written twice, and the deletion wording waits for the lawyer.*
 - [ ] Names a Data Protection Officer and how to reach them. It gives only a shared support email today. *Owner*
 - [ ] Approved by a lawyer. *Lawyer*
 
@@ -117,7 +122,7 @@ The contract between FoxPassport and its users.
 
 - [x] A Terms page is public and linked in the footer. Evidence: [page][terms], [footer][footer].
 - [x] It covers bookings, payments, refunds, conduct and changes to the Terms. Evidence: [page][terms], clauses 3 to 8.
-- [ ] **Remove "Organizer" from the roles.** The role was retired on 2026-12-29 but is still in the [page][terms-organizer] and the [sign-up text][modal-organizer]. *Dev* *Fix waiting in [app#643](https://github.com/FORHU/fox-passport-republic-app/pull/643).*
+- [x] **Remove "Organizer" from the roles.** The role was retired on 2026-12-29 but is still in the [page][terms-organizer] and the [sign-up text][modal-organizer]. *Dev* **Done on `staging`, 2026-12-29:** [app#643](https://github.com/FORHU/fox-passport-republic-app/pull/643).
 - [ ] Add what is missing: minimum age, limits on our liability, who is responsible at an event, ending an account, governing law, and how disputes are settled. *Owner, Lawyer*
 - [ ] Decide how users get the 14 days' notice that clause 8 promises before the Terms change. *Owner, Dev*
 - [ ] Approved by a lawyer. *Lawyer*
@@ -141,10 +146,10 @@ A consent banner is normally for cookies the site doesn't strictly need. Ours li
 
 - [x] The Terms say that refunds follow the listing's cancellation policy. Evidence: [Terms][terms-refund], clause 6.
 - [x] A citizen sees a refund estimate before cancelling. Evidence: [`CancelBookingModal.tsx`][cancel].
-- [ ] **Settle the "FoxPassport Guarantee".** Checkout says: "If the vibe isn't as described, we've got your back with a full refund within 24 hours of the event." The Terms don't include this, and "vibe" is hard to judge. Keep it with clear rules, or remove it. It is in two places: [`CheckoutClient.tsx`][guarantee] and [`VenueCheckoutClient.tsx`][guarantee-venue]. *Owner, then Dev*
-- [ ] **Correct the default refund text.** Checked 2026-12-29: when a listing has no policy, the API refunds in full any time before the start. Web says "within 48 hours of booking" ([event page][free48]) and Mobile says "Free cancellation for 48 hours"; both are wrong. *Dev* *Web fix waiting in [app#643](https://github.com/FORHU/fox-passport-republic-app/pull/643); Mobile wording fix is in [mobile#830](https://github.com/FORHU/fox-passport-republic-mobile/pull/830), CI passed. This item remains open pending full cross-platform verification.*
+- [x] **Settle the "FoxPassport Guarantee".** Checkout says: "If the vibe isn't as described, we've got your back with a full refund within 24 hours of the event." The Terms don't include this, and "vibe" is hard to judge. Keep it with clear rules, or remove it. It is in two places: [`CheckoutClient.tsx`][guarantee] and [`VenueCheckoutClient.tsx`][guarantee-venue]. *Owner, then Dev* **Done on `staging`, 2026-12-29:** the owner approved removing it; [app#665](https://github.com/FORHU/fox-passport-republic-app/pull/665), with a test that keeps it out. [Earlier bookings](guarantee-affected-bookings.md) are a separate decision.
+- [ ] **Correct the default refund text.** Checked 2026-12-29: when a listing has no policy, the API refunds in full any time before the start. Web says "within 48 hours of booking" ([event page][free48]) and Mobile says "Free cancellation for 48 hours"; both are wrong. *Dev* *Web is on `staging` ([app#643](https://github.com/FORHU/fox-passport-republic-app/pull/643)). Mobile: [mobile#830](https://github.com/FORHU/fox-passport-republic-mobile/pull/830) is right for venues but wrong for event packages; Codex told.*
 - [ ] Publish one refund page: who can get one, how much, how long it takes, how to complain, and what happens to fees. *Owner, Lawyer* *[Draft facts](refund-page-draft.md) ready 2026-12-29, with five decisions to make.*
-- [ ] Show the listing's cancellation policy on the web payment page, before paying. It wasn't found there. *Dev* *Fix waiting in [app#643](https://github.com/FORHU/fox-passport-republic-app/pull/643).*
+- [x] Show the listing's cancellation policy on the web payment page, before paying. It wasn't found there. *Dev* **Done on `staging`, 2026-12-29:** [app#643](https://github.com/FORHU/fox-passport-republic-app/pull/643); seen on all four checkouts.
 
 ### 6. Form consent
 
@@ -152,7 +157,7 @@ A consent banner is normally for cookies the site doesn't strictly need. Ours li
 - [x] Mobile sign-up needs the same box ticked, and Mobile payment has its own box for the Terms and cancellation policy. Evidence: [`register_form.dart`][mob-register], [`pay_dialogs.dart`][mob-pay].
 - [ ] **Save proof of acceptance:** who, when, and which version. The box is only checked on the screen; no field for it was found in the API or database. A ticked box alone is not proof. *Dev* *In progress in [api#982](https://github.com/FORHU/fox-passport-republic-api/issues/982).*
 - [ ] Google and Facebook sign-ups accept the Terms too. Their buttons come before the step with the box, and no other acceptance step was found. *Dev*
-- [ ] Web checkout asks for agreement before paying, as Mobile does. Only footer links were found. *Dev* *Fix waiting in [app#643](https://github.com/FORHU/fox-passport-republic-app/pull/643).*
+- [x] Web checkout asks for agreement before paying, as Mobile does. Only footer links were found. *Dev* **Done on `staging`, 2026-12-29:** [app#643](https://github.com/FORHU/fox-passport-republic-app/pull/643). Payment is blocked until the box is ticked. Not proof of consent: that is api#982.
 - [ ] Applicants agree separately to the use of their ID documents. *Dev, Lawyer* *Checked 2026-12-29: they don't. By submitting, they agree only to the role's policies; the identity check page has no such step either.*
 
 ### 7. Only necessary data
@@ -167,16 +172,16 @@ Collect only what each feature needs, and delete it when it is no longer needed.
 
 - [x] We added no analytics or advertising trackers to Web or Mobile. Evidence: a search on 2026-12-29 for Google Analytics and Tag Manager, PostHog, Mixpanel, Hotjar, Vercel Analytics and Sentry (Web), and Firebase Analytics, Crashlytics and Sentry (Mobile) found none.
 
-- [ ] **Decide whether Mapbox's usage events need consent.** Corrected 2026-12-29: the code search missed this. In a real browser, our maps, also on the home page, send usage events to Mapbox (`events.mapbox.com`) and keep a lasting random ID in the browser. Disclosure is waiting in [app#649](https://github.com/FORHU/fox-passport-republic-app/pull/649). *Lawyer, Owner*
+- [ ] **Decide whether Mapbox's usage events need consent.** Corrected 2026-12-29: the code search missed this. In a real browser, our maps, also on the home page, send usage events to Mapbox (`events.mapbox.com`) and keep a lasting random ID in the browser. The cookie page on `staging` says so ([app#649](https://github.com/FORHU/fox-passport-republic-app/pull/649)). *Lawyer, Owner*
 
 If another tracker is added, review items 1, 3 and 4 too.
 
 ### 9. Third-party embeds
 
 - [x] The policy names Google, Facebook, Stripe and AWS. Evidence: [page][privacy], sections 1, 2 and 4.
-- [ ] Name the other companies a page contacts: CARTO, NASA, Google Fonts and Unsplash. *Dev* *Fix waiting in [app#649](https://github.com/FORHU/fox-passport-republic-app/pull/649), which also stops sending people's names to an avatar service.*
-- [ ] Add Mapbox, which draws our maps and looks up addresses. *Dev* *Fix waiting in [app#643](https://github.com/FORHU/fox-passport-republic-app/pull/643).*
-- [ ] **Check Mapbox's credit rules.** Four maps switch off its credit line (`attributionControl: false`, for example [`MapBoxViewImpl.tsx`][mapbox]). Confirm that the credit appears some other way, or turn it back on. *Dev* *Fix waiting in [app#643](https://github.com/FORHU/fox-passport-republic-app/pull/643).*
+- [x] Name the other companies a page contacts: CARTO, NASA, Google Fonts and Unsplash. *Dev* **Done on `staging`, 2026-12-29:** [app#649](https://github.com/FORHU/fox-passport-republic-app/pull/649), [app#661](https://github.com/FORHU/fox-passport-republic-app/pull/661).
+- [x] Add Mapbox, which draws our maps and looks up addresses. *Dev* **Done on `staging`, 2026-12-29:** [app#643](https://github.com/FORHU/fox-passport-republic-app/pull/643).
+- [x] **Check Mapbox's credit rules.** Four maps switch off its credit line (`attributionControl: false`, for example [`MapBoxViewImpl.tsx`][mapbox]). Confirm that the credit appears some other way, or turn it back on. *Dev* **Done on `staging`, 2026-12-29:** [app#643](https://github.com/FORHU/fox-passport-republic-app/pull/643) turned the credit back on. [app#667](https://github.com/FORHU/fox-passport-republic-app/pull/667) stops a button covering it on some maps.
 
 ### 10. Accessibility
 
@@ -184,7 +189,7 @@ People with disabilities can use the site. The usual target is WCAG 2.2 level AA
 
 - [x] Automatic checks run on every pull request. Evidence: [lint rules][eslint] and the CI run above.
 - [x] The sign-up and log-in window is tested for labels, focus and error messages. Evidence: [`authModalA11y.test.tsx`][a11y-test].
-- [ ] Run an accessibility scan on the home, search, event, checkout and application pages, and save the reports. *Dev* *Partly done 2026-12-29: 25 pages, both themes, WCAG 2.2 A and AA. Labels, names and roles are clean; low contrast and three small findings are fixed in [app#651](https://github.com/FORHU/fox-passport-republic-app/pull/651), waiting for review (107 elements before, 15 after, each with a reason in the PR). A second scan covered 26 admin, creator dashboard and application pages: no violations with [app#651](https://github.com/FORHU/fox-passport-republic-app/pull/651) and [app#657](https://github.com/FORHU/fox-passport-republic-app/pull/657) together. A third scan covered all four checkouts with the payment panel open, all 20 admin sections, booking, listing and account pages, and some open menus and dialogs: no violations left once [app#651](https://github.com/FORHU/fox-passport-republic-app/pull/651) and [app#663](https://github.com/FORHU/fox-passport-republic-app/pull/663) are in, except a partly covered map credit button on `/admin/map`. Left: most dialogs, later application steps, Stripe's own card frame, and the live site.*
+- [ ] Run an accessibility scan on the home, search, event, checkout and application pages, and save the reports. *Dev* *Partly done 2026-12-29: 25 pages, both themes, WCAG 2.2 A and AA. Labels, names and roles are clean; low contrast and three small findings are fixed in [app#651](https://github.com/FORHU/fox-passport-republic-app/pull/651), now on `staging` (107 elements before, 15 after, each with a reason in the PR). A second scan covered 26 admin, creator dashboard and application pages: no violations with [app#651](https://github.com/FORHU/fox-passport-republic-app/pull/651) and [app#657](https://github.com/FORHU/fox-passport-republic-app/pull/657) together. A third scan covered all four checkouts with the payment panel open, all 20 admin sections, booking, listing and account pages, and some open menus and dialogs: no violations left once [app#651](https://github.com/FORHU/fox-passport-republic-app/pull/651) and [app#663](https://github.com/FORHU/fox-passport-republic-app/pull/663) are in, except a partly covered map credit button on `/admin/map`. Left: most dialogs, later application steps, Stripe's own card frame, and the live site.*
 - [ ] Try the main journey with a screen reader, on Web and Mobile. *Dev*
 
 ### 11. Alt text
@@ -196,25 +201,25 @@ The rule proves that the text exists, not that it is good. Check the wording dur
 ### 12. Color contrast
 
 - [x] Listing badges meet 4.5:1 in light and dark mode, and the light payment form is tested. Evidence: [`lightThemeContrast.test.ts`][contrast].
-- [ ] Check the other pages in both themes; include the results in the item 10 reports. *Dev* *About 100 pages scanned, fixes waiting in [app#651](https://github.com/FORHU/fox-passport-republic-app/pull/651) and [app#657](https://github.com/FORHU/fox-passport-republic-app/pull/657). Left: the same as item 10.*
+- [ ] Check the other pages in both themes; include the results in the item 10 reports. *Dev* *About 100 pages scanned, fixes on `staging`: [app#651](https://github.com/FORHU/fox-passport-republic-app/pull/651) and [app#657](https://github.com/FORHU/fox-passport-republic-app/pull/657). Left: the same as item 10.*
 
 ### 13. Keyboard-friendly forms
 
 - [x] The sign-up and log-in window works by keyboard: focus moves in, Esc closes it, and focus returns. Evidence: [`authModalA11y.test.tsx`][a11y-test].
-- [ ] Complete a booking, a payment, a Foxer application and a cancellation using only the keyboard. Record each result. *Dev*
+- [ ] Complete a booking, a payment, a Foxer application and a cancellation using only the keyboard. Record each result. *Dev* *Payment done 2026-12-29 in a browser: event, venue, gear and service were each paid with the keyboard only (test mode). Left: choosing a booking, a Foxer application and a cancellation.*
 
 ### 14. Clear button labels
 
 - [x] Unnamed buttons and unlabelled fields fail CI in sign-in, booking, checkout, search, landing and shared components. Evidence: [lint rules][eslint].
-- [ ] Fix the admin and dashboard forms, where the same rule is only a warning, then make it an error there too. *Dev* *Fix waiting in [app#647](https://github.com/FORHU/fox-passport-republic-app/pull/647).*
+- [x] Fix the admin and dashboard forms, where the same rule is only a warning, then make it an error there too. *Dev* **Done on `staging`, 2026-12-29:** [app#647](https://github.com/FORHU/fox-passport-republic-app/pull/647); the rule is now an error everywhere, and a test finds labels the rule misses.
 
 ### 15. No fake reviews
 
 - [x] Only someone whose booking was completed, checked in or has ended can review it. Evidence: [`review.service.ts`][review].
 - [x] The sample-data tool is limited to local databases. Evidence: [`seed.ts`][seed].
-- [ ] **Remove the made-up rating.** The Foxer cards in [`EventFoxersSection.tsx`][fixed5] show "5.0" for every Foxer, whatever their reviews say. Show the real rating, or none. *Dev* *Web removal is in [app#643](https://github.com/FORHU/fox-passport-republic-app/pull/643); real Foxer list ratings are implemented in [api#985](https://github.com/FORHU/fox-passport-republic-api/pull/985), local full suite and CI passed. Both PRs remain open, so this item remains open until merged and verified.*
-- [ ] Delete two unused pieces of code before someone uses them: "95% of recent guests gave the location a 5-star rating" ([`VenueSections.tsx`][dead95]) and a "4.9" shown when a venue has no rating ([`MobileVenueDetail.tsx`][dead49]). Users don't see them today. *Dev* *Fix waiting in [app#643](https://github.com/FORHU/fox-passport-republic-app/pull/643).*
-- [ ] **Remove the false "visited recently" list.** `/reviews/select` showed everyone the same first four venues as places they had visited. Nothing linked to it. *Dev* *Fix waiting in [app#663](https://github.com/FORHU/fox-passport-republic-app/pull/663).*
+- [ ] **Remove the made-up rating.** The Foxer cards in [`EventFoxersSection.tsx`][fixed5] show "5.0" for every Foxer, whatever their reviews say. Show the real rating, or none. *Dev* *Web cards are on `staging` ([app#643](https://github.com/FORHU/fox-passport-republic-app/pull/643)). The Foxer dashboard also showed 5.0 while loading: [app#667](https://github.com/FORHU/fox-passport-republic-app/pull/667). Real list ratings: [api#985](https://github.com/FORHU/fox-passport-republic-api/pull/985), to merge after it.*
+- [x] Delete two unused pieces of code before someone uses them: "95% of recent guests gave the location a 5-star rating" ([`VenueSections.tsx`][dead95]) and a "4.9" shown when a venue has no rating ([`MobileVenueDetail.tsx`][dead49]). Users don't see them today. *Dev* **Done on `staging`, 2026-12-29:** [app#643](https://github.com/FORHU/fox-passport-republic-app/pull/643).
+- [x] **Remove the false "visited recently" list.** `/reviews/select` showed everyone the same first four venues as places they had visited. Nothing linked to it. *Dev* **Done on `staging`, 2026-12-29:** [app#663](https://github.com/FORHU/fox-passport-republic-app/pull/663).
 - [ ] Confirm that no sample accounts, listings or reviews are on the public site at launch. The dev server has 149 sample logins ([register, D10](../owner-decisions-and-actions.md)). *Dev, Owner*
 
 ### 16. Unsupported claims
@@ -222,9 +227,9 @@ The rule proves that the text exists, not that it is good. Check the wording dur
 Anything we promise must be true, and we must be able to prove it.
 
 - [ ] "Every Foxer is verified by our team before a listing goes live" ([page][verified]). Confirm that this is always so, or reword it. *Owner, Dev* *Checked 2026-12-29: today's application form requires an ID, selfie, NBI clearance, TIN and BIR papers, and an admin approves it. Not known: Foxers approved before that rule, and roles an admin gives directly.*
-- [ ] "FoxPassport Guarantee" at checkout. See item 5. *Owner*
+- [x] "FoxPassport Guarantee" at checkout. See item 5. *Owner* **Done on `staging`, 2026-12-29:** removed, [app#665](https://github.com/FORHU/fox-passport-republic-app/pull/665).
 - [ ] Investor text: "you're paid automatically… whenever it earns" ([wizard][invest]). Add that earnings aren't guaranteed. *Owner, Lawyer*
-- [ ] **Payment, perk and deletion wording.** "100% safe in our vault", "held until you confirm", "3–5 business days", "24/7 dedicated event manager" and similar weren't true. Fix waiting in [app#653](https://github.com/FORHU/fox-passport-republic-app/pull/653), with a test that blocks the old phrases. *Dev*
+- [x] **Payment, perk and deletion wording.** "100% safe in our vault", "held until you confirm", "3–5 business days", "24/7 dedicated event manager" and similar weren't true. **Done on `staging`, 2026-12-29:** [app#653](https://github.com/FORHU/fox-passport-republic-app/pull/653), with a test that blocks the old phrases. The public deletion page is not part of this: item 25.
 - [ ] **Pay gear and service providers by the Owner's rule** ([api#984](https://github.com/FORHU/fox-passport-republic-api/issues/984)): a short wait, then automatic payment if no problem is reported, also when the customer never confirms (Owner, 2026-12-29). The wait is 3 days at most, from the customer's confirmation or, without one, from the end of the booking. *Dev*
 - [ ] Privacy policy, section 7: "TLS 1.3" and "strict database firewalls". Confirm for production, or reword. *AWS, Lawyer*
 - [ ] Custom venue requests say creators "confirm within 24 hours". Confirm or reword. *Owner*
@@ -242,7 +247,7 @@ Anything we promise must be true, and we must be able to prove it.
 
 - [x] The landing page's Unsplash photos have their author, licence and link recorded. Evidence: [`data.ts`][photos].
 - [x] The licences of the fonts used for share images are stored with them. Evidence: `public/fonts/og/OFL-*.txt`.
-- [ ] Record the source and licence of the other images: the hero photos (`herosec1` to `herosec7`, `herobackground`), `public/destinations`, badges and logos. Replace any without proof. *Dev, Owner* *Web listed 2026-12-29 in the [image inventory](image-sources.md). Unused ones deleted in [app#659](https://github.com/FORHU/fox-passport-republic-app/pull/659), waiting for review. Mobile listed too. Left: copies in the AWS bucket and the open questions there.*
+- [ ] Record the source and licence of the other images: the hero photos (`herosec1` to `herosec7`, `herobackground`), `public/destinations`, badges and logos. Replace any without proof. *Dev, Owner* *Web listed 2026-12-29 in the [image inventory](image-sources.md). Unused ones deleted in [app#659](https://github.com/FORHU/fox-passport-republic-app/pull/659), now on `staging`. Mobile listed too. Left: copies in the AWS bucket and the open questions there.*
 - [ ] Say in the Terms that users must own what they upload, and how to report a copyright problem. *Lawyer, Dev*
 
 ### 19. Applicable local laws
@@ -301,7 +306,7 @@ No plan was found in this library.
 
 - [x] A user can delete their account, and it is made anonymous. Evidence: [`account-deletion.service.ts`][deletion].
 - [x] A public page explains how to ask for deletion. Evidence: [page][data-deletion].
-- [ ] **Make the page match what happens.** It says that data is "permanently purged" within 30 days, but accounts are made anonymous and some records are kept. *Lawyer, Dev* *Web text corrected in [app#653](https://github.com/FORHU/fox-passport-republic-app/pull/653), waiting for review; the lawyer still approves it.*
+- [ ] **Make the page match what happens.** It says that data is "permanently purged" within 30 days, but accounts are made anonymous and some records are kept. *Lawyer, Dev* *Awaiting legal approval, not merged. The delete dialog in Settings is corrected ([app#653](https://github.com/FORHU/fox-passport-republic-app/pull/653)); Mobile is [mobile#832](https://github.com/FORHU/fox-passport-republic-mobile/issues/832). Role applications keep a TIN, NBI number and address after deletion: [api#990](https://github.com/FORHU/fox-passport-republic-api/issues/990).*
 - [ ] Settle how long posts, messages and payment records are kept ([proposal](../deliverables/rmValdez/2026-12-27-deleted-account-content-retention/architecture.md)). *Owner, Lawyer*
 - [ ] People who signed up with Google or Facebook and have no password must email support to delete. Decide whether to let them do it in the app. *Owner, Dev*
 
@@ -311,6 +316,7 @@ Add a row each time a box is ticked or unticked.
 
 | Date | Item | Change | Evidence | By |
 |---|---|---|---|---|
+| 2026-12-29 | 1, 2, 5, 6, 9, 14, 15, 16 | **13 boxes ticked; items 9 and 14 done on `staging`.** The eleven Web PRs were reviewed, corrected and merged, plus the Guarantee removal | `staging` `17e717fd`: 2,458 tests, types and architecture pass. Stripe test payments on event, venue, gear and service, one with a declined card first. [app#643](https://github.com/FORHU/fox-passport-republic-app/pull/643) to [app#665](https://github.com/FORHU/fox-passport-republic-app/pull/665) | rmValdez |
 | 2026-12-29 | 1, 5, 6, 10, 12, 15, 18 | Data list, third accessibility scan, refund draft, Mobile images. A local merge of all eleven Web branches passes 2,440 tests; no box ticked, nothing merged | [app#651](https://github.com/FORHU/fox-passport-republic-app/pull/651), [app#661](https://github.com/FORHU/fox-passport-republic-app/pull/661), [app#663](https://github.com/FORHU/fox-passport-republic-app/pull/663), [draft](refund-page-draft.md) | rmValdez |
 | 2026-12-29 | 16, 18 | Owner decided the payout rule and approved deleting the unused images | [api#984](https://github.com/FORHU/fox-passport-republic-api/issues/984), [app#659](https://github.com/FORHU/fox-passport-republic-app/pull/659) | rmValdez |
 | 2026-12-29 | 10, 12, 13 | 26 dashboard, admin and application pages scanned; fixes opened. A local merge of all eight Web PRs passes 2,434 tests | [app#657](https://github.com/FORHU/fox-passport-republic-app/pull/657) | rmValdez |
