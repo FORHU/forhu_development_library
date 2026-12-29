@@ -222,7 +222,7 @@ Anything we promise must be true, and we must be able to prove it.
 - [ ] "FoxPassport Guarantee" at checkout. See item 5. *Owner*
 - [ ] Investor text: "you're paid automatically… whenever it earns" ([wizard][invest]). Add that earnings aren't guaranteed. *Owner, Lawyer*
 - [ ] **Payment, perk and deletion wording.** "100% safe in our vault", "held until you confirm", "3–5 business days", "24/7 dedicated event manager" and similar weren't true. Fix waiting in [app#653](https://github.com/FORHU/fox-passport-republic-app/pull/653), with a test that blocks the old phrases. *Dev*
-- [ ] **Pay gear and service providers by the Owner's rule** ([api#984](https://github.com/FORHU/fox-passport-republic-api/issues/984)): a short wait, then automatic payment if no problem is reported, also when the customer never confirms (Owner, 2026-12-29). The wait is 3 days at most. To confirm: it starts when the customer confirms, or when the booking ends. *Dev, Owner*
+- [ ] **Pay gear and service providers by the Owner's rule** ([api#984](https://github.com/FORHU/fox-passport-republic-api/issues/984)): a short wait, then automatic payment if no problem is reported, also when the customer never confirms (Owner, 2026-12-29). The wait is 3 days at most, from the customer's confirmation or, without one, from the end of the booking. *Dev*
 - [ ] Privacy policy, section 7: "TLS 1.3" and "strict database firewalls". Confirm for production, or reword. *AWS, Lawyer*
 - [ ] Custom venue requests say creators "confirm within 24 hours". Confirm or reword. *Owner*
 - [ ] Passport perks: "Provider Verified" and "Provider Featured" were found in no API code besides the perk list, and "5% lower commission" is really no platform fee. Decide what each one gives. *Owner, Dev*

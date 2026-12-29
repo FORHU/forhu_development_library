@@ -42,5 +42,4 @@ Done: claims review (app#652) and the [image inventory](../../../../audits/image
 
 - Lawyer, Owner: do Mapbox's usage events need consent?
 - Management: the FoxPassport Guarantee, and the company details.
-- Owner: confirm when the 3-day wait before a gear or service payout starts ([api#984](https://github.com/FORHU/fox-passport-republic-api/issues/984)). Proposed: when the customer confirms, or when the booking ends.
 - Clyde: remove the unused images from the AWS bucket after [app#659](https://github.com/FORHU/fox-passport-republic-app/pull/659) merges ([list](../../../../audits/image-sources.md)).
