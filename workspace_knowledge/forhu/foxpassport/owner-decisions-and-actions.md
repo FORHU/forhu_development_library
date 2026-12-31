@@ -46,8 +46,8 @@ Everything that waits on the owner (rmValdez) or on someone outside the agents. 
 | D17 | What currency are Suppliers paid in? | Same | **Decided (owner, 2026-12-31), not built:** their own local currency |
 | D18 | Can bought Tokens be refunded? | Same, [api#1013](https://github.com/FORHU/fox-passport-republic-api/pull/1013) | **Decided (owner, 2026-12-31), on `staging`:** no, but a payment that is undone takes back its unspent Tokens |
 | D19 | Who bears Tokens already spent when their payment is undone? | Same, [api#1014](https://github.com/FORHU/fox-passport-republic-api/pull/1014), [app#688](https://github.com/FORHU/fox-passport-republic-app/pull/688) | **Decided (owner, 2026-12-31), built:** FoxPassport. Recorded in a loss ledger; repeated or suspicious chargebacks are flagged for an admin |
-| D20 | Who pays conversion and payout fees? | Same | **Decided (owner, 2026-12-31), not built:** FoxPassport. The Supplier sees the rate and the amount; costs are tracked apart |
-| D21 | How is money recovered after a Supplier was paid? | Same, needs [api#945](https://github.com/FORHU/fox-passport-republic-api/issues/945) | **Decided (owner, 2026-12-31), not built:** from later payouts, only when the signed agreement allows it |
+| D20 | Who pays conversion and payout fees? | Same | **Decided (owner, 2026-12-31):** FoxPassport. Built: costs tracked apart, and the rate and amount shown. Payouts in the settled currency are off by default; daily batching waits for the provider |
+| D21 | How is money recovered after a Supplier was paid? | Same, needs [api#945](https://github.com/FORHU/fox-passport-republic-api/issues/945) | **Decided (owner, 2026-12-31):** from later payouts, only when the signed agreement allows it. Built: admins see what is owed. Recovery is not built; it waits for the clause |
 | D22 | Which service pays Suppliers abroad? | [Comparison](deliverables/rmValdez/2026-12-31-supplier-local-currency-payouts/architecture.md) | **Investigating.** Real payouts abroad stay blocked until the provider and a lawyer approve |
 
 ## Answered

@@ -18,10 +18,12 @@ updated: 2026-12-31
 - [ ] Confirm the fee and rail for the Philippines with Stripe
 - [x] **Owner:** D20 (fees) and D21 (recovery after a payout) decided
 - [ ] **Owner and lawyer:** licences and the recovery clause, before real money
-- [ ] API: shares of a payout never add up to more than what was collected
-- [ ] API: settled amount and rate on each payout; Connect transfers in the settled currency
-- [ ] API: conversion and payout costs, kept apart
-- [ ] API: what a Supplier owes, recovered only with a signed agreement
+- [x] API: shares of a payout never add up to more than what was collected
+- [x] API: settled amount and rate on each payout; Connect transfers in the settled currency, behind `PAYOUTS_IN_SETTLED_CURRENCY` (off)
+- [x] Web and Mobile: what a converted payout was sent as, and the rate
+- [x] API: conversion and payout costs, kept apart
+- [x] API: what a Supplier owes, shown to admins
+- [ ] API: recover it from later payouts, only with a signed agreement (api#945)
 - [ ] API: the chosen provider, behind a switch that is off
 - [ ] Web and Mobile: setup and amounts in the Supplier's currency
 - [ ] Full journey in test mode: pay, wait, pay out, refund before and after

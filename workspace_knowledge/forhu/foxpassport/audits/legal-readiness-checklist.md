@@ -42,6 +42,7 @@ Unresolved. Do not launch to the public until each one is closed with evidence. 
 | L3 | "FoxPassport Guarantee" ([item 5](#5-refund-policy)) | Owner (release, earlier bookings), Lawyer | Removal approved and on `staging` 2026-12-29. Still live until the release. Open: [earlier bookings](guarantee-affected-bookings.md) |
 | L4 | Final legal approval of the policies and Foxer agreements (items 1 to 3, 5, [23](#23-foxer-agreements)) | Lawyer | Open; all texts are drafts |
 | L5 | Privacy and operations duties: Data Protection Officer, breach plan, how long data is kept, company details (items 1, 7, [17](#17-business-details), [24](#24-data-breach-plan), 25) | Management, Lawyer | Open; nobody named |
+| L6 | Suppliers outside Stripe Connect's countries, the Philippines among them, can't be paid. The payout provider and the licence it needs are not settled ([comparison](../deliverables/rmValdez/2026-12-31-supplier-local-currency-payouts/architecture.md)) | Owner, Lawyer, provider in writing | Open, added 2026-12-31; real payouts abroad stay blocked |
 
 ## Progress of fixes
 
@@ -322,6 +323,7 @@ Add a row each time a box is ticked or unticked.
 
 | Date | Item | Change | Evidence | By |
 |---|---|---|---|---|
+| 2026-12-31 | L6 | Blocker added; no box ticked | Stripe test mode: a peso transfer is refused from our US account. [api#1014](https://github.com/FORHU/fox-passport-republic-api/pull/1014) and [api#1016](https://github.com/FORHU/fox-passport-republic-api/pull/1016) record losses and costs | rmValdez |
 | 2026-12-29 | 3, 4, 10, 13, 15, 16 | Six PRs merged to `staging` on the owner's order; the made-up rating box ticked | [app#667](https://github.com/FORHU/fox-passport-republic-app/pull/667), [app#669](https://github.com/FORHU/fox-passport-republic-app/pull/669), [app#672](https://github.com/FORHU/fox-passport-republic-app/pull/672), [app#674](https://github.com/FORHU/fox-passport-republic-app/pull/674), [app#676](https://github.com/FORHU/fox-passport-republic-app/pull/676): Web `9f4b3053`, 2,477 tests pass. [api#998](https://github.com/FORHU/fox-passport-republic-api/pull/998): API `7b675121`, 5,860 pass, 1 skipped | rmValdez |
 | 2026-12-29 | 16 | Owner set one payout rule for every booking type; implemented, not merged, no box ticked | [api#998](https://github.com/FORHU/fox-passport-republic-api/pull/998): 5,860 tests pass, 1 skipped; no real Stripe transfer tried. [app#676](https://github.com/FORHU/fox-passport-republic-app/pull/676): 2,467 tests pass; not tried in a browser yet | rmValdez |
 | 2026-12-29 | 1, 2, 5, 6, 9, 14, 15, 16 | **13 boxes ticked; items 9 and 14 done on `staging`.** The eleven Web PRs were reviewed, corrected and merged, plus the Guarantee removal | `staging` `17e717fd`: 2,458 tests, types and architecture pass. Stripe test payments on event, venue, gear and service, one with a declined card first. [app#643](https://github.com/FORHU/fox-passport-republic-app/pull/643) to [app#665](https://github.com/FORHU/fox-passport-republic-app/pull/665) | rmValdez |
