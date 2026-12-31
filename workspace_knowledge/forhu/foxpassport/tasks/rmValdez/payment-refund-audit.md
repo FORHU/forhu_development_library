@@ -14,11 +14,11 @@ dependencies: []
 
 ## Status and resume point
 
-- **State:** in progress. Defects 1 to 7 are merged to `staging`; 8 to 11 wait for review.
+- **State:** in progress. Everything found so far is fixed and on `staging`; payments on a real phone are still to be tried.
 - **Assigned agent:** Claude (work split of 2026-12-31 on the [agent board](../../agent-board.md))
 - **On `staging` (owner's instruction, 2026-12-31):** api#1010, api#1011, api#1012 (`908c1da0`) and app#686 (`0610349c`). The three API fixes were tested together first: 6,006 passed, 1 skipped. One test timed out under load in the first run and passed when its part was run again. Nobody but Claude has reviewed them.
-- **Open:** [api#1013](https://github.com/FORHU/fox-passport-republic-api/pull/1013), [app#687](https://github.com/FORHU/fox-passport-republic-app/pull/687), [mobile#846](https://github.com/FORHU/fox-passport-republic-mobile/pull/846).
-- **Next:** (1) a person reviews the open PRs; (2) test payments on a real phone; (3) Supplier payouts, in [their own task](supplier-local-currency-payouts.md).
+- **Also on `staging`:** [api#1013](https://github.com/FORHU/fox-passport-republic-api/pull/1013) to [api#1018](https://github.com/FORHU/fox-passport-republic-api/pull/1018), [app#687](https://github.com/FORHU/fox-passport-republic-app/pull/687) to [app#690](https://github.com/FORHU/fox-passport-republic-app/pull/690), [mobile#846](https://github.com/FORHU/fox-passport-republic-mobile/pull/846), [mobile#847](https://github.com/FORHU/fox-passport-republic-mobile/pull/847). Last full API run: 6,061 passed, 1 skipped. Nobody but Claude has reviewed them.
+- **Next:** (1) a person reviews the merged PRs; (2) test payments on a real phone; (3) Supplier payouts, in [their own task](supplier-local-currency-payouts.md).
 - **Decisions:** [payment, payout and Token decisions](../../requirements/payment-decisions-2026-12.md).
 - Nothing went to `main`, was deployed, or used real money.
 
@@ -71,6 +71,9 @@ Web `staging` with the api#1013 branch, Stripe test mode, made-up people.
 | Cancel it | Full refund at Stripe, booking cancelled, customer notified |
 | Pay one booking from two tabs | Second tab refused, one charge |
 | Buy 250 Tokens on Stripe's page, then refund at Stripe | 250 credited, then taken back, shown in the Wallet history |
+| Service, venue and event package, good card | Confirmed, PHP 2,100, 6,300 and 12,960 paid |
+| Service paid with Stripe's disputed test card | On the admin chargeback page, with its evidence date |
+| Stripe can't be reached | The page says the form isn't loading (app#690) |
 
 ## Supplier payouts abroad
 
@@ -80,5 +83,4 @@ The live Stripe account is in the US (owner, 2026-12-31), so peso payouts fail t
 
 - Whether slow payment methods are on in the live Stripe settings (defect 1 needs one).
 - **Mobile on a phone.** There is no Android emulator on this PC. Its automated tests ran: 3,149 passed and 5 failed outside the change. Four pass when run alone; the fifth also fails on `staging` on this PC, but not on GitHub.
-- Event, venue and service checkout in a browser. Only gear and Tokens were clicked through.
 - Two payouts or refunds racing against real Stripe; those are covered with simulated Stripe only.
