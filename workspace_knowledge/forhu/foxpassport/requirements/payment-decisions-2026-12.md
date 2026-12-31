@@ -43,5 +43,5 @@ Decided by the owner (rmValdez) on 2026-12-31. The next free numbers in the [dec
 
 1. Send the [provider questions](../deliverables/rmValdez/2026-12-31-supplier-local-currency-payouts/provider-questions.md) to Stripe and the other companies.
 2. Send the [lawyer questions](../deliverables/rmValdez/2026-12-31-supplier-local-currency-payouts/lawyer-questions.md).
-3. Decide D23.
+3. Decide D23 with the team: [one-page summary](../deliverables/rmValdez/2026-12-31-payment-decisions-for-the-team/service-fee-decision.md).
 4. Optional: switch on **Global Payouts** in the Stripe test sandbox (Stripe Dashboard, Global Payouts, "Get started"). It only allows a trial with test money and commits to nothing.

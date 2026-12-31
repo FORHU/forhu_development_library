@@ -8,7 +8,9 @@ updated: 2026-12-31
 
 # Questions for payout providers
 
-For: Stripe, PayPal Hyperwallet, Tipalti, Airwallex, Wise and Payoneer. Ask for the answers in writing.
+For: Stripe, PayPal Hyperwallet, Tipalti, Airwallex, Wise and Payoneer. Ask for the answers in writing. Leave out the last section, except for Stripe.
+
+**Fill in before sending:** the company's legal name, a contact person, the expected number of payouts a month and their average amount.
 
 **Our case:** a marketplace registered in the US. Customers pay us by card through Stripe, mostly in Philippine pesos, which settle in US dollars. After a booking is over we pay independent Suppliers their share. Most are in the Philippines and want pesos in their bank account. We hold no money transmitter licence.
 
