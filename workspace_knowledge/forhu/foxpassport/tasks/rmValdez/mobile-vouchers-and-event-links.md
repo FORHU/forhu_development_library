@@ -5,7 +5,7 @@ created_by: rmValdez
 updated_by: [rmValdez]
 updated: 2027-01-01
 owner: rmValdez
-assigned_agent: claude
+assigned_agent: codex
 priority: 1
 dependencies: []
 ---
@@ -15,7 +15,7 @@ dependencies: []
 ## Status and resume point
 
 - **State:** in progress, paused by the owner on 2027-01-01 about 01:50. The voucher step is on `staging`. No code is written yet for the next steps.
-- **Assigned agent:** Claude
+- **Assigned agent:** Codex (owner, 2027-01-01: Codex does all remaining work; Claude handed over)
 - **Done so far:**
   - The API's `staging` checks passed after api#1025 (rmValdez, 2027-01-01).
   - Vouchers for venues, gear and services on Mobile, [mobile#850](https://github.com/FORHU/fox-passport-republic-mobile/pull/850), merged through [mobile#851](https://github.com/FORHU/fox-passport-republic-mobile/pull/851) (rmValdez, 2027-01-01). Not tried on an emulator or a phone.
@@ -25,7 +25,7 @@ dependencies: []
   1. **Event links.** Make a `fix/event-links` branch from `staging` in the API and one in Web; neither exists yet. The list is in "Dead links" below.
   2. **Every other event link,** on Web, Mobile and in emails: does it hold a package's id or a booked event's id?
   3. **Unreachable panels.** Write down what `EventPaymentPanel` and `EventLineItemsPanel` are for before removing or restoring them.
-  4. **Android emulator.** Make a separate virtual device, so Codex's isn't disturbed, and don't run two at once: this PC may not have the memory. Then scenario 15 in the [pricing checks](../../deliverables/rmValdez/2026-12-31-all-inclusive-pricing/deliverables.md), plus a voucher booking.
+  4. **Android emulator.** Use the virtual device `FoxPassport_QA_4096`. Don't run two at once: this PC may not have the memory. Then scenario 15 in the [pricing checks](../../deliverables/rmValdez/2026-12-31-all-inclusive-pricing/deliverables.md), plus a voucher booking.
   5. **Changes after payment, in a browser with Stripe test cards:** an added Provider, a price increase, a partial refund, and what each Supplier is due.
   6. **Vouchers:** test that one held by an unpaid booking is free again after that booking expires. Reserving, using, cancelling and simultaneous use already have tests.
 - **Released to `main` by the owner, 2027-01-01:** [api#1028](https://github.com/FORHU/fox-passport-republic-api/pull/1028), [app#641](https://github.com/FORHU/fox-passport-republic-app/pull/641) and [mobile#828](https://github.com/FORHU/fox-passport-republic-mobile/pull/828). API and Web are live on the dev server; the database updates were applied, without a backup (owner's choice). Pages were opened signed out only: signing in, booking and paying on dev are not tested. Nobody has confirmed that the dev API uses a Stripe test key.
