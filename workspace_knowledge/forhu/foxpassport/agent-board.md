@@ -19,6 +19,24 @@ through the template. Until then the interim protocol below applies.
 
 **The table below is current (2026-12-28); this older status is kept as history.** Status (owner, 2026-12-21): Claude owns implementation and fixes. Codex does independent live QA and retests fixes; it doesn't write product code. Ian (eyyannnn) reviews code. This replaces Codex's suspension of 2026-12-20. Codex stopped cleanly and left no unfinished code. Rows below that name Codex as owner of open work now mean Claude.
 
+## Start here (any AI, any PC)
+
+Paused by the owner on 2027-01-01. No earlier chat is needed: these files are the memory.
+
+1. Read `AGENTS.md`, then this section and the work split below.
+2. Get the latest: `git pull` on `docs/rmValdez-foxpassport-workspace`, and `git fetch` in the code repositories.
+3. Take one task and read its **Status and resume point**:
+
+| Task | Who | Next step |
+|---|---|---|
+| [Independent payment verification](tasks/rmValdez/independent-payment-verification.md) | Codex, or another AI except Claude | Mobile venue payment again |
+| [Mobile vouchers, event links, Android and changes after payment](tasks/rmValdez/mobile-vouchers-and-event-links.md) | Claude, or another AI if the owner says so | Dead event links |
+
+4. Check the locks with `node tools/task-lock.mjs list`. Taking over a task that another AI has locked needs the owner's approval and `handoff`.
+5. Save before stopping: update the task's resume point, then commit and push through the guarded library command.
+
+Waiting for the owner: the API release (steps are in the second task), a Stripe test account without old activity, and the items in the [decision register](owner-decisions-and-actions.md).
+
 ## Work split, 2026-12-31 (owner)
 
 The owner asked for continuous work until the queue is done. This section replaces the older rows where they differ.
