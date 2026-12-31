@@ -1,7 +1,7 @@
 ---
 title: FoxPassport agent coordination board
 status: active
-updated: 2026-12-29
+updated: 2026-12-31
 created_by: rmValdez
 updated_by: [rmValdez]
 ---
@@ -27,7 +27,7 @@ No merge or release to `main`, no deployment, no real money or production data.
 | Agent | Owns | Don't touch |
 |---|---|---|
 | **Claude** | Full audit and tests of payments, refunds, payouts, chargebacks and paid booking changes: API first, then Web and Mobile. Stripe test mode, made-up data. API worktree `_wt-cl-api-payment-audit` | Codex's rows |
-| **Codex** | 1. [mobile#843](https://github.com/FORHU/fox-passport-republic-mobile/pull/843), the sign-up error. 2. The local notes in `audits/role-access-review-2026-12-29.md` (not in Git; read the rules in that file before any push). 3. The role journeys for [api#947](https://github.com/FORHU/fox-passport-republic-api/issues/947). 4. Review, without merging, the open teammate PRs on API, Web and Mobile. 5. Release Codex's own locks for finished work | Payment, refund, payout and chargeback code; `audit/payment-refund`; the api#984 lock |
+| **Codex** | **First: [independent payment verification](tasks/rmValdez/independent-payment-verification.md)** (owner, 2026-12-31), test and report only. Then: 1. [mobile#843](https://github.com/FORHU/fox-passport-republic-mobile/pull/843), the sign-up error. 2. The local notes in `audits/role-access-review-2026-12-29.md` (not in Git; read the rules in that file before any push). 3. The role journeys for [api#947](https://github.com/FORHU/fox-passport-republic-api/issues/947). 4. Review, without merging, the open teammate PRs on API, Web and Mobile. 5. Release Codex's own locks for finished work | Changing payment, refund, payout and chargeback code (testing it is fine); `audit/payment-refund`; the api#984 lock |
 
 A payment defect Codex finds goes to Claude as a note here, and an access defect Claude finds goes to the local notes.
 

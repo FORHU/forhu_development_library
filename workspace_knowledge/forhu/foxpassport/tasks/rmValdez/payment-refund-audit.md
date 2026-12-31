@@ -17,7 +17,9 @@ dependencies: []
 - **State:** in progress. Everything found so far is fixed and on `staging`; payments on a real phone are still to be tried.
 - **Assigned agent:** Claude (work split of 2026-12-31 on the [agent board](../../agent-board.md))
 - **On `staging` (owner's instruction, 2026-12-31):** api#1010, api#1011, api#1012 (`908c1da0`) and app#686 (`0610349c`). The three API fixes were tested together first: 6,006 passed, 1 skipped. One test timed out under load in the first run and passed when its part was run again. Nobody but Claude has reviewed them.
-- **Also on `staging`:** [api#1013](https://github.com/FORHU/fox-passport-republic-api/pull/1013) to [api#1018](https://github.com/FORHU/fox-passport-republic-api/pull/1018), [app#687](https://github.com/FORHU/fox-passport-republic-app/pull/687) to [app#690](https://github.com/FORHU/fox-passport-republic-app/pull/690), [mobile#846](https://github.com/FORHU/fox-passport-republic-mobile/pull/846), [mobile#847](https://github.com/FORHU/fox-passport-republic-mobile/pull/847). Last full API run: 6,061 passed, 1 skipped. Nobody but Claude has reviewed them.
+- **Also on `staging`:** [api#1013](https://github.com/FORHU/fox-passport-republic-api/pull/1013) to [api#1018](https://github.com/FORHU/fox-passport-republic-api/pull/1018), [app#687](https://github.com/FORHU/fox-passport-republic-app/pull/687) to [app#693](https://github.com/FORHU/fox-passport-republic-app/pull/693), [mobile#846](https://github.com/FORHU/fox-passport-republic-mobile/pull/846), [mobile#847](https://github.com/FORHU/fox-passport-republic-mobile/pull/847). Last full API run: 6,061 passed, 1 skipped. Nobody but Claude has reviewed them.
+- **Not fully verified, not ready for production.** Codex does the [independent check](independent-payment-verification.md).
+- **Fees:** [audit and recommendation](../../audits/processing-fee-audit-2026-12-31.md), waiting for the owner (D23).
 - **Next:** (1) a person reviews the merged PRs; (2) test payments on a real phone; (3) Supplier payouts, in [their own task](supplier-local-currency-payouts.md).
 - **Decisions:** [payment, payout and Token decisions](../../requirements/payment-decisions-2026-12.md).
 - Nothing went to `main`, was deployed, or used real money.
@@ -37,13 +39,14 @@ dependencies: []
 | 9 | A cancelled and refunded gear or service booking still said "Payment received" and "Awaiting payment confirmation" on Web; an unpaid one also ticked it | Customer | [app#687](https://github.com/FORHU/fox-passport-republic-app/pull/687) |
 | 10 | Web checkout named the Supplier by internal ID | Customer | app#687 |
 | 11 | The Mobile Wallet would call taken-back Tokens "Topped up Tokens" | Customer | [mobile#846](https://github.com/FORHU/fox-passport-republic-mobile/pull/846) |
+| 12 | Gear and service bookings were missing from My Bookings on Web, so after paying only a notification led back to them | Customer | [app#692](https://github.com/FORHU/fox-passport-republic-app/pull/692) |
+| 13 | The order number shown after paying for a venue, gear or service on Web was random and matched no record | Customer | [app#693](https://github.com/FORHU/fox-passport-republic-app/pull/693) |
 
 Defects 1 to 6 have tests that failed on the old code. Only api#1013 has a database migration, and it only adds columns.
 
 ## Found, not fixed
 
-- Gear and service bookings don't appear in My Bookings on Web, so after paying only a notification leads back to them. Mobile lists them.
-- The order number on the Web success page is random and matches no record.
+Nothing open.
 
 ## Checked, no defect found
 
@@ -73,6 +76,8 @@ Web `staging` with the api#1013 branch, Stripe test mode, made-up people.
 | Buy 250 Tokens on Stripe's page, then refund at Stripe | 250 credited, then taken back, shown in the Wallet history |
 | Service, venue and event package, good card | Confirmed, PHP 2,100, 6,300 and 12,960 paid |
 | Service paid with Stripe's disputed test card | On the admin chargeback page, with its evidence date |
+| Booking reference after paying (app#693) | The same on the success page, the booking page and in the database. Gear and service with new payments, venue with an earlier paid booking. **Event not checked:** this PC kept losing Stripe |
+| New gear and service bookings in My Bookings (app#692) | Listed, and they open the right booking |
 | Stripe can't be reached | The page says the form isn't loading (app#690) |
 
 ## Supplier payouts abroad
