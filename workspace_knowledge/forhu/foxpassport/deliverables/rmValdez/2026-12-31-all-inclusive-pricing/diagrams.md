@@ -18,3 +18,16 @@ flowchart TD
   E -->|No, or no answer| G[Total goes back down]
   G --> F
 ```
+
+# Which fees a booking pays
+
+```mermaid
+flowchart TD
+  A[Someone books, adds an item or changes a booking] --> B{New booking?}
+  B -->|Yes| C{Is the one service fee active?}
+  B -->|No| D[Use the policy stored on the booking]
+  C -->|No, as today| E[Separate fees: 5%, events + 3%]
+  C -->|Yes| F[One service fee, no processing fee]
+  D --> E
+  D --> F
+```

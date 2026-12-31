@@ -57,7 +57,44 @@ The API works out every price. For each item in an event:
 
 Already right: the package price before booking, direct bookings, change requests, replaced Suppliers, and refunds.
 
+## One service fee instead of separate fees
+
+Asked for by the owner on 2026-12-31. **Built and switched off.** Bookings still pay 5%, and events 3% processing on top.
+
+| | Separate fees (now) | One service fee (when approved) |
+|---|---|---|
+| Events, packages and added items | 5% + 3% processing | One rate |
+| Venues, gear and services booked directly | 5% | The same rate |
+| Processing fee | Its own setting | Always 0, whatever that setting says |
+| A different rate for one kind of booking | Its own setting | Only when an admin turns it on |
+| Sponsorships and Tokens | Their own rules | Their own rules |
+
+- **Never both.** A price uses one policy. Under the one fee, the API doesn't read the separate fee rules at all, and they can't be edited.
+- **Versions.** An admin saves a draft, sees it next to today's fees, and activates it with a note of where it was approved. A version that has been active can't be changed. Going back to separate fees makes a new version.
+- **Locked.** Activating needs `UNIFIED_FEE_ACTIVATION_ALLOWED=1` on the server. It stays off until D23 is decided.
+- **Bookings keep their policy.** Each one stores the policy it was made under. Items added later, replacements and paid changes use that one.
+- **Reward.** Suppliers with the "lower fees" reward still pay no fee on direct bookings, under either policy.
+
+Where: Admin, Platform Fees. In the API: `/v1/admin/platform-fee-configs/policy`. [api#1022](https://github.com/FORHU/fox-passport-republic-api/pull/1022), [app#696](https://github.com/FORHU/fox-passport-republic-app/pull/696).
+
+## Fixed with it
+
+| Finding | Fix |
+|---|---|
+| Gear or a service added to a venue booked on its own (possible on Mobile) had no FoxPassport fee | [api#1022](https://github.com/FORHU/fox-passport-republic-api/pull/1022) |
+| The estimate for a custom event (Web) left the fees out of the extras | [api#1022](https://github.com/FORHU/fox-passport-republic-api/pull/1022), [app#696](https://github.com/FORHU/fox-passport-republic-app/pull/696) |
+| A package with only a venue (Web) didn't offer adding items | [app#696](https://github.com/FORHU/fox-passport-republic-app/pull/696) |
+| A quotation line for several items was multiplied by the quantity twice on screen. The total and the charge were right | [app#696](https://github.com/FORHU/fox-passport-republic-app/pull/696), [mobile#849](https://github.com/FORHU/fox-passport-republic-mobile/pull/849) |
+
 ## Known gaps
 
-- **Asking an Event Foxer for a custom event (Web):** the estimate adds the Suppliers' prices of the extras, without fees. It is marked as an estimate, and the Event Foxer sets the final price.
-- **Package with only a venue (Web):** its booking page doesn't offer adding items, because it can't be told apart from a venue booked directly.
+- **The custom event estimate** counts a daily or hourly extra once, because no dates are chosen yet. The page says so.
+
+## Vouchers
+
+- Venues, gear and services booked directly take vouchers. Event packages don't.
+- The fee is worked out after the discount, to the centavo.
+- FoxPassport pays for its own vouchers: the Supplier still gets the full price, also when items are added to a venue booking ([api#1025](https://github.com/FORHU/fox-passport-republic-api/pull/1025)). A Supplier's own voucher comes out of their share.
+- The event payment panel on Web no longer asks for a code it can't use ([app#697](https://github.com/FORHU/fox-passport-republic-app/pull/697)). Customers couldn't reach that panel.
+- **Gap:** Mobile has no way to enter a voucher yet. Its voucher button says "coming soon".
+- A voucher with a limit counts unpaid bookings too. It is free again when the booking is cancelled or nobody pays within 30 minutes ([api#1025](https://github.com/FORHU/fox-passport-republic-api/pull/1025)).
