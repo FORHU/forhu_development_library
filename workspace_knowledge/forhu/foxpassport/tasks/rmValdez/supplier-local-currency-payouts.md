@@ -1,6 +1,6 @@
 ---
 title: Supplier payouts in local currency
-status: blocked
+status: in progress
 updated: 2026-12-31
 created_by: rmValdez
 updated_by: []
@@ -14,7 +14,7 @@ dependencies: []
 
 ## Status and resume point
 
-- **State:** blocked. The research and design are done; nothing is built.
-- **Blocked by:** Global Payouts is off on the Stripe account. The owner switches it on in the test sandbox. Then D20 to D22 in the [payment decisions](../../requirements/payment-decisions-2026-12.md).
-- **Next:** create a made-up Philippine Supplier in test mode and send one PHP payout.
+- **State:** in progress. D20 to D22 are answered. Work that suits every provider goes on; real payouts abroad stay blocked.
+- **Blocked part:** choosing the provider. It needs written answers to the [questions](../../deliverables/rmValdez/2026-12-31-supplier-local-currency-payouts/provider-questions.md) and a lawyer. Recovery from later payouts needs an approved agreement clause (api#945).
+- **Next:** record what each payment settled at, the rate and the costs. Then the balance a Supplier owes.
 - **Design:** [architecture](../../deliverables/rmValdez/2026-12-31-supplier-local-currency-payouts/architecture.md), [steps](../../deliverables/rmValdez/2026-12-31-supplier-local-currency-payouts/deliverables.md).
