@@ -76,7 +76,7 @@ Web `staging` with the api#1013 branch, Stripe test mode, made-up people.
 | Buy 250 Tokens on Stripe's page, then refund at Stripe | 250 credited, then taken back, shown in the Wallet history |
 | Service, venue and event package, good card | Confirmed, PHP 2,100, 6,300 and 12,960 paid |
 | Service paid with Stripe's disputed test card | On the admin chargeback page, with its evidence date |
-| Booking reference after paying (app#693) | The same on the success page, the booking page and in the database. Gear and service with new payments, venue with an earlier paid booking. **Event not checked:** this PC kept losing Stripe |
+| Booking reference after paying (app#693) | The same on the success page, the booking page and in the database. Gear, service and event with new payments, venue with an earlier paid booking |
 | New gear and service bookings in My Bookings (app#692) | Listed, and they open the right booking |
 | Stripe can't be reached | The page says the form isn't loading (app#690) |
 
