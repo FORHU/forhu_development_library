@@ -19,6 +19,18 @@ through the template. Until then the interim protocol below applies.
 
 **The table below is current (2026-12-28); this older status is kept as history.** Status (owner, 2026-12-21): Claude owns implementation and fixes. Codex does independent live QA and retests fixes; it doesn't write product code. Ian (eyyannnn) reviews code. This replaces Codex's suspension of 2026-12-20. Codex stopped cleanly and left no unfinished code. Rows below that name Codex as owner of open work now mean Claude.
 
+## Work split, 2026-12-31 (owner)
+
+The owner asked for continuous work until the queue is done. This section replaces the older rows where they differ.
+No merge or release to `main`, no deployment, no real money or production data.
+
+| Agent | Owns | Don't touch |
+|---|---|---|
+| **Claude** | Full audit and tests of payments, refunds, payouts, chargebacks and paid booking changes: API first, then Web and Mobile. Stripe test mode, made-up data. API worktree `_wt-cl-api-payment-audit` | Codex's rows |
+| **Codex** | 1. [mobile#843](https://github.com/FORHU/fox-passport-republic-mobile/pull/843), the sign-up error. 2. The local notes in `audits/role-access-review-2026-12-29.md` (not in Git; read the rules in that file before any push). 3. The role journeys for [api#947](https://github.com/FORHU/fox-passport-republic-api/issues/947). 4. Review, without merging, the open teammate PRs on API, Web and Mobile. 5. Release Codex's own locks for finished work | Payment, refund, payout and chargeback code; `audit/payment-refund`; the api#984 lock |
+
+A payment defect Codex finds goes to Claude as a note here, and an access defect Claude finds goes to the local notes.
+
 | Part | Status |
 |---|---|
 | Claude | **Paused** (owner, 2026-12-28): handed its open tasks and locks to Codex. Its worktrees are clean and pushed |
