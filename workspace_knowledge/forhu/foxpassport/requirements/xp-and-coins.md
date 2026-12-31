@@ -268,7 +268,7 @@ The Rewards screen shows the minimum on every voucher, so nobody saves Tokens th
 Besides earning them, a citizen can **buy** Tokens with money. This replaces "Tokens are only earned" wherever this file says it.
 
 - Top-ups: ₱50 = 250 Tokens, ₱100 = 500, ₱200 = 1,000 (the same 5 Tokens = ₱1).
-- Bought Tokens are kept apart from earned ones. They buy voice message packages only (never discounts or vouchers) and are not refundable, except for a failed or double charge.
+- Bought Tokens are kept apart from earned ones. They buy voice message packages only (never discounts or vouchers) and are not refundable, except for a failed or double charge. If their payment is undone anyway (a refund the law requires, an unauthorized payment, a chargeback), the unspent ones are taken back; earned Tokens never are ([D18 and D19](payment-decisions-2026-12.md)).
 - Voice message packages, bought with money or Tokens: 25 for ₱50 (250 Tokens), 60 for ₱100 (500), 130 for ₱200 (1,000). Packages start at ₱50.
 - The full rule for paid voice messages is in the [paid voice messaging plan](../deliverables/eyyannnn/2026-12-10-paid-voice-messaging/architecture.md).
 
