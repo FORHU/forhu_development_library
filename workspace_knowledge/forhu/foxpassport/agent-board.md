@@ -35,7 +35,7 @@ Paused by the owner on 2027-01-01. No earlier chat is needed: these files are th
 4. Check the locks with `node tools/task-lock.mjs list`. Taking over a task that another AI has locked needs the owner's approval and `handoff`.
 5. Save before stopping: update the task's resume point, then commit and push through the guarded library command.
 
-Waiting for the owner: the API release (steps are in the second task), a Stripe test account without old activity, and the items in the [decision register](owner-decisions-and-actions.md).
+Waiting for the owner: the Android release approval and the dev server's Stripe key check (both in the second task), a Stripe test account without old activity, and the items in the [decision register](owner-decisions-and-actions.md).
 
 ## Work split, 2026-12-31 (owner)
 
@@ -56,7 +56,7 @@ No merge or release to `main`, no deployment, no real money or production data.
 - **Codex:** mobile#843 is done and merged. The teammate PRs are merged too, so review them on `staging`. The nineteen checks keep their pinned revisions. The later merges add chats, reports, sign-up and Mobile vouchers, and don't change how API payments work; use the newer Mobile revision for check 19 on Mobile.
 - **Codex's unpublished work is only on the first PC** (api#944, api#945 and api#947 worktrees, and its local notes in `.agents/resume/`). The owner's private handover file has copies from 00:58 on 2027-01-01; rebuild it before moving.
 - **After the power cut (2027-01-01, 01:33):** no recorded work was lost. Codex resumes from `.agents/resume/CODEX-RESUME-2027-01-01.md` on the first PC; its results are in the [verification record](tasks/rmValdez/independent-payment-verification.md). Its test setup needs starting again.
-- **API release:** api#981 is on `main` but not deployed. [api#1027](https://github.com/FORHU/fox-passport-republic-api/pull/1027) fixes the build. The next release waits for the owner; steps in Claude's task above.
+- **Released to `main` (owner, 2027-01-01):** [api#1028](https://github.com/FORHU/fox-passport-republic-api/pull/1028), [app#641](https://github.com/FORHU/fox-passport-republic-app/pull/641) and [mobile#828](https://github.com/FORHU/fox-passport-republic-mobile/pull/828). API and Web are deployed to dev. The Android release waits for approval.
 - **Task locks don't travel.** On the other PC, run `node tools/task-lock.mjs init` and claim again. Don't work on the same task on both PCs.
 
 A payment defect Codex finds goes to Claude as a note here, and an access defect Claude finds goes to the local notes.
