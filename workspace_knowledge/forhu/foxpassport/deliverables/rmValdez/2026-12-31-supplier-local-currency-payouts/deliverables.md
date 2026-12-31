@@ -17,6 +17,7 @@ updated: 2026-12-31
 - [ ] Test-mode trial: one made-up Philippine Supplier, one PHP payout, one returned payout
 - [ ] Confirm the fee and rail for the Philippines with Stripe
 - [x] **Owner:** D20 (fees) and D21 (recovery after a payout) decided
+- [ ] **Owner:** send the [questions](lawyer-questions.md) to a lawyer
 - [ ] **Owner and lawyer:** licences and the recovery clause, before real money
 - [x] API: shares of a payout never add up to more than what was collected
 - [x] API: settled amount and rate on each payout; Connect transfers in the settled currency, behind `PAYOUTS_IN_SETTLED_CURRENCY` (off)
