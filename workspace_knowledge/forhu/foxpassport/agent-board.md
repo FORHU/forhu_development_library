@@ -40,6 +40,8 @@ Paused by the owner on 2027-01-01; Codex continues when the owner starts it. No 
 4. Check the locks with `node tools/task-lock.mjs list`. Taking over a task that another AI has locked needs the owner's approval and `handoff`.
 5. Save before stopping: update the task's resume point, then commit and push through the guarded library command.
 
+**Which PC (owner, 2027-01-01):** continue on the first PC, computer name `DESKTOP-J0EE0HR` (check with `hostname`). Only that PC has Codex's test containers and test data, its notes and screenshots in `.agents/resume/`, its unpublished code (the api#944, api#945 and api#947 worktrees), the Android emulator and the task locks. On any other PC, stop and tell the owner before continuing: the handover file of 00:58 is out of date and must be rebuilt on `DESKTOP-J0EE0HR` first.
+
 Waiting for the owner: the Android release approval and the dev server's Stripe key check (both in task 3), a Stripe test account without old activity, and the items in the [decision register](owner-decisions-and-actions.md).
 
 ## Work split, 2026-12-31 (owner)
