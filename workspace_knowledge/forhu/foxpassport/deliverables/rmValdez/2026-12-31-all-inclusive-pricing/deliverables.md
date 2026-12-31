@@ -1,9 +1,9 @@
 ---
 title: All-inclusive pricing: steps
 status: active
-updated: 2026-12-31
+updated: 2027-01-01
 created_by: rmValdez
-updated_by: []
+updated_by: [rmValdez]
 ---
 
 # Steps
@@ -17,7 +17,8 @@ updated_by: []
 | Whole prices in the custom event estimate, and items on venue-only packages (Web) | On `staging`, [app#696](https://github.com/FORHU/fox-passport-republic-app/pull/696) |
 | One service fee with versions, switched off | On `staging`, [api#1022](https://github.com/FORHU/fox-passport-republic-api/pull/1022), [app#696](https://github.com/FORHU/fox-passport-republic-app/pull/696), [mobile#849](https://github.com/FORHU/fox-passport-republic-mobile/pull/849) |
 | Test that follows the money of a mixed package under both policies | On `staging`, [api#1023](https://github.com/FORHU/fox-passport-republic-api/pull/1023) |
-| Try it on an Android emulator or phone | Blocked: the emulator is not installed on this PC |
+| Vouchers for venues, gear and services on Mobile | On `staging`, [mobile#850](https://github.com/FORHU/fox-passport-republic-mobile/pull/850) |
+| Try it on an Android emulator or phone | Not done. The first PC has an emulator, which Codex uses; see [the task](../../../tasks/rmValdez/mobile-vouchers-and-event-links.md) |
 | The rate itself (D23) | Waiting for the owner, the team and a lawyer. Nothing changed: 5% and 3% |
 | Independent check | Codex |
 
@@ -56,7 +57,7 @@ updated_by: []
 
 **Added for the areas the owner named (2026-12-31).**
 
-15. **Android emulator.** Book an event with an added item, a venue, gear and a service in the app with test cards. The price before booking, at checkout and on the paid booking must match. This PC has no emulator or Android image, and their licences need the owner's OK first. A run of the automated tests doesn't count as this check.
+15. **Android emulator.** Book an event with an added item, a venue, gear and a service in the app with test cards. The price before booking, at checkout and on the paid booking must match. The first PC has an emulator (`Pixel_7_API_36`); an earlier note said it didn't. A run of the automated tests doesn't count as this check.
 16. **Changes after payment.** On a paid booking, make one change that costs more and one that costs less, under each policy. The customer pays or gets back only the difference, once, also when asked twice.
 17. **What Suppliers are due.** For a package with two Suppliers and a commission, compare each stored amount with its payout. Suppliers + Event Foxer + our fee = what the customer paid. A refused or unpaid item earns nothing.
 18. **Same payment reported twice.** Open the success page while Stripe's message arrives, then send the message again. One payment, one settlement. After a partial refund, open the page again: it stays partly refunded.

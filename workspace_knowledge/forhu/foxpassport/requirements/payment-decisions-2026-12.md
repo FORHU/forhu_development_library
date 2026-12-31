@@ -2,8 +2,8 @@
 title: Payment, payout and Token decisions
 status: active
 created_by: rmValdez
-updated_by: []
-updated: 2026-12-31
+updated_by: [rmValdez]
+updated: 2027-01-01
 ---
 
 # Payment, payout and Token decisions
@@ -38,6 +38,8 @@ Decided by the owner (rmValdez) on 2026-12-31. The next free numbers in the [dec
 ## Waiting for the owner
 
 **D23, service fee.** Decided 2026-12-31: one FoxPassport service fee for all ordinary bookings, never together with the processing fee, with other rates only when turned on. Bookings already made keep their fees. **The percentage is not decided,** and the fee can't be activated until it is; today's 5% and 3% stay. The [fee audit](../audits/processing-fee-audit-2026-12-31.md) first proposed 11% and 11.5%. The [team summary](../deliverables/rmValdez/2026-12-31-payment-decisions-for-the-team/service-fee-decision.md) now compares 11.5%, 12%, 13% and 15% for one rate: 13% if payouts cost about 1%, after a lawyer has checked how it may be shown.
+
+**Owner, 2027-01-01:** use 13% only as a working figure for calculations; it is not an approved rate, and the fee stays off. For payouts, prefer companies with a low percentage cost, local-currency payouts and small fixed fees. Reward, sponsorship, Token and fee policies don't change until they are approved.
 
 ## Prices and rates (owner, 2026-12-31)
 

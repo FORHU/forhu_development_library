@@ -1,7 +1,7 @@
 ---
 title: FoxPassport agent coordination board
 status: active
-updated: 2026-12-31
+updated: 2027-01-01
 created_by: rmValdez
 updated_by: [rmValdez]
 ---
@@ -30,6 +30,14 @@ No merge or release to `main`, no deployment, no real money or production data.
 | **Codex** | **First: [independent payment verification](tasks/rmValdez/independent-payment-verification.md)** (owner, 2026-12-31), test and report only. Then: 1. [mobile#843](https://github.com/FORHU/fox-passport-republic-mobile/pull/843), the sign-up error. 2. The local notes in `audits/role-access-review-2026-12-29.md` (not in Git; read the rules in that file before any push). 3. The role journeys for [api#947](https://github.com/FORHU/fox-passport-republic-api/issues/947). 4. Review, without merging, the open teammate PRs on API, Web and Mobile. 5. Release Codex's own locks for finished work | Changing payment, refund, payout and chargeback code (testing it is fine); `audit/payment-refund`; the api#984 lock |
 
 **Added 2026-12-31 for Codex:** nineteen checks of prices, vouchers and payments, in [all-inclusive pricing](deliverables/rmValdez/2026-12-31-all-inclusive-pricing/deliverables.md), "For the independent check". Fetch `staging` first: API `9783f9d8`, Web `8f1f1185`, Mobile `adfe064a`. These replace the older revisions in the independent payment verification task.
+
+**Checkpoint 2027-01-01, moving to another PC.**
+
+- **Claude continues** at [Mobile vouchers, event links, Android and changes after payment](tasks/rmValdez/mobile-vouchers-and-event-links.md).
+- **`staging`:** API `d39ca631`, Web `d5317b11`, Mobile `d8de984d`. All PRs that were open to `staging` are merged: api#1026 (with #986, #987, #988, #994, #995, #999), app#670 and mobile#851 (with #831, #834, #836, #837, #838, #839, #840, #843, #850).
+- **Codex:** mobile#843 is done and merged. The teammate PRs are merged too, so review them on `staging`. The nineteen checks keep their pinned revisions. The later merges add chats, reports, sign-up and Mobile vouchers, and don't change how API payments work; use the newer Mobile revision for check 19 on Mobile.
+- **Codex's unpublished work is only on the first PC** (api#944, api#945 and api#947 worktrees, and an unsaved edit to its verification record). The owner has a private handover file with copies.
+- **Task locks don't travel.** On the other PC, run `node tools/task-lock.mjs init` and claim again. Don't work on the same task on both PCs.
 
 A payment defect Codex finds goes to Claude as a note here, and an access defect Claude finds goes to the local notes.
 

@@ -1,0 +1,77 @@
+---
+title: Mobile vouchers, event links, Android and changes after payment
+status: active
+created_by: rmValdez
+updated_by: []
+updated: 2027-01-01
+owner: rmValdez
+assigned_agent: claude
+priority: 1
+dependencies: []
+---
+
+# Mobile vouchers, event links, Android and changes after payment
+
+## Status and resume point
+
+- **State:** in progress. The voucher step is on `staging`; everything below it is still to do.
+- **Assigned agent:** Claude
+- **Done so far:**
+  - The API's `staging` checks passed after api#1025 (rmValdez, 2027-01-01).
+  - Vouchers for venues, gear and services on Mobile, [mobile#850](https://github.com/FORHU/fox-passport-republic-mobile/pull/850), merged through [mobile#851](https://github.com/FORHU/fox-passport-republic-mobile/pull/851) (rmValdez, 2027-01-01). Not tried on an emulator or a phone.
+- **Start from `staging`:** API `d39ca631`, Web `d5317b11`, Mobile `d8de984d`.
+- **Next steps, in order:**
+  1. **Event links.** Make a `fix/event-links` branch from `staging` in the API and one in Web; neither exists yet. The list is in "Dead links" below.
+  2. **Every other event link,** on Web, Mobile and in emails: does it hold a package's id or a booked event's id?
+  3. **Unreachable panels.** Write down what `EventPaymentPanel` and `EventLineItemsPanel` are for before removing or restoring them.
+  4. **Android emulator.** Make a separate virtual device, so Codex's isn't disturbed. Then scenario 15 in the [pricing checks](../../deliverables/rmValdez/2026-12-31-all-inclusive-pricing/deliverables.md), plus a voucher booking.
+  5. **Changes after payment, in a browser with Stripe test cards:** an added Provider, a price increase, a partial refund, and what each Supplier is due.
+  6. **Vouchers:** test that one held by an unpaid booking is free again after that booking expires. Reserving, using, cancelling and simultaneous use already have tests.
+- **Working branches:** none open. Library: `docs/rmValdez-foxpassport-workspace`.
+- **PR mode:** `auto`
+- **Issues:** none
+- **Locks:** none held. Claim `api#event-links` and `app#event-links` before starting.
+- **Blockers:** none for the steps above. Real-phone tests need a person.
+- **Last verified:** 2027-01-01
+
+## Dead links
+
+Web's `/event/<id>` opens packages (`EventTemplate`) only. A booked event has a different id, so the page isn't found. `/events/<id>` doesn't exist.
+
+| Where | Links to | Problem |
+|---|---|---|
+| API `src/utils/emails/waitlist.ts`, the "a spot is free" email | `/events/<package id>` | No such page. Should be `/event/<package id>` |
+| API `src/modules/payment/event-checkout.service.ts`, the cancellation notification | `/event/<booked event id>` | Wrong kind of id |
+| Web `src/app/creator-dashboard/_components/OrganizerAttention.tsx` | `/event/<booked event id>` | Wrong kind of id |
+| Web `src/features/appointment/components/OrganizingSection.tsx` | `/event/<booked event id>` | Wrong kind of id |
+
+Possible right pages for an organizer: `/creator-dashboard/suppliers/<booked event id>` or `/booking?tab=received`. Still to check: `PostCard.tsx`, `favoriteCard.ts`, `JourneyHero`, `EventCard` and `MatchConfig` on Web, and Mobile's links.
+
+The two panels sit in Web's `EventDetailView.tsx` and show only for a booked event, which that page can't open. So customers never see them.
+
+## Android on the first PC
+
+The SDK is in `C:\Android\Sdk`, with an emulator, Android 36 and one virtual device, `Pixel_7_API_36`, which Codex uses. An earlier note that no emulator was installed was wrong. `flutter doctor` says some Android licences aren't accepted; builds work without them. The owner accepts licences, not an agent.
+
+## Objective
+
+Same voucher features in the app as on Web, no dead event links, and payments tried on Android and after changes to paid bookings.
+
+## Affected repositories
+
+- `fox-passport-republic-api`, `fox-passport-republic-app`, `fox-passport-republic-mobile`
+
+## Deliverables
+
+[Architecture](../../deliverables/rmValdez/2026-12-31-all-inclusive-pricing/architecture.md) and [steps and checks](../../deliverables/rmValdez/2026-12-31-all-inclusive-pricing/deliverables.md) of all-inclusive pricing.
+
+## Acceptance criteria
+
+- A voucher gives the same price on Mobile and Web, and is counted once.
+- No email, notification or page links to an event page that isn't there.
+- Price, checkout and paid booking match on an Android emulator.
+- After a change to a paid booking, the customer pays or gets back only the difference, and Supplier amounts add up.
+
+## Not allowed
+
+`main`, deployment, real money, production data, turning on the single service fee, and changes to reward, sponsorship, Token or fee policies.
