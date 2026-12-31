@@ -19,7 +19,7 @@ dependencies: []
 - **On `staging` (owner's instruction, 2026-12-31):** api#1010, api#1011, api#1012 (`908c1da0`) and app#686 (`0610349c`). The three API fixes were tested together first: 6,006 passed, 1 skipped. One test timed out under load in the first run and passed when its part was run again. Nobody but Claude has reviewed them.
 - **Also on `staging`:** [api#1013](https://github.com/FORHU/fox-passport-republic-api/pull/1013) to [api#1018](https://github.com/FORHU/fox-passport-republic-api/pull/1018), [app#687](https://github.com/FORHU/fox-passport-republic-app/pull/687) to [app#693](https://github.com/FORHU/fox-passport-republic-app/pull/693), [mobile#846](https://github.com/FORHU/fox-passport-republic-mobile/pull/846), [mobile#847](https://github.com/FORHU/fox-passport-republic-mobile/pull/847). Last full API run: 6,061 passed, 1 skipped. Nobody but Claude has reviewed them.
 - **Not fully verified, not ready for production.** Codex does the [independent check](independent-payment-verification.md).
-- **Prices and rates:** [all-inclusive pricing](../../deliverables/rmValdez/2026-12-31-all-inclusive-pricing/architecture.md), with api#1019 to api#1021, app#695 and mobile#848.
+- **Prices and rates:** [all-inclusive pricing](../../deliverables/rmValdez/2026-12-31-all-inclusive-pricing/architecture.md), with api#1019 to api#1025, app#695, app#696, mobile#848 and mobile#849. One service fee is built and switched off.
 - **Fees:** [audit and recommendation](../../audits/processing-fee-audit-2026-12-31.md), waiting for the owner (D23).
 - **Next:** (1) a person reviews the merged PRs; (2) test payments on a real phone; (3) Supplier payouts, in [their own task](supplier-local-currency-payouts.md).
 - **Decisions:** [payment, payout and Token decisions](../../requirements/payment-decisions-2026-12.md).
@@ -45,12 +45,24 @@ dependencies: []
 | 14 | Gear and services booked but never paid for blocked their dates for good | Supplier | [api#1019](https://github.com/FORHU/fox-passport-republic-api/pull/1019) |
 | 15 | An item added to an unpaid event wasn't added to the total, but its Supplier was still due a payout | FoxPassport | [api#1020](https://github.com/FORHU/fox-passport-republic-api/pull/1020) |
 | 16 | The Web invoice left out the processing fee and listed refused items, so it didn't add up | Customer | [app#695](https://github.com/FORHU/fox-passport-republic-app/pull/695) |
+| 17 | Gear or a service added to a venue booked on its own had no FoxPassport fee | FoxPassport | [api#1022](https://github.com/FORHU/fox-passport-republic-api/pull/1022) |
+| 18 | A quotation line for several items showed its price times the quantity twice. The total and the charge were right | Customer | [app#696](https://github.com/FORHU/fox-passport-republic-app/pull/696), [mobile#849](https://github.com/FORHU/fox-passport-republic-mobile/pull/849) |
+| 19 | If the success page and Stripe's message arrived together, one charge could be recorded as two paid payments. The customer was charged once | Our records | [api#1024](https://github.com/FORHU/fox-passport-republic-api/pull/1024) |
+| 20 | Opening the success page again after a partial refund marked the payment as fully paid | Our records | [api#1024](https://github.com/FORHU/fox-passport-republic-api/pull/1024) |
+| 21 | A venue voucher's use wasn't counted when only Stripe's message arrived | FoxPassport | [api#1024](https://github.com/FORHU/fox-passport-republic-api/pull/1024) |
+| 22 | A venue booked with a voucher FoxPassport pays for, with gear or a service added, was underpaid by the discount | Supplier | [api#1025](https://github.com/FORHU/fox-passport-republic-api/pull/1025) |
+| 23 | A voucher for one use could be put on several unpaid bookings, and all of them paid | FoxPassport or the Supplier who offers it | [api#1025](https://github.com/FORHU/fox-passport-republic-api/pull/1025) |
 
-Defects 1 to 6 have tests that failed on the old code. Defect 15 too. api#1013 and api#1020 have database migrations that only add columns.
+Defects 1 to 6 and 19 to 23 have tests that failed on the old code. Defect 15 too. api#1013, api#1020 and api#1022 have database migrations that only add columns.
 
 ## Found, not fixed
 
 Nothing open.
+
+## Questions answered, 2026-12-31
+
+- **The 409 while Stripe reported a payment** was defect 19 in its mild form: the database refused the second record, and Stripe's retry then succeeded. That booking has one PHP 16,940 payment, refunded once. A repeated message now finds the payment already recorded and changes nothing.
+- **"Not found" (404) from the booking chat** is expected. A booking has no group chat until it is booked, and Web and Mobile then show none.
 
 ## Checked, no defect found
 

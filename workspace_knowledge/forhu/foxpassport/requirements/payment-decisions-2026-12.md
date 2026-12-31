@@ -37,7 +37,7 @@ Decided by the owner (rmValdez) on 2026-12-31. The next free numbers in the [dec
 
 ## Waiting for the owner
 
-**D23, processing fee.** The 3% stays until the owner decides. The [fee audit](../audits/processing-fee-audit-2026-12-31.md) recommends one FoxPassport service fee: 11% on direct bookings and 11.5% on events, after a lawyer has checked how it may be shown.
+**D23, service fee.** Decided 2026-12-31: one FoxPassport service fee for all ordinary bookings, never together with the processing fee, with other rates only when turned on. Bookings already made keep their fees. **The percentage is not decided,** and the fee can't be activated until it is; today's 5% and 3% stay. The [fee audit](../audits/processing-fee-audit-2026-12-31.md) first proposed 11% and 11.5%. The [team summary](../deliverables/rmValdez/2026-12-31-payment-decisions-for-the-team/service-fee-decision.md) now compares 11.5%, 12%, 13% and 15% for one rate: 13% if payouts cost about 1%, after a lawyer has checked how it may be shown.
 
 ## Prices and rates (owner, 2026-12-31)
 

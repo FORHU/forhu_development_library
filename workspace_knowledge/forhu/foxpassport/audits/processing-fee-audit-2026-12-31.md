@@ -74,6 +74,8 @@ What is left on a PHP 5,000 booking, and after a payout abroad at Global Payouts
 | A. Also charge 3% on direct bookings | 89.12 | 62.12 | -121.52 / -148.52 |
 | **B. Cover the full card cost: 6% on direct, 6.5% on events** | **231.02** | **227.67** | **20.38 / 17.03** |
 
+**Correction, 2026-12-31:** the event figures after the payout count one payout. An event pays at least two people, so with B it loses about PHP 149 at these prices. The [team summary](../deliverables/rmValdez/2026-12-31-payment-decisions-for-the-team/service-fee-decision.md) compares 11.5%, 12%, 13% and 15%.
+
 With B, a direct booking under about PHP 385, or an event under about PHP 390, still loses money because of the fixed USD 0.30.
 
 ## Recommendation
