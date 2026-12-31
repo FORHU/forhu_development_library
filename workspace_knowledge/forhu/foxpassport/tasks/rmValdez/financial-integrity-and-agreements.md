@@ -1,11 +1,11 @@
 ---
 title: Financial integrity and Foxer agreements
 status: in progress
-updated: 2026-12-29
+updated: 2027-01-01
 created_by: rmValdez
 updated_by: [rmValdez]
 owner: rmValdez
-assigned_agent: claude
+assigned_agent: codex
 priority: 0
 dependencies: []
 pr_mode: auto
@@ -16,7 +16,7 @@ pr_mode: auto
 ## Status and resume point
 
 - **State:** in progress
-- **Assigned agent:** Claude, owner-authorized handoff from Codex on 2026-12-29; #946 lock transferred to Claude for the existing worktree.
+- **Assigned agent:** Codex (owner, 2027-01-01: Codex does all remaining work; Claude handed over)
 - **Very next action:** review [the #946 dispute PR](https://github.com/FORHU/fox-passport-republic-api/pull/991). Its full suite passed on fresh databases, 5,826 passed and 1 skipped (Claude, 2026-12-29). The earlier failures came from a worktree without `.env`: set the dummy values from `.github/workflows/ci.yml` before running. Payout holds stay blocked on #945 terms (owner, lawyer).
 - **Checkpoint 2026-12-29:** API #946 worktree active_workspace/_wt-cdx-api-946-agreement-lifecycle, branch feat/946-agreement-lifecycle, commit eacb9eb0 pushed as a mid-task checkpoint. It is based on the refreshed API staging line; the dispute schema, migration, API routes/service/repository and integration tests are committed, no PR is open, and the #946 lock remains active.
 - **Implemented so far:** agreement disputes can be opened by either party on a fully signed agreement, read by the Foxer or agreement managers, and resolved or dismissed by an authorized manager. State and decision history are persisted; signed-agreement and immutable-history guards are in the migration.

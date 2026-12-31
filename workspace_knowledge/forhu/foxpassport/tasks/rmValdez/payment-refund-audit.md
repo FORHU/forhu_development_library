@@ -5,7 +5,7 @@ updated: 2027-01-01
 created_by: rmValdez
 updated_by: [rmValdez]
 owner: rmValdez
-assigned_agent: claude
+assigned_agent: codex
 priority: 1
 dependencies: []
 ---
@@ -15,7 +15,7 @@ dependencies: []
 ## Status and resume point
 
 - **State:** in progress. Everything found so far is fixed and on `staging`; payments on a real phone are still to be tried.
-- **Assigned agent:** Claude (work split of 2026-12-31 on the [agent board](../../agent-board.md))
+- **Assigned agent:** Codex (owner, 2027-01-01: Codex does all remaining work; Claude handed over)
 - **On `staging` (owner's instruction, 2026-12-31):** api#1010, api#1011, api#1012 (`908c1da0`) and app#686 (`0610349c`). The three API fixes were tested together first: 6,006 passed, 1 skipped. One test timed out under load in the first run and passed when its part was run again. Nobody but Claude has reviewed them.
 - **Also on `staging`:** [api#1013](https://github.com/FORHU/fox-passport-republic-api/pull/1013) to [api#1018](https://github.com/FORHU/fox-passport-republic-api/pull/1018), [app#687](https://github.com/FORHU/fox-passport-republic-app/pull/687) to [app#693](https://github.com/FORHU/fox-passport-republic-app/pull/693), [mobile#846](https://github.com/FORHU/fox-passport-republic-mobile/pull/846), [mobile#847](https://github.com/FORHU/fox-passport-republic-mobile/pull/847). Last full API run: 6,061 passed, 1 skipped. Nobody but Claude has reviewed them.
 - **Not fully verified, not ready for production.** Codex does the [independent check](independent-payment-verification.md).

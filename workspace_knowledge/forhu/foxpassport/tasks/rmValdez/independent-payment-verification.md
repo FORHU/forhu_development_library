@@ -26,6 +26,8 @@ Written so that Codex, another model or a new session can continue without the o
 
 **Who may do this:** any AI except Claude, which wrote the payment code. Codex holds the lock. Another AI first needs the owner's approval, then the tool's `handoff` command; never delete the lock file.
 
+**Codex also fixes defects now (owner, 2027-01-01).** Keep the two apart: finish and record the test first, without changing the pinned worktrees. Then fix on a new branch from `staging` in its own worktree. Codex's own test of its own payment fix isn't independent, so a person or another AI checks it before the owner merges.
+
 **On the first PC,** also read the local notes in `.agents/resume/`: `CODEX-RESUME-2027-01-01.md`, then `payment-verification-local.md`. They have the evidence and screenshots, and are not in Git. **On another PC,** this file is enough to start, but the test data has to be made again.
 
 **Test setup**
@@ -38,7 +40,7 @@ Written so that Codex, another model or a new session can continue without the o
 
 **Next, in order**
 
-1. Mobile venue payment again. The tap may have missed: Pay moves down when the keyboard closes. Close the keyboard, take a screenshot, then tap Pay. This is a guess from the screenshots, not a finding. If it still fails, keep the app log and the Stripe request, and report it to Claude.
+1. Mobile venue payment again. The tap may have missed: Pay moves down when the keyboard closes. Close the keyboard, take a screenshot, then tap Pay. This is a guess from the screenshots, not a finding. If it still fails, keep the app log and the Stripe request, record the defect, then fix it separately.
 2. Mobile catering payment. Check that each card field has focus before typing.
 3. Web venue booking (1), then the open parts of 2, 5 and 6.
 4. Scenarios 3, 4, 7 to 15, 18 and 19.
@@ -49,7 +51,7 @@ After each scenario, update the results table and push it through the guarded li
 
 ## Rules
 
-- Test and report only. Don't change product code: send each defect to Claude with steps, expected and actual result, and revision, in the results table below.
+- Test and report only. Don't change product code: record each defect in the results table below with steps, expected and actual result, and revision. Fix it separately (see above).
 - Stripe **test mode** only (`sk_test_`), made-up data, a database whose name ends in `_test`. No production, no real money, no merge.
 - Own worktrees, ports and database. Don't use Claude's (`_wt-cl-*`, ports 6001 and 6002, `claude-audit-*` containers).
 - Lock: `fox-passport-republic-api#independent-payment-verification`.

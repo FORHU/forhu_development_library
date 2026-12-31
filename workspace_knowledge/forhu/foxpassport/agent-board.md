@@ -21,23 +21,30 @@ through the template. Until then the interim protocol below applies.
 
 ## Start here (any AI, any PC)
 
-Paused by the owner on 2027-01-01. No earlier chat is needed: these files are the memory.
+Paused by the owner on 2027-01-01; Codex continues when the owner starts it. No earlier chat is needed: these files are the memory.
 
 1. Read `AGENTS.md`, then this section and the work split below.
 2. Get the latest: `git pull` on `docs/rmValdez-foxpassport-workspace`, and `git fetch` in the code repositories.
 3. Take one task and read its **Status and resume point**:
 
-| Task | Who | Next step |
+| Order | Task | Next step |
 |---|---|---|
-| [Independent payment verification](tasks/rmValdez/independent-payment-verification.md) | Codex, or another AI except Claude | Mobile venue payment again |
-| [Mobile vouchers, event links, Android and changes after payment](tasks/rmValdez/mobile-vouchers-and-event-links.md) | Claude, or another AI if the owner says so | Dead event links |
+| 1 | [Independent payment verification](tasks/rmValdez/independent-payment-verification.md) | Mobile venue payment again. If it is a defect, fix it before the Android release |
+| 2 | Quick check on the Android emulator, with the version on `main` | Sign in, book, use a voucher, pay with a test card. Tell the owner the result, because the Android release waits for it |
+| 3 | [Mobile vouchers, event links, Android and changes after payment](tasks/rmValdez/mobile-vouchers-and-event-links.md) | Dead event links, then its list |
+| 4 | The rest of the payment checks in task 1, then the nineteen [all-inclusive pricing](deliverables/rmValdez/2026-12-31-all-inclusive-pricing/deliverables.md) checks | In the order of each list |
+| 5 | [Payment, refund and payout audit](tasks/rmValdez/payment-refund-audit.md), [Supplier payouts](tasks/rmValdez/supplier-local-currency-payouts.md), [agreements](tasks/rmValdez/financial-integrity-and-agreements.md), and Codex's own rows in the work split below | Each task's resume point |
+
+**Codex does all of this (owner, 2027-01-01).** Claude has no open work and holds no locks. Code goes to a pull request to `staging`; the owner merges. No merge to `main`, deployment, Android release approval, live Stripe key or production data.
 
 4. Check the locks with `node tools/task-lock.mjs list`. Taking over a task that another AI has locked needs the owner's approval and `handoff`.
 5. Save before stopping: update the task's resume point, then commit and push through the guarded library command.
 
-Waiting for the owner: the Android release approval and the dev server's Stripe key check (both in the second task), a Stripe test account without old activity, and the items in the [decision register](owner-decisions-and-actions.md).
+Waiting for the owner: the Android release approval and the dev server's Stripe key check (both in task 3), a Stripe test account without old activity, and the items in the [decision register](owner-decisions-and-actions.md).
 
 ## Work split, 2026-12-31 (owner)
+
+**Replaced on 2027-01-01:** Codex now owns Claude's row too, payment fixes included. The order is in "Start here" above.
 
 The owner asked for continuous work until the queue is done. This section replaces the older rows where they differ.
 No merge or release to `main`, no deployment, no real money or production data.
@@ -51,7 +58,7 @@ No merge or release to `main`, no deployment, no real money or production data.
 
 **Checkpoint 2027-01-01, moving to another PC.**
 
-- **Claude continues** at [Mobile vouchers, event links, Android and changes after payment](tasks/rmValdez/mobile-vouchers-and-event-links.md).
+- **Codex continues** all open work, Claude's included; see "Start here" above.
 - **`staging`:** API `fd197635`, Web `d5317b11`, Mobile `d8de984d`. All PRs that were open to `staging` are merged: api#1026 (with #986, #987, #988, #994, #995, #999), app#670 and mobile#851 (with #831, #834, #836, #837, #838, #839, #840, #843, #850).
 - **Codex:** mobile#843 is done and merged. The teammate PRs are merged too, so review them on `staging`. The nineteen checks keep their pinned revisions. The later merges add chats, reports, sign-up and Mobile vouchers, and don't change how API payments work; use the newer Mobile revision for check 19 on Mobile.
 - **Codex's unpublished work is only on the first PC** (api#944, api#945 and api#947 worktrees, and its local notes in `.agents/resume/`). The owner's private handover file has copies from 00:58 on 2027-01-01; rebuild it before moving.
