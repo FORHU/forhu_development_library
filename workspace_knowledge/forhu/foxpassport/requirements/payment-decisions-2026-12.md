@@ -8,7 +8,7 @@ updated: 2026-12-31
 
 # Payment, payout and Token decisions
 
-Decided by the owner (rmValdez) on 2026-12-31. The next free numbers in the [decision register](../owner-decisions-and-actions.md) are used, so these are D16 to D22.
+Decided by the owner (rmValdez) on 2026-12-31. The next free numbers in the [decision register](../owner-decisions-and-actions.md) are used, so these are D16 to D22. D19 to D22 were answered later the same day.
 
 ## Decided
 
@@ -17,18 +17,25 @@ Decided by the owner (rmValdez) on 2026-12-31. The next free numbers in the [dec
 | D16 | FoxPassport keeps its existing Stripe account, which is registered in the US. International Supplier payouts are added to it |
 | D17 | Suppliers are paid in their own currency: PHP in the Philippines, USD in the US, and so on. Manual payouts are not the default |
 | D18 | Bought Tokens are not refundable. A payment that is undone anyway (a refund the law requires, an unauthorized payment, a chargeback) takes back the unspent Tokens it bought |
+| D19 | **Spent Tokens.** FoxPassport bears what can't be taken back. Every loss is in the financial ledger and admins see it. Earned Tokens and other purchases are never touched. Repeated or suspicious chargebacks are flagged for an admin |
+| D20 | **Fees.** FoxPassport pays the standard payout and conversion fees. Suppliers get their agreed net earnings in their own currency, and see the rate and the amount. Conversion and payout costs are tracked apart. Payouts may be grouped, but never sent before the 72 hours are over |
+| D21 | **Recovery after a payout.** Taken off later payouts only when the Supplier's signed agreement says so. The balance owed can be audited, and nothing is recovered twice. The existing refund and payout protections stay |
+| D22 | **Payouts abroad.** Compare Stripe Connect, Global Payouts and other companies. No commitment to Global Payouts until it is shown to suit FoxPassport. Real payouts abroad stay blocked until the legal and provider approvals are in |
 
-## Waiting for a decision
+## How D19 is applied
 
-Work that doesn't depend on these goes on.
+- "Repeated" means two or more disputed payments by the same person that FoxPassport didn't win.
+- "Suspicious" means the Tokens were spent before the dispute.
+- A flag blocks nobody. An admin records who was responsible, and that closes the review.
 
-| # | Question | Recommendation | Blocks |
-|---|---|---|---|
-| D19 | Tokens already spent when their payment is undone: who bears it? | FoxPassport writes it off and an admin sees it. Someone with a second lost chargeback can't buy with a card until an admin allows it. Never take earned Tokens or later top-ups without terms that say so | Recovery of spent Tokens only |
-| D20 | Who pays the currency conversion and payout fees: FoxPassport or the Supplier? | FoxPassport pays the fee per payout, and the Supplier gets the converted amount at the rate shown to them. Payouts are grouped, so the fee is paid less often | Supplier payouts abroad |
-| D21 | A payout abroad can't be taken back once sent. How is a later refund or chargeback recovered? | Take it off the Supplier's next payouts, only if their signed agreement allows it. This follows D13: no automatic recovery without approved terms | Refunds after a payout abroad |
-| D22 | May FoxPassport pay third parties this way? Stripe says Global Payouts suits businesses that already hold the licences to move money | Ask Stripe and a lawyer before it is switched on for real money | Real payouts abroad |
+## Still open
+
+| Question | Who |
+|---|---|
+| May FoxPassport pay third parties this way without its own money transmitter licence, and which provider's licence covers it? | Lawyer, then the provider in writing |
+| Do the Supplier agreements allow taking money off later payouts? The clause isn't approved, so D21 can't be switched on | Owner, lawyer ([api#945](https://github.com/FORHU/fox-passport-republic-api/issues/945)) |
 
 ## Needed from the owner
 
-Switch on **Global Payouts** for the Stripe test sandbox: Stripe Dashboard, Global Payouts, "Get started". It needs an administrator. Until then no payout to the Philippines can be tried, not even with test money.
+1. Send the [provider questions](../deliverables/rmValdez/2026-12-31-supplier-local-currency-payouts/provider-questions.md) to Stripe and the other companies.
+2. Optional: switch on **Global Payouts** in the Stripe test sandbox (Stripe Dashboard, Global Payouts, "Get started"). It only allows a trial with test money and commits to nothing.

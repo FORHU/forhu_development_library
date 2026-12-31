@@ -11,13 +11,18 @@ updated: 2026-12-31
 - [x] Find out why peso payouts fail (US account, payments settle in USD)
 - [x] Compare Stripe's options and read the limits, fees and countries
 - [x] Check what the test account allows
-- [ ] **Owner:** switch on Global Payouts in the Stripe test sandbox
+- [x] Compare other payout companies (D22), as far as their public pages go
+- [ ] **Owner:** send the [questions](provider-questions.md) to the providers
+- [ ] **Owner, optional:** switch on Global Payouts in the Stripe test sandbox
 - [ ] Test-mode trial: one made-up Philippine Supplier, one PHP payout, one returned payout
 - [ ] Confirm the fee and rail for the Philippines with Stripe
-- [ ] **Owner:** decide D20 (fees) and D21 (recovery after a payout)
-- [ ] **Owner and lawyer:** D22 (licences), before real money
+- [x] **Owner:** D20 (fees) and D21 (recovery after a payout) decided
+- [ ] **Owner and lawyer:** licences and the recovery clause, before real money
+- [ ] API: shares of a payout never add up to more than what was collected
 - [ ] API: settled amount and rate on each payout; Connect transfers in the settled currency
-- [ ] API: Global Payouts route behind a switch that is off
+- [ ] API: conversion and payout costs, kept apart
+- [ ] API: what a Supplier owes, recovered only with a signed agreement
+- [ ] API: the chosen provider, behind a switch that is off
 - [ ] Web and Mobile: setup and amounts in the Supplier's currency
 - [ ] Full journey in test mode: pay, wait, pay out, refund before and after
 

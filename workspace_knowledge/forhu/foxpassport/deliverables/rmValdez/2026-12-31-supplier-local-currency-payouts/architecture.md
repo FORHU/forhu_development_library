@@ -8,7 +8,7 @@ updated: 2026-12-31
 
 # Supplier payouts in local currency: architecture
 
-Decisions: [D16, D17 and D20 to D22](../../../requirements/payment-decisions-2026-12.md).
+Decisions: [D16 to D22](../../../requirements/payment-decisions-2026-12.md).
 
 ## What happens today
 
@@ -16,16 +16,31 @@ FoxPassport charges the customer, then moves the Supplier's part to their Stripe
 
 The Stripe account is in the US, so every payment settles in US dollars. In test mode PHP 1,000 settled as USD 15.57. Stripe then refuses a peso transfer: from that payment, because it settled in dollars, and from the balance, because there are no pesos in it. The payout ends as `failed`. A dollar transfer of the same payment worked.
 
-## Options checked
+## Options compared (D22)
 
-| Option | Philippines | Result |
-|---|---|---|
-| Connect transfer in the customer's currency (today) | No | Fails for every currency except USD |
-| Connect cross-border payouts | No | About 35 countries, among them the US, UK, Canada, Australia, Singapore and the EEA. The Philippines and Japan are not on the list |
-| **Stripe Global Payouts** | **Yes, PHP to a bank account** | Works from a US account. Must be switched on |
-| Another payout company | Not checked | Only if Global Payouts is refused |
+Read on 2026-12-31. "Not found" means the public pages don't say; it doesn't mean no.
 
-**Recommendation:** Global Payouts for Suppliers whose country Connect doesn't reach, Connect for the rest. One Supplier uses one route, chosen from their country.
+| | PHP to a Philippine bank | Marketplace without its own licence | Supplier checks (KYC) | Published fees | Time |
+|---|---|---|---|---|---|
+| **Stripe Connect cross-border** | **No.** 36 countries, not the Philippines or Japan | Yes: "Covered by Stripe's licensing" | Stripe | By country | Stripe's payout schedule |
+| **Stripe Global Payouts** | Yes, by wire | **Doubtful.** For "marketplaces that have the necessary Money Transmitter Licenses" | Light: name and email | USD 2.50 a payout plus conversion (to confirm) | 1 to 7 days |
+| **PayPal Hyperwallet** | Its documents list PHP bank deposit and GCash; an old page, to confirm | Its licence is PayPal's, and it is made for marketplaces. Our case must be confirmed | Not found | Not found | Not found |
+| **Tipalti** | Yes, local bank transfer (search result; page blocked) | Says it is licensed and serves marketplaces. To confirm | Own Supplier portal, with tax forms | Not found | 2 to 3 days |
+| **Airwallex** | Yes, InstaPay or PESONet, no upper limit | Not found | Has connected accounts | 0.5% to 1% over the interbank rate; platforms get their own price | 0 to 1 day |
+| **Wise** | Not confirmed for platforms | Offers "embedded payouts" to businesses without a licence, for their own customers | Agreed with Wise | Mid-market rate plus a small fee | Not found |
+| **Payoneer** | Commonly used there; page blocked | Not found | Not found | Up to 2% conversion (search result) | Not found |
+
+**Refund recovery is the same everywhere:** plan as if a payout abroad can't be taken back. Global Payouts can only be cancelled while in progress, and a reversal isn't guaranteed. The others publish nothing about it. This is why D21 matters.
+
+**Result so far:** no provider is chosen. Global Payouts reaches the Philippines, but Stripe says a marketplace needs its own licence for it, so it isn't recommended for now. Hyperwallet and Tipalti look closest to our case because they hold licences and serve marketplaces. That is a lead, not a conclusion: each must [confirm it in writing](provider-questions.md).
+
+**What doesn't depend on the choice** is built first: the record of what a payment settled at, the rate, the costs, and the balance a Supplier owes.
+
+### Grouping payouts (D20)
+
+- Once a day, all payouts of one Supplier that are past their 72 hours and not held go out as one. The fixed fee is then paid once.
+- Every payout is checked again at that moment. One that is disputed or held stays behind and doesn't stop the others.
+- Grouping can only make a payout later, never earlier. Waiting longer than a day, or for a minimum amount, would be a new owner decision.
 
 ## What Global Payouts offers
 
@@ -58,12 +73,12 @@ So the refusal is about the account's setting. Whether a Philippine Supplier is 
 
 ## Design
 
-1. **Route per Supplier.** `PaymentAccount` gains the route (`connect` or `global_payouts`), country and payout currency. Existing accounts stay on `connect`.
-2. **Setup.** Suppliers on the new route enter their bank details on Stripe's own page. FoxPassport never sees or stores them.
-3. **What is owed.** `Payout` keeps the amount in the customer's currency, as now, and also records the settled USD amount, the rate, the amount sent and its currency. The rate comes from Stripe, never from our display rates.
+1. **Route per Supplier.** `PaymentAccount` gains the route (`connect` or the chosen provider), country and payout currency. Existing accounts stay on `connect`.
+2. **Setup.** Suppliers on the new route enter their bank details on the provider's own page. FoxPassport never sees or stores them.
+3. **What is owed.** `Payout` keeps the amount in the customer's currency, as now, and also records the settled USD amount, the rate, the amount sent and its currency. The rate comes from the provider, never from our display rates. Conversion and payout costs are kept apart, and FoxPassport pays them (D20).
 4. **Sending.** After the 72 hours and all existing holds. The attempt is saved before Stripe is asked, with one key per attempt, and an unanswered attempt is looked up before anything is sent again. This is how transfers already work.
 5. **Result.** A payout is `paid` only when Stripe says it was posted. A returned payout reopens it, once.
-6. **Refunds and chargebacks.** Before sending: the payout is reduced or held, as now. After sending: only recorded, until D21 is decided.
+6. **Refunds and chargebacks.** Before sending: the payout is reduced or held, as now. After sending: the amount goes on the Supplier's balance and is taken off later payouts only if their signed agreement allows it (D21).
 7. **Switch.** Off by default, per environment. Off means today's behaviour.
 
 ## What it touches
