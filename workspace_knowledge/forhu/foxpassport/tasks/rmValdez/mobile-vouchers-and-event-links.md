@@ -28,7 +28,8 @@ dependencies: []
   4. **Android emulator.** Make a separate virtual device, so Codex's isn't disturbed, and don't run two at once: this PC may not have the memory. Then scenario 15 in the [pricing checks](../../deliverables/rmValdez/2026-12-31-all-inclusive-pricing/deliverables.md), plus a voucher booking.
   5. **Changes after payment, in a browser with Stripe test cards:** an added Provider, a price increase, a partial refund, and what each Supplier is due.
   6. **Vouchers:** test that one held by an unpaid booking is free again after that booking expires. Reserving, using, cancelling and simultaneous use already have tests.
-- **API release, waiting for the owner:** api#981 was merged to `main`, but its deploy failed while building, so the dev server still runs the version of December 17. In order: back up the dev database, check that its Stripe key starts with `sk_test_`, open and merge a new API release PR (it runs 44 migrations), check that the API is up, then app#641, then mobile#828.
+- **Released to `main` by the owner, 2027-01-01:** [api#1028](https://github.com/FORHU/fox-passport-republic-api/pull/1028), [app#641](https://github.com/FORHU/fox-passport-republic-app/pull/641) and [mobile#828](https://github.com/FORHU/fox-passport-republic-mobile/pull/828). API and Web are live on the dev server; the database updates were applied, without a backup (owner's choice). Pages were opened signed out only: signing in, booking and paying on dev are not tested. Nobody has confirmed that the dev API uses a Stripe test key.
+- **Android release:** waits for approval in GitHub. The runs of December 17 (`49970132568`) and December 21 (`50718210619`) are ahead of it with old versions: cancel them, don't approve them. Better after the Mobile venue payment is explained.
 - **Working branches:** none open. Library: `docs/rmValdez-foxpassport-workspace`.
 - **PR mode:** `auto`
 - **Issues:** none

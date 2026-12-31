@@ -3,10 +3,17 @@ title: FoxPassport business flow change and release tracker
 status: active
 created_by: rmValdez
 updated_by: [rmValdez]
-updated: 2026-12-18
+updated: 2027-01-01
 ---
 
 # Business flow change and release tracker
+
+## Current refresh — 2027-01-01
+
+- **Released to `main` (owner):** API #981 and [api#1028](https://github.com/FORHU/fox-passport-republic-api/pull/1028) (`6aa6498f`), Web [app#641](https://github.com/FORHU/fox-passport-republic-app/pull/641) (`a9a60928`), Mobile [mobile#828](https://github.com/FORHU/fox-passport-republic-mobile/pull/828) (`71b8d6f5`).
+- **Deployed to dev:** API (run `53014616981`) and Web (run `53015715505`) passed. The deploy of #981 alone had failed while building; #1027 fixed it.
+- **Android release:** waits for approval in GitHub. The runs of December 17 (`49970132568`) and December 21 (`50718210619`) are ahead of it with old versions: cancel them, don't approve them.
+- **Not verified:** signing in, booking and paying on dev, and the dev API's Stripe key. A deploy doesn't verify business flows.
 
 ## Current refresh — 2026-12-19
 
