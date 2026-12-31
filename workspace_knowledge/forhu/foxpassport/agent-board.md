@@ -34,9 +34,11 @@ No merge or release to `main`, no deployment, no real money or production data.
 **Checkpoint 2027-01-01, moving to another PC.**
 
 - **Claude continues** at [Mobile vouchers, event links, Android and changes after payment](tasks/rmValdez/mobile-vouchers-and-event-links.md).
-- **`staging`:** API `d39ca631`, Web `d5317b11`, Mobile `d8de984d`. All PRs that were open to `staging` are merged: api#1026 (with #986, #987, #988, #994, #995, #999), app#670 and mobile#851 (with #831, #834, #836, #837, #838, #839, #840, #843, #850).
+- **`staging`:** API `fd197635`, Web `d5317b11`, Mobile `d8de984d`. All PRs that were open to `staging` are merged: api#1026 (with #986, #987, #988, #994, #995, #999), app#670 and mobile#851 (with #831, #834, #836, #837, #838, #839, #840, #843, #850).
 - **Codex:** mobile#843 is done and merged. The teammate PRs are merged too, so review them on `staging`. The nineteen checks keep their pinned revisions. The later merges add chats, reports, sign-up and Mobile vouchers, and don't change how API payments work; use the newer Mobile revision for check 19 on Mobile.
-- **Codex's unpublished work is only on the first PC** (api#944, api#945 and api#947 worktrees, and an unsaved edit to its verification record). The owner has a private handover file with copies.
+- **Codex's unpublished work is only on the first PC** (api#944, api#945 and api#947 worktrees, and its local notes in `.agents/resume/`). The owner's private handover file has copies from 00:58 on 2027-01-01; rebuild it before moving.
+- **After the power cut (2027-01-01, 01:33):** no recorded work was lost. Codex resumes from `.agents/resume/CODEX-RESUME-2027-01-01.md` on the first PC; its results are in the [verification record](tasks/rmValdez/independent-payment-verification.md). Its test setup needs starting again.
+- **API release:** api#981 is on `main` but not deployed. [api#1027](https://github.com/FORHU/fox-passport-republic-api/pull/1027) fixes the build. The next release waits for the owner; steps in Claude's task above.
 - **Task locks don't travel.** On the other PC, run `node tools/task-lock.mjs init` and claim again. Don't work on the same task on both PCs.
 
 A payment defect Codex finds goes to Claude as a note here, and an access defect Claude finds goes to the local notes.

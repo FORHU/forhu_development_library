@@ -2,7 +2,7 @@
 title: Mobile vouchers, event links, Android and changes after payment
 status: active
 created_by: rmValdez
-updated_by: []
+updated_by: [rmValdez]
 updated: 2027-01-01
 owner: rmValdez
 assigned_agent: claude
@@ -14,19 +14,21 @@ dependencies: []
 
 ## Status and resume point
 
-- **State:** in progress. The voucher step is on `staging`; everything below it is still to do.
+- **State:** in progress, paused by the owner on 2027-01-01 about 01:50. The voucher step is on `staging`. No code is written yet for the next steps.
 - **Assigned agent:** Claude
 - **Done so far:**
   - The API's `staging` checks passed after api#1025 (rmValdez, 2027-01-01).
   - Vouchers for venues, gear and services on Mobile, [mobile#850](https://github.com/FORHU/fox-passport-republic-mobile/pull/850), merged through [mobile#851](https://github.com/FORHU/fox-passport-republic-mobile/pull/851) (rmValdez, 2027-01-01). Not tried on an emulator or a phone.
-- **Start from `staging`:** API `d39ca631`, Web `d5317b11`, Mobile `d8de984d`.
+  - The API server image builds again and CI checks it, [api#1027](https://github.com/FORHU/fox-passport-republic-api/pull/1027), merged to `staging` (rmValdez, 2027-01-01). An upgrade of the December 17 version with sample data applied all 44 migrations.
+- **Start from `staging`:** API `fd197635`, Web `d5317b11`, Mobile `d8de984d`.
 - **Next steps, in order:**
   1. **Event links.** Make a `fix/event-links` branch from `staging` in the API and one in Web; neither exists yet. The list is in "Dead links" below.
   2. **Every other event link,** on Web, Mobile and in emails: does it hold a package's id or a booked event's id?
   3. **Unreachable panels.** Write down what `EventPaymentPanel` and `EventLineItemsPanel` are for before removing or restoring them.
-  4. **Android emulator.** Make a separate virtual device, so Codex's isn't disturbed. Then scenario 15 in the [pricing checks](../../deliverables/rmValdez/2026-12-31-all-inclusive-pricing/deliverables.md), plus a voucher booking.
+  4. **Android emulator.** Make a separate virtual device, so Codex's isn't disturbed, and don't run two at once: this PC may not have the memory. Then scenario 15 in the [pricing checks](../../deliverables/rmValdez/2026-12-31-all-inclusive-pricing/deliverables.md), plus a voucher booking.
   5. **Changes after payment, in a browser with Stripe test cards:** an added Provider, a price increase, a partial refund, and what each Supplier is due.
   6. **Vouchers:** test that one held by an unpaid booking is free again after that booking expires. Reserving, using, cancelling and simultaneous use already have tests.
+- **API release, waiting for the owner:** api#981 was merged to `main`, but its deploy failed while building, so the dev server still runs the version of December 17. In order: back up the dev database, check that its Stripe key starts with `sk_test_`, open and merge a new API release PR (it runs 44 migrations), check that the API is up, then app#641, then mobile#828.
 - **Working branches:** none open. Library: `docs/rmValdez-foxpassport-workspace`.
 - **PR mode:** `auto`
 - **Issues:** none
