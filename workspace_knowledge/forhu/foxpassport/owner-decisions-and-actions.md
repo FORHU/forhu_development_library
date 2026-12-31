@@ -49,7 +49,7 @@ Everything that waits on the owner (rmValdez) or on someone outside the agents. 
 | D20 | Who pays conversion and payout fees? | Same | **Decided (owner, 2026-12-31):** FoxPassport. Built: costs tracked apart, and the rate and amount shown. Payouts in the settled currency are off by default; daily batching waits for the provider |
 | D21 | How is money recovered after a Supplier was paid? | Same, needs [api#945](https://github.com/FORHU/fox-passport-republic-api/issues/945) | **Decided (owner, 2026-12-31):** from later payouts, only when the signed agreement allows it. Built: admins see what is owed. Recovery is not built; it waits for the clause |
 | D22 | Which service pays Suppliers abroad? | [Comparison](deliverables/rmValdez/2026-12-31-supplier-local-currency-payouts/architecture.md) | **Investigating.** Real payouts abroad stay blocked until the provider and a lawyer approve |
-| D23 | What fee covers the cost of card payments? A Philippine card costs 5.4% plus USD 0.30, so direct bookings in pesos lose money at today's 5%. **Proposed:** one service fee, 11% on direct bookings and 11.5% on events | [Fee audit](audits/processing-fee-audit-2026-12-31.md) | **Waiting for the owner.** The 3% stays until then |
+| D23 | What fee covers the cost of card payments? A Philippine card costs 5.4% plus USD 0.30, so direct bookings in pesos lose money at today's 5%. **Proposed:** one service fee, 11% on direct bookings and 11.5% on events | [Summary for the team](deliverables/rmValdez/2026-12-31-payment-decisions-for-the-team/service-fee-decision.md), [fee audit](audits/processing-fee-audit-2026-12-31.md) | **Waiting for the owner, who is asking the team (2026-12-31).** The 3% stays until then |
 
 ## Answered
 

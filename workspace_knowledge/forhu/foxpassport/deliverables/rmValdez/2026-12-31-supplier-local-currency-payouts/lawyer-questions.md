@@ -8,6 +8,8 @@ updated: 2026-12-31
 
 # Questions for the lawyer: payments and payouts
 
+**Fill in before sending:** the company's legal name and state of registration, any company in the Philippines, and a contact person. **Attach:** the terms and conditions, the refund policy and the draft Supplier agreements.
+
 ## Our situation
 
 FoxPassport is an online marketplace for events, venues, equipment and services. The company's Stripe account is registered in the United States. Customers, most of them in the Philippines, pay by card, usually in Philippine pesos. The money reaches our US Stripe account in dollars. At least 72 hours after a booking is completed, we pay the independent Suppliers their share. Most Suppliers are in the Philippines and should receive pesos.
