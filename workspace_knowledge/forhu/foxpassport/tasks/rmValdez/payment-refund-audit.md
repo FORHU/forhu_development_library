@@ -19,6 +19,7 @@ dependencies: []
 - **On `staging` (owner's instruction, 2026-12-31):** api#1010, api#1011, api#1012 (`908c1da0`) and app#686 (`0610349c`). The three API fixes were tested together first: 6,006 passed, 1 skipped. One test timed out under load in the first run and passed when its part was run again. Nobody but Claude has reviewed them.
 - **Also on `staging`:** [api#1013](https://github.com/FORHU/fox-passport-republic-api/pull/1013) to [api#1018](https://github.com/FORHU/fox-passport-republic-api/pull/1018), [app#687](https://github.com/FORHU/fox-passport-republic-app/pull/687) to [app#693](https://github.com/FORHU/fox-passport-republic-app/pull/693), [mobile#846](https://github.com/FORHU/fox-passport-republic-mobile/pull/846), [mobile#847](https://github.com/FORHU/fox-passport-republic-mobile/pull/847). Last full API run: 6,061 passed, 1 skipped. Nobody but Claude has reviewed them.
 - **Not fully verified, not ready for production.** Codex does the [independent check](independent-payment-verification.md).
+- **Prices and rates:** [all-inclusive pricing](../../deliverables/rmValdez/2026-12-31-all-inclusive-pricing/architecture.md), with api#1019 to api#1021, app#695 and mobile#848.
 - **Fees:** [audit and recommendation](../../audits/processing-fee-audit-2026-12-31.md), waiting for the owner (D23).
 - **Next:** (1) a person reviews the merged PRs; (2) test payments on a real phone; (3) Supplier payouts, in [their own task](supplier-local-currency-payouts.md).
 - **Decisions:** [payment, payout and Token decisions](../../requirements/payment-decisions-2026-12.md).
@@ -41,8 +42,11 @@ dependencies: []
 | 11 | The Mobile Wallet would call taken-back Tokens "Topped up Tokens" | Customer | [mobile#846](https://github.com/FORHU/fox-passport-republic-mobile/pull/846) |
 | 12 | Gear and service bookings were missing from My Bookings on Web, so after paying only a notification led back to them | Customer | [app#692](https://github.com/FORHU/fox-passport-republic-app/pull/692) |
 | 13 | The order number shown after paying for a venue, gear or service on Web was random and matched no record | Customer | [app#693](https://github.com/FORHU/fox-passport-republic-app/pull/693) |
+| 14 | Gear and services booked but never paid for blocked their dates for good | Supplier | [api#1019](https://github.com/FORHU/fox-passport-republic-api/pull/1019) |
+| 15 | An item added to an unpaid event wasn't added to the total, but its Supplier was still due a payout | FoxPassport | [api#1020](https://github.com/FORHU/fox-passport-republic-api/pull/1020) |
+| 16 | The Web invoice left out the processing fee and listed refused items, so it didn't add up | Customer | [app#695](https://github.com/FORHU/fox-passport-republic-app/pull/695) |
 
-Defects 1 to 6 have tests that failed on the old code. Only api#1013 has a database migration, and it only adds columns.
+Defects 1 to 6 have tests that failed on the old code. Defect 15 too. api#1013 and api#1020 have database migrations that only add columns.
 
 ## Found, not fixed
 

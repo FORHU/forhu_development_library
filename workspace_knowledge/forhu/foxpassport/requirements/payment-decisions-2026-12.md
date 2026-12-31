@@ -39,6 +39,12 @@ Decided by the owner (rmValdez) on 2026-12-31. The next free numbers in the [dec
 
 **D23, processing fee.** The 3% stays until the owner decides. The [fee audit](../audits/processing-fee-audit-2026-12-31.md) recommends one FoxPassport service fee: 11% on direct bookings and 11.5% on events, after a lawyer has checked how it may be shown.
 
+## Prices and rates (owner, 2026-12-31)
+
+- Customers see one price with all fees in it, also for items they add and for later changes.
+- Every rate can be changed in settings: FoxPassport's fees by an admin, commission by the Event Foxer.
+- Built on Web and API; Mobile is in review. The rates themselves wait for D23. [How it works](../deliverables/rmValdez/2026-12-31-all-inclusive-pricing/architecture.md).
+
 ## Needed from the owner
 
 1. Send the [provider questions](../deliverables/rmValdez/2026-12-31-supplier-local-currency-payouts/provider-questions.md) to Stripe and the other companies.
