@@ -20,6 +20,33 @@ dependencies: []
 - **Lock:** held by Codex. The power cut of 2027-01-01 stopped the test setup; the test containers need starting again.
 - **Blocked:** scenario 16 needs a Stripe test account without old activity.
 
+## How to continue (any AI)
+
+Written so that Codex, another model or a new session can continue without the old chat.
+
+**Who may do this:** any AI except Claude, which wrote the payment code. Codex holds the lock. Another AI first needs the owner's approval, then the tool's `handoff` command; never delete the lock file.
+
+**On the first PC,** also read the local notes in `.agents/resume/`: `CODEX-RESUME-2027-01-01.md`, then `payment-verification-local.md`. They have the evidence and screenshots, and are not in Git. **On another PC,** this file is enough to start, but the test data has to be made again.
+
+**Test setup**
+
+1. Three worktrees on the revisions below: `_wt-cdx-api-payment-verification`, `_wt-cdx-app-payment-verification`, `_wt-cdx-mobile-payment-verification`.
+2. Start Docker, then the existing containers: `docker ps -a --filter name=codex-payment-verification`. Don't recreate them, because the test data is inside. Database `foxpassport_codex_e2e_test` on port 5549, Redis on 6392, test mail on 6110 and 6111.
+3. API on `127.0.0.1:6102`, Web on `127.0.0.1:6100`. Settings passed in the shell are gone after a restart.
+4. Stripe CLI listener with the test key, forwarding to `http://127.0.0.1:6102/api/v1/payments/webhook`. The API must use the signing secret that the listener prints.
+5. Android emulator `FoxPassport_QA_4096` (6,144 MB of memory), then `adb reverse` for ports 6102 and 6100.
+
+**Next, in order**
+
+1. Mobile venue payment again. The tap may have missed: Pay moves down when the keyboard closes. Close the keyboard, take a screenshot, then tap Pay. This is a guess from the screenshots, not a finding. If it still fails, keep the app log and the Stripe request, and report it to Claude.
+2. Mobile catering payment. Check that each card field has focus before typing.
+3. Web venue booking (1), then the open parts of 2, 5 and 6.
+4. Scenarios 3, 4, 7 to 15, 18 and 19.
+5. Scenario 16, once the owner gives a Stripe test account without old activity.
+6. Then newer `staging`.
+
+After each scenario, update the results table and push it through the guarded library command, so that the next session can see it.
+
 ## Rules
 
 - Test and report only. Don't change product code: send each defect to Claude with steps, expected and actual result, and revision, in the results table below.
