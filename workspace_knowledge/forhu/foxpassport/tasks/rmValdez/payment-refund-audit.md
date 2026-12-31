@@ -1,7 +1,7 @@
 ---
 title: Payment, refund and payout audit
 status: in progress
-updated: 2026-12-31
+updated: 2027-01-01
 created_by: rmValdez
 updated_by: [rmValdez]
 owner: rmValdez
@@ -19,8 +19,9 @@ dependencies: []
 - **On `staging` (owner's instruction, 2026-12-31):** api#1010, api#1011, api#1012 (`908c1da0`) and app#686 (`0610349c`). The three API fixes were tested together first: 6,006 passed, 1 skipped. One test timed out under load in the first run and passed when its part was run again. Nobody but Claude has reviewed them.
 - **Also on `staging`:** [api#1013](https://github.com/FORHU/fox-passport-republic-api/pull/1013) to [api#1018](https://github.com/FORHU/fox-passport-republic-api/pull/1018), [app#687](https://github.com/FORHU/fox-passport-republic-app/pull/687) to [app#693](https://github.com/FORHU/fox-passport-republic-app/pull/693), [mobile#846](https://github.com/FORHU/fox-passport-republic-mobile/pull/846), [mobile#847](https://github.com/FORHU/fox-passport-republic-mobile/pull/847). Last full API run: 6,061 passed, 1 skipped. Nobody but Claude has reviewed them.
 - **Not fully verified, not ready for production.** Codex does the [independent check](independent-payment-verification.md).
-- **Prices and rates:** [all-inclusive pricing](../../deliverables/rmValdez/2026-12-31-all-inclusive-pricing/architecture.md), with api#1019 to api#1025, app#695, app#696, mobile#848 and mobile#849. One service fee is built and switched off.
+- **Prices and rates:** [all-inclusive pricing](../../deliverables/rmValdez/2026-12-31-all-inclusive-pricing/architecture.md), with api#1019 to api#1025, app#695, app#696, app#697, mobile#848 and mobile#849. One service fee is built and switched off.
 - **Fees:** [audit and recommendation](../../audits/processing-fee-audit-2026-12-31.md), waiting for the owner (D23).
+- **Continues in** [Mobile vouchers, event links, Android and changes after payment](mobile-vouchers-and-event-links.md): start there. `staging` on 2027-01-01: API `d39ca631`, Web `d5317b11`, Mobile `d8de984d`.
 - **Next:** (1) a person reviews the merged PRs; (2) test payments on a real phone; (3) Supplier payouts, in [their own task](supplier-local-currency-payouts.md).
 - **Decisions:** [payment, payout and Token decisions](../../requirements/payment-decisions-2026-12.md).
 - Nothing went to `main`, was deployed, or used real money.
