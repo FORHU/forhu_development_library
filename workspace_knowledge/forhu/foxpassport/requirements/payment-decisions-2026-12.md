@@ -43,7 +43,7 @@ Decided by the owner (rmValdez) on 2026-12-31. The next free numbers in the [dec
 
 - Customers see one price with all fees in it, also for items they add and for later changes.
 - Every rate can be changed in settings: FoxPassport's fees by an admin, commission by the Event Foxer.
-- Built on Web and API; Mobile is in review. The rates themselves wait for D23. [How it works](../deliverables/rmValdez/2026-12-31-all-inclusive-pricing/architecture.md).
+- Built on API, Web and Mobile, on `staging`. The rates themselves wait for D23. [How it works](../deliverables/rmValdez/2026-12-31-all-inclusive-pricing/architecture.md).
 
 ## Needed from the owner
 

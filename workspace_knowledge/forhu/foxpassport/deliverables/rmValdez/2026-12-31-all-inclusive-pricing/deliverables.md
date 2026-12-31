@@ -13,7 +13,7 @@ updated_by: []
 | Charge for items added before payment | On `staging`, [api#1020](https://github.com/FORHU/fox-passport-republic-api/pull/1020) |
 | Settings for every fee, API | On `staging`, [api#1021](https://github.com/FORHU/fox-passport-republic-api/pull/1021) |
 | Web: whole prices, invoice, fee and commission settings | On `staging`, [app#695](https://github.com/FORHU/fox-passport-republic-app/pull/695) |
-| Mobile: whole prices and commission setting | [mobile#848](https://github.com/FORHU/fox-passport-republic-mobile/pull/848), merges when GitHub's checks pass |
+| Mobile: whole prices and commission setting | On `staging`, [mobile#848](https://github.com/FORHU/fox-passport-republic-mobile/pull/848) |
 | Whole prices in the custom event estimate (Web) | To do |
 | New rates (D23) | Waiting for the owner and the team. Nothing changed: 5% and 3% |
 | Independent check | Codex |
