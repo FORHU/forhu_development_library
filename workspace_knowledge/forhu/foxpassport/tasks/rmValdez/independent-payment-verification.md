@@ -1,9 +1,9 @@
 ---
 title: Independent payment verification
 status: in progress
-updated: 2026-12-31
+updated: 2027-01-01
 created_by: rmValdez
-updated_by: []
+updated_by: [rmValdez]
 owner: rmValdez
 assigned_agent: codex
 priority: 1
@@ -14,9 +14,11 @@ dependencies: []
 
 ## Status and resume point
 
-- **State:** ready to start. Nothing is verified independently yet.
+- **State:** in progress. 1 of 19 scenarios passed, 5 are partly done or blocked, 13 are not run (Codex, 2027-01-01).
 - **Assigned agent:** Codex. Claude wrote and reviewed all of this code, so Claude's own results don't count as verification.
-- **Next:** claim the lock, then start at scenario 1.
+- **Next:** the Mobile venue payment again (scenario 1), then the Mobile catering payment, the rest of 1, 2, 5 and 6, then the scenarios not run.
+- **Lock:** held by Codex. The power cut of 2027-01-01 stopped the test setup; the test containers need starting again.
+- **Blocked:** scenario 16 needs a Stripe test account without old activity.
 
 ## Rules
 
@@ -77,8 +79,37 @@ Known limits, not defects: a booking with a paid later change isn't converted (1
 
 ## Results
 
+By Codex, 2026-12-31 and 2027-01-01. Screenshots and record numbers are in Codex's local notes. "Pinned" means the revisions above.
+
 | # | Result | Revision | Evidence |
 |---|---|---|---|
+| 1 | Partial | Pinned | Web: gear PHP 2,775, service PHP 4,440 and event PHP 6,000 paid once each; page, database and Stripe agree. The event booking was made in the database, not in the app. Web venue booking not completed. Mobile venue PHP 5,550: back on the pay page with no charge, booking still pending, cause unknown. Mobile service PHP 4,440: pay page reached, no payment tried |
+| 2 | Blocked | Pinned | Web: the declined-card attempt never reached the final confirmation. No charge, and no retry with a good card |
+| 3 | Not run | – | – |
+| 4 | Not run | – | – |
+| 5 | Partial | Pinned | A normal success webhook arrived and was accepted. The unpaid-then-paid sequence and repeats were not run |
+| 6 | Partial | Pinned | Web: a gear booking of PHP 2,775 was cancelled and refunded in full, once; page, database and Stripe agree. Partial policy and duplicate requests not run |
+| 7 | Not run | – | – |
+| 8 | Not run | – | – |
+| 9 | Not run | – | – |
+| 10 | Not run | – | – |
+| 11 | Not run | – | – |
+| 12 | Not run | – | – |
+| 13 | Not run | – | – |
+| 14 | Not run | – | – |
+| 15 | Not run | – | – |
+| 16 | Blocked | Pinned | The importer added 305 entries, and none the second time. The totals can't be matched because the shared Stripe test account has old activity |
+| 17 | **Passed** | Pinned | Web: with Stripe's script blocked, the page says the form isn't loading. No payment in the database, no charge at Stripe |
+| 18 | Not run | – | – |
+| 19 | Not run | – | – |
+
+No product defect is confirmed. The unpaid Mobile venue payment is still to be explained.
+
+## Verification boundary
+
+Written on 2026-12-31, before any checkout page was tried. The results table above is newer.
+
+The automated suites exercise code paths with mocked Stripe events; they do not establish the requested end-to-end page, database, and Stripe behavior for each scenario. No checkout pages were driven and no booking settlement was observed in the isolated database. Treat scenarios 1-19 as not independently verified end-to-end; the direct Stripe test confirms only test-mode charge/refund API behavior. No failing payment assertions were observed. Real-time US and Philippines fee scenarios and 72-hour payout scenarios were not independently exercised.
 
 ## When it is done
 
