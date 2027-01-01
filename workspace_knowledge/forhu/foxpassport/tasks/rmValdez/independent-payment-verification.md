@@ -1,7 +1,7 @@
 ---
 title: Independent payment verification
 status: in progress
-updated: 2027-01-01
+updated: 2027-01-02
 created_by: rmValdez
 updated_by: [rmValdez]
 owner: rmValdez
@@ -18,6 +18,7 @@ dependencies: []
 - **Assigned agent:** Codex. Claude wrote and reviewed all of this code, so Claude's own results don't count as verification.
 - **Next:** Find a discoverable mobile event booking path to finish scenario 1; if none is available, record that blocker and proceed to scenario 2, 5 and 6, then the scenarios not run.
 - **Lock:** held by Codex. The power cut of 2027-01-01 stopped the test setup; the test containers need starting again.
+- **Separate board item 2 (Android main-version smoke test):** installed mobile origin/main at 71b8d6f5728016ebca37b4ddfe52e03fae4e2f5d, signed in, and reached Review for the synthetic venue booking (2 guests). WELCOME10 was rejected. The active voucher exists in the isolated database but the venue ID is absent, so the API database/fixture mapping is unresolved. No payment was submitted. Resume at the voucher/API database mapping and keep the booking unpaid until validation works.
 - **Blocked:** scenario 16 needs a Stripe test account without old activity.
 
 ## How to continue (any AI)
@@ -112,25 +113,25 @@ By Codex, 2026-12-31 and 2027-01-01. Screenshots and record numbers are in Codex
 
 | # | Result | Revision | Evidence |
 |---|---|---|---|
-| 1 | Partial | Pinned; Codex fix branch `fix/mobile-stripe-card-field` | Web: gear PHP 2,775, service PHP 4,440 and event PHP 6,000 paid once each; page, database and Stripe agree. The event booking was made in the database, not in the app. Web venue booking not completed. Pinned Mobile venue attempt PHP 5,250 returned to Pay; its PaymentIntent required a payment method, no charge existed and the booking stayed pending. On the Codex fix branch, the native PaymentSheet took a test card for a separate 2-guest PHP 5,250 venue booking: Stripe status succeeded in test mode, the isolated API marked the booking confirmed, and the app showed “Payment successful.” Fix validation is not independent review. Mobile catering PHP 4,200 on the Codex fix branch: native PaymentSheet accepted a test card; Stripe PaymentIntent succeeded in test mode, API marked the booking paid and confirmed, and the app showed reference #32BC3E7B. This validates the flow but is not independent review. The app Events category had no event reels and search returned no matching synthetic event, so mobile event checkout remains untested. Mobile service PHP 4,440: pay page reached, payment not tried |
+| 1 | Partial | Pinned; Codex fix branch `fix/mobile-stripe-card-field` | Web: gear PHP 2,775, service PHP 4,440 and event PHP 6,000 paid once each; page, database and Stripe agree. The event booking was made in the database, not in the app. Web venue booking not completed. Pinned Mobile venue attempt PHP 5,250 returned to Pay; its PaymentIntent required a payment method, no charge existed and the booking stayed pending. On the Codex fix branch, the native PaymentSheet took a test card for a separate 2-guest PHP 5,250 venue booking: Stripe status succeeded in test mode, the isolated API marked the booking confirmed, and the app showed â€œPayment successful.â€ Fix validation is not independent review. Mobile catering PHP 4,200 on the Codex fix branch: native PaymentSheet accepted a test card; Stripe PaymentIntent succeeded in test mode, API marked the booking paid and confirmed, and the app showed reference #32BC3E7B. This validates the flow but is not independent review. The app Events category had no event reels and search returned no matching synthetic event, so mobile event checkout remains untested. Mobile service PHP 4,440: pay page reached, payment not tried |
 | 2 | Blocked | Pinned | Web: the declined-card attempt never reached the final confirmation. No charge, and no retry with a good card |
-| 3 | Not run | – | – |
-| 4 | Not run | – | – |
+| 3 | Not run | â€“ | â€“ |
+| 4 | Not run | â€“ | â€“ |
 | 5 | Partial | Pinned | A normal success webhook arrived and was accepted. The unpaid-then-paid sequence and repeats were not run |
 | 6 | Partial | Pinned | Web: a gear booking of PHP 2,775 was cancelled and refunded in full, once; page, database and Stripe agree. Partial policy and duplicate requests not run |
-| 7 | Not run | – | – |
-| 8 | Not run | – | – |
-| 9 | Not run | – | – |
-| 10 | Not run | – | – |
-| 11 | Not run | – | – |
-| 12 | Not run | – | – |
-| 13 | Not run | – | – |
-| 14 | Not run | – | – |
-| 15 | Not run | – | – |
+| 7 | Not run | â€“ | â€“ |
+| 8 | Not run | â€“ | â€“ |
+| 9 | Not run | â€“ | â€“ |
+| 10 | Not run | â€“ | â€“ |
+| 11 | Not run | â€“ | â€“ |
+| 12 | Not run | â€“ | â€“ |
+| 13 | Not run | â€“ | â€“ |
+| 14 | Not run | â€“ | â€“ |
+| 15 | Not run | â€“ | â€“ |
 | 16 | Blocked | Pinned | The importer added 305 entries, and none the second time. The totals can't be matched because the shared Stripe test account has old activity |
 | 17 | **Passed** | Pinned | Web: with Stripe's script blocked, the page says the form isn't loading. No payment in the database, no charge at Stripe |
-| 18 | Not run | – | – |
-| 19 | Not run | – | – |
+| 18 | Not run | â€“ | â€“ |
+| 19 | Not run | â€“ | â€“ |
 
 The pinned Mobile venue attempt exposed a payment-entry failure. Native PaymentSheet on the separate Codex fix branch completed a test charge and booking; another reviewer still needs to check the fix.
 
