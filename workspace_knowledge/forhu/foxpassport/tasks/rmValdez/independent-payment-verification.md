@@ -16,7 +16,7 @@ dependencies: []
 
 - **State:** in progress. 1 of 19 scenarios fully passed; scenario 1 remains partial. Mobile venue now succeeds on the Codex fix branch; the fix still needs independent review. Five scenarios are partly done or blocked and 13 are not run (Codex, 2027-01-02).
 - **Assigned agent:** Codex. Claude wrote and reviewed all of this code, so Claude's own results don't count as verification.
-- **Next:** Mobile catering payment (scenario 1), then finish the remaining parts of scenario 1, 2, 5 and 6, then the scenarios not run.
+- **Next:** Find a discoverable mobile event booking path to finish scenario 1; if none is available, record that blocker and proceed to scenario 2, 5 and 6, then the scenarios not run.
 - **Lock:** held by Codex. The power cut of 2027-01-01 stopped the test setup; the test containers need starting again.
 - **Blocked:** scenario 16 needs a Stripe test account without old activity.
 
@@ -40,7 +40,7 @@ Written so that Codex, another model or a new session can continue without the o
 
 **Next, in order**
 
-1. Mobile venue payment: the pinned build returned to Pay with a `requires_payment_method` PaymentIntent and no charge. The Codex fix branch now succeeds through native PaymentSheet and confirms a separate test booking. This validates the fix, not an independent review. Continue with Mobile catering.
+1. Mobile venue and catering payments now succeed through native PaymentSheet on the Codex fix branch and show confirmed bookings. The venue failure on the pinned build was recorded above. Both fix runs validate the change but are not independent review. The Events category and search exposed no synthetic event, so locate a valid event booking path before marking scenario 1 complete.
 2. Mobile catering payment. Check that each card field has focus before typing.
 3. Web venue booking (1), then the open parts of 2, 5 and 6.
 4. Scenarios 3, 4, 7 to 15, 18 and 19.
@@ -112,7 +112,7 @@ By Codex, 2026-12-31 and 2027-01-01. Screenshots and record numbers are in Codex
 
 | # | Result | Revision | Evidence |
 |---|---|---|---|
-| 1 | Partial | Pinned; Codex fix branch `fix/mobile-stripe-card-field` | Web: gear PHP 2,775, service PHP 4,440 and event PHP 6,000 paid once each; page, database and Stripe agree. The event booking was made in the database, not in the app. Web venue booking not completed. Pinned Mobile venue attempt PHP 5,250 returned to Pay; its PaymentIntent required a payment method, no charge existed and the booking stayed pending. On the Codex fix branch, the native PaymentSheet took a test card for a separate 2-guest PHP 5,250 venue booking: Stripe status succeeded in test mode, the isolated API marked the booking confirmed, and the app showed “Payment successful.” Fix validation is not independent review. Mobile service PHP 4,440: pay page reached, payment not tried |
+| 1 | Partial | Pinned; Codex fix branch `fix/mobile-stripe-card-field` | Web: gear PHP 2,775, service PHP 4,440 and event PHP 6,000 paid once each; page, database and Stripe agree. The event booking was made in the database, not in the app. Web venue booking not completed. Pinned Mobile venue attempt PHP 5,250 returned to Pay; its PaymentIntent required a payment method, no charge existed and the booking stayed pending. On the Codex fix branch, the native PaymentSheet took a test card for a separate 2-guest PHP 5,250 venue booking: Stripe status succeeded in test mode, the isolated API marked the booking confirmed, and the app showed “Payment successful.” Fix validation is not independent review. Mobile catering PHP 4,200 on the Codex fix branch: native PaymentSheet accepted a test card; Stripe PaymentIntent succeeded in test mode, API marked the booking paid and confirmed, and the app showed reference #32BC3E7B. This validates the flow but is not independent review. The app Events category had no event reels and search returned no matching synthetic event, so mobile event checkout remains untested. Mobile service PHP 4,440: pay page reached, payment not tried |
 | 2 | Blocked | Pinned | Web: the declined-card attempt never reached the final confirmation. No charge, and no retry with a good card |
 | 3 | Not run | – | – |
 | 4 | Not run | – | – |
