@@ -14,9 +14,9 @@ dependencies: []
 
 ## Status and resume point
 
-- **State:** in progress. 1 of 19 scenarios passed, 5 are partly done or blocked, 13 are not run (Codex, 2027-01-01).
+- **State:** in progress. 1 of 19 scenarios fully passed; scenario 1 remains partial. Mobile venue now succeeds on the Codex fix branch; the fix still needs independent review. Five scenarios are partly done or blocked and 13 are not run (Codex, 2027-01-02).
 - **Assigned agent:** Codex. Claude wrote and reviewed all of this code, so Claude's own results don't count as verification.
-- **Next:** the Mobile venue payment again (scenario 1), then the Mobile catering payment, the rest of 1, 2, 5 and 6, then the scenarios not run.
+- **Next:** Mobile catering payment (scenario 1), then finish the remaining parts of scenario 1, 2, 5 and 6, then the scenarios not run.
 - **Lock:** held by Codex. The power cut of 2027-01-01 stopped the test setup; the test containers need starting again.
 - **Blocked:** scenario 16 needs a Stripe test account without old activity.
 
@@ -40,7 +40,7 @@ Written so that Codex, another model or a new session can continue without the o
 
 **Next, in order**
 
-1. Mobile venue payment again. The tap may have missed: Pay moves down when the keyboard closes. Close the keyboard, take a screenshot, then tap Pay. This is a guess from the screenshots, not a finding. If it still fails, keep the app log and the Stripe request, record the defect, then fix it separately.
+1. Mobile venue payment: the pinned build returned to Pay with a `requires_payment_method` PaymentIntent and no charge. The Codex fix branch now succeeds through native PaymentSheet and confirms a separate test booking. This validates the fix, not an independent review. Continue with Mobile catering.
 2. Mobile catering payment. Check that each card field has focus before typing.
 3. Web venue booking (1), then the open parts of 2, 5 and 6.
 4. Scenarios 3, 4, 7 to 15, 18 and 19.
@@ -112,7 +112,7 @@ By Codex, 2026-12-31 and 2027-01-01. Screenshots and record numbers are in Codex
 
 | # | Result | Revision | Evidence |
 |---|---|---|---|
-| 1 | Partial | Pinned | Web: gear PHP 2,775, service PHP 4,440 and event PHP 6,000 paid once each; page, database and Stripe agree. The event booking was made in the database, not in the app. Web venue booking not completed. Mobile venue PHP 5,550: back on the pay page with no charge, booking still pending, cause unknown. Mobile service PHP 4,440: pay page reached, no payment tried |
+| 1 | Partial | Pinned; Codex fix branch `fix/mobile-stripe-card-field` | Web: gear PHP 2,775, service PHP 4,440 and event PHP 6,000 paid once each; page, database and Stripe agree. The event booking was made in the database, not in the app. Web venue booking not completed. Pinned Mobile venue attempt PHP 5,250 returned to Pay; its PaymentIntent required a payment method, no charge existed and the booking stayed pending. On the Codex fix branch, the native PaymentSheet took a test card for a separate 2-guest PHP 5,250 venue booking: Stripe status succeeded in test mode, the isolated API marked the booking confirmed, and the app showed “Payment successful.” Fix validation is not independent review. Mobile service PHP 4,440: pay page reached, payment not tried |
 | 2 | Blocked | Pinned | Web: the declined-card attempt never reached the final confirmation. No charge, and no retry with a good card |
 | 3 | Not run | – | – |
 | 4 | Not run | – | – |
@@ -132,13 +132,13 @@ By Codex, 2026-12-31 and 2027-01-01. Screenshots and record numbers are in Codex
 | 18 | Not run | – | – |
 | 19 | Not run | – | – |
 
-No product defect is confirmed. The unpaid Mobile venue payment is still to be explained.
+The pinned Mobile venue attempt exposed a payment-entry failure. Native PaymentSheet on the separate Codex fix branch completed a test charge and booking; another reviewer still needs to check the fix.
 
 ## Verification boundary
 
 Written on 2026-12-31, before any checkout page was tried. The results table above is newer.
 
-The automated suites exercise code paths with mocked Stripe events; they do not establish the requested end-to-end page, database, and Stripe behavior for each scenario. No checkout pages were driven and no booking settlement was observed in the isolated database. Treat scenarios 1-19 as not independently verified end-to-end; the direct Stripe test confirms only test-mode charge/refund API behavior. No failing payment assertions were observed. Real-time US and Philippines fee scenarios and 72-hour payout scenarios were not independently exercised.
+The automated suites exercise code paths with mocked Stripe events; they do not establish the requested end-to-end behavior for each scenario. Mobile venue checkout was run once on the Codex fix branch and agreed across the app, isolated API, and Stripe test mode. That run validates the fix but is not independent review. Other scenario 1 payments and scenarios 2-19 remain unverified end-to-end except for the evidence in the results table. Real-time US and Philippines fee scenarios and 72-hour payout scenarios were not independently exercised.
 
 ## When it is done
 
