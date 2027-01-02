@@ -14,12 +14,12 @@ dependencies: []
 
 ## Status and resume point
 
-- **State:** in progress. mobile#852 is reviewed: **REQUEST CHANGES**. The API payment review found two defects for Codex below. Codex does the [urgent API fixes](urgent-api-fixes.md) first.
+- **State:** in progress. mobile#852 is reviewed: **REQUEST CHANGES**. The API payment reviews found five ordinary defects for Codex below (R1 to R5). Codex does the [urgent API fixes](urgent-api-fixes.md) first.
 - **Assigned agent:** Claude, for review only (owner, 2027-01-02). Codex keeps all building, testing and verification. Claude doesn't change Codex's branches or worktrees.
 - **Next:**
   1. Review mobile#852 again once Codex updates it, then try it on the Android emulator.
   2. Review the event link fixes when Codex opens the PRs. They are uncommitted work now.
-  3. Review the [urgent API fixes](urgent-api-fixes.md), then R1 and R2, when Codex opens the PRs.
+  3. Review the [urgent API fixes](urgent-api-fixes.md), then R1 to R5, when Codex opens the PRs.
 - **Locks:** `fox-passport-republic-mobile#852-review`, `fox-passport-republic-api#independent-financial-security-review`.
 - **Blocked:** the emulator check of #852. Claude has no Stripe test key, so it can't open a real payment sheet. Memory was also short earlier (1 to 3 GB free, 6 GB needed).
 
@@ -57,14 +57,17 @@ Claude wrote much of the payment code now on `staging`. Its reading of that code
 
 ## Defects for Codex
 
-API `staging` `fd197635`. Both were reproduced with a test database; Stripe was simulated in both.
+API `staging` `fd197635`. All were reproduced with a test database; Stripe was simulated. R3 to R5 were added in the second pass on 2027-01-02.
 
 | # | What goes wrong | Who is affected | Where |
 |---|---|---|---|
 | R1 | Buying Tokens or voice messages in the app: if the same request is repeated and Stripe can't be reached, the purchase is deleted although its payment can still go through. The customer is then charged and gets nothing, and only a plain log line says so. In-app card payment is off by default (`VOICE_IN_APP_CARD_ENABLED`) | Customer | `voice-shop.service.ts`, `payInApp` and `settle`. Never delete a purchase that has a payment, and raise an alert or refund when a payment has no purchase |
 | R2 | After a partial refund, the balance of a confirmed booking says nothing was paid and the full price is owed. Nobody can be charged again: both ways of paying refuse a confirmed booking | Anyone reading the balance | `PayableRepo.paidForBooking` counts only `paid`, not `partially_refunded` |
+| R3 | An owner can accept investment proposals that together promise more than 100% of the revenue: two of 70% were both accepted. Payouts stop at 100%, so a later investor gets less than agreed and the owner gets nothing. The other way of accepting an investment refuses this (DEC-007) | Investors, owner | `PartnershipSvc.acceptProposal` creates the investment without the limit in `InvestmentRepo.acceptWithinLimit` |
+| R4 | Two requests on one investment proposal at the same moment both succeed. Accepted twice, it makes two investments, so the share is taken twice (20% became 40%). Accepted while the investor withdraws it, both are told it worked and the investment stays active | Investors, owner | `acceptProposal`, `withdrawProposal` and, by reading, `rejectProposal` check the status first and write later. Make the status part of the write |
+| R5 | A sponsor can start paying for an event that was cancelled or is already over. By reading, the host is then paid at once, and after the event's start time the sponsor can't cancel to get the money back | Sponsor | `createSponsorshipCheckout` doesn't look at the event's status or dates |
 
-Test files for both, and for the Mobile findings, are on the first PC.
+Test files for all of them, and for the Mobile findings, are on the first PC.
 
 ## Checked, no defect found
 
@@ -74,11 +77,14 @@ Test files for both, and for the Mobile findings, are on the first PC.
 - Refunds, by reading: recorded before they are sent, sent once, and tried again by themselves.
 - Paid booking changes, event changes, host declines, admin refunds and refunds made in Stripe's dashboard, by reading: each payment is applied once or given back once.
 - Private file links are made only in the two admin review lists, and each one is recorded.
+- Partnership, sponsorship cancellation and private file tests that already exist: 49 passed, 0 failed (second pass).
+- Partnership proposals, by reading: only the sender and the owner of the event or venue can open one, and only that owner can accept or reject it. Only the sponsor can pay or cancel.
+- Web payment pages, by reading (Web `staging` `d5317b11`): the server decides the amount charged, the `total` in the address is never charged, and a payment that failed, is still processing, was given back or was too small isn't shown as confirmed during checkout. `/checkout/success` and `/booking/venue/success` opened by hand, with no payment, do say "confirmed"; no booking or payment changes.
 
 ## Not checked
 
 - Payment, refund, chargeback and payout against real Stripe test mode. That is Codex's [verification task](independent-payment-verification.md).
-- Partnership (sponsorship) checkout, and the Web payment pages.
+- The Web payment pages in a browser. They were only read.
 - iOS.
 
 ## Done besides the reviews

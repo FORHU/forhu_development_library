@@ -55,6 +55,8 @@ Paused by the owner on 2027-01-01; Codex continues when the owner starts it. No 
 
 **Which PC (owner, 2027-01-01):** continue on the first PC, computer name `DESKTOP-J0EE0HR` (check with `hostname`). Only that PC has Codex's test containers and test data, its notes and screenshots in `.agents/resume/`, its unpublished code (the api#944, api#945 and api#947 worktrees), the Android emulator and the task locks. On any other PC, stop and tell the owner before continuing: the handover file of 00:58 is out of date and must be rebuilt on `DESKTOP-J0EE0HR` first.
 
+**Android release: on hold (owner, 2027-01-02).** It waits for all three: the [urgent API fixes](tasks/rmValdez/urgent-api-fixes.md), the [mobile#852 review findings](tasks/rmValdez/independent-review-queue.md), and the end-to-end payment checks that go with them. A working test environment alone isn't enough.
+
 Waiting for the owner: the Android release approval and the dev server's Stripe key check (both in task 3), a Stripe test account without old activity, and the items in the [decision register](owner-decisions-and-actions.md).
 
 ## Work split, 2026-12-31 (owner)
