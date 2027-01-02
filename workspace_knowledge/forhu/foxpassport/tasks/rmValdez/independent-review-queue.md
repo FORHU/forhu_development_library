@@ -69,6 +69,7 @@ Test files for both, and for the Mobile findings, are on the first PC.
 ## Checked, no defect found
 
 - All 72 payment, refund, payout, voucher, Token and private file test files on the API: 877 passed, 0 failed.
+- The same Stripe event delivered eight times at once (Codex's question of 2027-01-02), tested three times on a real database with Stripe simulated: one payment, no refund, Tokens credited once. On a first delivery only one runs and the others answer 409, which Stripe sends again. If an earlier try failed halfway, all eight run and still settle once, but `payment.succeeded` is queued eight times. Nothing in the API reads that queue, so anything that does later must ignore repeats. Not tested: a checkout with a voucher, or one whose payout is already due.
 - Payouts, by reading: one sender at a time, Stripe is searched before a transfer is repeated, refunds come off first, and the 72-hour wait applies to every way of sending.
 - Refunds, by reading: recorded before they are sent, sent once, and tried again by themselves.
 - Paid booking changes, event changes, host declines, admin refunds and refunds made in Stripe's dashboard, by reading: each payment is applied once or given back once.
