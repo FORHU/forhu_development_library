@@ -1,11 +1,11 @@
 ---
 title: Legal readiness, Web
 status: in progress
-updated: 2026-12-29
+updated: 2027-01-02
 created_by: rmValdez
 updated_by: []
 owner: rmValdez
-assigned_agent: claude
+assigned_agent: codex
 priority: 1
 dependencies: [fox-passport-republic-api#982, fox-passport-republic-api#983]
 pr_mode: auto

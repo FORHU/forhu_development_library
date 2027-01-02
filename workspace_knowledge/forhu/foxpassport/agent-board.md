@@ -1,7 +1,7 @@
 ---
 title: FoxPassport agent coordination board
 status: active
-updated: 2027-01-01
+updated: 2027-01-02
 created_by: rmValdez
 updated_by: [rmValdez]
 ---
@@ -17,7 +17,19 @@ once [#166](https://github.com/rmValdez/development_library/pull/166) →
 [#168](https://github.com/rmValdez/development_library/pull/168) reach this library
 through the template. Until then the interim protocol below applies.
 
-**The table below is current (2026-12-28); this older status is kept as history.** Status (owner, 2026-12-21): Claude owns implementation and fixes. Codex does independent live QA and retests fixes; it doesn't write product code. Ian (eyyannnn) reviews code. This replaces Codex's suspension of 2026-12-20. Codex stopped cleanly and left no unfinished code. Rows below that name Codex as owner of open work now mean Claude.
+## Who does what (owner, 2027-01-01, confirmed 2027-01-02)
+
+**This section wins over anything else in the library, whatever its date.** It applies on every computer and in every session until the owner changes it here.
+
+| Agent | Does | Doesn't |
+|---|---|---|
+| **Codex** | All building and fixing on API, Web and Mobile, payments included. The primary QA | Review its own work as if it were independent |
+| **Claude** | Independent review, audit and verification of Codex's work. Reports defects to Codex | Write product code, or change Codex's branches and worktrees, unless the owner asks |
+| **Owner** | Merges, releases, deployments and business decisions | |
+
+Sensitive findings never go into this library, an issue, a PR or a test: these repositories are public. They stay in `.agents/resume/` on the first PC.
+
+**History, no longer in force.** Status (owner, 2026-12-21): Claude owned implementation and fixes. Codex does independent live QA and retests fixes; it doesn't write product code. Ian (eyyannnn) reviews code. This replaces Codex's suspension of 2026-12-20. Codex stopped cleanly and left no unfinished code. At that time, rows naming Codex meant Claude; they don't any more.
 
 ## Start here (any AI, any PC)
 
@@ -29,13 +41,14 @@ Paused by the owner on 2027-01-01; Codex continues when the owner starts it. No 
 
 | Order | Task | Next step |
 |---|---|---|
+| **First** | [Urgent API fixes](tasks/rmValdez/urgent-api-fixes.md) (owner, 2027-01-02) | Two separate PRs for Claude to review. Then continue below |
 | 1 | [Independent payment verification](tasks/rmValdez/independent-payment-verification.md) | Mobile venue payment again. If it is a defect, fix it before the Android release |
 | 2 | Quick check on the Android emulator, with the version on `main` | Sign in, book, use a voucher, pay with a test card. Tell the owner the result, because the Android release waits for it |
 | 3 | [Mobile vouchers, event links, Android and changes after payment](tasks/rmValdez/mobile-vouchers-and-event-links.md) | Dead event links, then its list |
 | 4 | The rest of the payment checks in task 1, then the nineteen [all-inclusive pricing](deliverables/rmValdez/2026-12-31-all-inclusive-pricing/deliverables.md) checks | In the order of each list |
 | 5 | [Payment, refund and payout audit](tasks/rmValdez/payment-refund-audit.md), [Supplier payouts](tasks/rmValdez/supplier-local-currency-payouts.md), [agreements](tasks/rmValdez/financial-integrity-and-agreements.md), and Codex's own rows in the work split below | Each task's resume point |
 
-**Codex does all of this (owner, 2027-01-01).** Claude has no open work and holds no locks. Code goes to a pull request to `staging`; the owner merges. No merge to `main`, deployment, Android release approval, live Stripe key or production data.
+**Codex does all of this (owner, 2027-01-01).** Claude only reviews; its list is the [independent review queue](tasks/rmValdez/independent-review-queue.md). Code goes to a pull request to `staging`; the owner merges. No merge to `main`, deployment, Android release approval, live Stripe key or production data.
 
 4. Check the locks with `node tools/task-lock.mjs list`. Taking over a task that another AI has locked needs the owner's approval and `handoff`.
 5. Save before stopping: update the task's resume point, then commit and push through the guarded library command.
@@ -68,11 +81,11 @@ No merge or release to `main`, no deployment, no real money or production data.
 - **Released to `main` (owner, 2027-01-01):** [api#1028](https://github.com/FORHU/fox-passport-republic-api/pull/1028), [app#641](https://github.com/FORHU/fox-passport-republic-app/pull/641) and [mobile#828](https://github.com/FORHU/fox-passport-republic-mobile/pull/828). API and Web are deployed to dev. The Android release waits for approval.
 - **Task locks don't travel.** On the other PC, run `node tools/task-lock.mjs init` and claim again. Don't work on the same task on both PCs.
 
-A payment defect Codex finds goes to Claude as a note here, and an access defect Claude finds goes to the local notes.
+Codex fixes the defects that either agent finds. Sensitive ones go only to the local notes (owner, 2027-01-02).
 
 | Part | Status |
 |---|---|
-| Claude | **Paused** (owner, 2026-12-28): handed its open tasks and locks to Codex. Its worktrees are clean and pushed |
+| Claude | **Review only** (owner, 2027-01-02). It handed its open tasks and locks to Codex on 2026-12-28. Its worktrees are clean and pushed |
 | Codex | **Active** (owner, 2026-12-28): continues all open tasks from Claude, product code included, across API, Web, Mobile and the library. No merge, deployment or release without the owner. Start at the [task record](tasks/rmValdez/financial-integrity-and-agreements.md) |
 | Shared coordination infrastructure | **Verified** |
 | Full autonomous parallel activation | **On hold**: only Codex writes product code |

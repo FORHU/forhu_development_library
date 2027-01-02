@@ -1,7 +1,7 @@
 ---
 title: Work split and historical agent assignments
 status: active     # active while two IDEs work on FoxPassport at once
-updated: 2026-12-20
+updated: 2027-01-02
 created_by: rmValdez
 updated_by: [rmValdez]
 owner: rmValdez
@@ -9,7 +9,9 @@ owner: rmValdez
 
 # Work split between the two IDEs (VS Code / Claude Code & Antigravity)
 
-## Current owner instruction — 2026-12-20: Claude only, temporary
+> **Replaced (owner, 2027-01-01, confirmed 2027-01-02):** Codex builds and does the primary QA; Claude reviews. See "Who does what" on the [agent board](../../agent-board.md). Everything below is history.
+
+## Owner instruction of 2026-12-20: Claude only, temporary (ended)
 
 - Codex is suspended. Claude handles all engineering: API, Web, Mobile, business logic, security, testing and UI/UX. This replaces the split below until the owner changes it.
 - Order: mobile#732, then api#840 (after #732 is merged and closed), then the owner approves the API contract, then app#605 and mobile#733.

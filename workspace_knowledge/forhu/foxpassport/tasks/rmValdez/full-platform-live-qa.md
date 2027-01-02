@@ -1,11 +1,11 @@
 ﻿---
 title: FoxPassport full-platform independent live QA
 status: in progress
-updated: 2026-12-28
+updated: 2027-01-02
 created_by: rmValdez
 updated_by: [rmValdez]
 owner: rmValdez
-agent: Claude (sole agent from 2026-12-27 on rmValdez's instruction, because Codex is unavailable; Codex history preserved)
+agent: Codex (owner, 2027-01-01). Claude was the only agent from 2026-12-27 to 2026-12-28; that history is kept
 ---
 
 # FoxPassport full-platform independent live QA
@@ -62,7 +62,7 @@ agent: Claude (sole agent from 2026-12-27 on rmValdez's instruction, because Cod
 
 ## Objective
 
-Independently verify FoxPassport business flows across exact local API, Web and Mobile revisions using synthetic accounts and isolated runtime data. Record UI, API, database and test evidence; distinguish confirmed defects from risks and blockers. Claude owns product implementation and remediation.
+Independently verify FoxPassport business flows across exact local API, Web and Mobile revisions using synthetic accounts and isolated runtime data. Record UI, API, database and test evidence; distinguish confirmed defects from risks and blockers. Codex owns implementation and fixes, and Claude reviews them (owner, 2027-01-01).
 
 ## Affected repositories
 

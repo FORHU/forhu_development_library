@@ -1,11 +1,11 @@
 ---
 title: Accurate claims and checkout terms
 status: in progress
-updated: 2026-12-29
+updated: 2027-01-02
 created_by: rmValdez
 updated_by: []
 owner: rmValdez
-assigned_agent: claude
+assigned_agent: codex
 priority: 1
 dependencies: []
 pr_mode: auto
