@@ -14,13 +14,13 @@ dependencies: []
 
 ## Status and resume point
 
-- **State:** in progress. mobile#852 is reviewed: **REQUEST CHANGES**. The API payment review found two defects for Codex below. Other findings are kept out of this public library.
+- **State:** in progress. mobile#852 is reviewed: **REQUEST CHANGES**. The API payment review found two defects for Codex below. Three more findings are in the [findings record](../../audits/independent-review-findings-2027-01-02.md).
 - **Assigned agent:** Claude, for review only (owner, 2027-01-02). Codex keeps all building, testing and verification. Claude doesn't change Codex's branches or worktrees.
-- **Private findings:** `.agents/resume/claude-review-private.md` on the first PC (not in Git). The owner and Codex read it there.
+- **Security and document findings (P1 to P3):** [findings record](../../audits/independent-review-findings-2027-01-02.md), for Codex to fix.
 - **Next:**
   1. Review mobile#852 again once Codex updates it, then try it on the Android emulator.
   2. Review the event link fixes when Codex opens the PRs. They are uncommitted work now.
-  3. Review the fixes for R1, R2 and the private findings when Codex opens them.
+  3. Review the fixes for R1, R2, P1 and P3 when Codex opens them.
 - **Locks:** `fox-passport-republic-mobile#852-review`, `fox-passport-republic-api#independent-financial-security-review`.
 - **Blocked:** the emulator check of #852. Claude has no Stripe test key, so it can't open a real payment sheet. Memory was also short earlier (1 to 3 GB free, 6 GB needed).
 
