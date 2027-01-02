@@ -19,7 +19,7 @@ dependencies: []
 - **Next:**
   1. Review mobile#852 again once Codex updates it, then try it on the Android emulator.
   2. Review the event link fixes when Codex opens the PRs. They are uncommitted work now.
-  3. Review the [urgent API fixes](urgent-api-fixes.md), then R1 to R5, when Codex opens the PRs.
+  3. Check api#1029 again once its tests are corrected (below). Then review R1 to R5 when Codex opens the PRs.
 - **Locks:** `fox-passport-republic-mobile#852-review`, `fox-passport-republic-api#independent-financial-security-review`.
 - **Blocked:** the emulator check of #852. Claude has no Stripe test key, so it can't open a real payment sheet. Memory was also short earlier (1 to 3 GB free, 6 GB needed).
 
@@ -54,6 +54,28 @@ Claude wrote much of the payment code now on `staging`. Its reading of that code
 | Full Mobile test suite, this PC | 3,113 passed, 1 failed: `voice_note_cache_test.dart`, "opening for one account removes the others' notes". It fails the same way on `staging` on this PC, and GitHub's run passes, so #852 didn't cause it. One of three parts stalled while the PC was busy and passed when run again alone |
 | Codex's Stripe payments (PHP 5,250 and 4,200) | Not confirmed by Claude: no Stripe test key available to it |
 | Android emulator | Not run, see Blocked |
+
+## Urgent API fixes: api#1029 and api#1030
+
+Reviewed 2027-01-02 against API `staging` `fd197635`. Stripe was simulated. Nothing was merged.
+
+| PR | Head | Verdict |
+|---|---|---|
+| [api#1029](https://github.com/FORHU/fox-passport-republic-api/pull/1029) (fix A) | `38cb3a53` | **REQUEST CHANGES**, in the test file only. The fix itself is correct |
+| [api#1030](https://github.com/FORHU/fox-passport-republic-api/pull/1030) (fix B) | `ec7338ad` | **APPROVE** |
+
+**To fix in api#1029:** GitHub's "Lint, Build & Test" fails on three of its four new tests: they expect 200 and get 400. `tests/payment-webhook-account-routing.integration.test.ts` needs `STRIPE_WEBHOOK_SECRET`, which GitHub doesn't set. Set it in the file and put it back afterwards, as `tests/checkout.webhook.spec.ts` does. The fourth test, for a bad signature, passes there only because the secret is missing, so it also needs the secret to check anything. Run the file once with the variable unset before pushing.
+
+| Check | Result |
+|---|---|
+| Claude's own tests for each problem | Passed on both PRs |
+| Codex's new tests on `staging`, without the fixes | One fails for each fix, as it should |
+| Full API suite, both fixes together, this PC with the secret set | 458 files: 6,213 passed, 0 failed, 1 skipped |
+| Type check, both fixes together | Passed |
+| api#1029's new tests without the secret | 3 of 4 fail, the same as on GitHub |
+| api#1029's new tests without Redis | Passed |
+| GitHub checks | api#1030 passed. api#1029 failed, see above |
+| Real Stripe, a deployed server | Not checked |
 
 ## Defects for Codex
 
